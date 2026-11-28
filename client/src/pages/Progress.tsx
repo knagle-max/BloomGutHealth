@@ -26,7 +26,7 @@ export default function Progress() {
   const requestedView = params.get("view"), requestedMarker=params.get("marker"),requestedGroup=params.get("group");
   const legacyLabLink=requestedGroup||requestedMarker;
   useEffect(()=>{if(!legacyLabLink)return;const next=new URLSearchParams();next.set('tab','labs');for(const name of ['group','marker','point','firstResult','secondResult']){const value=params.get(name);if(value)next.set(name,value);}navigate('/precision?'+next.toString(),{replace:true});},[legacyLabLink,params.toString(),navigate]);
-  const selectedView = requestedView && ["nutrition", "activity", "biology"].includes(requestedView) ? requestedView : requestedMarker ? "biology" : undefined;
+  const selectedView = requestedView && ["overview", "nutrition", "activity", "biology"].includes(requestedView) ? requestedView : requestedMarker ? "biology" : undefined;
   const { user } = useAuth(),
     { mode, settings, loading } = useExperience(),
     profile = useQuery<{heightCm:number|null;weightKg:number|null}>({queryKey:["/api/profile"],enabled:!!user}),
@@ -47,18 +47,18 @@ export default function Progress() {
   return (
     <main className="science-page progress-workspace space-y-5">
       <div className="science-heading">
-        <p className="eyebrow">{bloomCopy.progress.eyebrow}</p>
+        {activeView!=='overview'&&<p className="eyebrow">{bloomCopy.progress.eyebrow}</p>}
         <h1>Progress</h1>
-        <p>
-          {bloomCopy.progress.takeaway}
-        </p>
+        {activeView!=='overview'&&<p>{bloomCopy.progress.takeaway}</p>}
       </div>
       <Tabs value={activeView} onValueChange={view => {const next=new URLSearchParams(params);next.set('view',view);navigate('/progress?'+next.toString());}} className="space-y-5">
         <TabsList aria-label="Progress view" className="progress-domain-tabs">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="nutrition">Nutrition</TabsTrigger>
           <TabsTrigger value="activity">{mode === "athlete" ? "Training" : "Activity"}</TabsTrigger>
           <TabsTrigger value="biology">Biology</TabsTrigger>
         </TabsList>
+        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/></TabsContent>
         <TabsContent value="nutrition" forceMount className="space-y-5 data-[state=inactive]:hidden">
 
           <FoodProgress />

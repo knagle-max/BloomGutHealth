@@ -472,3 +472,9 @@ body { font-family:var(--font-sans); color:hsl(var(--foreground)); }
 /* Native Athlete date affordances follow the selected theme, without icon filters. */
 .athlete-workspace :is(input[type="date"],input[type="datetime-local"]) {color-scheme:light;}
 :root.dark .athlete-workspace :is(input[type="date"],input[type="datetime-local"]) {color-scheme:dark;}
+
+/* BP-UI03: the existing food chart remains the source-backed featured series. */
+.food-progress-overview .food-overview-value {font-size:2rem;line-height:1.15;font-weight:600;}
+.food-progress-overview .food-overview-value span {font-size:1rem;font-weight:500;}
+.food-overview-changes {border-top:1px solid hsl(var(--border));padding-top:1rem;}
+@media(min-width:1024px){.food-overview-layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem;}.food-overview-changes{border-top:0;border-left:1px solid hsl(var(--border));padding-top:0;padding-left:1.5rem;}.food-progress-overview .food-overview-value{font-size:2.375rem;}}
