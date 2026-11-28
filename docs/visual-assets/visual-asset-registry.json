@@ -9465,6 +9465,227 @@
         "date": "2026-11-23",
         "source": "docs/agent-handoffs/BLOOM_MORPHOLOGY_APPROVED_ARTWORK_V2_AND_BVA_0091_0096_REVIEW_20261123.md"
       }
+    },
+    {
+      "route": "/activity (selected workout set editor) | /athlete (eligible active workout) | optional exercise detail",
+      "component": "TrainingSetsEditor / ActivitySetEditor / future equipment visual stage",
+      "category": "modular-equipment-illustration",
+      "scientificAccuracy": "Conceptual equipment presentation only; must reflect verified bar/plate/equipment compatibility and actual saved source, never imply physical plate availability, safe configuration or measured physiological load.",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "transparent": true,
+      "outputFormats": [
+        "svg",
+        "webp",
+        "png"
+      ],
+      "lifecycle": "Briefed",
+      "filePaths": [],
+      "integration": {
+        "state": "NOT_INTEGRATED; placeholder/text fallback only if eligible task authorizes slot",
+        "verified": false,
+        "componentAssetIdReferenced": false
+      },
+      "review": {
+        "design": "requested, not produced",
+        "scientific": "equipment physical/load compatibility review pending",
+        "rights": "original production and provenance pending",
+        "rendered": "not tested"
+      },
+      "designerDisposition20261128": {
+        "status": "DESIGN_REQUEST_ONLY",
+        "source": "Bloom_Equipment_Load_UX_Handoff_2026-11-28.md and owner Olympic-coloured / Standard plate view amendment",
+        "brief": "design/visual-system/EQUIPMENT_LOAD_MODULAR_ART_BRIEF_20261128.md",
+        "activation": "Design preparation only. App UI/source code and single NEXT_ACTIONS queue not changed."
+      },
+      "id": "BVA-0102",
+      "name": "Equipment visualization — generic modular barbell and collar",
+      "purpose": "A reusable proportional bar shaft/sleeves/collars for actual source-backed equipment plate preview",
+      "subject": "Unbranded brushed steel Olympic/training bar shaft, grip/knurl, shoulders, sleeves and optional collar, with data-driven anchoring, no hardcoded bar weight",
+      "composition": "Horizontal layered, symmetric modular shaft and anchored left/right plate insertion in 2:1 stage",
+      "aspectRatio": "2:1",
+      "targetDimensions": {
+        "width": 1200,
+        "height": 600
+      },
+      "responsiveVariants": [
+        "editable component with individual shaft, grip, sleeves, collar and stops",
+        "320/390 mobile stage",
+        "1440 desktop stage",
+        "all four theme backdrops"
+      ],
+      "priority": "P1",
+      "sourceRelation": {
+        "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
+        "requestKey": "EQ-ART-01",
+        "existingRegistry": null
+      },
+      "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: approved source absent. Reuse text and neutral stage until original design source delivered. Do not assume actual bar mass or sleeve bore.",
+      "fallback": "Numeric load and exact per-side breakdown remain usable without imagery.",
+      "sourceReferencePaths": [
+        "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Load_Handoff_2026-11-28.zip",
+        "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Asset_Requests_2026-11-28.csv"
+      ],
+      "artworkStyleId": "BLOOM-EQUIPMENT-MODULAR-2.5D",
+      "promptBrief": "Create editable original premium realistic generic apparatus components in matching low-angle 2.5D perspective, metal, rubber and subtle physical shadow, no logos, no arbitrary text, no fake measurements, high contrast neutral backing. See canonical original art brief.",
+      "statusEvidence": {
+        "date": "2026-11-28",
+        "source": "UX-EQUIP-20261128-R1; requested and registered only; no artwork generated, delivered, reviewed or integrated"
+      },
+      "owner": "Brand/Graphic Designer",
+      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data"
+    },
+    {
+      "route": "/activity (selected workout set editor) | /athlete (eligible active workout) | optional exercise detail",
+      "component": "TrainingSetsEditor / ActivitySetEditor / future equipment visual stage",
+      "category": "modular-equipment-illustration",
+      "scientificAccuracy": "Conceptual equipment presentation only; must reflect verified bar/plate/equipment compatibility and actual saved source, never imply physical plate availability, safe configuration or measured physiological load.",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "transparent": true,
+      "outputFormats": [
+        "svg",
+        "webp",
+        "png"
+      ],
+      "lifecycle": "Briefed",
+      "filePaths": [],
+      "integration": {
+        "state": "NOT_INTEGRATED; placeholder/text fallback only if eligible task authorizes slot",
+        "verified": false,
+        "componentAssetIdReferenced": false
+      },
+      "review": {
+        "design": "requested, not produced",
+        "scientific": "equipment physical/load compatibility review pending",
+        "rights": "original production and provenance pending",
+        "rendered": "not tested"
+      },
+      "designerDisposition20261128": {
+        "status": "DESIGN_REQUEST_ONLY",
+        "source": "Bloom_Equipment_Load_UX_Handoff_2026-11-28.md and owner Olympic-coloured / Standard plate view amendment",
+        "brief": "design/visual-system/EQUIPMENT_LOAD_MODULAR_ART_BRIEF_20261128.md",
+        "activation": "Design preparation only. App UI/source code and single NEXT_ACTIONS queue not changed."
+      },
+      "id": "BVA-0103",
+      "name": "Equipment visualization — Olympic coloured and Standard iron/black plate appearance modules",
+      "purpose": "One plate family with user-selectable Olympic-coloured or Standard-iron/black LOOK within same verified barbell load configuration",
+      "subject": "Generic realistic weight plates, separated editable face/edge and center-hub elements with editable color/finish, numeric labels kept accessible/live, physical bore compatibility controlled separately",
+      "composition": "Layered matched-perspective disc families, explicit plate thickness and anchors, selected configuration visualized left/right with realistic ordering",
+      "aspectRatio": "1:1 modules; 2:1 composite stage",
+      "targetDimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "responsiveVariants": [
+        "Olympic coloured appearance",
+        "Standard iron/black appearance",
+        "imperial and metric inventory labels rendered from data",
+        "small/medium/full stage scale",
+        "Everyday light/dark and Athlete light/dark"
+      ],
+      "priority": "P1",
+      "sourceRelation": {
+        "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
+        "requestKey": "EQ-ART-02",
+        "existingRegistry": null
+      },
+      "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: BOTH selectable appearance variants are required. Neither is delivered. Appearance selection never mutates native unit, numeric mass, physical plate inventory or saved history.",
+      "fallback": "Accessible numeric per-side plate breakdown and neutral stage; no false compatibility, weight identification or rendered plate without original verified source.",
+      "sourceReferencePaths": [
+        "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Load_Handoff_2026-11-28.zip",
+        "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Asset_Requests_2026-11-28.csv"
+      ],
+      "artworkStyleId": "BLOOM-EQUIPMENT-MODULAR-2.5D",
+      "promptBrief": "Create editable original premium realistic generic apparatus components in matching low-angle 2.5D perspective, metal, rubber and subtle physical shadow, no logos, no arbitrary text, no fake measurements, high contrast neutral backing. See canonical original art brief.",
+      "statusEvidence": {
+        "date": "2026-11-28",
+        "source": "UX-EQUIP-20261128-R1; requested and registered only; no artwork generated, delivered, reviewed or integrated"
+      },
+      "owner": "Brand/Graphic Designer",
+      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data"
+    },
+    {
+      "route": "/activity (selected workout set editor) | /athlete (eligible active workout) | optional exercise detail",
+      "component": "TrainingSetsEditor / ActivitySetEditor / future equipment visual stage",
+      "category": "modular-equipment-illustration",
+      "scientificAccuracy": "Conceptual equipment presentation only; must reflect verified bar/plate/equipment compatibility and actual saved source, never imply physical plate availability, safe configuration or measured physiological load.",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "transparent": true,
+      "outputFormats": [
+        "svg",
+        "webp",
+        "png"
+      ],
+      "lifecycle": "Briefed",
+      "filePaths": [],
+      "integration": {
+        "state": "NOT_INTEGRATED; placeholder/text fallback only if eligible task authorizes slot",
+        "verified": false,
+        "componentAssetIdReferenced": false
+      },
+      "review": {
+        "design": "requested, not produced",
+        "scientific": "equipment physical/load compatibility review pending",
+        "rights": "original production and provenance pending",
+        "rendered": "not tested"
+      },
+      "designerDisposition20261128": {
+        "status": "DESIGN_REQUEST_ONLY",
+        "source": "Bloom_Equipment_Load_UX_Handoff_2026-11-28.md and owner Olympic-coloured / Standard plate view amendment",
+        "brief": "design/visual-system/EQUIPMENT_LOAD_MODULAR_ART_BRIEF_20261128.md",
+        "activation": "Design preparation only. App UI/source code and single NEXT_ACTIONS queue not changed."
+      },
+      "id": "BVA-0104",
+      "name": "Equipment visualization — fixed and adjustable dumbbell modular artwork",
+      "purpose": "Show a credible per-bell and count-aware equipment portrait for supported dumbbell load editor",
+      "subject": "Generic fixed hex rubber/metal dumbbell and separately composable adjustable handle/plates, no marks; weight per dumbbell and count must be real DOM labels",
+      "composition": "Same controlled 2.5D perspective; 4:3 equipment stage with optional 1:1 thumbnail crop",
+      "aspectRatio": "4:3",
+      "targetDimensions": {
+        "width": 1200,
+        "height": 900
+      },
+      "responsiveVariants": [
+        "fixed-hex",
+        "adjustable-handle + verified plates",
+        "single/pair count overlay",
+        "mobile/desktop stage",
+        "four themes"
+      ],
+      "priority": "P1",
+      "sourceRelation": {
+        "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
+        "requestKey": "EQ-ART-03",
+        "existingRegistry": null
+      },
+      "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: no final artwork or verified rights. Do not interpret two dumbbells as double actual recorded per-hand load.",
+      "fallback": "Per-dumbbell source-backed value/count in text plus neutral existing icon without new bespoke imagery.",
+      "sourceReferencePaths": [
+        "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Load_Handoff_2026-11-28.zip",
+        "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Asset_Requests_2026-11-28.csv"
+      ],
+      "artworkStyleId": "BLOOM-EQUIPMENT-MODULAR-2.5D",
+      "promptBrief": "Create editable original premium realistic generic apparatus components in matching low-angle 2.5D perspective, metal, rubber and subtle physical shadow, no logos, no arbitrary text, no fake measurements, high contrast neutral backing. See canonical original art brief.",
+      "statusEvidence": {
+        "date": "2026-11-28",
+        "source": "UX-EQUIP-20261128-R1; requested and registered only; no artwork generated, delivered, reviewed or integrated"
+      },
+      "owner": "Brand/Graphic Designer",
+      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data"
     }
   ],
   "lastDesignerDelivery": "2026-11-15: eleven owner-selected microbiome morphology images, 11 original PNG + 33 WebP variants, hashes and archives in Agent Handoffs; BVA-0037..0047 updated; app integration pending.",
