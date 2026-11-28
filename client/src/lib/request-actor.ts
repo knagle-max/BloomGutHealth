@@ -1,3 +1,4 @@
+import {equipmentAccessHeader,equipmentAccessFormat} from '@shared/equipment-access';
 import {symptomMovementHeader,symptomMovementVersion} from '@shared/symptom-movement';
 import {setContextHeader,setContextVersion} from '@shared/training-set-context';
 /** Derived tab identity only. The signed server session remains the authority. */
@@ -43,7 +44,8 @@ export async function accountFetch(url: string, init?: RequestInit): Promise<Res
   headers.delete('X-Bloom-Actor');
   headers.delete(setContextHeader);
   headers.delete(symptomMovementHeader);
-  if (owned) {const origin=typeof window==='undefined'?'https://bloom.invalid':window.location.origin;if(new URL(url,origin).pathname.startsWith('/api/experience/')){headers.set(setContextHeader,setContextVersion);headers.set(symptomMovementHeader,symptomMovementVersion);}}
+  headers.delete(equipmentAccessHeader);
+  if (owned) {const origin=typeof window==='undefined'?'https://bloom.invalid':window.location.origin;if(new URL(url,origin).pathname.startsWith('/api/experience/')){headers.set(setContextHeader,setContextVersion);headers.set(symptomMovementHeader,symptomMovementVersion);headers.set(equipmentAccessHeader,equipmentAccessFormat);}}
   if (owned && actor !== null) headers.set('X-Bloom-Actor', actor);
   const response = await fetch(url, { ...init, headers });
   if (owned) assertCurrent();

@@ -1,3 +1,6 @@
+import EquipmentAccessControls from './EquipmentAccessControls';
+import {useEquipmentScope} from '@/lib/equipment-scope';
+import {equipmentFit,rankEquipmentChoices} from '@shared/equipment-access';
 import {useRef,useState} from 'react';
 import ExerciseDetailPreview from './ExerciseDetailPreview';
 import {Star,Plus} from 'lucide-react';
@@ -12,9 +15,10 @@ import '@/styles/exercise-catalogue-picker.css';
 import {exerciseCatalogue,exerciseCatalogueVersion,customCatalogueChoices,searchExerciseCatalogue,recentlyPerformedCatalogueIds} from '@shared/exercise-catalogue';
 import {useExperience,useExperienceRecords} from '@/lib/experience';
 import type {ActivityComponent} from '@shared/experience';
-type Choice={id:string;name:string;category:string};
+type Choice={id:string;name:string;category:string;equipment:readonly string[]};
 export default function ExerciseCataloguePicker({onChoose,actionLabel='Log exercise',selectionOnly=false}:{selectionOnly?:boolean;actionLabel?:string;onChoose:(choice:Choice,ref:NonNullable<ActivityComponent['catalogueRef']>)=>void}){
- const {settings,mode,patchAsync,ready,saving}=useExperience(),records=useExperienceRecords();
+ const {settings,mode,patchAsync,ready,saving}=useExperience(),records=useExperienceRecords(),scope=useEquipmentScope();
+ const [useEquipment,setUseEquipment]=useState(true),[onlyEquipment,setOnlyEquipment]=useState(false);
  const [limit,setLimit]=useState(10),[query,setQuery]=useState(''),[equipment,setEquipment]=useState(''),[muscle,setMuscle]=useState(''),[category,setCategory]=useState(''),[filter,setFilter]=useState('all'),[customName,setCustomName]=useState(''),[error,setError]=useState('');
  const [detail,setDetail]=useState<Choice|null>(null),[detailOpen,setDetailOpen]=useState(false);
  const detailOrigin=useRef<HTMLElement|null>(null),pendingChoice=useRef<Choice|null>(null);
@@ -24,16 +28,17 @@ export default function ExerciseCataloguePicker({onChoose,actionLabel='Log exerc
  const prefs=settings.exerciseCatalogue,favourites=new Set(prefs.favourites),recent=new Set(recentlyPerformedCatalogueIds(recordsReady?records.data??[]:[]));
  const custom=customCatalogueChoices(prefs.custom);
  const surfaceIds=surface?new Set(catalogueIdsForSurfacePath(surface.id)):null;
- const defaultBrowse=!allOpen&&filter==='all'&&!query.trim()&&!equipment&&!muscle&&!category&&!surface;
+ const defaultBrowse=!allOpen&&filter==='all'&&!query.trim()&&!equipment&&!muscle&&!category&&!surface&&!(useEquipment&&scope.context);
  const recentChoices=Array.from(recent).flatMap(id=>{const row=[...exerciseCatalogue,...custom].find(e=>e.id===id);return row?[row]:[];});
- const matches:Choice[]=searchExerciseCatalogue({query,equipment,muscle,category},custom).filter(e=>!surfaceIds||surfaceIds.has(e.id)).filter(e=>filter==='favourites'?favourites.has(e.id):filter==='recent'?recent.has(e.id):filter==='custom'?e.id.startsWith('custom.'):true);
+ const sourceMatches:Choice[]=searchExerciseCatalogue({query,equipment,muscle,category},custom).filter(e=>!surfaceIds||surfaceIds.has(e.id)).filter(e=>filter==='favourites'?favourites.has(e.id):filter==='recent'?recent.has(e.id):filter==='custom'?e.id.startsWith('custom.'):true);
+ const matches:Choice[]=!selectionOnly&&scope.context&&(useEquipment||onlyEquipment)?rankEquipmentChoices(sourceMatches,scope.context,onlyEquipment):sourceMatches;
  async function favourite(id:string){try{setError('');await patchAsync({exerciseCatalogue:{...prefs,favourites:favourites.has(id)?prefs.favourites.filter(key=>key!==id):[...prefs.favourites,id]}});}catch{setError('Favourite could not be saved. Refresh settings before retrying.');}}
  async function addCustom(){try{setError('');const name=customName.trim();if(!name)return;await patchAsync({exerciseCatalogue:{...prefs,custom:[...prefs.custom,{id:crypto.randomUUID(),name,aliases:[],category:'Custom exercise',equipment:[]}]}});setCustomName('');setFilter('custom');setQuery('');}catch{setError('Custom exercise could not be saved. Your name is retained.');}}
  const choose=(e:Choice)=>onChoose(e,{id:e.id,version:e.id.startsWith('custom.')?'account-custom-v1':exerciseCatalogueVersion,match:'selected',confirmed:true});
  const reset=()=>{setAllOpen(false);setSurface(null);setQuery('');setCategory('');setEquipment('');setMuscle('');setFilter('all');setLimit(10);};
  const options=(key:'category'|'equipment'|'muscleDescriptors')=>Array.from(new Set(exerciseCatalogue.flatMap(e=>key==='category'?[e.category]:e[key]))).sort();
  const renderRows=(choices:Choice[])=><ul className="exercise-results">{choices.map(e=><li key={e.id}>
-   <button type="button" className="exercise-result-name" aria-label={`View ${e.name}`} onClick={event=>{detailOrigin.current=event.currentTarget;setDetail(e);setDetailOpen(true);}}><strong>{e.name}</strong><span>{e.category}</span></button>
+   <button type="button" className="exercise-result-name" aria-label={`View ${e.name}`} onClick={event=>{detailOrigin.current=event.currentTarget;setDetail(e);setDetailOpen(true);}}><strong>{e.name}</strong><span>{e.category}</span>{useEquipment&&scope.context&&<small>{({listed:'Matches your listed equipment',other:'Needs other equipment',unknown:'Availability unknown'})[equipmentFit(e,scope.context).state]}</small>}</button>
    <button type="button" className="exercise-result-add" aria-label={`Review ${e.name}`} onClick={()=>choose(e)}><Plus size={18} aria-hidden="true"/><span>Add</span></button>
    <button type="button" className="exercise-result-favourite" disabled={!ready||saving} aria-pressed={favourites.has(e.id)} aria-label={`${favourites.has(e.id)?'Remove':'Add'} favourite ${e.name}`} onClick={()=>void favourite(e.id)}><Star size={18} fill={favourites.has(e.id)?'currentColor':'none'} aria-hidden="true"/></button>
   </li>)}</ul>;
@@ -41,6 +46,8 @@ export default function ExerciseCataloguePicker({onChoose,actionLabel='Log exerc
  return <section className="exercise-picker space-y-3" aria-label="Shared exercise catalogue">
   <h3>Find an exercise</h3>
   <label className="exercise-search">Search exercises<input ref={searchInput} type="search" className="bloom-input w-full" placeholder="Name or alternative name" value={query} onChange={e=>{setQuery(e.target.value);setLimit(10);}}/></label>
+  <EquipmentAccessControls/>
+  {scope.context&&<div className="flex flex-wrap gap-3"><label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={useEquipment} onChange={e=>{setUseEquipment(e.target.checked);setLimit(10);}}/>Use my equipment</label><label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={onlyEquipment} onChange={e=>{setOnlyEquipment(e.target.checked);setAllOpen(true);setLimit(10);}}/>Only available here</label></div>}
   <div className="exercise-chips" role="group" aria-label="Exercise category">{[['','All'],['Resistance training','Strength'],['Cardiovascular / aerobic','Cardio'],['Mobility & flexibility','Mobility']].map(([value,label])=><button key={label} type="button" aria-pressed={category===value} onClick={()=>{setCategory(value);setLimit(10);}}>{label}</button>)}</div>
   <div className="exercise-chips exercise-collections" role="group" aria-label="Exercise collection">{[['all','Catalogue'],['recent','Recent'],['favourites','Favourites'],['custom','Custom']].map(([value,label])=><button key={value} type="button" aria-pressed={filter===value} onClick={()=>{setFilter(value);setAllOpen(true);setLimit(10);}}>{label}</button>)}</div>
   <details><summary>More filters</summary><div className="grid gap-3">

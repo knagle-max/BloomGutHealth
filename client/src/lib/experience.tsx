@@ -1,3 +1,4 @@
+import {EquipmentScopeProvider} from './equipment-scope';
 import {createContext,useContext,useRef,useMemo,useEffect,type ReactNode} from "react";
 import {useQuery,useMutation} from "@tanstack/react-query";
 import {useLocation} from "wouter";
@@ -13,7 +14,7 @@ async function readSettings(response:Response):Promise<SettingsSource>{
  if(!/^[a-f0-9]{64}$/.test(revision))throw Error("Saved settings revision could not be verified.");
  return{...settings,sourceRevision:revision};
 }
-const Context=createContext({settings:defaults,mode:"everyday" as ExperienceSettings["mode"],loading:false,hasSettings:false,ready:false,retry:()=>{},saving:false,error:"",patch:(_v:ExperienceSettingsPatch)=>{},patchAsync:async(_v:ExperienceSettingsPatch):Promise<void>=>{}});
+const Context=createContext({settings:defaults,mode:"everyday" as ExperienceSettings["mode"],loading:false,hasSettings:false,ready:false,retry:()=>{},saving:false,error:"",patch:(_v:ExperienceSettingsPatch)=>{},patchAsync:async(_v:ExperienceSettingsPatch):Promise<void>=>{},reloadSettings:async():Promise<ExperienceSettings|undefined>=>undefined});
 export function refreshExperience(){queryClient.invalidateQueries({predicate:q=>String(q.queryKey[0]).startsWith("/api/experience")});}
 export function ExperienceProvider({children}:{children:ReactNode}){
  const{user}=useAuth(),[,navigate]=useLocation(),activeActor=useRef(user?.id),navigated=useRef<SettingsAttempt|null>(null);activeActor.current=user?.id;
@@ -34,11 +35,11 @@ export function ExperienceProvider({children}:{children:ReactNode}){
  const sameBasis=!!attempt&&JSON.stringify(adopted)===JSON.stringify(attempt.basis)&&q.data?.sourceRevision===attempt.revision;
  const ready=sourceCurrent&&!saving&&(!retained||(sameBasis&&!conflict));
  const patchAsync=async(patch:ExperienceSettingsPatch)=>{if(!user?.id)throw Error("Sign in before saving settings.");await mutation.mutateAsync({patch,actorId:user.id,basis:settings,revision:q.data?.sourceRevision,canWrite:ready});};
- async function reload(){const actor=user?.id,result=await q.refetch();if(actor===activeActor.current&&!result.isError&&result.fetchStatus==="idle"&&!result.isStale){queryClient.invalidateQueries({predicate:q=>String(q.queryKey[0]).startsWith("/api/experience")&&q.queryKey[0]!=="/api/experience/settings"});mutation.reset();}}
+ async function reload(){const actor=user?.id,result=await q.refetch();if(actor===activeActor.current&&!result.isError&&result.fetchStatus==="idle"&&!result.isStale){queryClient.invalidateQueries({predicate:q=>String(q.queryKey[0]).startsWith("/api/experience")&&q.queryKey[0]!=="/api/experience/settings"});mutation.reset();return result.data;}}
  useEffect(()=>{const v=mutation.variables;if(mutation.isSuccess&&v&&v!==navigated.current&&v.actorId===activeActor.current){navigated.current=v;if(v.patch.mode)navigate(v.patch.mode==="athlete"?"/athlete":"/");}},[mutation.isSuccess,mutation.variables,navigate]);
- return <Context.Provider value={{settings,hasSettings:!!q.data,mode:settings.mode,loading:!holding&&(q.isPending||q.fetchStatus!=="idle"||q.isStale&&!q.isError),ready,retry:refreshExperience,saving,error:((attempt?mutation.error:null)||q.error)?.message||"",patch:v=>{void patchAsync(v).catch(()=>{});},patchAsync}}>
+ return <Context.Provider value={{settings,hasSettings:!!q.data,mode:settings.mode,loading:!holding&&(q.isPending||q.fetchStatus!=="idle"||q.isStale&&!q.isError),ready,retry:refreshExperience,saving,error:((attempt?mutation.error:null)||q.error)?.message||"",patch:v=>{void patchAsync(v).catch(()=>{});},patchAsync,reloadSettings:reload}}>
   {retained&&<aside role="alert" className="bloom-panel space-y-2"><p>{conflict?"Another saved settings update was found. Your draft was not applied.":"The settings save could not be confirmed."} Your form is retained. {ready?"You can review the fields and retry saving.":"Check the latest saved settings before saving again."} Loading the latest saved settings replaces unsaved settings fields.</p><button type="button" className="text-link" disabled={q.isFetching} onClick={()=>{void reload();}}>Load latest saved settings</button></aside>}
-  {children}
+  <EquipmentScopeProvider key={user?.id??'anonymous'} access={settings.equipmentAccess} ready={ready}>{children}</EquipmentScopeProvider>
  </Context.Provider>;
 }
 export const useExperience=()=>useContext(Context);

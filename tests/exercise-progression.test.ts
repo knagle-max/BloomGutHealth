@@ -70,3 +70,11 @@ test('all working sets, completion and effort constrain equipment progression; w
  latest.payload.actualSets!.sets[1].loadContext!.effortRpe=9;assert.equal(exerciseProgression(draft,history([older,latest]),0,options).decision,'HOLD_LOAD');
  for(const nextAvailableLoadKg of [NaN,Infinity,-1,0,2001,displayToKg(130,'lb'),displayToKg(150,'lb')])assert.notEqual(exerciseProgression(draft,history([older,latest]),0,{nextAvailableLoadKg}).decision,'INCREASE_LOAD');
 });
+test('saved equipment sizes bound every target, including repetition targets and a blank new set',()=>{
+ const context={...current.loadContext,setRole:'working',effortRpe:7};const rows=history([row('older','session',12,{loadContext:context}),row('latest','activity',12,{loadContext:context})]);const draft={...current,loadContext:context};
+ const known=[135,140].map(n=>displayToKg(n,'lb'));
+ assert.equal(exerciseProgression(draft,rows,0,{availableLoadsKg:known}).target?.loadKg,known[1]);
+ assert.equal(exerciseProgression(draft,rows,0,{nextAvailableLoadKg:displayToKg(145,'lb'),availableLoadsKg:[known[0]]}).target?.loadKg,known[0]);
+ assert.equal(exerciseProgression(draft,rows,0,{availableLoadsKg:[displayToKg(130,'lb')]}).target,null);
+ assert.equal(exerciseProgression(draft,rows,0,{availableLoadsKg:null}).target,null);
+});

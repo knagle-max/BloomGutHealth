@@ -48,3 +48,8 @@ test('movement response compatibility header is confined to owned experience req
  const original=globalThis.fetch,calls:Headers[]=[];globalThis.fetch=(async(_url,init)=>{calls.push(new Headers(init?.headers));return new Response('{}');})as typeof fetch;
  try{bindRequestActor('synthetic-movement-owner');for(const url of ['/api/experience/records','/api/precision','https://foreign.invalid/api/experience/records','/api/auth/me']){await accountFetch(url,{headers:{'X-Bloom-Symptom-Fields':'forged'}});assert.equal(calls.at(-1)!.get('X-Bloom-Symptom-Fields'),url==='/api/experience/records'?'movement-response-v1':null);}}finally{globalThis.fetch=original;bindRequestActor(null);}
 });
+
+test('equipment compatibility headers cannot leak to authentication or third-party endpoints',async()=>{
+ const original=globalThis.fetch,calls:Headers[]=[];globalThis.fetch=(async(_url,init)=>{calls.push(new Headers(init?.headers));return new Response('{}');})as typeof fetch;
+ try{bindRequestActor('synthetic-equipment-owner');for(const url of ['/api/experience/settings','/api/precision','https://foreign.invalid/api/experience/settings','/api/auth/me']){await accountFetch(url,{headers:{'X-Bloom-Equipment-Fields':'forged'}});assert.equal(calls.at(-1)!.get('X-Bloom-Equipment-Fields'),url==='/api/experience/settings'?'equipment-access-v1':null);}}finally{globalThis.fetch=original;bindRequestActor(null);}
+});
