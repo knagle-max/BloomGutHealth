@@ -14,7 +14,13 @@
 
 ## 1. CURRENT — Implement now, not another audit
 
-**P1 investigator — next bounded independently executable source/evaluation improvement.** Follow Section2/order5 and its existing implementation decision. Preserve completed Timeline and EX-MEDIA-01. Inspect the next concrete missing source/evidence seam and its tests; do not retry unchanged model, rights, reviewed-evidence or independent-validation blockers. If those block that slice, continue with the independently eligible descriptive Compare entry (Section2/order6). No provider/network activation, private queries, fabricated benchmark passes or deployment.
+**Descriptive Cross-Domain Compare — next bounded BP-UI07 slice.** Follow Section2/order6, reuse existing Progress components and canonical sources. Choose two independently source-qualified series/observations with explicit units, dates, clocks, missingness and drilldown; no correlations, causal language, new store or default switch. P1/P2 remain eligible independently; preserve unchanged model/evidence/rights/qualification blockers and completed source-scope fix below.
+
+## 1G. Completed bounded P1 final-scope isolation fix
+
+**IMPLEMENTED / LOCAL_ENGINEERING_TESTED — 2026-12-02:** after private reasoning, independently revalidate account, personal-wellness purpose and explicit external-transfer prohibition even when snapshot ID/epoch are unchanged. A synthetic regression first returned research-only output for a changed flag; now every invalid final scope abstains with no consumer interpretation. This is an orchestration safeguard, not model qualification, an authentic scientific benchmark or clinical activation. Focused runner/snapshot/pipeline tests and typecheck recorded in DEVELOPMENT_LOG; no UI or deployment change.
+
+**Retained execution scope:** **P1 investigator — next bounded independently executable source/evaluation improvement.** Follow Section2/order5 and its existing implementation decision. Preserve completed Timeline and EX-MEDIA-01. Inspect the next concrete missing source/evidence seam and its tests; do not retry unchanged model, rights, reviewed-evidence or independent-validation blockers. If those block that slice, continue with the independently eligible descriptive Compare entry (Section2/order6). No provider/network activation, private queries, fabricated benchmark passes or deployment.
 
 ## 1F. Completed EX-MEDIA-01 optional exercise-media readiness
 

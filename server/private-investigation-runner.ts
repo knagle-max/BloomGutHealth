@@ -62,7 +62,9 @@ export async function runPrivateInvestigation(input:{
   if(expired())return fallback('deadline');
   const [current,currentEvidence,permitted]=await Promise.all([input.readSnapshot(),input.retrieveEvidence(),input.authorize()]);
   if(expired())return fallback('deadline');
-  if(!permitted||current.accountScope!==input.actor)return fallback('permission');
+  // Permission metadata is independently revalidated, not inferred from an
+  // unchanged data epoch supplied by the source adapter.
+  if(!permitted||current.accountScope!==input.actor||current.purpose!=='personal-wellness'||current.externalTransferPermitted!==false)return fallback('permission');
   if(current.sourceEpoch!==snapshot.sourceEpoch||current.snapshotId!==snapshot.snapshotId||currentEvidence.evidenceVersion!==evidence.evidenceVersion)return fallback('sources-changed');
   const result=groundInvestigationCandidate(untrusted,input.actor,{
    accountScope:current.accountScope,purpose:current.purpose,permitted,snapshotId:current.snapshotId,sourceEpoch:current.sourceEpoch,evidenceVersion:currentEvidence.evidenceVersion,

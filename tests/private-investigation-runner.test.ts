@@ -95,3 +95,14 @@ test('structured numeric claims are checked against current canonical facts befo
   assert.equal(result.consumerInterpretation,null);
  }
 });
+
+test('final recollection independently revalidates private scope even when source epoch is unchanged',async()=>{
+ for(const patch of [{externalTransferPermitted:true},{externalTransferPermitted:undefined},{purpose:'public-research'},{accountScope:'different-synthetic-owner'}]){
+  const f=setup(),read=f.input.readSnapshot;let reads=0;
+  const result=await runPrivateInvestigation({...f.input,readSnapshot:async()=>{
+   const snapshot=await read();return ++reads===3?{...snapshot,...patch} as any:snapshot;
+  }});
+  assert.equal(f.calls,1);assert.equal(result.status,'abstain');assert.equal(result.consumerInterpretation,null);
+  if(result.status==='abstain')assert.equal(result.reason,'permission');
+ }
+});
