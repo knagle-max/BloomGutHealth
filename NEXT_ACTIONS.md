@@ -14,7 +14,13 @@
 
 ## 1. CURRENT — Implement now, not another audit
 
-**Unified Biological Timeline — first bounded BP-UI06 descriptive projection.** Follow Section2/order4: reuse existing `/progress` and actual account-owned canonical sources to show a dated read-only chronology with source drilldown. Start only with reliable source identity/event times and independently accessible records; preserve revisions/deletes, account/permission isolation, occurrence versus upload/recording time and unknowns. No second event store, inferred adherence/episodes, causal comparison, new medical claims or automatic Overview/default change. Use original BP UX/Brand and the later owner descriptive MVP authorization. Do not restart completed equipment, initial Overview or Quick Log. The Exercise Media R1 source-access dependency remains separately recorded; no speculative demonstration assets may be activated.
+**EX-MEDIA-01 — optional exercise demonstration boundary.** The owner supplied the complete November28 Architect directive on December2, resolving the missing-source dependency. Reuse ExerciseDetailPreview and the canonical visual registry, keep all553 exercise pages media-free absent an approved attachment, and verify test-only insertion, failure fallback, four themes and responsive accessibility. No artwork, canonical IDs, migrations, animation/3D dependencies or deployment. Preserve WTI/EPG and all existing holds.
+
+## 1E. Completed first descriptive Timeline slice
+
+**IMPLEMENTED / LOCAL_ENGINEERING_TESTED — 2026-12-02:** owned saved meals and manual activities projected on Progress without a new store. Explicit occurrence versus recorded timestamp, unknown duration, source drilldown, revisions/deletes, independent source failures and account isolation.25focused tests, types/build and16browser contexts (320/390/768/1440 ×4themes) PASS. Actual390/1440 captures inspected. Independent Brand/nativeAT/hosted acceptance NOT_TESTED. Other biological sources remain outside this first slice.
+
+**Retained execution scope:** **Unified Biological Timeline — first bounded BP-UI06 descriptive projection.** Follow Section2/order4: reuse existing `/progress` and actual account-owned canonical sources to show a dated read-only chronology with source drilldown. Start only with reliable source identity/event times and independently accessible records; preserve revisions/deletes, account/permission isolation, occurrence versus upload/recording time and unknowns. No second event store, inferred adherence/episodes, causal comparison, new medical claims or automatic Overview/default change. Use original BP UX/Brand and the later owner descriptive MVP authorization. Do not restart completed equipment, initial Overview or Quick Log. No speculative demonstration assets may be activated.
 
 ## 1D. Completed Today Quick Log Phase1 — retained scope and receipt
 

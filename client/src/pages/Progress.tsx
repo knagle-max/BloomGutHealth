@@ -1,3 +1,4 @@
+import ProgressTimeline from '@/components/ProgressTimeline';
 import MuscleHistoryPanel from '@/components/MuscleHistoryPanel';
 import RecordedIntakeSources from '@/components/RecordedIntakeSources';
 import EditorialMedia from "@/components/EditorialMedia";
@@ -24,6 +25,8 @@ export default function Progress() {
   const [, navigate] = useLocation();
   const params = new URLSearchParams(useSearch());
   const requestedView = params.get("view"), requestedMarker=params.get("marker"),requestedGroup=params.get("group");
+  const timelineOpen=params.get('timeline')==='1';
+  useEffect(()=>{if(!timelineOpen||params.get('timelineRow'))return;const frame=requestAnimationFrame(()=>{const summary=document.getElementById('progress-timeline-summary');summary?.focus();summary?.scrollIntoView({block:'start'});});return()=>cancelAnimationFrame(frame);},[timelineOpen]);
   const legacyLabLink=requestedGroup||requestedMarker;
   useEffect(()=>{if(!legacyLabLink)return;const next=new URLSearchParams();next.set('tab','labs');for(const name of ['group','marker','point','firstResult','secondResult']){const value=params.get(name);if(value)next.set(name,value);}navigate('/precision?'+next.toString(),{replace:true});},[legacyLabLink,params.toString(),navigate]);
   const selectedView = requestedView && ["overview", "nutrition", "activity", "biology"].includes(requestedView) ? requestedView : requestedMarker ? "biology" : undefined;
@@ -58,7 +61,7 @@ export default function Progress() {
           <TabsTrigger value="activity">{mode === "athlete" ? "Training" : "Activity"}</TabsTrigger>
           <TabsTrigger value="biology">Biology</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/></TabsContent>
+        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/><Link className="text-link inline-flex min-h-11 items-center" href="/progress?view=overview&timeline=1">View timeline</Link></TabsContent>
         <TabsContent value="nutrition" forceMount className="space-y-5 data-[state=inactive]:hidden">
 
           <FoodProgress />
@@ -151,6 +154,7 @@ export default function Progress() {
       <DeviceObservations />
         </TabsContent>
       </Tabs>
+      <details className="bloom-panel workspace-disclosure" open={timelineOpen} onToggle={e=>{if(e.target!==e.currentTarget||e.currentTarget.open===timelineOpen)return;const next=new URLSearchParams(params);if(e.currentTarget.open)next.set('timeline','1');else next.delete('timeline');navigate('/progress?'+next.toString());}}><summary id="progress-timeline-summary" className="min-h-11" tabIndex={0}>Timeline</summary>{timelineOpen&&<ProgressTimeline key={user?.id}/>}</details>
         <div className="progress-context-scene"><EditorialMedia slot="progress-scene" sizes="(max-width:767px) 100vw, 1000px" showCaption={false}/></div>
       <details className="bloom-panel workspace-disclosure">
         <summary>Weekly responses, goals & experiments</summary>

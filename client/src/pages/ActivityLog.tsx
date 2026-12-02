@@ -4,7 +4,7 @@ import ActivityRoutines from '@/components/ActivityRoutines';
 import {activityTimeText} from '@shared/activity';
 import {activityChoices,describeActivityParts,activityParts,repeatActivityParts,activityProjection,activityAmountText,unresolvedActivityLoads,defaultActivityLoadUnits,canonicalActivityParts,type ActivityDraftComponent} from '@shared/activity-capture';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {Link} from 'wouter';
+import {Link,useSearch} from 'wouter';
 import {useAuth} from '@/lib/auth';
 import {apiRequest,ApiRequestError} from '@/lib/queryClient';
 import {refreshExperience,useExperience,useExperienceRecords} from '@/lib/experience';
@@ -20,6 +20,7 @@ type Row=Extract<ExperienceRecord,{kind:'activity'}>;
 type Attempt={payload:Activity;id?:string;key:string};
 function ActivityWorkspace(){
  const {settings,ready:settingsReady}=useExperience(),records=useExperienceRecords('activity');
+ const requestedRecord=new URLSearchParams(useSearch()).get('record'),historyFocus=useRef<string|null>(null);
  const [routineSetup,setRoutineSetup]=useState<Row>();
  const [method,setMethod]=useState<'describe'|'select'|'repeat'>('select'),[description,setDescription]=useState(''),[composerOpen,setComposerOpen]=useState(true);
  const [parts,setParts]=useState<ActivityDraftComponent[]>([]),[capture,setCapture]=useState<Activity['capture']>(),[reviewKey,setReviewKey]=useState(0);
@@ -29,6 +30,7 @@ function ActivityWorkspace(){
  useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
  const ready=records.fetchStatus==='idle'&&!records.isError&&!records.isStale&&!!records.data;
  const rows=ready?records.data!.flatMap(row=>row.kind==='activity'?[row]:[]).sort((a,b)=>Date.parse(b.payload.startedAt)-Date.parse(a.payload.startedAt)):[];
+ useEffect(()=>{if(!requestedRecord){historyFocus.current=null;return;}if(!ready||historyFocus.current===requestedRecord||!rows.some(row=>row.id===requestedRecord))return;const frame=requestAnimationFrame(()=>{const source=document.getElementById('activity-source-'+requestedRecord);if(source?.getClientRects().length){source.focus();source.scrollIntoView({block:'center'});historyFocus.current=requestedRecord;}});return()=>cancelAnimationFrame(frame);},[requestedRecord,ready,records.data]);
  const locked=pending||!!held,unreviewed=method==='describe'&&composerOpen&&!editing&&description!==(capture?.description||'');
  const change=(key:keyof Draft,value:string)=>setDraft(current=>({...current,[key]:value}));
  const focusReviewRequested=useRef(false),focusComposerRequested=useRef(false);
@@ -89,8 +91,8 @@ function ActivityWorkspace(){
   {error&&<p role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
   <ActivityRoutines allowSetup source={routineSetup} onSourceConsumed={()=>setRoutineSetup(undefined)}/>
   <div className="flex flex-wrap gap-4"><Link className="text-link" href="/">Back to Today</Link><Link className="text-link" href="/progress?view=activity">Review Progress</Link></div>
-  <section hidden={!!capture&&!held} className="bloom-panel space-y-4"><h2>Your activity history</h2>{!ready&&(records.isError?<p role="alert">Activity history could not load. <button type="button" className="text-link" onClick={()=>records.refetch()}>Retry activity history</button></p>:<p role="status">Checking current activity history…</p>)}
-   {ready&&!rows.length&&<p>No manual activity entries yet.</p>}{rows.map(row=><article className="precision-observation block space-y-2" key={row.id}><h3 className="break-words">{row.payload.title}</h3><Button type="button" variant="outline" disabled={locked} onClick={()=>setRoutineSetup(row)}>Save as routine · {row.payload.title}</Button><p><time dateTime={row.payload.startedAt}>{activityTimeText(row.payload)}</time> · {activityAmountText(row.payload)}{row.payload.effort?` · ${row.payload.effort}`:''}</p>
+  <section hidden={!!capture&&!held&&!requestedRecord} className="bloom-panel space-y-4"><h2>Your activity history</h2>{requestedRecord&&ready&&!rows.some(row=>row.id===requestedRecord)&&<p role="status">That activity is not in the current owned history.</p>}{!ready&&(records.isError?<p role="alert">Activity history could not load. <button type="button" className="text-link" onClick={()=>records.refetch()}>Retry activity history</button></p>:<p role="status">Checking current activity history…</p>)}
+   {ready&&!rows.length&&<p>No manual activity entries yet.</p>}{rows.map(row=><article id={'activity-source-'+row.id} tabIndex={-1} className="precision-observation block space-y-2" key={row.id}><h3 className="break-words">{row.payload.title}</h3><Button type="button" variant="outline" disabled={locked} onClick={()=>setRoutineSetup(row)}>Save as routine · {row.payload.title}</Button><p><time dateTime={row.payload.startedAt}>{activityTimeText(row.payload)}</time> · {activityAmountText(row.payload)}{row.payload.effort?` · ${row.payload.effort}`:''}</p>
     {row.payload.routineSource&&<details><summary>Original routine plan</summary><p>{row.payload.routineSource.planSnapshot.name} · plan version {row.payload.routineSource.revision}</p><p>Originally scheduled {row.payload.routineSource.scheduledDate}; explicitly recorded for {row.payload.routineSource.localDate} in {row.payload.routineSource.timeZone}.</p><p>Plan target: {row.payload.routineSource.planSnapshot.stepTarget?.min??'minimum not supplied'}–{row.payload.routineSource.planSnapshot.stepTarget?.max??'maximum not supplied'} steps. This is separate from actual steps; target attainment is not inferred.</p><p>Activity explicitly acknowledged. Individual set completion remains separate. The saved plan snapshot stays available if its future schedule changes or is removed.</p></details>}
     {row.payload.components&&(row.payload.components.items.length>1||row.payload.components.items.some(part=>part.actualSets))&&<ul className="space-y-2">{row.payload.components.items.map(part=><li key={part.id}>{row.payload.components!.items.length>1&&<><strong>{part.title}</strong> · {part.minutes===null?'Duration not recorded':`${part.minutes} minutes`}</>}{part.actualSets&&<details><summary>{part.actualSets.sets.length} recorded set rows</summary><RecordedSets value={part.actualSets} unit={settings.displayUnits.bodyWeight}/></details>}</li>)}</ul>}
     {row.payload.capture&&<details><summary>Original description & source</summary><p className="break-words whitespace-pre-wrap">{row.payload.capture.description}</p>{row.payload.capture.reviewedDescription!==undefined&&<p>Reviewed description: {row.payload.capture.reviewedDescription}</p>}<p>Manual entry · {({describe:'Described by you',select:'Selected by you',repeat:'Repeated from your history'})[row.payload.capture.method]} · {row.payload.timeZone||'Time zone not recorded'}</p></details>}
