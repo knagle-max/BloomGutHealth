@@ -20,3 +20,4 @@
 @media(min-width:768px){.exercise-detail-anatomy .anatomy-selector-svg{height:55svh}}
 
 .exercise-detail-anatomy .anatomy-region-selector>fieldset legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.exercise-demonstration{margin:0;min-width:0}.exercise-demonstration img{display:block;width:100%;height:auto;max-height:45svh;object-fit:contain;border-radius:14px;border:1px solid hsl(var(--border))}.exercise-demonstration [role=group]{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.exercise-demonstration button{min-height:44px;padding:8px 14px;border:1px solid hsl(var(--border));border-radius:12px}.exercise-demonstration button[aria-pressed=true]{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}

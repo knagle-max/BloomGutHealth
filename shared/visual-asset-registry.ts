@@ -1,11 +1,12 @@
 import {z} from 'zod';
+import {exerciseDemonstrationSchema,eligibleExerciseDemonstration} from './exercise-demonstration';
 
 export const visualAssetIdSchema=z.string().regex(/^BVA-[0-9]{4}$/);
 export const visualAssetLifecycleSchema=z.enum(['Identified','Briefed','Approved for Production','Generated','Design Reviewed','Scientific Reviewed','Approved','Integrated','Visually Verified','Retired']);
 const localAssetPath=z.string().regex(/^\/(?:images|brand|science)\/[A-Za-z0-9_@./-]+$/).refine(path=>!path.split('/').includes('..'),'Asset paths cannot escape public artwork');
 export const visualAssetRegistrySchema=z.object({
  schemaVersion:z.literal('1.0.0'),
- assets:z.array(z.object({id:visualAssetIdSchema,name:z.string().min(1),route:z.string().min(1),component:z.string().min(1),purpose:z.string().min(1),category:z.string().min(1),mode:z.array(z.string().min(1)).min(1),lifecycle:visualAssetLifecycleSchema,ownerApproval:z.object({approved:z.boolean()}).passthrough().optional(),currentRendition:z.object({id:z.string().min(1),status:z.enum(['candidate','rejected','quality-reviewed'])}).passthrough().optional(),filePaths:z.array(localAssetPath),sourceRelation:z.object({existingRegistry:z.string().nullable(),existingSlot:z.string().nullable()}).passthrough(),integration:z.object({verified:z.boolean()}).passthrough()}).passthrough()),
+ assets:z.array(z.object({exerciseDemonstration:exerciseDemonstrationSchema.optional(),id:visualAssetIdSchema,name:z.string().min(1),route:z.string().min(1),component:z.string().min(1),purpose:z.string().min(1),category:z.string().min(1),mode:z.array(z.string().min(1)).min(1),lifecycle:visualAssetLifecycleSchema,ownerApproval:z.object({approved:z.boolean()}).passthrough().optional(),currentRendition:z.object({id:z.string().min(1),status:z.enum(['candidate','rejected','quality-reviewed'])}).passthrough().optional(),filePaths:z.array(localAssetPath),sourceRelation:z.object({existingRegistry:z.string().nullable(),existingSlot:z.string().nullable()}).passthrough(),integration:z.object({verified:z.boolean()}).passthrough()}).passthrough()),
  retiredAssetIds:z.array(visualAssetIdSchema),
 }).passthrough().superRefine((registry,ctx)=>{
  const ids=new Set<string>(),slots=new Set<string>(),retired=new Set(registry.retiredAssetIds);
@@ -29,4 +30,15 @@ export function editorialVisualProjection(input:unknown){
  const registry=visualAssetRegistrySchema.parse(input);
  const bindings=Object.fromEntries(registry.assets.filter(asset=>asset.lifecycle!=='Retired'&&asset.sourceRelation.existingRegistry==='client/src/content/editorial-media.ts'&&asset.sourceRelation.existingSlot).map(asset=>[asset.sourceRelation.existingSlot!,asset.id]));
  return{ids:registry.assets.filter(asset=>asset.lifecycle!=='Retired').map(asset=>asset.id),bindings};
+}
+
+/** Derived delivery list only; owner approval is required for demonstrations.
+ * Existing editorial publication rules are unchanged. No current attachments. */
+export function exerciseDemonstrationProjection(input:unknown){
+ const registry=visualAssetRegistrySchema.parse(input);
+ return registry.assets.flatMap(asset=>{
+  const d=asset.exerciseDemonstration;
+  if(!d||!asset.ownerApproval?.approved||asset.currentRendition?.status!=='quality-reviewed'||!['Approved','Integrated','Visually Verified'].includes(asset.lifecycle)||!d.perspectives.every(p=>asset.filePaths.includes(p.path)))return [];
+  return d.exerciseIds.every(id=>eligibleExerciseDemonstration(d,id))?[d]:[];
+ });
 }

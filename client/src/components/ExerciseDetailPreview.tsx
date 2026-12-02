@@ -1,3 +1,4 @@
+import ExerciseDemonstration from './ExerciseDemonstration';
 import {useState} from 'react';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {catalogueExercise,type CatalogueExercise} from '@shared/exercise-catalogue';
@@ -22,6 +23,7 @@ export default function ExerciseDetailPreview({choice,actionLabel,open,onOpenCha
    <div className="exercise-detail-information">
     <section aria-label="Muscle associations"><h3>Muscle involvement</h3>{associations.length?<><p className="panel-note">{projection.data?.row.review_status==='reviewed'?'Reviewed anatomical associations':'Preliminary anatomical associations'}</p><ul>{associations.map(a=><li key={a.role+':'+a.muscle}>{descriptiveMuscles[a.muscle].label} · {({primary:'Primary',secondary:'Secondary',stabilizers:'Stabilizing'})[a.role]}{projection.textOnly.some(t=>t.muscle===a.muscle)?' · Text only':''}</li>)}</ul></>:<p>Muscle details unavailable for this exercise.</p>}</section>
     {canonical&&<section><h3>Equipment</h3><p>{canonical.equipment.length?canonical.equipment.join(' · '):'Not specified in the catalogue'}</p></section>}
+    <ExerciseDemonstration exerciseId={choice.id}/>
     <details><summary>Names & source details</summary>{canonical?.aliases.length?<p>Also known as: {canonical.aliases.join(' · ')}</p>:null}<p>Catalogue identity supports logging. Preliminary associations retain their source review labels. The illustration does not show activation or recovery.</p></details>
    </div>
   </div></div>

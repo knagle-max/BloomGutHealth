@@ -1,5 +1,6 @@
+import {createHash} from 'node:crypto';
 import {readFile,writeFile,access} from 'node:fs/promises';
-import {visualAssetRegistrySchema,editorialVisualProjection} from '../shared/visual-asset-registry';
+import {visualAssetRegistrySchema,editorialVisualProjection,exerciseDemonstrationProjection} from '../shared/visual-asset-registry';
 const mode=process.argv[2];if(!['--write','--check'].includes(mode))throw Error('Use --write or --check');
 const registry=visualAssetRegistrySchema.parse(JSON.parse(await readFile(new URL('../docs/visual-assets/visual-asset-registry.json',import.meta.url),'utf8')));
 for(const asset of registry.assets)for(const path of asset.filePaths)await access(new URL('../client/public'+path,import.meta.url));
@@ -8,3 +9,13 @@ const target=new URL('../client/src/content/visual-asset-ids.ts',import.meta.url
 if(mode==='--write')await writeFile(target,text);else if(await readFile(target,'utf8')!==text)throw Error('Visual ID delivery projection changed; review the master registry and regenerate');
 const bound=registry.assets.filter(asset=>Object.values(projection.bindings).includes(asset.id));
 console.log(`Visual registry: ${registry.assets.length} permanent IDs; ${bound.filter(asset=>asset.filePaths.length>0).length} existing media bindings and ${bound.filter(asset=>!asset.filePaths.length).length} reserved slots. All declared local files exist; reserved slots and lifecycle do not claim delivered artwork or independent review.`);
+
+const demonstrations=exerciseDemonstrationProjection(registry);
+const identities=new Set<string>();
+for(const d of demonstrations){
+ for(const id of d.exerciseIds){if(identities.has(id))throw Error('Ambiguous approved exercise demonstration: '+id);identities.add(id);}
+ for(const p of d.perspectives){const bytes=await readFile(new URL('../client/public'+p.path,import.meta.url));if(createHash('sha256').update(bytes).digest('hex')!==p.sha256)throw Error('Exercise media checksum mismatch: '+p.path);}
+}
+const mediaTarget=new URL('../client/src/content/exercise-demonstrations.ts',import.meta.url);
+const mediaText=`// Generated from the canonical visual asset registry. No independent attachments.\nimport type {ExerciseDemonstration} from '@shared/exercise-demonstration';\nexport const exerciseDemonstrations:readonly ExerciseDemonstration[]=${JSON.stringify(demonstrations,null,2)};\n`;
+if(mode==='--write')await writeFile(mediaTarget,mediaText);else if(await readFile(mediaTarget,'utf8')!==mediaText)throw Error('Exercise demonstration projection is stale');
