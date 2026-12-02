@@ -54,3 +54,8 @@ test('BVA0051 delivery retains exact original and supplied responsive bytes with
  for(const file of manifest.files){const data=readFileSync(root+file.path);assert.equal(data.length,file.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),file.sha256);if(file.path.endsWith('.webp'))assert.deepEqual(readFileSync('client/public/images/editorial/microbiome/bva-0051/'+file.path),data);}
  const row=registry.assets.find(asset=>asset.id==='BVA-0051')!;assert.equal(row.integration.verified,false);assert.equal(row.filePaths.length,5);assert.equal(row.sha256,'2d5f8873c3643abd43f5f43ae015213a1afab4641ddd2fd62fb910a5a0bddc00');
 });
+
+test('reserved equipment families explicitly have no editorial slot and do not activate runtime artwork',()=>{
+ const parsed=visualAssetRegistrySchema.parse(registry),projection=editorialVisualProjection(parsed);
+ for(const id of ['BVA-0102','BVA-0103','BVA-0104']){const row=parsed.assets.find(a=>a.id===id)!;assert.equal(row.lifecycle,'Briefed');assert.equal(row.sourceRelation.existingRegistry,null);assert.equal(row.sourceRelation.existingSlot,null);assert.deepEqual(row.filePaths,[]);assert.equal(row.integration.verified,false);assert.ok(!Object.values(projection.bindings).includes(id));}
+});

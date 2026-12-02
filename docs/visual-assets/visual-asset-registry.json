@@ -9522,7 +9522,8 @@
       "sourceRelation": {
         "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
         "requestKey": "EQ-ART-01",
-        "existingRegistry": null
+        "existingRegistry": null,
+        "existingSlot": null
       },
       "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: approved source absent. Reuse text and neutral stage until original design source delivered. Do not assume actual bar mass or sleeve bore.",
       "fallback": "Numeric load and exact per-side breakdown remain usable without imagery.",
@@ -9596,7 +9597,8 @@
       "sourceRelation": {
         "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
         "requestKey": "EQ-ART-02",
-        "existingRegistry": null
+        "existingRegistry": null,
+        "existingSlot": null
       },
       "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: BOTH selectable appearance variants are required. Neither is delivered. Appearance selection never mutates native unit, numeric mass, physical plate inventory or saved history.",
       "fallback": "Accessible numeric per-side plate breakdown and neutral stage; no false compatibility, weight identification or rendered plate without original verified source.",
@@ -9670,7 +9672,8 @@
       "sourceRelation": {
         "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
         "requestKey": "EQ-ART-03",
-        "existingRegistry": null
+        "existingRegistry": null,
+        "existingSlot": null
       },
       "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: no final artwork or verified rights. Do not interpret two dumbbells as double actual recorded per-hand load.",
       "fallback": "Per-dumbbell source-backed value/count in text plus neutral existing icon without new bespoke imagery.",
