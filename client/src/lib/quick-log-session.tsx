@@ -1,0 +1,24 @@
+import {createContext,useContext,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
+import {useLocation,useSearch} from 'wouter';
+import {useAuth} from './auth';
+import {quickLogReturn,type QuickLogPath,type QuickLogReturn} from '@shared/quick-log';
+const Context=createContext<{begin:()=>void;takeReturnFocus:()=>boolean}>({begin:()=>{},takeReturnFocus:()=>false});
+/** UI lifetime only: no event store, browser storage, personal payload copy or writer. */
+function Session({children}:{children:ReactNode}){const focus=useRef(false);return <Context.Provider value={{begin:()=>{focus.current=true;},takeReturnFocus:()=>{const value=focus.current;focus.current=false;return value;}}}>{children}</Context.Provider>;}
+export function QuickLogSessionProvider({children}:{children:ReactNode}){const{user}=useAuth();return <Session key={user?.id??'anonymous'}>{children}</Session>;}
+export const useQuickLogSession=()=>useContext(Context);
+/** Retain at most the two ORIGINAL editor instances in this account/tab. The
+ * hidden page is not an active route; reload/logout destroys its private draft.
+ * Direct visits stay ordinary unmounted routes until explicitly launched here. */
+export function QuickLogCaptureRoute({path,children}:{path:QuickLogPath;children:ReactNode}){
+ const [location,navigate]=useLocation(),search=useSearch(),requested=location===path?quickLogReturn(path,search):null;
+ const [retainedReturn,setRetainedReturn]=useState<QuickLogReturn|null>(null),active=location===path;
+ useEffect(()=>{if(active&&requested)setRetainedReturn(requested);},[active,requested]);
+ const returnTo=requested??retainedReturn;
+ if(!active&&!retainedReturn)return null;
+ return <div hidden={!active} data-quick-log-capture={path} data-quick-log-retained={returnTo?'true':undefined}>
+  {returnTo&&<nav className="quick-log-return" aria-label="Quick Log return"><button type="button" className="text-link min-h-11" onClick={()=>navigate(returnTo)}>Return to Today</button><p className="panel-note">Your draft stays here until you reload or sign out.</p></nav>}
+  {children}
+ </div>;
+}
+export function useQuickLogReturnFocus(trigger:React.RefObject<HTMLButtonElement>){const session=useQuickLogSession();useLayoutEffect(()=>{if(!session.takeReturnFocus())return;const frame=requestAnimationFrame(()=>trigger.current?.focus());return()=>cancelAnimationFrame(frame);},[]);}

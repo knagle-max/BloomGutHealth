@@ -1,3 +1,4 @@
+import QuickLog from '@/components/QuickLog';
 import ActivityRoutines from '@/components/ActivityRoutines';
 import { bloomCopy } from "@/content/bloomCopy";
 import {reportDateText} from "@shared/report-dates";
@@ -91,7 +92,7 @@ export default function Dashboard() {
       <div className="today-primary-workspace">
         <TodayFocus now={now} mealCount={summary.meals.length} missingNutritionCount={summary.nutritionUnavailable} loading={checkingMeals} journalError={mealError} />
         <section className="today-day-column" aria-labelledby="today-day-heading">
-          <h2 id="today-day-heading">Your day so far</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="today-day-heading">Your day so far</h2><QuickLog/></div>
           <TodayStatus mealCount={summary.meals.length} partial={summary.nutritionUnavailable} loading={checkingMeals} unavailable={mealError} />
         </section>
       </div>

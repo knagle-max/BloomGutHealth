@@ -478,3 +478,12 @@ body { font-family:var(--font-sans); color:hsl(var(--foreground)); }
 .food-progress-overview .food-overview-value span {font-size:1rem;font-weight:500;}
 .food-overview-changes {border-top:1px solid hsl(var(--border));padding-top:1rem;}
 @media(min-width:1024px){.food-overview-layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem;}.food-overview-changes{border-top:0;border-left:1px solid hsl(var(--border));padding-top:0;padding-left:1.5rem;}.food-progress-overview .food-overview-value{font-size:2.375rem;}}
+
+/* QL Phase1: subordinate entry; full canonical capture stays on its own route. */
+[role="dialog"].quick-log-dialog {top:auto;bottom:0;left:0;transform:none;width:100%;max-width:none;max-height:85svh;overflow-y:auto;border-radius:24px 24px 0 0;padding:24px 24px max(24px,env(safe-area-inset-bottom));}
+.quick-log-action {display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 0;text-decoration:none;}
+.quick-log-action>span {flex:1;min-width:0;}.quick-log-action strong,.quick-log-action small{display:block;}.quick-log-action small{font-size:14px;color:hsl(var(--muted-foreground));}
+.quick-log-return {max-width:1100px;margin:auto;padding:16px 16px 0;}
+@media(min-width:768px){[role="dialog"].quick-log-dialog{top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);max-width:28rem;border-radius:24px;}}
+@media(prefers-reduced-motion:reduce){[role="dialog"].quick-log-dialog{animation:none!important;}}
+[data-quick-log-retained="true"] .bloom-food-composer>a.text-link:first-child{display:none;}

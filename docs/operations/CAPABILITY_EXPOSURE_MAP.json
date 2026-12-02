@@ -1900,7 +1900,7 @@
     }
   ],
   "sourceHashes": {
-    "client/src/App.tsx": "8b6adc0b18bf23b71177ad65f4dc5688a894cb7e3ff278bc22ab1b8322844d35",
+    "client/src/App.tsx": "a5b0056899d96606be7a3fcde3c58e3fcfe8873647bdd87eac756c5ccb270b8f",
     "client/src/components/ActivityReview.tsx": "f4b97387dfca3327bfc45017edd1161f9cc959703d083081bdccff08a6335afe",
     "client/src/components/ActivityRoutines.tsx": "35020f8cbb2da76d09b659bdc8248e5db90d7b3d46f5c0fb375be5921b7e6779",
     "client/src/components/ActivitySetEditor.tsx": "38be56db9fa4d441fe7924e1c1a1be186625564e4c0f7a1543c707630de648ad",
@@ -1995,8 +1995,8 @@
     "client/src/lib/wellness-choices.ts": "0f3ec9292f19dd8415d79dbf825e378cadc99e66c92f9c906cdce4576fc1e801",
     "client/src/main.tsx": "6c8b2b61f503b292f5f887becfcb2b779d06c32f35fecc9ef494ba82e7688416",
     "client/src/pages/ActivityLog.tsx": "617553975c6fcb61a81f4fb3db95d2f393cb2df53055d070c6ccc702f3569066",
-    "client/src/pages/AthleteWorkspace.tsx": "54ec06ea507ab798d76e11c5aea5881c4feaf3684bf051eb4ddbcaefcf2c09c6",
-    "client/src/pages/Dashboard.tsx": "a6a43a5b927a1fbc5561d39337075929e9533cc175f19670ae00e431ee6e04ec",
+    "client/src/pages/AthleteWorkspace.tsx": "32aa06a6ad2ec5f2e898ce245040d0b4813d22c1787b3df2e16cd6d8e8700415",
+    "client/src/pages/Dashboard.tsx": "5af8ed202c3ecaae67a3362d3b89a79444a72137c275a62cb6b52daaa9526c32",
     "client/src/pages/Explore.tsx": "af05d9be8e44fe09e17dfb829c676ebdea3b011c91e55bc27caf89547d286dda",
     "client/src/pages/FeatureManagement.tsx": "e5d99da0935446362eb6f2cc817271c13bb4b1f15f73441519068ab7d4a92708",
     "client/src/pages/Insights.tsx": "bbc608be9a6b2485b3b20fc60d2171ba1e2bdc128962558f4f485d84c9e76d67",

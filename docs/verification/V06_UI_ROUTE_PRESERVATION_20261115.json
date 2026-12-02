@@ -2,7 +2,7 @@
   "version": 1,
   "authority": "docs/architecture/APP_WIDE_THEME_PROGRESSIVE_DISCLOSURE_NO_REGRESSION_20261114.md",
   "sourceBaseline": "9d38a212f9d11870c65abbe9bef959bcbb403f68",
-  "appSourceSha256": "8b6adc0b18bf23b71177ad65f4dc5688a894cb7e3ff278bc22ab1b8322844d35",
+  "appSourceSha256": "a5b0056899d96606be7a3fcde3c58e3fcfe8873647bdd87eac756c5ccb270b8f",
   "coverage": "All25 literal App paths and NotFound inventoried. Historical baseline render scopes remain as recorded; two additional protected body-map routes have bounded local proof in the November28 consolidation. Full-app interaction/independent theme and hosted parity remain open.",
   "baselineReceipt": "/tmp/bloom-ui-media-before/parity.json",
   "routes": [
@@ -11,7 +11,7 @@
       "component": "Login",
       "accessFrame": "public-auth-route",
       "source": "client/src/App.tsx",
-      "line": 138,
+      "line": 139,
       "preserveActions": [
         "Sign in",
         "Return to the authorized destination"
@@ -25,7 +25,7 @@
       "component": "Signup",
       "accessFrame": "public-auth-route",
       "source": "client/src/App.tsx",
-      "line": 139,
+      "line": 140,
       "preserveActions": [
         "Create own account",
         "Open onboarding"
@@ -39,7 +39,7 @@
       "component": "HomeExperience",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 140,
+      "line": 141,
       "preserveActions": [
         "Review Today sources",
         "Log food/activity",
@@ -54,7 +54,7 @@
       "component": "FeatureManagement",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 143,
+      "line": 144,
       "preserveActions": [
         "View only with current administrative capability",
         "Review feature history and scoped controls"
@@ -68,7 +68,7 @@
       "component": "ReportManagement",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 144,
+      "line": 145,
       "preserveActions": [
         "Review original source groups",
         "Scoped delete and source history"
@@ -82,7 +82,7 @@
       "component": "Explore",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 145,
+      "line": 146,
       "preserveActions": [
         "Search existing evidence/organism graph",
         "Open source-linked educational details"
@@ -96,7 +96,7 @@
       "component": "Progress",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 146,
+      "line": 147,
       "preserveActions": [
         "Find every recorded marker",
         "Choose dated source results and reference overlays",
@@ -111,7 +111,7 @@
       "component": "AthleteWorkspace",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 147,
+      "line": 148,
       "preserveActions": [
         "Review existing training/fueling/recovery/competition section",
         "Use canonical saved source history"
@@ -125,7 +125,7 @@
       "component": "AthleteWorkspace",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 148,
+      "line": 149,
       "preserveActions": [
         "Log training and actuals",
         "Review future plans separately from performed activity"
@@ -139,7 +139,7 @@
       "component": "PlanDay",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 149,
+      "line": 150,
       "preserveActions": [
         "Review sourced meal targets",
         "Save a reviewed meal plan"
@@ -153,7 +153,7 @@
       "component": "WeeklyReview",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 150,
+      "line": 151,
       "preserveActions": [
         "Log/edit check-ins",
         "Review descriptive experiment outcomes"
@@ -167,7 +167,7 @@
       "component": "SavedMeals",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 151,
+      "line": 152,
       "preserveActions": [
         "Reuse a reviewed saved meal",
         "Edit or remove own saved source"
@@ -181,7 +181,7 @@
       "component": "NutritionHistory",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 152,
+      "line": 153,
       "preserveActions": [
         "Open recorded meal/source details",
         "Add/review food and portions"
@@ -196,7 +196,7 @@
       "component": "ActivityLog",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 157,
+      "line": 158,
       "preserveActions": [
         "Describe and review individual activity sets",
         "Log a routine occurrence",
@@ -204,14 +204,15 @@
       ],
       "baselineLayout": "SOURCE_AUDITED_RUNTIME_THEME_CHECK_PENDING",
       "mutationProof": "Existing functional tests remain separate; this ledger alone proves no database or authorization behavior",
-      "themeStatus": "Full new owner theme adoption not claimed"
+      "themeStatus": "Full new owner theme adoption not claimed",
+      "captureLifetime": "Original ProtectedRoute/editor instance, hosted by QuickLogCaptureRoute after Switch. Only explicitly launched account/tab views remain mounted when inactive; direct routes remain ordinary. Source writers unchanged."
     },
     {
       "path": "/log-meal",
       "component": "LogMeal",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 158,
+      "line": 159,
       "preserveActions": [
         "Review ingredients/serving units",
         "Correct before save",
@@ -220,14 +221,15 @@
       "baselineLayout": "BASELINE_RENDERED_SYNTHETIC_72_STATE_MATRIX",
       "mutationProof": "Existing functional tests remain separate; this ledger alone proves no database or authorization behavior",
       "themeStatus": "Full new owner theme adoption not claimed",
-      "functionalEvidence": "docs/verification/V06_FOOD_EDITORIAL_20261115.json; scoped source/action preservation,32 synthetic layout states and actual saved-meal edit/retry/account-isolation journey; full owner theme/independent review still pending"
+      "functionalEvidence": "docs/verification/V06_FOOD_EDITORIAL_20261115.json; scoped source/action preservation,32 synthetic layout states and actual saved-meal edit/retry/account-isolation journey; full owner theme/independent review still pending",
+      "captureLifetime": "Original ProtectedRoute/editor instance, hosted by QuickLogCaptureRoute after Switch. Only explicitly launched account/tab views remain mounted when inactive; direct routes remain ordinary. Source writers unchanged."
     },
     {
       "path": "/microbiome",
       "component": "Microbiome",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 161,
+      "line": 160,
       "preserveActions": [
         "Review original report organisms/food rows",
         "Manage source selection and deletion"
@@ -241,7 +243,7 @@
       "component": "Upload",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 164,
+      "line": 163,
       "preserveActions": [
         "Review and import original supported report",
         "Keep missing collection date optional"
@@ -255,7 +257,7 @@
       "component": "Demo",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 167,
+      "line": 166,
       "preserveActions": [
         "Inspect clearly marked existing synthetic examples"
       ],
@@ -268,7 +270,7 @@
       "component": "Redirect",
       "accessFrame": "redirect",
       "source": "client/src/App.tsx",
-      "line": 170,
+      "line": 169,
       "preserveActions": [
         "Retain redirect to Progress"
       ],
@@ -281,7 +283,7 @@
       "component": "PrecisionNutrition",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 173,
+      "line": 172,
       "preserveActions": [
         "Import/review/edit lab, genetic and microbiome records",
         "Manage original report/provider preferences",
@@ -290,14 +292,14 @@
       "baselineLayout": "BASELINE_RENDERED_SYNTHETIC_72_STATE_MATRIX",
       "mutationProof": "Existing functional tests remain separate; this ledger alone proves no database or authorization behavior",
       "themeStatus": "Full new owner theme adoption not claimed",
-      "functionalEvidence": "docs/verification/V06_BLOODWORK_ATLAS_20261115.json; original50-source-row text/order parity and existing system\u2192marker/source navigation, two-owner withdrawal,16 lab-entry mode/theme/width states plus200% text; overview/nonlab tabs retained"
+      "functionalEvidence": "docs/verification/V06_BLOODWORK_ATLAS_20261115.json; original50-source-row text/order parity and existing system→marker/source navigation, two-owner withdrawal,16 lab-entry mode/theme/width states plus200% text; overview/nonlab tabs retained"
     },
     {
       "path": "/meal-planner",
       "component": "PlannerExperience",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 176,
+      "line": 175,
       "preserveActions": [
         "Use existing Everyday planner",
         "Retain Athlete redirect to fueling"
@@ -311,7 +313,7 @@
       "component": "ScienceCoach",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 179,
+      "line": 178,
       "preserveActions": [
         "Open existing Diet coach/evidence views",
         "Retain source/science/capability restrictions"
@@ -325,7 +327,7 @@
       "component": "ProfileWrapper",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 192,
+      "line": 191,
       "preserveActions": [
         "Edit source-native profile values",
         "Review privacy/consent/export",
@@ -340,7 +342,7 @@
       "component": "PainMapPreview",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 155,
+      "line": 156,
       "preserveActions": [
         "Select locations on the neutral front/back silhouette; keep fixed-size circles separate from muscle artwork",
         "Log, correct and remove owned localized observations through the existing canonical writer",
@@ -355,7 +357,7 @@
       "component": "BodyMapPreview",
       "accessFrame": "protected-route",
       "source": "client/src/App.tsx",
-      "line": 156,
+      "line": 157,
       "preserveActions": [
         "Explore approved front/back muscle regions with original44hit paths and Option B separation",
         "Retain Everyday broad regions and Athlete-only child detail",

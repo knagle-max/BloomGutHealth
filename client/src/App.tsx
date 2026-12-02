@@ -1,3 +1,4 @@
+import {QuickLogSessionProvider,QuickLogCaptureRoute} from '@/lib/quick-log-session';
 import {LabReportOverlayProvider} from "@/lib/lab-report-overlays";
 import { ExperienceProvider, useExperience } from "@/lib/experience";
 import { useState, useEffect, lazy, Suspense } from "react";
@@ -154,10 +155,8 @@ function AppContent() {
           </Route>
           <Route path="/pain-preview"><ProtectedRoute component={PainMapPreview}/></Route>
           <Route path="/body-map-preview"><ProtectedRoute component={BodyMapPreview}/></Route>
-          <Route path="/activity"><ProtectedRoute component={ActivityLog}/></Route>
-          <Route path="/log-meal">
-            {() => <ProtectedRoute component={LogMeal} />}
-          </Route>
+          <Route path="/activity">{()=>null}</Route>
+          <Route path="/log-meal">{()=>null}</Route>
           <Route path="/microbiome">
             {() => <ProtectedRoute component={Microbiome} />}
           </Route>
@@ -200,6 +199,8 @@ function AppContent() {
           </Route>
           <Route component={NotFound} />
         </Switch>
+        <QuickLogCaptureRoute path="/activity"><ProtectedRoute component={ActivityLog}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/log-meal"><ProtectedRoute component={LogMeal}/></QuickLogCaptureRoute>
       </Suspense>
       </div>
       {showNav && <BottomNav />}
@@ -214,8 +215,7 @@ function App() {
         <LabReportOverlayProvider>
         <ExperienceProvider>
         <TooltipProvider>
-          <AppContent />
-          <Toaster />
+          <QuickLogSessionProvider><AppContent /><Toaster /></QuickLogSessionProvider>
         </TooltipProvider>
         </ExperienceProvider>
         </LabReportOverlayProvider>
