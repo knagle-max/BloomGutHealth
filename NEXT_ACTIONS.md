@@ -14,7 +14,15 @@
 
 ## 1. CURRENT — Implement now, not another audit
 
-**Sleep & recovery observations — next bounded source-backed slice.** Follow Section2/order7. Reuse existing canonical check-in records and approved capture components; first identify the smallest genuinely missing editable sleep/quality observation and dated history journey. Preserve missing versus zero, source timing and account isolation. No duplicate tracker, fabricated readiness, physiological recovery estimate, model activation or deployment. P1/P2 remain eligible independently without retrying unchanged blocked dependencies.
+**Equipment Gate A / Fitness R2 — read-only source reconciliation.** Owner re-supplied `Bloom_Equipment_Visual_System_v1.0.zip` on December3; transfer is now resolved for that archive (SHA256 `0155c85b3db41eb8dca84b6701a1b36ba02cd098b1a59b79a455af68dfc93e04`,23entries, CRC PASS). Verify its nested packages/manifests, approvals, original assets and standing Design R3; reconcile all ten equipment families with existing workout draft/load semantics, inventory, API and visual registry. Preserve artwork bytes. The earlier Gate A / Fitness R2 directives authorize reconciliation only: no asset activation, new canonical IDs or implementation under that directive. Identify remaining WL/specification/source dependencies individually; do not call the entire equipment visual integration implemented. No deployment or protected infrastructure changes.
+
+## 1I. Completed initial sleep-history / correction slice
+
+**IMPLEMENTED / LOCAL_ENGINEERING_TESTED — 2026-12-03:** optional Progress history over existing check-ins in both modes,7/28/all review-date windows, sleep hours, reported energy and optional soreness. Narrow owned correction updates only sleepHours, with source revision, row lock, bounded body, content-bound key and validated current-value receipt. Unknown-response retry retains the exact target/key in panel memory; newer differing values conflict. Weekly summaries and private-source epochs follow canonical corrections.19focused tests, types/build,16actual browser contexts (320/390/768/1440 ×4themes),32private captures PASS after reconstructing the unpublished patch following environment restart. Original pre-restart artifacts were not available; verification was rerun. No schema migration/new tracker, fabricated quality/fatigue/recovery score, model activation or deployment. Independent Brand/native200%/physicalAT/hosted acceptance remains NOT_TESTED.
+
+**Remaining Sleep scope:** optional standalone capture, sleep quality/restfulness and fatigue remain unimplemented; current weekly-checkin required fields were not bypassed or populated with invented defaults. This is an editable history slice, not completion of SLEEP-01–07.
+
+**Retained execution scope:** **Sleep & recovery observations — next bounded source-backed slice.** Follow Section2/order7. Reuse existing canonical check-in records and approved capture components; first identify the smallest genuinely missing editable sleep/quality observation and dated history journey. Preserve missing versus zero, source timing and account isolation. No duplicate tracker, fabricated readiness, physiological recovery estimate, model activation or deployment. P1/P2 remain eligible independently without retrying unchanged blocked dependencies.
 
 ## 1H. Completed initial descriptive Compare
 
@@ -53,6 +61,9 @@
 **Retained completed execution scope:** **Progress Overview — first functional source-backed BP-UI03/04/05 slice.** Follow Section2/order2 and the latest owner hybrid sequence: reuse existing `/progress`, preserve Nutrition/Activity/Biology defaults and `?view` links, and add a usable Overview with one genuinely comparable dated source-grounded metric and up to three qualified actual recent changes. Keep units, methods, dates, source links and honest0/1/partial states; no invented ideal trends, pinned goals, health scores or new store/chart engine. Use the full approved BP UX/Brand sources and latest scoped owner authorization, then actual mobile/desktop verification. Equipment is implemented below; do not restart it.
 
 ## 1B. Completed equipment picker — retained task and receipt
+
+**Scope clarification (owner question, December3):** this completed section covers equipment selection/inventory/load/fit controls only. Approved equipment artwork is NOT implemented. BVA-0102/0103/0104 remain reserved with no runtime files; the newly supplied Equipment Visual System archive enables the CURRENT read-only Gate A reconciliation. Visual approval is preserved, not reclassified as a missing design or automatically promoted to engineering acceptance.
+
 
 **IMPLEMENTED / LOCAL_ENGINEERING_TESTED — 2026-11-28:** categorized57-label inventory, Home/Gym/Travel/custom settings, exact/adjustable/bar-and-plate loads, soft fit plus explicit strict filter and availability-bounded set guidance.39focused tests +12actual browser contexts (320/390/1440 ×4themes),36private captures, types/build PASS. Source changes and review limits in DEVELOPMENT_LOG.md; exact commit at delivery. Native200%zoom/physicalAT/independent Brand/hosted acceptance remain NOT_TESTED. No anatomy/review promotion, main, Render or infrastructure changes.
 

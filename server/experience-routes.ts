@@ -1,3 +1,5 @@
+import {sleepCorrectionSchema} from '../shared/checkin-sleep';
+import {SleepCorrectionConflict} from './checkin-sleep-source';
 import {equipmentAccessHeader,equipmentAccessFormat} from '../shared/equipment-access';
 import {legacySymptomMovementView,symptomMovementHeader,symptomMovementVersion} from '../shared/symptom-movement';
 import {legacySetContextView,setContextHeader,setContextVersion} from '../shared/training-set-context';
@@ -101,6 +103,14 @@ export function registerExperienceRoutes(app:Express, auth:RequestHandler, store
  });
  app.get("/api/experience/localized-symptom-context",async(req,res)=>{try{if(!store.ensureExperienceLifecycle)return void res.status(503).json({error:"Symptom recording is unavailable."});res.json({version:1,lifecycleId:await store.ensureExperienceLifecycle(req.session.userId!)});}catch(e){fail(res,e);}});
  app.get("/api/experience/records",async(req,res)=>{if(req.query.kind==="supplement-intake")res.setHeader("X-Bloom-Supplement-Reader","supplement-intake-v1");if(req.query.kind!==undefined&&!kindSchema.includes(req.query.kind as any))return res.status(400).json({error:"Choose a supported record type."});try{res.json(await store.getExperienceRecords(req.session.userId!,req.query.kind as ExperienceEntry["kind"]|undefined));}catch(e){fail(res,e);}});
+ app.get('/api/experience/checkins/:id/sleep',async(req,res)=>{
+  if(!req.params.id||req.params.id.length>100)return res.status(400).json({error:'Choose a saved check-in.'});
+  try{if(!store.getCheckinSleep)return res.status(503).json({error:'Sleep source unavailable.'});const view=await store.getCheckinSleep(req.session.userId!,req.params.id);return view?res.json(view):res.status(404).json({error:'Check-in not found in your account.'});}catch(error){fail(res,error);}
+ });
+ app.put('/api/experience/checkins/:id/sleep',limit,async(req,res)=>{
+  const input=sleepCorrectionSchema.safeParse(req.body),key=req.get('Idempotency-Key');if(!input.success||!key||!/^[a-f0-9]{64}$/.test(key)||!req.params.id||req.params.id.length>100)return res.status(400).json({error:'Review the current source and enter sleep hours between 0 and 24.'});
+  try{if(!store.putCheckinSleep)return res.status(503).json({error:'Sleep correction unavailable.'});const receipt=await store.putCheckinSleep(req.session.userId!,req.params.id,input.data,key);return receipt?res.json(receipt):res.status(404).json({error:'Check-in not found in your account.'});}catch(error){if(error instanceof SleepCorrectionConflict)return res.status(409).json({error:error.message});fail(res,error);}
+ });
  app.get("/api/experience/checkins/:id/source",async(req,res)=>{
   if(!req.params.id||req.params.id.length>100)return res.status(400).json({error:"Choose a saved check-in."});
   try{

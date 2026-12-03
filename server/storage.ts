@@ -232,6 +232,8 @@ export class DatabaseStorage implements IStorage {
   getExperienceSettings: ExperienceStore["getExperienceSettings"] = (id) => this.experience.getExperienceSettings(id);
   putExperienceSettings: ExperienceStore["putExperienceSettings"] = (id,p) => this.experience.putExperienceSettings(id,p);
   putExperienceSettingsIfCurrent = (id:string,p:Parameters<ExperienceStore["putExperienceSettings"]>[1],revision:string) => this.experience.putExperienceSettingsIfCurrent(id,p,revision);
+  getCheckinSleep(...args:Parameters<ExperienceStorage["getCheckinSleep"]>){return this.experience.getCheckinSleep(...args);}
+  putCheckinSleep(...args:Parameters<ExperienceStorage["putCheckinSleep"]>){return this.experience.putCheckinSleep(...args);}
   getCheckinRecord(userId:string,id:string){return this.experience.getCheckinRecord(userId,id);}
   getCheckinFeedback(userId:string,id:string){return this.experience.getCheckinFeedback(userId,id);}
   createActivity(...args:Parameters<ExperienceStorage["createActivity"]>){return this.experience.createActivity(...args);}

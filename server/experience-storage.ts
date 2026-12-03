@@ -1,3 +1,5 @@
+import {sleepCorrectionSchema,sleepCorrectionKey,type SleepCorrection} from '../shared/checkin-sleep';
+import {checkinSleepView,SleepCorrectionConflict} from './checkin-sleep-source';
 import {catalogueExercise,exerciseCatalogueVersion} from '../shared/exercise-catalogue';
 import {localizedSymptomSchema} from '../shared/localized-symptoms';
 import type {SymptomMovement} from '../shared/symptom-movement';
@@ -96,6 +98,22 @@ export class ExperienceStorage {
  async getCheckinRecord(userId:string,id:string):Promise<CheckinRecordSource|null>{
   const [row]=await this.db.select().from(experienceRecords).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id),eq(experienceRecords.kind,"checkin")));
   return row?checkinRecordSourceSchema.parse(decode(row,userId)):null;
+ }
+ async getCheckinSleep(userId:string,id:string){const row=await this.getCheckinRecord(userId,id);return row?checkinSleepView(userId,row):null;}
+ async putCheckinSleep(userId:string,id:string,command:SleepCorrection,key:string){
+  const input=sleepCorrectionSchema.parse(command);if(key!==await sleepCorrectionKey(id,input))throw new SleepCorrectionConflict();
+  return this.db.transaction(async tx=>{
+   await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${userId},1))`);
+   const [row]=await tx.select().from(experienceRecords).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id),eq(experienceRecords.kind,'checkin'))).for('update');
+   if(!row)return null;const record=checkinRecordSourceSchema.parse(decode(row,userId)),view=checkinSleepView(userId,record);
+   // Current matching values are no-ops; a stale retry never overwrites a newer
+   // differing answer or changes another field. No historical acknowledgement inferred.
+   if(view.sleepHours===input.sleepHours)return{...view,requestKey:key,requestedRevision:input.sourceRevision,changed:false};
+   if(view.revision!==input.sourceRevision)throw new SleepCorrectionConflict();
+   const next=checkinSchema.parse({...record.payload,sleepHours:input.sleepHours});
+   const [saved]=await tx.update(experienceRecords).set({encryptedPayload:encryptPrecision(next,userId),updatedAt:new Date()}).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id),eq(experienceRecords.kind,'checkin'))).returning();
+   return saved?{...checkinSleepView(userId,checkinRecordSourceSchema.parse(decode(saved,userId))),requestKey:key,requestedRevision:input.sourceRevision,changed:true}:null;
+  });
  }
  async getCheckinFeedback(userId:string,id:string):Promise<CheckinFeedbackView|null>{
   const [row]=await this.db.select({id:experienceRecords.id,encryptedPayload:experienceRecords.encryptedPayload}).from(experienceRecords).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id),eq(experienceRecords.kind,"checkin")));
@@ -325,6 +343,8 @@ export class ExperienceStorage {
  }
 }
 export interface ExperienceStore {
+ getCheckinSleep?:ExperienceStorage["getCheckinSleep"];
+ putCheckinSleep?:ExperienceStorage["putCheckinSleep"];
  ensureExperienceLifecycle?(userId:string):Promise<string>;
  getCheckinRecord?(userId:string,id:string):Promise<CheckinRecordSource|null>;
  getWellnessActionView?(userId:string,day:WellnessDay):Promise<import("../shared/wellness-actions").WellnessActionView>;
