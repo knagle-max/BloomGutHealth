@@ -11,6 +11,10 @@
 
 **Architect/engineering partner:** [Standing Architect → Codex UI UX/Brand Governance](BLOOM_STANDING_ARCHITECT_TO_CODEX_UI_UX_BRAND_GOVERNANCE_20261126.md). This governs selected screen implementation, screenshots and hold conditions. **AGENTS.md and NEXT_ACTIONS.md** remain the authorized operating guidance and sole work selector.
 
+## December3 procedural precedence
+
+[UX-FIRSTPASS-20261203-R1](BLOOM_FIRST_PASS_UIUX_EXECUTION_PREPRODUCTION_20261203.md), [Brand concurrence](BLOOM_BRAND_FIRST_PASS_CONSUMER_EXPERIENCE_20261203.md) and [Architect directive](BLOOM_ARCHITECT_FIRST_PASS_CONSUMER_UIUX_20261203.md) control. The older per-feature filled-template and specialist handoff requirements below are historical procedure, not an approval gate. Preserve their substantive design/accessibility/source rules, inspect real changed UI in ordinary QA and conduct one frozen assembled-app FP01–FP15 review. EX-MEDIA-01 absent optional demonstrations render no placeholder or space.
+
 ## The owner's non-negotiable standing instruction
 
 For **every screen or component set**, supply a filled **UI Visual & Design Token Specification** so engineering implements deliberate hierarchy on the first pass:
@@ -23,7 +27,7 @@ For **every screen or component set**, supply a filled **UI Visual & Design Toke
 
 **Acceptance documentation:** 320/390/768/1440px and four mode-theme combinations (Everyday Light/Dark; Athlete Light/Dark), 200% zoom, WCAG contrast evidence, visible focus, responsive safe areas, reduced-motion treatment, actual screen verification at current SHA and accessible/source-functional regressions. For high-impact UI implementation, the existing Architect/Codex handoff additionally mandates real 390×844 and 1440×900 screenshot inspection. Distinguish design approval from integrated and independently verified runtime.
 
-## Mandatory successor handoff line
+## Historical successor template — not a current paperwork requirement
 
 > **Standing Bloom UI Visual & Design Token Specification applies to every new screen/component. Read `design/visual-system/STANDING_UI_VISUAL_HIERARCHY_AND_TOKENS_20261126.md` and include its filled template, with exact theme-role values, typography, spacing, elevation, states, asset IDs, breakpoints and acceptance evidence. Respect UX structural ownership and existing implementation queue.**
 

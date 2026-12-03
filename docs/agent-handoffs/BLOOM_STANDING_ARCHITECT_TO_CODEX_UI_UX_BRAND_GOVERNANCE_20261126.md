@@ -8,11 +8,11 @@
 
 ## November 28 — Equipment Load selector: component/asset-specific design contract
 
-For an **authorized, selected** equipment-aware load UI slice, read [Equipment Load Brand/Architect/Codex Handoff](BLOOM_EQUIPMENT_LOAD_BRAND_ARCHITECT_CODEX_HANDOFF_20261128.md) alongside source UX-EQUIP-20261128-R1. The equipment view must support **Olympic (coloured) vs Standard (iron/black)** *plate appearance* with identical load, native units, verified physical apparatus and prior sets. Real equipment identity/bore is separate from cosmetic appearance. Canonical asset requests BVA-0102/0103/0104 are registered as Briefed only and have [an editable modular art brief](../../design/visual-system/EQUIPMENT_LOAD_MODULAR_ART_BRIEF_20261128.md); no original images are delivered. Avoid replacing available direct numeric entry or the current WTI-A02/EPG queue with a new art integration task.
+For an **authorized, selected** equipment-aware load UI slice, read [Equipment Load Brand/Architect/Codex Handoff](BLOOM_EQUIPMENT_LOAD_BRAND_ARCHITECT_CODEX_HANDOFF_20261128.md) alongside source UX-EQUIP-20261128-R1. The equipment view must support **Olympic (coloured) vs Standard (iron/black)** *plate appearance* with identical load, native units, verified physical apparatus and prior sets. Real equipment identity/bore is separate from cosmetic appearance. The original briefing is historical: approved BVA-0102–0111 artwork is available and authorized for implementation. Use current canonical registry paths and delivered source bytes; do not reset existing integration or equate preferences with complete equipment functionality. Avoid replacing available direct numeric entry or the current WTI-A02/EPG queue with a new art integration task.
 
 ## November 28 — Owner-approved unreviewed-feature first-pass quality addendum
 
-Read [Brand Concurrence & Architect → Codex First-Pass UI Stewardship](BLOOM_BRAND_UNREVIEWED_FEATURE_FIRST_PASS_ARCHITECT_CODEX_HANDOFF_20261128.md) and owner-verbatim `UX-STEWARDSHIP-20261128-R2` in `/Bloom gut health/Agent Handoffs/`. This is the standing **provisional design-while-building contract** for selected consumer features without formal UX+Brand specs. Codex must write a compact 390×844 / 1440×900 provisional Page UX & Wireframe Specification before substantive UI coding; reuse existing tokens, components, and canonical BVA IDs; avoid unsafe overlay/card/title/action hierarchy and verbose missing-field telemetry; supply evidence-backed provisional notes and actual significant-screen renders. Independent Brand/UX acceptance remains separate. This is not another task selector or deployment authorization; no mandatory screenshot campaign for purely nonvisual changes.
+The November28 handoff remains a source for layout, interaction states, tokens, assets and source truth. Its provisional paperwork and individual review requirements are historical. Apply the full December3 UX/Brand/Architect sources directly while building; no per-feature document or approval wait.
 
 ## 1. Architect succession / precedence
 
@@ -22,7 +22,7 @@ The successor Architect must read this document when taking over Bloom, retain i
 
 ### Published Brand/UI token specification for all successor agents
 
-**Mandatory cross-agent handoff:** [Standing Brand/UI Visual Hierarchy & Design Tokens — Shared Agent Handoff](BLOOM_STANDING_BRAND_UI_VISUAL_HIERARCHY_AND_TOKENS_20261126.md) links to the authoritative [full Visual/Design Token Specification](../../design/visual-system/STANDING_UI_VISUAL_HIERARCHY_AND_TOKENS_20261126.md). For eligible UI builds, the Architect must request an explicit, filled token/hierarchy/state specification alongside the original UX structure and pass it to Codex. This is a visual implementation standard only; it does not alter the active task selector, protected deployment holds, anatomy geometry, existing asset approvals or source truth.
+**Shared visual reference:** use the [existing visual hierarchy/token specification](../../design/visual-system/STANDING_UI_VISUAL_HIERARCHY_AND_TOKENS_20261126.md) and actual code tokens. No request for a new filled specialist template before each feature. Preserve its substantive contrast, typography, source and asset rules.
 
 ## 2. UI execution mandate: User UX and Brand specs first
 
@@ -33,13 +33,11 @@ For every **selected UI screen build or significant refactor**:
 3. **Brand consistency:** reuse established app tokens, typography, spacing, color/contrast, page composition, approved illustrations and reusable components; preserve high-quality legacy UI and original science artwork rather than replacing with a generic admin table or raw form stack. Responsive layouts are designed, not merely CSS-squeezed.
 4. **Truthful educational/wellness copy:** concise, calibrated and source-specific. No unsupported clinical, diagnosis, injury, recovery, treatment, biomechanics, physiological participation, personal inference or causal claims. Known zero, unrecorded, unknown, provisional identity and correction remain distinct. Where qualifying copy is necessary, design it *short, contextual and progressive*, not an overwhelming disclaimer wall.
 
-## 3. Mandatory rendered viewport acceptance for key UI work
+## 3. Ordinary visual QA and one final acceptance stage
 
-Before reporting a **key user-facing screen** or substantive refactor ready for handoff, **capture and inspect actual rendered screenshots at `390×844` mobile and `1440×900` desktop**, covering at least initial state, open/active drawer or selected item, and relevant secondary tab/disclosure. Verify all applicable states in both viewport sizes; use minimal appropriate coverage for screens without a drawer/tab and mark those states `NOT_APPLICABLE` with explanation. Look specifically for cramped/squashed layout, unreadable charts, text walls, clipped panels, overflow, hidden/buried primary actions and broken mobile interaction. Correct material defects before marking `UI_ENGINEERING_VERIFIED`.
+Inspect actual materially changed interfaces in ordinary engineering QA, proportionate to the task. Reference390×844 and1440×900, with320px/zoom reflow, relevant themes, keyboard/focus and safe areas. Correct obvious blandness, poor hierarchy, excessive copy, overlaps and buried actions in the same implementation. No bespoke per-feature screenshot packet or independent specialist approval is required. State NOT TESTED if unavailable; never infer physical AT or independent visual acceptance from source inspection, automated tests or screenshots alone.
 
-Record screenshot locations or local artifact reference, exact branch/source SHA, key view/state, genuine render environment and failures/fixes in the selected task's normal receipt. **Do not claim screenshot or screen-reader approval from source/static inspection or a prior unrelated checkpoint.** If no real browser/image capture is available, state `VISUAL_VERIFICATION_NOT_TESTED` and keep handoff acceptance qualified. Continue keyboard/focus/list/ARIA, themes, zoom, reduced motion and device/accessibility tests required by the specific feature. Screenshots are not themselves independent WCAG or physical AT certification.
-
-This targeted **key UI** screenshot requirement supersedes the old blanket guidance in `AGENTS.md` that screenshots need not be routine. It does **not** require an expensive full screenshot campaign for code-only, security, backend or tiny invisible fixes.
+The frozen assembled application receives one holistic Brand/UX/Architect review against [FP01–FP15](BLOOM_FIRST_PASS_UIUX_EXECUTION_PREPRODUCTION_20261203.md#part-e--single-holistic-pre-production-review), with one correction list and affected rechecks. Source, scientific, security, rights and owner release authority remain separately required.
 
 ## 4. Strict nonshipping and source integrity holds
 

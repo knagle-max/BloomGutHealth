@@ -493,3 +493,33 @@ body { font-family:var(--font-sans); color:hsl(var(--foreground)); }
 
 /* Keep source actions distinct from comparison values in every workspace. */
 .app-shell .progress-compare td>.text-link{display:flex;min-height:44px;margin-top:4px}.app-shell .progress-compare td{font-size:14px;line-height:1.5}
+
+/* December3 consumer task surface: existing generated tokens, including portals.
+   This is a reusable role in the current system, not a palette or theme override. */
+.consumer-task-sheet {
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  border-radius: var(--surface-radius);
+}
+.consumer-task-sheet .panel-note {
+  color: hsl(var(--muted-foreground));
+  font-size: var(--note-size);
+  line-height: 1.5;
+}
+.consumer-task-sheet .consumer-selected-load {
+  font-size: calc(var(--body-size) * 1.5);
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  .consumer-task-sheet :is([aria-selected="true"], [aria-pressed="true"]) {
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+  .consumer-task-sheet :is(button, input, [role="tab"]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}

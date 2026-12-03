@@ -9529,7 +9529,7 @@
         "existingRegistry": "client/src/content/equipment-illustrations.ts",
         "existingSlot": "equipment.barbell"
       },
-      "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: approved source absent. Reuse text and neutral stage until original design source delivered. Do not assume actual bar mass or sleeve bore.",
+      "productionStatus": "Original owner-approved bar SVGs delivered and SHA-256 verified; dynamic straight-bar rendering is locally implemented. Bar mass and sleeve bore remain explicit equipment-profile facts. Full fitness workflows and assembled-app pre-production acceptance are incomplete; rights and deployment holds remain.",
       "fallback": "Numeric load and exact per-side breakdown remain usable without imagery.",
       "sourceReferencePaths": [
         "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Load_Handoff_2026-11-28.zip",
@@ -9705,7 +9705,7 @@
         "existingRegistry": "client/src/content/equipment-illustrations.ts",
         "existingSlot": "equipment.weight-plate"
       },
-      "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: BOTH selectable appearance variants are required. Neither is delivered. Appearance selection never mutates native unit, numeric mass, physical plate inventory or saved history.",
+      "productionStatus": "Both original plate appearance libraries are delivered and SHA-256 verified, with local native-unit dynamic assembly. Appearance is separate from hardware, inventory and load. Full fitness workflows and assembled-app pre-production acceptance are incomplete; rights and deployment holds remain.",
       "fallback": "Accessible numeric per-side plate breakdown and neutral stage; no false compatibility, weight identification or rendered plate without original verified source.",
       "sourceReferencePaths": [
         "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Load_Handoff_2026-11-28.zip",
@@ -10340,7 +10340,7 @@
         "existingRegistry": "client/src/content/equipment-illustrations.ts",
         "existingSlot": "equipment.dumbbell"
       },
-      "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: no final artwork or verified rights. Do not interpret two dumbbells as double actual recorded per-hand load.",
+      "productionStatus": "Original fixed dumbbells, unloaded handles and collar artwork delivered and SHA-256 verified, with local rendering. Per-dumbbell and aggregate load stay distinct; quantity and individual hardware masses are not inferred. Full fitness workflows and assembled-app pre-production acceptance are incomplete; rights and deployment holds remain.",
       "fallback": "Per-dumbbell source-backed value/count in text plus neutral existing icon without new bespoke imagery.",
       "sourceReferencePaths": [
         "/Bloom gut health/Agent Handoffs/Bloom_Equipment_Load_Handoff_2026-11-28.zip",

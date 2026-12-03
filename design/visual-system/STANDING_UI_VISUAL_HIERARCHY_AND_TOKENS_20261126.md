@@ -16,9 +16,9 @@
 3. **Interactive states and anti-patterns:** explicit default, hover/focus, selected/active and disabled treatments for toggles, chips, sheets and primary CTAs. Prohibit unstyled stacked form dumps, repetitive full-width boxed clutter and low-contrast prose walls.
 4. **Aesthetic/asset alignment:** clean, uncluttered Bloom minimalism using approved assets. Never alter underlying scientific vectors, muscle-map path IDs, coordinates, clinical/data contracts or image rights merely for decoration.
 
-## 1. Deliverable on EVERY screen/component proposal
+## 1. Shared visual reference for implementation
 
-Include a named **`UI Visual & Design Token Specification`** section in the handoff containing:
+Apply these substantive roles using existing tokens and components. This is not a mandatory per-feature template or specialist deliverable; December3 replaces that procedure with ordinary implementation QA and one FP01–FP15 assembled-app review.
 
 - **Scope/source anchors:** named screen, route, exact current component(s), current theme implementation, current token/stylesheet reference and reused asset IDs. Distinguish actually inspected source from proposed design.
 - **Four-theme role map:** Everyday Light / Dark and Athlete Light / Dark for canvas, surface-0 (plain), surface-1 (content surface), surface-2 (raised card), surface-3 (sheet/drawer), border/subtle, border/strong, overlay/scrim, text-primary, text-secondary, text-muted, CTA/filled, CTA/text, selected/container, selected/outline, focus ring, error/warning/info. Provide exact values as CSS variables, color codes or HSL role references after reading existing approved tokens; give resulting on-surface contrast calculations. Do not invent a one-size-fits-all inversion.
@@ -54,7 +54,7 @@ These are **proposed default measurements**, to be adjusted per approved screen 
 
 **Color/contrast rule:** use the exact approved per-theme brand token values. For normal text target WCAG AA 4.5:1 and for large text at least 3:1; focus/interactive boundaries and non-text icons should meet applicable 3:1 contrast. Hover-only treatment cannot replace visible focus. Disabled states may follow exceptions but must remain visually understandable. No clinical traffic-light interpretation without scientific approval.
 
-## 3. Named interactive-state example (template — must be completed per component)
+## 3. Named interactive-state example (shared state reference, not per-feature paperwork)
 
 | State | Surface/border | Text/icon | Motion / accessibility |
 | --- | --- | --- | --- |
@@ -102,3 +102,9 @@ Status: SPECIFIED — no implementation or test claim
 ## 6. Successor-agent operating instruction
 
 **At every takeover, read this standing order before proposing a component or artwork bundle.** Include a complete UI Visual & Design Token Specification with each screen/component handoff, even when it reuses existing approved assets. If a request is only a standalone artwork, supply its intended UI surface, theme roles and responsive/selection treatments rather than guessing a new screen layout. Review current actual component code and assets first. Call out missing token definitions and propose bounded changes through Architect/UX; no parallel registry, no autonomous new release/deploy. Add the spec to the same handoff as the asset, or link a versioned common token matrix plus only the precise deviations—never leave implementation to infer contrast, spacing, typography or states.
+
+## December3 implementation and acceptance references
+
+Existing semantic values are owned by `client/src/brand-tokens.css` (generated), with `client/src/brand.css` and scoped visual CSS applying them. Reuse `--body-size`, `--note-size`, `--control-size`, `--radius`, `--surface-radius`, foreground/background/primary/muted/focus roles and current mode provider. Shared Button/Dialog/Tabs and the consumer task-sheet role are reference primitives, not an alternate design system. Do not replace palettes, geometry, source charts or original artwork for this policy change.
+
+Use the exact [FP01–FP15 source checklist](../../docs/agent-handoffs/BLOOM_FIRST_PASS_UIUX_EXECUTION_PREPRODUCTION_20261203.md#part-e--single-holistic-pre-production-review) at the frozen assembled-app review. Routine engineering must already correct obvious visual defects; tests/token conformity alone are insufficient. EX-MEDIA-01 absent optional movement media renders nothing, overriding generic placeholder advice. Canonical asset registration applies to genuinely needed original art, not speculative placeholders or ordinary controls.
