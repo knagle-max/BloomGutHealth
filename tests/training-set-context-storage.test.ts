@@ -21,7 +21,7 @@ for(const qualitative of [false,true])test(`encrypted ${qualitative?'qualitative
   await pg.exec("CREATE TABLE users(id varchar PRIMARY KEY);INSERT INTO users VALUES('a'),('b');");
   await pg.exec(readFileSync(new URL('../migrations/0004_experience.sql',import.meta.url),'utf8'));
   const store=new ExperienceStorage(drizzle(pg)as any);
-  const context={version:1 as const,convention:qualitative?'external-total' as const:'per-dumbbell' as const,equipmentKey:qualitative?`qualitative:${randomUUID()}:equipment.resistance-band`:'Synthetic adjustable pair',setRole:'working' as const,effortRpe:7,...(!qualitative?{equipmentReferences:[{role:'attachment' as const,equipmentKey:'synthetic-gym:rope',label:'Synthetic rope',quantity:1}]}:{})};
+  const context={version:1 as const,convention:qualitative?'external-total' as const:'per-dumbbell' as const,equipmentKey:qualitative?`qualitative:${randomUUID()}:equipment.resistance-band`:'Synthetic adjustable pair',setRole:'working' as const,effortRpe:7,...(!qualitative?{equipmentReferences:[{role:'attachment' as const,equipmentKey:'synthetic-gym:rope',label:'Synthetic rope',quantity:1},{role:'support' as const,equipmentKey:'synthetic-gym:bench',label:'Synthetic bench',quantity:1}]}:{})};
   const set={id:randomUUID(),exercise:'Bench press',reps:8,loadKg:qualitative?null:20,completed:true,loadContext:context};
   const base={title:'Synthetic strength session',startsAt:'2026-10-27T12:00:00Z',minutes:30,intensity:'moderate',discipline:'strength-power'};
   const saved=await store.createSession('a',trainingSessionSchema.parse({...base,actualSets:{version:1,sets:[set]}}),randomUUID());

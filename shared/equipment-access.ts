@@ -108,3 +108,11 @@ export function qualitativeEquipmentOptions(context:EquipmentContext|null|undefi
 /** Until multi-role recording is available, never replace an established primary
  * source with a qualitative attachment/type reference. */
 export function canRecordQualitativeEquipment(context:{equipmentKey:string}|null|undefined){return !context||context.equipmentKey.startsWith('qualitative:');}
+
+/** Functional roles are explicit source references, not a compatibility or force
+ * model. Keep published attachment keys unchanged for historical comparison. */
+export function supplementaryEquipmentOptions(context:EquipmentContext|null|undefined,role:'attachment'|'support'){
+ if(role==='attachment')return qualitativeEquipmentOptions(context).filter(o=>['equipment.cable-rope-attachment','equipment.rope-attachment','equipment.seated-row-attachment','equipment.straight-bar-attachment','extra.row-machine-handle'].includes(o.equipmentId));
+ const additional=new Set(['Exercise mat','Stability ball'].map(equipmentId).concat(['extra.yoga-block','extra.balance-pad','extra.yoga-bolster']));
+ return (context?.items??[]).filter(item=>item.availability==='usually'&&item.quantity!==0&&(equipmentChoice(item.id)?.groupId==='benches-racks'||additional.has(item.id))).map(item=>({equipmentId:item.id,label:equipmentChoice(item.id)!.label,key:`support:${context!.id}:${item.id}`}));
+}
