@@ -1,3 +1,4 @@
+import {setContextVersion} from '../shared/training-set-context';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { accountFetch, accountContextGuard, bindRequestActor, AccountContextChangedError } from '../client/src/lib/request-actor';
@@ -42,7 +43,7 @@ test('an owner-bound queued task cannot start under a replacement actor, even be
 
 test('set-context reader version is explicit only on same-origin experience APIs and never forwarded to external services',async()=>{
  const original=globalThis.fetch,calls:Headers[]=[];globalThis.fetch=(async(_url,init)=>{calls.push(new Headers(init?.headers));return new Response('{}');})as typeof fetch;
- try{bindRequestActor('synthetic-owner');for(const url of ['/api/experience/records','https://bloom.invalid/api/experience/records','https://foreign.invalid/api/experience/records','/api/precision','/api/auth/me']){await accountFetch(url,{headers:{'X-Bloom-Set-Fields':'forged'}});assert.equal(calls.at(-1)!.get('X-Bloom-Set-Fields'),url.startsWith('/api/experience/')||url.startsWith('https://bloom.invalid/api/experience/')?'load-context-v2':null);}}finally{globalThis.fetch=original;bindRequestActor(null);}
+ try{bindRequestActor('synthetic-owner');for(const url of ['/api/experience/records','https://bloom.invalid/api/experience/records','https://foreign.invalid/api/experience/records','/api/precision','/api/auth/me']){await accountFetch(url,{headers:{'X-Bloom-Set-Fields':'forged'}});assert.equal(calls.at(-1)!.get('X-Bloom-Set-Fields'),url.startsWith('/api/experience/')||url.startsWith('https://bloom.invalid/api/experience/')?setContextVersion:null);}}finally{globalThis.fetch=original;bindRequestActor(null);}
 });
 test('movement response compatibility header is confined to owned experience requests',async()=>{
  const original=globalThis.fetch,calls:Headers[]=[];globalThis.fetch=(async(_url,init)=>{calls.push(new Headers(init?.headers));return new Response('{}');})as typeof fetch;

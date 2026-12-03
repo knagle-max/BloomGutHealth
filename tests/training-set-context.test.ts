@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {z} from 'zod';
 import {activitySchema,activityRoutinePlanSchema,actualSetsSchema} from '../shared/experience';
-import {mergeSetLoadContexts,legacySetContextView,setLoadContextSchema,freshSetLoadContext} from '../shared/training-set-context';
+import {mergeSetLoadContexts,legacySetContextView,setLoadContextSchema,freshSetLoadContext,equipmentReferenceSignature} from '../shared/training-set-context';
 const id='10000000-0000-4000-8000-000000000001';
 const context={version:1 as const,convention:'per-dumbbell' as const,equipmentKey:'synthetic-home-dumbbells'};
 const row={id,exercise:'Press',loadKg:15,loadUnit:'kg' as const,reps:10,completed:true};
@@ -49,4 +49,21 @@ test('repeat and routine templates retain equipment/role but never copy complete
  const repeated=repeatActivityParts(original);assert.equal(repeated[0].actualSets?.sets[0].loadContext?.effortRpe,null);assert.equal(repeated[0].actualSets?.sets[0].completed,false);assert.notEqual(repeated[0].actualSets?.sets[0].id,row.id);
  const planned=routinePlannedParts(repeated);assert.equal(planned[0].actualSets?.sets[0].loadContext?.setRole,'working');assert.equal(planned[0].actualSets?.sets[0].loadContext?.effortRpe,null);assert.equal(original.actualSets!.sets[0].loadContext?.effortRpe,9);
  const plan={version:1,revision:crypto.randomUUID(),name:'Synthetic routine',components:{version:1,items:planned},weekdays:[1],timeZone:'UTC',effectiveFrom:'2026-11-01',effectiveTo:null,preferredTime:null,paused:false,stepTarget:null};assert.equal(activityRoutinePlanSchema.safeParse(plan).success,true);planned[0].actualSets!.sets[0].loadContext!.effortRpe=9;assert.equal(activityRoutinePlanSchema.safeParse(plan).success,false);
+});
+
+
+test('supplementary references preserve source roles through old corrections and explicit clearing',()=>{
+ const reference={role:'attachment' as const,equipmentKey:'synthetic-rope',label:'Rope',quantity:1},modern=sets({...row,loadContext:{...context,equipmentReferences:[reference]}});
+ assert.deepEqual(mergeSetLoadContexts(modern,sets({...row,loadContext:context}))?.sets[0].loadContext?.equipmentReferences,[reference]);
+ assert.deepEqual(mergeSetLoadContexts(modern,sets({...row,loadContext:{...context,equipmentReferences:[]}}))?.sets[0].loadContext?.equipmentReferences,[]);
+ assert.equal(mergeSetLoadContexts(modern,sets({...row,loadContext:{...context,equipmentKey:'another-primary'}}))?.sets[0].loadContext?.equipmentReferences,undefined);
+ const copy=freshSetLoadContext(modern.sets[0].loadContext)!;copy.equipmentReferences![0].label='changed';assert.equal(modern.sets[0].loadContext?.equipmentReferences?.[0].label,'Rope');
+ for(const refs of [[reference,reference],[{...reference,quantity:0}],[{...reference,role:'invented'}],[{...reference,forceKg:20}]])assert.equal(setLoadContextSchema.safeParse({...context,equipmentReferences:refs}).success,false);
+});
+
+test('comparison signatures ignore labels/order but preserve role, identity, quantity and unknown configuration',()=>{
+ const a={role:'attachment' as const,equipmentKey:'rope',label:'Old name',quantity:1},b={role:'support' as const,equipmentKey:'bench',label:'Bench',quantity:1};
+ assert.equal(equipmentReferenceSignature({equipmentReferences:[a,b]}),equipmentReferenceSignature({equipmentReferences:[b,{...a,label:'New name'}]}));
+ assert.notEqual(equipmentReferenceSignature({equipmentReferences:[a]}),equipmentReferenceSignature({equipmentReferences:[{...a,quantity:2}]}));
+ assert.notEqual(equipmentReferenceSignature({equipmentReferences:[]}),equipmentReferenceSignature({}));
 });

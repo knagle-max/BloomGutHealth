@@ -1,3 +1,4 @@
+import {setContextVersion} from '../../shared/training-set-context';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp} from 'node:fs/promises';
@@ -47,7 +48,7 @@ test('session date edits exclude the current source; actual owned HTTP writes co
     const request=route.request(),url=new URL(request.url());if(url.origin!=='https://bloom.test')return route.abort();
     if(url.pathname.startsWith('/api/experience/records')){
      if(request.method()!=='GET')writes.push(request.method());
-     const response=await fetch(api+url.pathname+url.search,{method:request.method(),headers:{'content-type':'application/json','x-fixture-user':actor,'X-Bloom-Set-Fields':'load-context-v2'},...(request.postData()?{body:request.postData()!}:{})});
+     const response=await fetch(api+url.pathname+url.search,{method:request.method(),headers:{'content-type':'application/json','x-fixture-user':actor,'X-Bloom-Set-Fields':setContextVersion},...(request.postData()?{body:request.postData()!}:{})});
      return route.fulfill({status:response.status,headers:{'content-type':'application/json','cache-control':'no-store'},body:await response.text()});
     }
     if(url.pathname.startsWith('/api/')){

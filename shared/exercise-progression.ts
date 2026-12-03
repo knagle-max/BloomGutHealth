@@ -1,6 +1,7 @@
+import {equipmentReferenceSignature} from './training-set-context';
 import type {ActualSets} from './experience';
 import type {completedExerciseHistory,CompletedExerciseObservation} from './training-set-history';
-export const exerciseProgressionVersion='double-progression-v3' as const;
+export const exerciseProgressionVersion='double-progression-v4' as const;
 type Set=ActualSets['sets'][number];
 type History=ReturnType<typeof completedExerciseHistory>;
 /** A draft-only coaching heuristic, never a completed set or physiological estimate.
@@ -14,7 +15,7 @@ export function exerciseProgression(current:Set,history:History,ordinal=0,option
  if(options.relevantNewOrWorseningPain)return result('HISTORY_AVAILABLE_NOT_COMPARABLE','SAFETY_HOLD','Do not progress this movement through new or worsening pain.');
  if(!Number.isInteger(ordinal)||ordinal<0)return result('HISTORY_AVAILABLE_NOT_COMPARABLE','INSUFFICIENT_CONTEXT','Choose a recorded set.');
  if(!current.catalogueRef?.confirmed||!current.loadContext||!current.loadUnit)return result(reference?'HISTORY_AVAILABLE_NOT_COMPARABLE':'NO_CONFIRMED_HISTORY','ESTABLISH_BASELINE',reference?'Historical reference only — confirm exercise, equipment and load basis to compare.':'Record a baseline with a confirmed exercise and load basis.');
- const matches=history.observations.filter(o=>o.setRole!=='warm-up'&&o.catalogueRef?.confirmed&&o.catalogueRef.id===current.catalogueRef!.id&&o.catalogueRef.version===current.catalogueRef!.version&&o.loadConvention===current.loadContext!.convention&&o.equipmentInstance===current.loadContext!.equipmentKey&&(o.side??null)===(current.side??null)&&!!o.bodyweight===!!current.bodyweight);
+ const matches=history.observations.filter(o=>o.setRole!=='warm-up'&&o.catalogueRef?.confirmed&&o.catalogueRef.id===current.catalogueRef!.id&&o.catalogueRef.version===current.catalogueRef!.version&&o.loadConvention===current.loadContext!.convention&&o.equipmentInstance===current.loadContext!.equipmentKey&&(o.equipmentConfiguration??null)===equipmentReferenceSignature(current.loadContext)&&(o.side??null)===(current.side??null)&&!!o.bodyweight===!!current.bodyweight);
  for(const fact of matches)if(fact.sources.some(source=>(current.loadContext?.setRole==='working'?source.workingPosition:source.exercisePosition)===ordinal+1))comparable.push(fact);
  comparable.sort((a,b)=>Date.parse(b.occurredAt)-Date.parse(a.occurredAt)||a.key.localeCompare(b.key));
  const previous=comparable[0];

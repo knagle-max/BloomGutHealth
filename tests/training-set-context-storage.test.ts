@@ -21,7 +21,7 @@ for(const qualitative of [false,true])test(`encrypted ${qualitative?'qualitative
   await pg.exec("CREATE TABLE users(id varchar PRIMARY KEY);INSERT INTO users VALUES('a'),('b');");
   await pg.exec(readFileSync(new URL('../migrations/0004_experience.sql',import.meta.url),'utf8'));
   const store=new ExperienceStorage(drizzle(pg)as any);
-  const context={version:1 as const,convention:qualitative?'external-total' as const:'per-dumbbell' as const,equipmentKey:qualitative?`qualitative:${randomUUID()}:equipment.resistance-band`:'Synthetic adjustable pair',setRole:'working' as const,effortRpe:7};
+  const context={version:1 as const,convention:qualitative?'external-total' as const:'per-dumbbell' as const,equipmentKey:qualitative?`qualitative:${randomUUID()}:equipment.resistance-band`:'Synthetic adjustable pair',setRole:'working' as const,effortRpe:7,...(!qualitative?{equipmentReferences:[{role:'attachment' as const,equipmentKey:'synthetic-gym:rope',label:'Synthetic rope',quantity:1}]}:{})};
   const set={id:randomUUID(),exercise:'Bench press',reps:8,loadKg:qualitative?null:20,completed:true,loadContext:context};
   const base={title:'Synthetic strength session',startsAt:'2026-10-27T12:00:00Z',minutes:30,intensity:'moderate',discipline:'strength-power'};
   const saved=await store.createSession('a',trainingSessionSchema.parse({...base,actualSets:{version:1,sets:[set]}}),randomUUID());
@@ -34,7 +34,13 @@ for(const qualitative of [false,true])test(`encrypted ${qualitative?'qualitative
   };
   const legacy=await request('/records?kind=session');assert.equal(legacy.status,200);assert.match(legacy.vary!,/X-Bloom-Set-Fields/i);assert.equal(legacy.body[0].payload.actualSets.sets[0].loadContext,undefined);
   const v1=await fetch(origin+'/records?kind=session',{headers:{'x-user':'a',[setContextHeader]:'load-context-v1'}});assert.equal((await v1.json()as any)[0].payload.actualSets.sets[0].loadContext,undefined,'Older strict load-context clients receive a compatible projection');
+  const v2=await fetch(origin+'/records?kind=session',{headers:{'x-user':'a',[setContextHeader]:'load-context-v2'}});assert.equal((await v2.json()as any)[0].payload.actualSets.sets[0].loadContext,undefined,'v2 strict readers cannot receive new reference fields');
   const aware=await request('/records?kind=session','GET',undefined,'a',true);assert.deepEqual(aware.body[0].payload.actualSets.sets[0].loadContext,context);assert.equal(aware.body[0].payload.actualSets.sets[0].loadKg,qualitative?null:20);
+  if(!qualitative){
+   const corrected={...context,equipmentReferences:context.equipmentReferences!.map(r=>({...r,label:'Corrected rope',quantity:2}))};
+   const change=await request('/records/'+saved.id,'PUT',{kind:'session',payload:{...aware.body[0].payload,actualSets:{version:1,sets:[{...set,loadContext:corrected}]}}},'a',true);assert.equal(change.status,200);assert.deepEqual(change.body.payload.actualSets.sets[0].loadContext,corrected);assert.equal(change.body.payload.actualSets.sets[0].loadKg,20);assert.equal(change.body.payload.actualSets.sets[0].completed,true);assert.equal(change.body.payload.actualSets.sets[0].id,set.id);
+   assert.equal((await request('/records/'+saved.id,'PUT',{kind:'session',payload:{...aware.body[0].payload,actualSets:{version:1,sets:[set]}}},'a',true)).status,200);
+  }
   const edit={kind:'session',payload:{...legacy.body[0].payload,minutes:35,actualSets:{version:1,sets:[{...legacy.body[0].payload.actualSets.sets[0],reps:9}]}}};
   const updated=await request('/records/'+saved.id,'PUT',edit);assert.equal(updated.status,200);assert.equal(updated.body.payload.actualSets.sets[0].loadContext,undefined);
   const source=()=>store.getExperienceRecords('a','session');

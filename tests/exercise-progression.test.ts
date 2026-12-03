@@ -78,3 +78,14 @@ test('saved equipment sizes bound every target, including repetition targets and
  assert.equal(exerciseProgression(draft,rows,0,{availableLoadsKg:[displayToKg(130,'lb')]}).target,null);
  assert.equal(exerciseProgression(draft,rows,0,{availableLoadsKg:null}).target,null);
 });
+
+test('attachment configurations retain universal history but only identical explicit references support numeric progression',()=>{
+ const rope={role:'attachment' as const,equipmentKey:'synthetic-gym:rope',label:'Rope',quantity:1};
+ const sourceContext={...current.loadContext,equipmentReferences:[rope]};
+ const h=history([row('latest','session',10,{loadContext:sourceContext})]);
+ assert.equal(exerciseProgression({...current,loadContext:sourceContext},h).target?.reps,11);
+ const changed=exerciseProgression({...current,loadContext:{...sourceContext,equipmentReferences:[{...rope,equipmentKey:'synthetic-gym:bar',label:'Straight bar'}]}},h);
+ assert.equal(changed.target,null);assert.equal(changed.previous?.reps,10);assert.equal(changed.status,'HISTORY_AVAILABLE_NOT_COMPARABLE');
+ assert.equal(exerciseProgression(current,h).target,null,'Unknown attachment context is not confirmed equivalent');
+ assert.equal(exerciseProgression({...current,loadContext:{...sourceContext,equipmentReferences:[{...rope,label:'Renamed rope'}]}},h).target?.reps,11,'Renaming a stable inventory reference does not change mechanics');
+});

@@ -1,3 +1,4 @@
+import {equipmentReferenceSignature} from './training-set-context';
 import {z} from 'zod';
 import type {ActualSets, TrainingSession} from './experience';
 
@@ -57,6 +58,7 @@ export type CompletedExerciseObservation = {
   // from catalogue tags or a preference on the current draft.
   loadConvention: NonNullable<HistorySet['loadContext']>['convention'] | null;
   equipmentInstance: string | null;
+  equipmentConfiguration?:string|null;
   setRole: 'working' | 'warm-up' | null;
   setEffort: number | null;
   sources: {recordId: string; updatedAt: string; kind: 'activity' | 'session'; title: string; componentId: string | null; position: number; exercisePosition: number; workingPosition: number; nonWarmupSetCount: number; occurredAt: string; timeZone: string | null}[];
@@ -121,7 +123,7 @@ export function completedExerciseHistory(
         catalogueRef: set.catalogueRef ? {...set.catalogueRef} : null,
         occurredAt, timeBasis: 'record-start', timeZone: record.kind === 'activity' ? record.payload.timeZone : null, reps: set.reps, loadKg: set.loadKg, loadUnit: set.loadUnit ?? null,
         side: set.side ?? null, bodyweight: set.bodyweight ?? null,
-        loadConvention: set.loadContext?.convention ?? null, equipmentInstance: set.loadContext?.equipmentKey ?? null, setRole: set.loadContext?.setRole ?? null, setEffort: set.loadContext?.effortRpe ?? null,
+        loadConvention: set.loadContext?.convention ?? null, equipmentInstance: set.loadContext?.equipmentKey ?? null, equipmentConfiguration:equipmentReferenceSignature(set.loadContext), setRole: set.loadContext?.setRole ?? null, setEffort: set.loadContext?.effortRpe ?? null,
         sources: [{recordId: record.id, updatedAt: record.updatedAt, kind: record.kind as 'activity' | 'session', title: record.payload.title,
           componentId, position: index + 1, exercisePosition, workingPosition,
           nonWarmupSetCount:sets.filter(other=>(other.catalogueRef?.id??exerciseKey(other.exercise))===identity&&other.loadContext?.setRole!=='warm-up').length, occurredAt, timeZone: record.kind === 'activity' ? record.payload.timeZone : null}],
@@ -142,7 +144,7 @@ export function completedExerciseHistory(
     }
   }
   const unique = new Map<string, CompletedExerciseObservation>(), setConflicts = new Set<string>();
-  const basis = (row: CompletedExerciseObservation) => JSON.stringify([row.exercise, row.catalogueRef, Date.parse(row.occurredAt), row.reps, row.loadKg, row.loadUnit, row.side, row.bodyweight, row.loadConvention, row.equipmentInstance,row.setRole,row.setEffort]);
+  const basis = (row: CompletedExerciseObservation) => JSON.stringify([row.exercise, row.catalogueRef, Date.parse(row.occurredAt), row.reps, row.loadKg, row.loadUnit, row.side, row.bodyweight, row.loadConvention, row.equipmentInstance,row.equipmentConfiguration,row.setRole,row.setEffort]);
   for (const row of candidates.sort((a, b) => a.sources[0].recordId.localeCompare(b.sources[0].recordId))) {
     const old = unique.get(row.key);
     if (!old) unique.set(row.key, row);
