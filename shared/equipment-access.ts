@@ -90,3 +90,11 @@ export const equipmentPresets:Record<string,readonly string[]>={
  'Full gym':['Bodyweight','Dumbbell','Barbell','Weight bench','Flat weight bench','Incline weight bench','Upright weight bench','Squat rack','Cable machine','Resistance machine','Pull-up bar','Lat pulldown machine','Leg extension machine','Lying leg curl machine','Smith machine'],
  'Cardio equipment':['Treadmill','Exercise bike','Rowing machine'],
 };
+
+/** User-owned options remain selectable without silently changing catalogue
+ * requirements. An explicit extra choice is not a curated compatibility claim. */
+export function equipmentProfilesForExercise(context:EquipmentContext|null|undefined,exercise:{equipment:readonly string[]}|null){
+ const owned=context?.profiles.filter(p=>context.items.some(item=>item.id===p.equipmentId&&item.availability==='usually'&&item.quantity!==0))??[];
+ const matches=(p:EquipmentLoadProfile)=>!exercise||!!equipmentChoice(p.equipmentId)?.sourceLabels.some(label=>exercise.equipment.includes(label));
+ return{matched:owned.filter(matches),other:owned.filter(p=>!matches(p))};
+}
