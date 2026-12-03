@@ -14,15 +14,15 @@ import {activityRoutinePlanSchema} from '../shared/experience';
 import {activityProjection} from '../shared/activity-capture';
 import {setContextHeader,setContextVersion} from '../shared/training-set-context';
 
-test('encrypted set context survives old-client edits; negotiated HTTP reads, export and account isolation preserve source truth',async()=>{
+for(const qualitative of [false,true])test(`encrypted ${qualitative?'qualitative':'numeric'} set context survives corrections, old clients, export and account isolation`,async()=>{
  const oldKey=process.env.PRECISION_DATA_KEY;process.env.PRECISION_DATA_KEY=randomBytes(32).toString('base64');
  const pg=new PGlite();let server:ReturnType<ReturnType<typeof express>['listen']>|undefined;
  try{
   await pg.exec("CREATE TABLE users(id varchar PRIMARY KEY);INSERT INTO users VALUES('a'),('b');");
   await pg.exec(readFileSync(new URL('../migrations/0004_experience.sql',import.meta.url),'utf8'));
   const store=new ExperienceStorage(drizzle(pg)as any);
-  const context={version:1 as const,convention:'per-dumbbell' as const,equipmentKey:'Synthetic adjustable pair',setRole:'working' as const,effortRpe:7};
-  const set={id:randomUUID(),exercise:'Bench press',reps:8,loadKg:20,completed:true,loadContext:context};
+  const context={version:1 as const,convention:qualitative?'external-total' as const:'per-dumbbell' as const,equipmentKey:qualitative?`qualitative:${randomUUID()}:equipment.resistance-band`:'Synthetic adjustable pair',setRole:'working' as const,effortRpe:7};
+  const set={id:randomUUID(),exercise:'Bench press',reps:8,loadKg:qualitative?null:20,completed:true,loadContext:context};
   const base={title:'Synthetic strength session',startsAt:'2026-10-27T12:00:00Z',minutes:30,intensity:'moderate',discipline:'strength-power'};
   const saved=await store.createSession('a',trainingSessionSchema.parse({...base,actualSets:{version:1,sets:[set]}}),randomUUID());
   const app=express();app.use(express.json());registerExperienceRoutes(app,((req:any,res:any,next:any)=>{req.session={userId:req.get('x-user')};return req.session.userId?next():res.sendStatus(401);})as any,store as any,{}as any);
@@ -34,7 +34,7 @@ test('encrypted set context survives old-client edits; negotiated HTTP reads, ex
   };
   const legacy=await request('/records?kind=session');assert.equal(legacy.status,200);assert.match(legacy.vary!,/X-Bloom-Set-Fields/i);assert.equal(legacy.body[0].payload.actualSets.sets[0].loadContext,undefined);
   const v1=await fetch(origin+'/records?kind=session',{headers:{'x-user':'a',[setContextHeader]:'load-context-v1'}});assert.equal((await v1.json()as any)[0].payload.actualSets.sets[0].loadContext,undefined,'Older strict load-context clients receive a compatible projection');
-  const aware=await request('/records?kind=session','GET',undefined,'a',true);assert.deepEqual(aware.body[0].payload.actualSets.sets[0].loadContext,context);
+  const aware=await request('/records?kind=session','GET',undefined,'a',true);assert.deepEqual(aware.body[0].payload.actualSets.sets[0].loadContext,context);assert.equal(aware.body[0].payload.actualSets.sets[0].loadKg,qualitative?null:20);
   const edit={kind:'session',payload:{...legacy.body[0].payload,minutes:35,actualSets:{version:1,sets:[{...legacy.body[0].payload.actualSets.sets[0],reps:9}]}}};
   const updated=await request('/records/'+saved.id,'PUT',edit);assert.equal(updated.status,200);assert.equal(updated.body.payload.actualSets.sets[0].loadContext,undefined);
   const source=()=>store.getExperienceRecords('a','session');
@@ -43,7 +43,7 @@ test('encrypted set context survives old-client edits; negotiated HTTP reads, ex
   const exported=await request('/export');assert.deepEqual(exported.body.records[0].payload.actualSets.sets[0].loadContext,context);
   assert.deepEqual((await request('/records','GET',undefined,'b',true)).body,[]);
   assert.equal((await request('/records/'+saved.id,'PUT',edit,'b',true)).status,404);
-  const raw=await pg.query('SELECT encrypted_payload FROM experience_records');assert.doesNotMatch(JSON.stringify(raw.rows),/Synthetic adjustable|Bench press|loadContext/);
+  const raw=await pg.query('SELECT encrypted_payload FROM experience_records');assert.doesNotMatch(JSON.stringify(raw.rows),/Synthetic adjustable|qualitative:|Bench press|loadContext/);
   const noId={...set,id:undefined};assert.equal((await request('/records/'+saved.id,'PUT',{kind:'session',payload:{...base,actualSets:{version:1,sets:[noId]}}},'a',true)).status,400);
   const clear=await request('/records/'+saved.id,'PUT',{...edit,payload:{...edit.payload,actualSets:{version:1,sets:[{...set,loadContext:null}]}}},'a',true);assert.equal(clear.status,200);assert.equal((await source())[0].payload.actualSets?.sets[0].loadContext,null);
   await store.updateExperienceRecord('a',saved.id,{kind:'session',payload:trainingSessionSchema.parse({...base,actualSets:{version:1,sets:[set]}})});

@@ -98,3 +98,13 @@ export function equipmentProfilesForExercise(context:EquipmentContext|null|undef
  const matches=(p:EquipmentLoadProfile)=>!exercise||!!equipmentChoice(p.equipmentId)?.sourceLabels.some(label=>exercise.equipment.includes(label));
  return{matched:owned.filter(matches),other:owned.filter(p=>!matches(p))};
 }
+
+/** Qualitative inventory identity only: no calibration, force, or load convention. */
+export function qualitativeEquipmentOptions(context:EquipmentContext|null|undefined){
+ const supported=new Set(['Resistance band','Cable rope attachment','Rope attachment','Seated row attachment','Straight-bar attachment'].map(equipmentId).concat(['extra.mini-loop-band','extra.long-loop-band','extra.tube-handle-band','extra.door-anchor','extra.assisted-pull-up-bands','extra.row-machine-handle']));
+ return (context?.items??[]).filter(item=>supported.has(item.id)&&item.availability==='usually'&&item.quantity!==0).map(item=>({equipmentId:item.id,label:equipmentChoice(item.id)!.label,key:`qualitative:${context!.id}:${item.id}`}));
+}
+
+/** Until multi-role recording is available, never replace an established primary
+ * source with a qualitative attachment/type reference. */
+export function canRecordQualitativeEquipment(context:{equipmentKey:string}|null|undefined){return !context||context.equipmentKey.startsWith('qualitative:');}
