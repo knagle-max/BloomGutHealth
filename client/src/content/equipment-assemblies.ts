@@ -553,5 +553,56 @@ export const equipmentAssemblies:readonly EquipmentAssembly[]=[
         "height": 60
       }
     ]
+  },
+  {
+    "role": "fixed-dumbbells",
+    "sourceManifest": "design/bloom/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/manifests/assets.json",
+    "drawings": [
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-5lb.svg",
+        "sha256": "8f6f33da3387cae519ef58f1e9d1e379a8a9c1ef73aa191f80b53d593cb10bd3",
+        "massFixtureLb": 5
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-10lb.svg",
+        "sha256": "0ce43d7ba951577dae4c9173954d7488e4409b784c6820c440a488c291735a86",
+        "massFixtureLb": 10
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-15lb.svg",
+        "sha256": "b7f8219a9227ad0d23ad45e75a941df32d8ea9adc88c3aaf8504ede793894ec0",
+        "massFixtureLb": 15
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-20lb.svg",
+        "sha256": "d4bf528fa0fedfdf4b2c40f83200055221293b1183009c92e5d52e4d6bb91490",
+        "massFixtureLb": 20
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-30lb.svg",
+        "sha256": "3631994ac684bdf57446f08ed05023dc33d829457d77abefdfbf91e6c3e83f2b",
+        "massFixtureLb": 30
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-40lb.svg",
+        "sha256": "b770b1616412fc82c65720ce6c8f0ced57218fcfa152a03fb53723fab58e1243",
+        "massFixtureLb": 40
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-50lb.svg",
+        "sha256": "6c2753cde66c23e81eb65bb4c026d26118ef4eb01267d86298fb052a84fdb598",
+        "massFixtureLb": 50
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-75lb.svg",
+        "sha256": "27e7f2db49d2ee19823d8e645dac2585c1d4a14c0e12c5a96ccfd8a1adcf942c",
+        "massFixtureLb": 75
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-100lb.svg",
+        "sha256": "a65431099a0402fbd586c3dd97f6da94d088ba6ea46239bd435994b7ef4deb1b",
+        "massFixtureLb": 100
+      }
+    ]
   }
 ];

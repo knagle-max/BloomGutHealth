@@ -1,4 +1,4 @@
-import {equipmentAssemblySchema} from './equipment-assembly';
+import {equipmentAssemblySchema,equipmentAssemblyFiles} from './equipment-assembly';
 import {z} from 'zod';
 import {exerciseDemonstrationSchema,eligibleExerciseDemonstration} from './exercise-demonstration';
 
@@ -65,7 +65,7 @@ export function equipmentAssemblyProjection(input:unknown){
   const assembly=asset.equipmentAssembly;
   if(!assembly||!asset.ownerApproval?.approved||asset.currentRendition?.status!=='quality-reviewed'||!['Approved','Integrated','Visually Verified'].includes(asset.lifecycle))return [];
   if(roles.has(assembly.role))throw Error('Ambiguous equipment assembly role');roles.add(assembly.role);
-  const files=assembly.role==='bar'?assembly.bars:assembly.plates;
+  const files=equipmentAssemblyFiles(assembly);
   if(files.some(file=>!asset.filePaths.includes(file.path)))throw Error('Assembly file missing canonical asset binding');
   return [assembly];
  });

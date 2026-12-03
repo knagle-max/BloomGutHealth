@@ -1,5 +1,6 @@
+import {displayToKg} from './display-units';
 import {z} from 'zod';
-import {equipmentHardwareSchema,equipmentId,type EquipmentLoadProfile} from './equipment-access';
+import {equipmentHardwareSchema,equipmentId,availableProfileLoads,type EquipmentLoadProfile} from './equipment-access';
 import {barPlateConfiguration} from './bar-plate-configuration';
 const path=z.string().regex(/^\/images\/equipment\/[A-Za-z0-9_@./-]+$/).refine(p=>!p.split('/').includes('..'));
 const file=z.object({path,sha256:z.string().regex(/^[a-f0-9]{64}$/),hardware:equipmentHardwareSchema});
@@ -8,6 +9,7 @@ export type PlateAppearance=z.infer<typeof plateAppearanceSchema>;
 export const equipmentAssemblySchema=z.discriminatedUnion('role',[
  z.object({role:z.literal('bar'),sourceManifest:z.string(),viewBox:z.tuple([z.number(),z.number(),z.number().positive(),z.number().positive()]),axisY:z.number(),leftStop:z.number(),rightStop:z.number(),leftEnd:z.number(),rightEnd:z.number(),bars:z.array(file).min(1)}),
  z.object({role:z.literal('plates'),sourceManifest:z.string(),plates:z.array(file.extend({appearance:plateAppearanceSchema,unit:z.enum(['kg','lb']),nativeMass:z.number().positive(),width:z.number().positive(),height:z.number().positive()})).min(1)}),
+ z.object({role:z.literal('fixed-dumbbells'),sourceManifest:z.string(),drawings:z.array(z.object({path,sha256:z.string().regex(/^[a-f0-9]{64}$/),massFixtureLb:z.number().positive()})).min(1)}),
 ]);
 export type EquipmentAssembly=z.infer<typeof equipmentAssemblySchema>;
 /** Exact approved profiles, not product dimensions or capacity certification.
@@ -28,4 +30,18 @@ export function equipmentAssemblyScene(assets:readonly EquipmentAssembly[],profi
  }
  if(depth>stage.leftStop-stage.leftEnd||depth>stage.rightEnd-stage.rightStop)return{status:'REFERENCE_BOUNDS' as const};
  return{status:'READY' as const,stage,bar,plates,configuration:config.exact};
+}
+
+export function equipmentAssemblyFiles(a:EquipmentAssembly){return a.role==='bar'?a.bars:a.role==='plates'?a.plates:a.drawings;}
+/** Representative fixed-head art is not identification of a commercial model. */
+export function fixedDumbbellScene(assets:readonly EquipmentAssembly[],profile:EquipmentLoadProfile,loadKg:number|null){
+ if(profile.equipmentId!==equipmentId('Dumbbell'))return{status:'UNSUPPORTED_EQUIPMENT' as const};
+ if(profile.loads.kind!=='fixed')return{status:'UNSUPPORTED_FORMAT' as const};
+ if(profile.convention==='combined-dumbbell')return{status:'COMBINED_SPLIT_UNKNOWN' as const};
+ if(!['per-dumbbell','combined-dumbbell'].includes(profile.convention))return{status:'UNSUPPORTED_BASIS' as const};
+ if(loadKg===null||!Number.isFinite(loadKg)||!availableProfileLoads(profile)?.includes(loadKg))return{status:'UNAVAILABLE_LOAD' as const};
+ const count=1,perBellKg=loadKg;
+ const library=assets.find((a):a is Extract<EquipmentAssembly,{role:'fixed-dumbbells'}>=>a.role==='fixed-dumbbells'),drawing=library?.drawings.find(d=>displayToKg(d.massFixtureLb,'lb')===perBellKg);
+ if(!drawing)return{status:'UNSUPPORTED_SIZE' as const};
+ return{status:'READY' as const,drawing,count,perBellKg,loadKg};
 }

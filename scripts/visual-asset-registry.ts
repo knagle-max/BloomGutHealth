@@ -1,3 +1,4 @@
+import {equipmentAssemblyFiles} from '../shared/equipment-assembly';
 import {equipmentChoice} from '../shared/equipment-access';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,access} from 'node:fs/promises';
@@ -27,6 +28,6 @@ const equipmentTarget=new URL('../client/src/content/equipment-illustrations.ts'
 if(mode==='--write')await writeFile(equipmentTarget,equipmentText);else if(await readFile(equipmentTarget,'utf8')!==equipmentText)throw Error('Equipment illustration projection is stale');
 
 const assemblies=equipmentAssemblyProjection(registry);
-for(const assembly of assemblies)for(const file of assembly.role==='bar'?assembly.bars:assembly.plates){const bytes=await readFile(new URL('../client/public'+file.path,import.meta.url));if(createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw Error('Assembly source checksum mismatch');}
+for(const assembly of assemblies)for(const file of equipmentAssemblyFiles(assembly)){const bytes=await readFile(new URL('../client/public'+file.path,import.meta.url));if(createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw Error('Assembly source checksum mismatch');}
 const assemblyTarget=new URL('../client/src/content/equipment-assemblies.ts',import.meta.url),assemblyText=`// Generated from the canonical visual asset registry. Representative source geometry, not physical fit.\nimport type {EquipmentAssembly} from '@shared/equipment-assembly';\nexport const equipmentAssemblies:readonly EquipmentAssembly[]=${JSON.stringify(assemblies,null,2)};\n`;
 if(mode==='--write')await writeFile(assemblyTarget,assemblyText);else if(await readFile(assemblyTarget,'utf8')!==assemblyText)throw Error('Assembly delivery projection is stale');
