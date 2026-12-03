@@ -2028,7 +2028,7 @@
     "server/capability-access.ts": "29ecf5993c26940938758f064de97f4a481430434c4972ab5bfdfddec3822c0d",
     "server/capability-policy.ts": "6442fb4a45d0a2e02b44ddc63ab7f9678d9cbf1ead6f6fff5bd24d2de10cfee6",
     "server/effective-capability.ts": "c9e7ec14ab53db53cecd30517fa8018e00d2e66a3c0c28ea887d50cdc3e7706a",
-    "server/experience-routes.ts": "c5da7f7811179dae63b9b3d567e8514eb5c41331e45015b510cdba839393fbca",
+    "server/experience-routes.ts": "e6133fda7c40b1d62807b41600ca39a55f81e898307fe5bc3991ddaf574c2bc0",
     "server/experience-storage.ts": "05bc85b352bd36513e18316cf73d68025e3bb2c0916b656e5bf22e5226065476",
     "server/experimental-workspace.ts": "3403e076c8054209ea0a70df5b97f523a1b0031e9be23b3d2ac45a19f21baba2",
     "server/feature-administration.ts": "d6d576812df397c335eec3239810450e1817e0c2352c93f16837036e7b6f49c0",

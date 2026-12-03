@@ -2,7 +2,7 @@ import {z} from 'zod';
 import {displayToKg} from './display-units';
 import {setLoadContextSchema} from './training-set-context';
 export const equipmentAccessHeader='X-Bloom-Equipment-Fields';
-export const equipmentAccessFormat='equipment-access-v1';
+export const equipmentAccessFormat='equipment-access-v2';
 /** Stable choice IDs are independent of presentation groups; source labels are
  * requirements, aliases only aid search and never establish interchangeability. */
 export const equipmentId=(label:string)=>'equipment.'+label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -23,14 +23,17 @@ const choices=new Map(equipmentChoices.map(c=>[c.id,c]));
 export const equipmentChoice=(id:string)=>choices.get(id);
 const choiceId=z.string().max(120).refine(id=>choices.has(id),'Choose equipment from the list');
 const quantity=z.number().finite().min(0).max(5000);
+export const equipmentHardwareSchema=z.enum(['olympic-50mm','standard-1-inch']);
+export const equipmentHardwareLabels={'olympic-50mm':'Olympic — 50 mm','standard-1-inch':'Standard — 1 inch'} as const;
 export const equipmentLoadProfileSchema=z.object({
- id:z.string().uuid(),name:z.string().trim().min(1).max(80).optional(),equipmentId:choiceId,convention:setLoadContextSchema.shape.convention,unit:z.enum(['kg','lb']),
+ id:z.string().uuid(),hardwareRevision:z.string().uuid().optional(),name:z.string().trim().min(1).max(80).optional(),equipmentId:choiceId,convention:setLoadContextSchema.shape.convention,unit:z.enum(['kg','lb']),
  loads:z.discriminatedUnion('kind',[
   z.object({kind:z.literal('fixed'),values:z.array(quantity).max(500)}).strict(),
   z.object({kind:z.literal('adjustable'),min:quantity.nullable(),max:quantity.nullable(),step:quantity.nullable()}).strict(),
-  z.object({kind:z.literal('bar-plates'),bar:quantity.nullable(),pairs:z.array(quantity.positive()).max(10)}).strict(),
+  z.object({kind:z.literal('bar-plates'),bar:quantity.nullable(),hardware:equipmentHardwareSchema.nullable().optional(),plateBore:equipmentHardwareSchema.nullable().optional(),pairs:z.array(quantity.positive()).max(10)}).strict(),
  ]),
 }).strict().superRefine((p,ctx)=>{
+ if(p.loads.kind==='bar-plates'&&(p.loads.hardware||p.loads.plateBore)&&!p.hardwareRevision)ctx.addIssue({code:'custom',message:'Hardware confirmation needs a source revision'});
  const q=p.loads,values=q.kind==='fixed'?q.values:q.kind==='adjustable'?[q.min,q.max,q.step]:[q.bar,...q.pairs];
  if(values.some(n=>n!==null&&displayToKg(n,p.unit)>2000))ctx.addIssue({code:'custom',message:'Check the load and unit'});
  if(q.kind==='fixed'&&new Set(q.values).size!==q.values.length)ctx.addIssue({code:'custom',message:'List each available weight once'});
@@ -74,7 +77,7 @@ export function availableProfileLoads(profile:EquipmentLoadProfile):number[]|nul
  return Array.from(new Set(values.map(n=>displayToKg(n,profile.unit)))).filter(n=>n<=2000).sort((a,b)=>a-b);
 }
 export function nextAvailableProfileLoad(profile:EquipmentLoadProfile,currentKg:number){return availableProfileLoads(profile)?.find(n=>n>currentKg+1e-6)??null;}
-export const equipmentProfileKey=(profile:EquipmentLoadProfile)=>'equipment:'+profile.id;
+export const equipmentProfileKey=(profile:EquipmentLoadProfile)=>'equipment:'+profile.id+(profile.hardwareRevision?'@'+profile.hardwareRevision:'');
 export const equipmentPresets:Record<string,readonly string[]>={
  'No equipment':['Bodyweight','Bodyweight / open space'],
  'Home essentials':['Bodyweight','Bodyweight / open space','Exercise mat','Dumbbell','Resistance band'],
