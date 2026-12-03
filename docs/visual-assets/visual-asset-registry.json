@@ -9468,7 +9468,7 @@
     },
     {
       "route": "/activity (selected workout set editor) | /athlete (eligible active workout) | optional exercise detail",
-      "component": "TrainingSetsEditor / ActivitySetEditor / future equipment visual stage",
+      "component": "EquipmentAccessControls / EquipmentIllustration; future current-set composition remains pending",
       "category": "modular-equipment-illustration",
       "scientificAccuracy": "Conceptual equipment presentation only; must reflect verified bar/plate/equipment compatibility and actual saved source, never imply physical plate availability, safe configuration or measured physiological load.",
       "mode": [
@@ -9483,15 +9483,18 @@
         "webp",
         "png"
       ],
-      "lifecycle": "Briefed",
-      "filePaths": [],
+      "lifecycle": "Integrated",
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_BVA_0103_v2.3_Orthographic_Review/hardware/olympic-side-elevation.svg"
+      ],
       "integration": {
-        "state": "NOT_INTEGRATED; placeholder/text fallback only if eligible task authorizes slot",
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic loading views pending",
         "verified": false,
-        "componentAssetIdReferenced": false
+        "componentAssetIdReferenced": true,
+        "status": "Local selector integration; dynamic composition and independent visual acceptance remain outstanding."
       },
       "review": {
-        "design": "requested, not produced",
+        "design": "Exact owner-approved original November28 artwork; runtime independent Brand review remains pending.",
         "scientific": "equipment physical/load compatibility review pending",
         "rights": "original production and provenance pending",
         "rendered": "not tested"
@@ -9522,8 +9525,8 @@
       "sourceRelation": {
         "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
         "requestKey": "EQ-ART-01",
-        "existingRegistry": null,
-        "existingSlot": null
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "equipment.barbell"
       },
       "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: approved source absent. Reuse text and neutral stage until original design source delivered. Do not assume actual bar mass or sleeve bore.",
       "fallback": "Numeric load and exact per-side breakdown remain usable without imagery.",
@@ -9538,11 +9541,30 @@
         "source": "UX-EQUIP-20261128-R1; requested and registered only; no artwork generated, delivered, reviewed or integrated"
       },
       "owner": "Brand/Graphic Designer",
-      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data"
+      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "scope": "Exact original artwork visual approval; representative catalogue illustration, not actual inventory or calibrated hardware."
+      },
+      "currentRendition": {
+        "id": "Bloom_BVA_0103_v2.3_Orthographic_Review",
+        "status": "quality-reviewed"
+      },
+      "equipmentIllustration": {
+        "equipmentIds": [
+          "equipment.barbell"
+        ],
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0103_v2.3_Orthographic_Review/hardware/olympic-side-elevation.svg",
+        "sha256": "96998c5768a685a3215e6fd8f1d58c252c2f62678f54b317527658b310e3547b",
+        "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+        "sourcePath": "equipment/Bloom_BVA_0103_v2.3_Orthographic_Review/hardware/olympic-side-elevation.svg",
+        "usage": "representative-type-selector"
+      }
     },
     {
       "route": "/activity (selected workout set editor) | /athlete (eligible active workout) | optional exercise detail",
-      "component": "TrainingSetsEditor / ActivitySetEditor / future equipment visual stage",
+      "component": "EquipmentAccessControls / EquipmentIllustration; future current-set composition remains pending",
       "category": "modular-equipment-illustration",
       "scientificAccuracy": "Conceptual equipment presentation only; must reflect verified bar/plate/equipment compatibility and actual saved source, never imply physical plate availability, safe configuration or measured physiological load.",
       "mode": [
@@ -9557,15 +9579,18 @@
         "webp",
         "png"
       ],
-      "lifecycle": "Briefed",
-      "filePaths": [],
+      "lifecycle": "Integrated",
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_BVA_0103_v2.3_Orthographic_Review/modules/olympic-coloured/kg-20.svg"
+      ],
       "integration": {
-        "state": "NOT_INTEGRATED; placeholder/text fallback only if eligible task authorizes slot",
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic loading views pending",
         "verified": false,
-        "componentAssetIdReferenced": false
+        "componentAssetIdReferenced": true,
+        "status": "Local selector integration; dynamic composition and independent visual acceptance remain outstanding."
       },
       "review": {
-        "design": "requested, not produced",
+        "design": "Exact owner-approved original November28 artwork; runtime independent Brand review remains pending.",
         "scientific": "equipment physical/load compatibility review pending",
         "rights": "original production and provenance pending",
         "rendered": "not tested"
@@ -9597,8 +9622,8 @@
       "sourceRelation": {
         "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
         "requestKey": "EQ-ART-02",
-        "existingRegistry": null,
-        "existingSlot": null
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "equipment.weight-plate"
       },
       "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: BOTH selectable appearance variants are required. Neither is delivered. Appearance selection never mutates native unit, numeric mass, physical plate inventory or saved history.",
       "fallback": "Accessible numeric per-side plate breakdown and neutral stage; no false compatibility, weight identification or rendered plate without original verified source.",
@@ -9613,11 +9638,30 @@
         "source": "UX-EQUIP-20261128-R1; requested and registered only; no artwork generated, delivered, reviewed or integrated"
       },
       "owner": "Brand/Graphic Designer",
-      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data"
+      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "scope": "Exact original artwork visual approval; representative catalogue illustration, not actual inventory or calibrated hardware."
+      },
+      "currentRendition": {
+        "id": "Bloom_BVA_0103_v2.3_Orthographic_Review",
+        "status": "quality-reviewed"
+      },
+      "equipmentIllustration": {
+        "equipmentIds": [
+          "equipment.weight-plate"
+        ],
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0103_v2.3_Orthographic_Review/modules/olympic-coloured/kg-20.svg",
+        "sha256": "62a4df336fd7085cfa1f6f9482c99579b78590e0120164ab9f79006acf0cedf4",
+        "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+        "sourcePath": "equipment/Bloom_BVA_0103_v2.3_Orthographic_Review/modules/olympic-coloured/kg-20.svg",
+        "usage": "representative-type-selector"
+      }
     },
     {
       "route": "/activity (selected workout set editor) | /athlete (eligible active workout) | optional exercise detail",
-      "component": "TrainingSetsEditor / ActivitySetEditor / future equipment visual stage",
+      "component": "EquipmentAccessControls / EquipmentIllustration; future current-set composition remains pending",
       "category": "modular-equipment-illustration",
       "scientificAccuracy": "Conceptual equipment presentation only; must reflect verified bar/plate/equipment compatibility and actual saved source, never imply physical plate availability, safe configuration or measured physiological load.",
       "mode": [
@@ -9632,15 +9676,18 @@
         "webp",
         "png"
       ],
-      "lifecycle": "Briefed",
-      "filePaths": [],
+      "lifecycle": "Integrated",
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-20lb.svg"
+      ],
       "integration": {
-        "state": "NOT_INTEGRATED; placeholder/text fallback only if eligible task authorizes slot",
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic loading views pending",
         "verified": false,
-        "componentAssetIdReferenced": false
+        "componentAssetIdReferenced": true,
+        "status": "Local selector integration; dynamic composition and independent visual acceptance remain outstanding."
       },
       "review": {
-        "design": "requested, not produced",
+        "design": "Exact owner-approved original November28 artwork; runtime independent Brand review remains pending.",
         "scientific": "equipment physical/load compatibility review pending",
         "rights": "original production and provenance pending",
         "rendered": "not tested"
@@ -9672,8 +9719,8 @@
       "sourceRelation": {
         "action": "NEW_REQUIRED_ORIGINAL_ART_PENDING",
         "requestKey": "EQ-ART-03",
-        "existingRegistry": null,
-        "existingSlot": null
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "equipment.dumbbell"
       },
       "productionStatus": "PLACEHOLDER_ONLY_NOT_ARTWORK: no final artwork or verified rights. Do not interpret two dumbbells as double actual recorded per-hand load.",
       "fallback": "Per-dumbbell source-backed value/count in text plus neutral existing icon without new bespoke imagery.",
@@ -9688,7 +9735,26 @@
         "source": "UX-EQUIP-20261128-R1; requested and registered only; no artwork generated, delivered, reviewed or integrated"
       },
       "owner": "Brand/Graphic Designer",
-      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data"
+      "textPlacement": "External live text for exact plate weight and recorded load; image never replaces numeric source data",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "scope": "Exact original artwork visual approval; representative catalogue illustration, not actual inventory or calibrated hardware."
+      },
+      "currentRendition": {
+        "id": "Bloom_BVA_0104_v1_Dumbbell_Review",
+        "status": "quality-reviewed"
+      },
+      "equipmentIllustration": {
+        "equipmentIds": [
+          "equipment.dumbbell"
+        ],
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-20lb.svg",
+        "sha256": "d4bf528fa0fedfdf4b2c40f83200055221293b1183009c92e5d52e4d6bb91490",
+        "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+        "sourcePath": "equipment/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-20lb.svg",
+        "usage": "representative-type-selector"
+      }
     }
   ],
   "lastDesignerDelivery": "2026-11-15: eleven owner-selected microbiome morphology images, 11 original PNG + 33 WebP variants, hashes and archives in Agent Handoffs; BVA-0037..0047 updated; app integration pending.",

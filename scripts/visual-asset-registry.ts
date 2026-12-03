@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,access} from 'node:fs/promises';
-import {visualAssetRegistrySchema,editorialVisualProjection,exerciseDemonstrationProjection} from '../shared/visual-asset-registry';
+import {visualAssetRegistrySchema,editorialVisualProjection,exerciseDemonstrationProjection,equipmentIllustrationProjection} from '../shared/visual-asset-registry';
 const mode=process.argv[2];if(!['--write','--check'].includes(mode))throw Error('Use --write or --check');
 const registry=visualAssetRegistrySchema.parse(JSON.parse(await readFile(new URL('../docs/visual-assets/visual-asset-registry.json',import.meta.url),'utf8')));
 for(const asset of registry.assets)for(const path of asset.filePaths)await access(new URL('../client/public'+path,import.meta.url));
@@ -19,3 +19,8 @@ for(const d of demonstrations){
 const mediaTarget=new URL('../client/src/content/exercise-demonstrations.ts',import.meta.url);
 const mediaText=`// Generated from the canonical visual asset registry. No independent attachments.\nimport type {ExerciseDemonstration} from '@shared/exercise-demonstration';\nexport const exerciseDemonstrations:readonly ExerciseDemonstration[]=${JSON.stringify(demonstrations,null,2)};\n`;
 if(mode==='--write')await writeFile(mediaTarget,mediaText);else if(await readFile(mediaTarget,'utf8')!==mediaText)throw Error('Exercise demonstration projection is stale');
+
+const equipment=equipmentIllustrationProjection(registry);
+for(const illustration of equipment){const bytes=await readFile(new URL('../client/public'+illustration.path,import.meta.url));if(createHash('sha256').update(bytes).digest('hex')!==illustration.sha256)throw Error('Equipment original checksum mismatch: '+illustration.path);}
+const equipmentTarget=new URL('../client/src/content/equipment-illustrations.ts',import.meta.url),equipmentText=`// Generated from the canonical visual asset registry. Representative types, never inventory or calibrated mass.\nexport const equipmentIllustrations=${JSON.stringify(equipment,null,2)} as const;\n`;
+if(mode==='--write')await writeFile(equipmentTarget,equipmentText);else if(await readFile(equipmentTarget,'utf8')!==equipmentText)throw Error('Equipment illustration projection is stale');

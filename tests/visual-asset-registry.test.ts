@@ -55,7 +55,7 @@ test('BVA0051 delivery retains exact original and supplied responsive bytes with
  const row=registry.assets.find(asset=>asset.id==='BVA-0051')!;assert.equal(row.integration.verified,false);assert.equal(row.filePaths.length,5);assert.equal(row.sha256,'2d5f8873c3643abd43f5f43ae015213a1afab4641ddd2fd62fb910a5a0bddc00');
 });
 
-test('reserved equipment families explicitly have no editorial slot and do not activate runtime artwork',()=>{
+test('approved equipment type illustrations reuse permanent IDs without becoming editorial scenes or claiming independent acceptance',()=>{
  const parsed=visualAssetRegistrySchema.parse(registry),projection=editorialVisualProjection(parsed);
- for(const id of ['BVA-0102','BVA-0103','BVA-0104']){const row=parsed.assets.find(a=>a.id===id)!;assert.equal(row.lifecycle,'Briefed');assert.equal(row.sourceRelation.existingRegistry,null);assert.equal(row.sourceRelation.existingSlot,null);assert.deepEqual(row.filePaths,[]);assert.equal(row.integration.verified,false);assert.ok(!Object.values(projection.bindings).includes(id));}
+ for(const id of ['BVA-0102','BVA-0103','BVA-0104']){const row=parsed.assets.find(a=>a.id===id)!;assert.equal(row.lifecycle,'Integrated');assert.equal(row.sourceRelation.existingRegistry,'client/src/content/equipment-illustrations.ts');assert.ok(row.sourceRelation.existingSlot?.startsWith('equipment.'));assert.equal(row.filePaths.length,1);assert.equal(row.ownerApproval?.approved,true);assert.equal(row.integration.verified,false);assert.ok(!Object.values(projection.bindings).includes(id));}
 });
