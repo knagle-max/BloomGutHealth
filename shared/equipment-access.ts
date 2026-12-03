@@ -1,8 +1,9 @@
+import {pairedNativeConfigurations} from './paired-native-loads';
 import {z} from 'zod';
 import {displayToKg} from './display-units';
 import {setLoadContextSchema} from './training-set-context';
 export const equipmentAccessHeader='X-Bloom-Equipment-Fields';
-export const equipmentAccessFormat='equipment-access-v2';
+export const equipmentAccessFormat='equipment-access-v3';
 /** Stable choice IDs are independent of presentation groups; source labels are
  * requirements, aliases only aid search and never establish interchangeability. */
 export const equipmentId=(label:string)=>'equipment.'+label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -30,12 +31,15 @@ export const equipmentLoadProfileSchema=z.object({
  loads:z.discriminatedUnion('kind',[
   z.object({kind:z.literal('fixed'),values:z.array(quantity).max(500)}).strict(),
   z.object({kind:z.literal('adjustable'),min:quantity.nullable(),max:quantity.nullable(),step:quantity.nullable()}).strict(),
-  z.object({kind:z.literal('bar-plates'),bar:quantity.nullable(),hardware:equipmentHardwareSchema.nullable().optional(),plateBore:equipmentHardwareSchema.nullable().optional(),pairs:z.array(quantity.positive()).max(10)}).strict(),
+  z.object({kind:z.literal('loadable-dumbbell'),base:quantity.nullable(),collars:z.enum(['unknown','none','pair']),hardware:equipmentHardwareSchema.nullable().optional(),plateBore:equipmentHardwareSchema.nullable().optional(),pairs:z.array(quantity.positive()).max(10)}).strict(),
+ z.object({kind:z.literal('bar-plates'),bar:quantity.nullable(),hardware:equipmentHardwareSchema.nullable().optional(),plateBore:equipmentHardwareSchema.nullable().optional(),pairs:z.array(quantity.positive()).max(10)}).strict(),
  ]),
 }).strict().superRefine((p,ctx)=>{
+ if(p.loads.kind==='loadable-dumbbell'&&!p.hardwareRevision)ctx.addIssue({code:'custom',message:'A loadable setup needs a source revision'});
  if(p.loads.kind==='bar-plates'&&(p.loads.hardware||p.loads.plateBore)&&!p.hardwareRevision)ctx.addIssue({code:'custom',message:'Hardware confirmation needs a source revision'});
- const q=p.loads,values=q.kind==='fixed'?q.values:q.kind==='adjustable'?[q.min,q.max,q.step]:[q.bar,...q.pairs];
+ const q=p.loads,values=q.kind==='fixed'?q.values:q.kind==='adjustable'?[q.min,q.max,q.step]:q.kind==='bar-plates'?[q.bar,...q.pairs]:[q.base,...q.pairs];
  if(values.some(n=>n!==null&&displayToKg(n,p.unit)>2000))ctx.addIssue({code:'custom',message:'Check the load and unit'});
+ if(q.kind==='loadable-dumbbell'){if(p.equipmentId!==equipmentId('Dumbbell')||!['per-dumbbell','combined-dumbbell'].includes(p.convention)||q.base!==null&&q.base<=0)ctx.addIssue({code:'custom',message:'Use a dumbbell basis and a known positive unloaded mass, or leave it unknown'});if(q.base!==null&&displayToKg(q.base+q.pairs.reduce((sum,n)=>sum+n*2,0),p.unit)>2000)ctx.addIssue({code:'custom',message:'Check total unloaded and plate mass'});}
  if(q.kind==='fixed'&&new Set(q.values).size!==q.values.length)ctx.addIssue({code:'custom',message:'List each available weight once'});
  if(q.kind==='adjustable'&&q.step!==null&&q.step<=0)ctx.addIssue({code:'custom',message:'Step must be positive'});
  if(q.kind==='adjustable'&&q.min!==null&&q.max!==null&&q.step!==null){const steps=(q.max-q.min)/q.step;if(steps<0||steps>499||Math.abs(steps-Math.round(steps))>1e-6)ctx.addIssue({code:'custom',message:'Check the range and step (up to 500 weights)'});}
@@ -71,9 +75,10 @@ export function rankEquipmentChoices<T extends{equipment:readonly string[]}>(ite
 export function availableProfileLoads(profile:EquipmentLoadProfile):number[]|null{
  if(!equipmentLoadProfileSchema.safeParse(profile).success)return null;
  const q=profile.loads;let values:number[];
+ if((q.kind==='bar-plates'||q.kind==='loadable-dumbbell')&&q.hardware&&q.plateBore&&q.hardware!==q.plateBore)return null;
  if(q.kind==='fixed'){if(!q.values.length)return null;values=q.values;}
  else if(q.kind==='adjustable'){if(q.min===null||q.max===null||q.step===null||q.step<=0)return null;const count=Math.round((q.max-q.min)/q.step);if(count<0||count>499)return null;values=Array.from({length:count+1},(_,i)=>Number((q.min!+i*q.step!).toFixed(8)));}
- else{if(q.bar===null)return null;values=[q.bar];for(const pair of q.pairs)values=[...values,...values.map(v=>v+pair*2)];}
+ else{const base=q.kind==='bar-plates'?q.bar:q.base;if(base===null||q.kind==='loadable-dumbbell'&&profile.convention!=='per-dumbbell')return null;const rows=pairedNativeConfigurations([base],q.pairs);if(!rows)return null;values=rows.map(row=>row.nativeTotal);}
  return Array.from(new Set(values.map(n=>displayToKg(n,profile.unit)))).filter(n=>n<=2000).sort((a,b)=>a-b);
 }
 export function nextAvailableProfileLoad(profile:EquipmentLoadProfile,currentKg:number){return availableProfileLoads(profile)?.find(n=>n>currentKg+1e-6)??null;}

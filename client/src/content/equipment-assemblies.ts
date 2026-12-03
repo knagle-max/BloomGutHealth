@@ -604,5 +604,70 @@ export const equipmentAssemblies:readonly EquipmentAssembly[]=[
         "massFixtureLb": 100
       }
     ]
+  },
+  {
+    "role": "loadable-dumbbells",
+    "sourceManifest": "design/bloom/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/manifests/assets.json",
+    "collarManifest": "design/bloom/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/manifests/collars.json",
+    "handles": [
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/standard-1-inch-unloaded.svg",
+        "sha256": "e516954d1aaab629bcae2f8881dc58837daa54b6ffacce31ebb444c3cd0204f8",
+        "hardware": "standard-1-inch",
+        "viewBox": [
+          0,
+          0,
+          600,
+          450
+        ],
+        "axisY": 225,
+        "leftStop": 214,
+        "rightStop": 386,
+        "leftEnd": 60,
+        "rightEnd": 540,
+        "plateScale": 2.7
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/olympic-50mm-unloaded.svg",
+        "sha256": "1632ab08f315206dbf0f73798145846354c50e6a2be4e4a6d6a61a59b7a39c5a",
+        "hardware": "olympic-50mm",
+        "viewBox": [
+          0,
+          0,
+          600,
+          450
+        ],
+        "axisY": 225,
+        "leftStop": 192,
+        "rightStop": 408,
+        "leftEnd": 52,
+        "rightEnd": 548,
+        "plateScale": 2.7
+      }
+    ],
+    "collars": [
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/standard-1-inch-collar.svg",
+        "sha256": "6f8c5ae2a4cd1ce6704112113a3c9302e13efd0fd9a0a1077479ea724a69284b",
+        "hardware": "standard-1-inch",
+        "viewBox": [
+          0,
+          -35.66160000000001,
+          14,
+          71.32320000000001
+        ]
+      },
+      {
+        "path": "/images/equipment/approved-20261128/Bloom_BVA_0104_v1_Dumbbell_Review/svg/olympic-50mm-collar.svg",
+        "sha256": "af94d26d6d356ec1c8c9d6228c8feb014a60d2b8030d1b29dbcf69fbcc91d653",
+        "hardware": "olympic-50mm",
+        "viewBox": [
+          0,
+          -70.2,
+          14,
+          140.4
+        ]
+      }
+    ]
   }
 ];

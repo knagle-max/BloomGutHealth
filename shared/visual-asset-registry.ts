@@ -8,7 +8,7 @@ export const equipmentIllustrationSchema=z.object({equipmentIds:z.array(z.string
 const localAssetPath=z.string().regex(/^\/(?:images|brand|science)\/[A-Za-z0-9_@./-]+$/).refine(path=>!path.split('/').includes('..'),'Asset paths cannot escape public artwork');
 export const visualAssetRegistrySchema=z.object({
  schemaVersion:z.literal('1.0.0'),
- assets:z.array(z.object({equipmentAssembly:equipmentAssemblySchema.optional(),equipmentIllustration:equipmentIllustrationSchema.optional(),equipmentIllustrations:z.array(equipmentIllustrationSchema).min(1).optional(),exerciseDemonstration:exerciseDemonstrationSchema.optional(),id:visualAssetIdSchema,name:z.string().min(1),route:z.string().min(1),component:z.string().min(1),purpose:z.string().min(1),category:z.string().min(1),mode:z.array(z.string().min(1)).min(1),lifecycle:visualAssetLifecycleSchema,ownerApproval:z.object({approved:z.boolean()}).passthrough().optional(),currentRendition:z.object({id:z.string().min(1),status:z.enum(['candidate','rejected','quality-reviewed'])}).passthrough().optional(),filePaths:z.array(localAssetPath),sourceRelation:z.object({existingRegistry:z.string().nullable(),existingSlot:z.string().nullable()}).passthrough(),integration:z.object({verified:z.boolean()}).passthrough()}).passthrough()),
+ assets:z.array(z.object({equipmentAssembly:equipmentAssemblySchema.optional(),equipmentAssemblies:z.array(equipmentAssemblySchema).min(1).optional(),equipmentIllustration:equipmentIllustrationSchema.optional(),equipmentIllustrations:z.array(equipmentIllustrationSchema).min(1).optional(),exerciseDemonstration:exerciseDemonstrationSchema.optional(),id:visualAssetIdSchema,name:z.string().min(1),route:z.string().min(1),component:z.string().min(1),purpose:z.string().min(1),category:z.string().min(1),mode:z.array(z.string().min(1)).min(1),lifecycle:visualAssetLifecycleSchema,ownerApproval:z.object({approved:z.boolean()}).passthrough().optional(),currentRendition:z.object({id:z.string().min(1),status:z.enum(['candidate','rejected','quality-reviewed'])}).passthrough().optional(),filePaths:z.array(localAssetPath),sourceRelation:z.object({existingRegistry:z.string().nullable(),existingSlot:z.string().nullable()}).passthrough(),integration:z.object({verified:z.boolean()}).passthrough()}).passthrough()),
  retiredAssetIds:z.array(visualAssetIdSchema),
 }).passthrough().superRefine((registry,ctx)=>{
  const ids=new Set<string>(),slots=new Set<string>(),retired=new Set(registry.retiredAssetIds);
@@ -62,11 +62,10 @@ export function equipmentIllustrationProjection(input:unknown){
 export function equipmentAssemblyProjection(input:unknown){
  const registry=visualAssetRegistrySchema.parse(input),roles=new Set<string>();
  return registry.assets.flatMap(asset=>{
-  const assembly=asset.equipmentAssembly;
-  if(!assembly||!asset.ownerApproval?.approved||asset.currentRendition?.status!=='quality-reviewed'||!['Approved','Integrated','Visually Verified'].includes(asset.lifecycle))return [];
-  if(roles.has(assembly.role))throw Error('Ambiguous equipment assembly role');roles.add(assembly.role);
-  const files=equipmentAssemblyFiles(assembly);
-  if(files.some(file=>!asset.filePaths.includes(file.path)))throw Error('Assembly file missing canonical asset binding');
-  return [assembly];
+  if(!asset.ownerApproval?.approved||asset.currentRendition?.status!=='quality-reviewed'||!['Approved','Integrated','Visually Verified'].includes(asset.lifecycle))return [];
+  return [...(asset.equipmentAssembly?[asset.equipmentAssembly]:[]),...(asset.equipmentAssemblies??[])].map(assembly=>{
+   if(roles.has(assembly.role))throw Error('Ambiguous equipment assembly role');roles.add(assembly.role);
+   if(equipmentAssemblyFiles(assembly).some(file=>!asset.filePaths.includes(file.path)))throw Error('Assembly file missing canonical asset binding');return assembly;
+  });
  });
 }
