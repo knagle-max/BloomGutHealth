@@ -14,7 +14,13 @@
 
 ## 1. CURRENT — Implement now, not another audit
 
-**Descriptive Cross-Domain Compare — next bounded BP-UI07 slice.** Follow Section2/order6, reuse existing Progress components and canonical sources. Choose two independently source-qualified series/observations with explicit units, dates, clocks, missingness and drilldown; no correlations, causal language, new store or default switch. P1/P2 remain eligible independently; preserve unchanged model/evidence/rights/qualification blockers and completed source-scope fix below.
+**Sleep & recovery observations — next bounded source-backed slice.** Follow Section2/order7. Reuse existing canonical check-in records and approved capture components; first identify the smallest genuinely missing editable sleep/quality observation and dated history journey. Preserve missing versus zero, source timing and account isolation. No duplicate tracker, fabricated readiness, physiological recovery estimate, model activation or deployment. P1/P2 remain eligible independently without retrying unchanged blocked dependencies.
+
+## 1H. Completed initial descriptive Compare
+
+**IMPLEMENTED / LOCAL_ENGINEERING_TESTED — 2026-12-03:** optional existing Progress disclosure with configurable logged energy/protein and reported activity duration/manual-entry count, aligned source-date table and separate units.7/28calendar windows, explicit unknowns/partial coverage, source drilldown with returned focus/configuration, corrections/deletes, independent outages and account isolation.14focused tests, types/build and16actual browser contexts (320/390/768/1440 ×4themes),32private captures PASS. Source links separated from values after desktop inspection. No new store, default view change, correlations, measured physiology or clinical claim. Independent Brand/native200%/physicalAT/hosted acceptance remains NOT_TESTED. Other source domains remain outside this first slice.
+
+**Retained execution scope:** **Descriptive Cross-Domain Compare — next bounded BP-UI07 slice.** Follow Section2/order6, reuse existing Progress components and canonical sources. Choose two independently source-qualified series/observations with explicit units, dates, clocks, missingness and drilldown; no correlations, causal language, new store or default switch. P1/P2 remain eligible independently; preserve unchanged model/evidence/rights/qualification blockers and completed source-scope fix below.
 
 ## 1G. Completed bounded P1 final-scope isolation fix
 

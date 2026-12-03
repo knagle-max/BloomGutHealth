@@ -2007,7 +2007,7 @@
     "client/src/pages/PlanDay.tsx": "8fdb764170a8b00c3af9cdadc6ec64d35cf94f4fab291f234f76f8d461daa474",
     "client/src/pages/PrecisionNutrition.tsx": "8c7e2a1443ec02d4ddcd1767d6f2f19c40ba5b19319180d671eec93c58c5993c",
     "client/src/pages/Profile.tsx": "ec1fb7cb35f4cf40c0c50fe70b097fa9acc78abc834bac8c66db9112e4676328",
-    "client/src/pages/Progress.tsx": "00fc8933212dd9f6f620a3a26b25a7d0d1866e12d2ad74aaa65426393a2ba2a7",
+    "client/src/pages/Progress.tsx": "e8bdbdcb3298ddd91e70bf267a46cd1a301dae1bf6291dbd603413925b42941c",
     "client/src/pages/ReportManagement.tsx": "4bc41c20cf7bed768b591b9ce059ec3c4ce96f75e10be297b97ed35b0a88031c",
     "client/src/pages/ScienceCoach.tsx": "c6f66d1284cc9ff9e028a64d40e84787cbb4fca588d1db04b0a3bddb31cdd140",
     "client/src/pages/Upload.tsx": "bceb13cffb48c18161b96799f86a04a4db51bffd10a18ac2cd24bc0ae8a27df7",

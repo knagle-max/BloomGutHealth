@@ -1,3 +1,4 @@
+import ProgressCompare from '@/components/ProgressCompare';
 import ProgressTimeline from '@/components/ProgressTimeline';
 import MuscleHistoryPanel from '@/components/MuscleHistoryPanel';
 import RecordedIntakeSources from '@/components/RecordedIntakeSources';
@@ -25,6 +26,7 @@ export default function Progress() {
   const [, navigate] = useLocation();
   const params = new URLSearchParams(useSearch());
   const requestedView = params.get("view"), requestedMarker=params.get("marker"),requestedGroup=params.get("group");
+  const compareShown=params.get('compare')==='1';
   const timelineOpen=params.get('timeline')==='1';
   useEffect(()=>{if(!timelineOpen||params.get('timelineRow'))return;const frame=requestAnimationFrame(()=>{const summary=document.getElementById('progress-timeline-summary');summary?.focus();summary?.scrollIntoView({block:'start'});});return()=>cancelAnimationFrame(frame);},[timelineOpen]);
   const legacyLabLink=requestedGroup||requestedMarker;
@@ -154,6 +156,7 @@ export default function Progress() {
       <DeviceObservations />
         </TabsContent>
       </Tabs>
+      <details className="bloom-panel" open={compareShown} onToggle={event=>{if(event.target!==event.currentTarget||event.currentTarget.open===compareShown)return;const next=new URLSearchParams(params);if(event.currentTarget.open)next.set('compare','1');else next.delete('compare');navigate('/progress?'+next.toString(),{replace:true});}}><summary id="progress-compare-summary" className="min-h-11 cursor-pointer">Compare recorded days</summary>{compareShown&&<ProgressCompare/>}</details>
       <details className="bloom-panel workspace-disclosure" open={timelineOpen} onToggle={e=>{if(e.target!==e.currentTarget||e.currentTarget.open===timelineOpen)return;const next=new URLSearchParams(params);if(e.currentTarget.open)next.set('timeline','1');else next.delete('timeline');navigate('/progress?'+next.toString());}}><summary id="progress-timeline-summary" className="min-h-11" tabIndex={0}>Timeline</summary>{timelineOpen&&<ProgressTimeline key={user?.id}/>}</details>
         <div className="progress-context-scene"><EditorialMedia slot="progress-scene" sizes="(max-width:767px) 100vw, 1000px" showCaption={false}/></div>
       <details className="bloom-panel workspace-disclosure">

@@ -490,3 +490,6 @@ body { font-family:var(--font-sans); color:hsl(var(--foreground)); }
 
 /* BP-UI06: quiet source chronology, no inferred causal connectors or chart. */
 .progress-timeline-rows{list-style:none;padding:0;margin:0;}.progress-timeline-row{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:20px 0;border-top:1px solid hsl(var(--border));}.progress-timeline-row>svg{margin-top:3px;color:hsl(var(--muted-foreground));}#progress-timeline-summary{scroll-margin-top:100px;}
+
+/* Keep source actions distinct from comparison values in every workspace. */
+.app-shell .progress-compare td>.text-link{display:flex;min-height:44px;margin-top:4px}.app-shell .progress-compare td{font-size:14px;line-height:1.5}
