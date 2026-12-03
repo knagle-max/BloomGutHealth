@@ -3,11 +3,11 @@ import {exerciseDemonstrationSchema,eligibleExerciseDemonstration} from './exerc
 
 export const visualAssetIdSchema=z.string().regex(/^BVA-[0-9]{4}$/);
 export const visualAssetLifecycleSchema=z.enum(['Identified','Briefed','Approved for Production','Generated','Design Reviewed','Scientific Reviewed','Approved','Integrated','Visually Verified','Retired']);
-export const equipmentIllustrationSchema=z.object({equipmentIds:z.array(z.string().regex(/^equipment\.[a-z0-9-]+$/)).min(1),path:z.string().regex(/^\/images\/equipment\/[A-Za-z0-9_@./-]+$/).refine(path=>!path.split('/').includes('..')),sha256:z.string().regex(/^[a-f0-9]{64}$/),sourceArchiveSha256:z.string().regex(/^[a-f0-9]{64}$/),sourcePath:z.string().min(1),usage:z.literal('representative-type-selector')}).strict();
+export const equipmentIllustrationSchema=z.object({equipmentIds:z.array(z.string().regex(/^(?:equipment|extra)\.[a-z0-9-]+$/)).min(1),path:z.string().regex(/^\/images\/equipment\/[A-Za-z0-9_@./-]+$/).refine(path=>!path.split('/').includes('..')),sha256:z.string().regex(/^[a-f0-9]{64}$/),sourceArchiveSha256:z.string().regex(/^[a-f0-9]{64}$/),sourcePath:z.string().min(1),usage:z.literal('representative-type-selector')}).strict();
 const localAssetPath=z.string().regex(/^\/(?:images|brand|science)\/[A-Za-z0-9_@./-]+$/).refine(path=>!path.split('/').includes('..'),'Asset paths cannot escape public artwork');
 export const visualAssetRegistrySchema=z.object({
  schemaVersion:z.literal('1.0.0'),
- assets:z.array(z.object({equipmentIllustration:equipmentIllustrationSchema.optional(),exerciseDemonstration:exerciseDemonstrationSchema.optional(),id:visualAssetIdSchema,name:z.string().min(1),route:z.string().min(1),component:z.string().min(1),purpose:z.string().min(1),category:z.string().min(1),mode:z.array(z.string().min(1)).min(1),lifecycle:visualAssetLifecycleSchema,ownerApproval:z.object({approved:z.boolean()}).passthrough().optional(),currentRendition:z.object({id:z.string().min(1),status:z.enum(['candidate','rejected','quality-reviewed'])}).passthrough().optional(),filePaths:z.array(localAssetPath),sourceRelation:z.object({existingRegistry:z.string().nullable(),existingSlot:z.string().nullable()}).passthrough(),integration:z.object({verified:z.boolean()}).passthrough()}).passthrough()),
+ assets:z.array(z.object({equipmentIllustration:equipmentIllustrationSchema.optional(),equipmentIllustrations:z.array(equipmentIllustrationSchema).min(1).optional(),exerciseDemonstration:exerciseDemonstrationSchema.optional(),id:visualAssetIdSchema,name:z.string().min(1),route:z.string().min(1),component:z.string().min(1),purpose:z.string().min(1),category:z.string().min(1),mode:z.array(z.string().min(1)).min(1),lifecycle:visualAssetLifecycleSchema,ownerApproval:z.object({approved:z.boolean()}).passthrough().optional(),currentRendition:z.object({id:z.string().min(1),status:z.enum(['candidate','rejected','quality-reviewed'])}).passthrough().optional(),filePaths:z.array(localAssetPath),sourceRelation:z.object({existingRegistry:z.string().nullable(),existingSlot:z.string().nullable()}).passthrough(),integration:z.object({verified:z.boolean()}).passthrough()}).passthrough()),
  retiredAssetIds:z.array(visualAssetIdSchema),
 }).passthrough().superRefine((registry,ctx)=>{
  const ids=new Set<string>(),slots=new Set<string>(),retired=new Set(registry.retiredAssetIds);
@@ -48,10 +48,12 @@ export function exerciseDemonstrationProjection(input:unknown){
 export function equipmentIllustrationProjection(input:unknown){
  const registry=visualAssetRegistrySchema.parse(input),seen=new Set<string>();
  return registry.assets.flatMap(asset=>{
-  const illustration=asset.equipmentIllustration;
-  if(!illustration||!asset.ownerApproval?.approved||asset.currentRendition?.status!=='quality-reviewed'||!['Approved','Integrated','Visually Verified'].includes(asset.lifecycle))return [];
-  if(!asset.filePaths.includes(illustration.path))throw Error('Equipment illustration missing canonical file binding');
-  for(const id of illustration.equipmentIds){if(seen.has(id))throw Error('Ambiguous equipment illustration');seen.add(id);}
-  return [{assetId:asset.id,...illustration}];
+  const illustrations=[...(asset.equipmentIllustration?[asset.equipmentIllustration]:[]),...(asset.equipmentIllustrations??[])];
+  if(!asset.ownerApproval?.approved||asset.currentRendition?.status!=='quality-reviewed'||!['Approved','Integrated','Visually Verified'].includes(asset.lifecycle))return [];
+  return illustrations.map(illustration=>{
+   if(!asset.filePaths.includes(illustration.path))throw Error('Equipment illustration missing canonical file binding');
+   for(const id of illustration.equipmentIds){if(seen.has(id))throw Error('Ambiguous equipment illustration');seen.add(id);}
+   return {assetId:asset.id,...illustration};
+  });
  });
 }

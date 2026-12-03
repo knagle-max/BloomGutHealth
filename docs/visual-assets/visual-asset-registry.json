@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "lastArchitectReview": "2026-11-23",
-  "registryStatus": "101 canonical BVA families. 0091–0096 now owner-approved visual original+WebP sources received/verified in attachments, not integrated; 0097–0101 optional approved artwork new style codes C07–C11 are UNMAPPED in 190 seed catalog and source-only. All Bio/rights/app QA pending; current GI baseline STOP unchanged.",
+  "registryStatus": "111 canonical BVA families; equipment0102–0111 bound to exact owner-approved original type illustrations under December3 implementation authorization. Local integration is not independent review or full equipment/workout release acceptance. All other source/review states remain unchanged.",
   "singleSourceOfTruthFor": "Visual asset requirements and production lifecycle; keep existing content/editorial-media.ts and scientific visual registries as delivery/source-specific metadata without duplicating them",
   "idPolicy": "BVA-0001 sequential permanent IDs; never reuse, reserve deleted entries as retired",
   "allowedLifecycle": [
@@ -9754,6 +9754,488 @@
         "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
         "sourcePath": "equipment/Bloom_BVA_0104_v1_Dumbbell_Review/svg/fixed-hex-20lb.svg",
         "usage": "representative-type-selector"
+      }
+    },
+    {
+      "id": "BVA-0105",
+      "name": "Equipment visualization — selectorized stack",
+      "route": "/activity | /athlete (existing Equipment & access manager)",
+      "component": "EquipmentAccessControls / EquipmentIllustration",
+      "purpose": "Representative equipment-type selection; future validated assembly reuses this family. Never inventory, recorded mass or effective resistance.",
+      "category": "equipment-illustration",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "lifecycle": "Integrated",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "source": "design/bloom/equipment/approved-20261128/approvals/Bloom_Stack_Visual_Approval.md",
+        "scope": "Exact original visual approval; no physical compatibility or independent runtime acceptance claim."
+      },
+      "currentRendition": {
+        "id": "Bloom_EQ_ART_04_v1_Selectorized_Stack_Review",
+        "status": "quality-reviewed"
+      },
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_04_v1_Selectorized_Stack_Review/svg/stack-0lb-rest.svg"
+      ],
+      "sourceRelation": {
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "EQ-ART-04",
+        "requestKey": "EQ-ART-04",
+        "originalReadme": "design/bloom/equipment/approved-20261128/Bloom_EQ_ART_04_v1_Selectorized_Stack_Review/README.md",
+        "implementationAuthority": "Owner Architect authorization 2026-12-03; NEXT_ACTIONS CURRENT"
+      },
+      "integration": {
+        "verified": false,
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic configuration and independent acceptance outstanding",
+        "componentAssetIdReferenced": true
+      },
+      "equipmentIllustrations": [
+        {
+          "equipmentIds": [
+            "equipment.resistance-machine"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_04_v1_Selectorized_Stack_Review/svg/stack-0lb-rest.svg",
+          "sha256": "54371aabd3957a9369e5659838161f154e8bb96f4d12061b573a35bbdb14c05f",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_04_v1_Selectorized_Stack_Review/svg/stack-0lb-rest.svg",
+          "usage": "representative-type-selector"
+        }
+      ],
+      "scientificAccuracy": "Generic original illustrative apparatus. Does not assert physical dimensions, fit, owned quantities, selector positions, assistance, force, actual mass or clinical outcomes.",
+      "licensing": {
+        "basis": "Owner-supplied original unbranded artwork; exact source and visual approval documents retained. Manufacturer links are references, not endorsements or apparatus specifications."
+      }
+    },
+    {
+      "id": "BVA-0106",
+      "name": "Equipment visualization — plate-loaded machines",
+      "route": "/activity | /athlete (existing Equipment & access manager)",
+      "component": "EquipmentAccessControls / EquipmentIllustration",
+      "purpose": "Representative equipment-type selection; future validated assembly reuses this family. Never inventory, recorded mass or effective resistance.",
+      "category": "equipment-illustration",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "lifecycle": "Integrated",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "source": "design/bloom/equipment/approved-20261128/approvals/Bloom_Machine_Visual_Approval.md",
+        "scope": "Exact original visual approval; no physical compatibility or independent runtime acceptance claim."
+      },
+      "currentRendition": {
+        "id": "Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review",
+        "status": "quality-reviewed"
+      },
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review/svg/leg-unloaded.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review/svg/chest-unloaded.svg"
+      ],
+      "sourceRelation": {
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "EQ-ART-05",
+        "requestKey": "EQ-ART-05",
+        "originalReadme": "design/bloom/equipment/approved-20261128/Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review/README.md",
+        "implementationAuthority": "Owner Architect authorization 2026-12-03; NEXT_ACTIONS CURRENT"
+      },
+      "integration": {
+        "verified": false,
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic configuration and independent acceptance outstanding",
+        "componentAssetIdReferenced": true
+      },
+      "equipmentIllustrations": [
+        {
+          "equipmentIds": [
+            "extra.leg-press"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review/svg/leg-unloaded.svg",
+          "sha256": "6945375b1356dd7c76afa30981705c42b20e64369d5a50879854fefd81a08967",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review/svg/leg-unloaded.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "extra.chest-press-machine"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review/svg/chest-unloaded.svg",
+          "sha256": "483237c201d679de4a6d9bf42644d975e1b33a8de53676ce18f7db282c7077a5",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review/svg/chest-unloaded.svg",
+          "usage": "representative-type-selector"
+        }
+      ],
+      "scientificAccuracy": "Generic original illustrative apparatus. Does not assert physical dimensions, fit, owned quantities, selector positions, assistance, force, actual mass or clinical outcomes.",
+      "licensing": {
+        "basis": "Owner-supplied original unbranded artwork; exact source and visual approval documents retained. Manufacturer links are references, not endorsements or apparatus specifications."
+      }
+    },
+    {
+      "id": "BVA-0107",
+      "name": "Equipment visualization — cable equipment",
+      "route": "/activity | /athlete (existing Equipment & access manager)",
+      "component": "EquipmentAccessControls / EquipmentIllustration",
+      "purpose": "Representative equipment-type selection; future validated assembly reuses this family. Never inventory, recorded mass or effective resistance.",
+      "category": "equipment-illustration",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "lifecycle": "Integrated",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "source": "design/bloom/equipment/approved-20261128/approvals/Bloom_Cable_Visual_Approval.md",
+        "scope": "Exact original visual approval; no physical compatibility or independent runtime acceptance claim."
+      },
+      "currentRendition": {
+        "id": "Bloom_EQ_ART_06_v1_Cable_Review",
+        "status": "quality-reviewed"
+      },
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_06_v1_Cable_Review/svg/rope.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_06_v1_Cable_Review/svg/straight-bar.svg"
+      ],
+      "sourceRelation": {
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "EQ-ART-06",
+        "requestKey": "EQ-ART-06",
+        "originalReadme": "design/bloom/equipment/approved-20261128/Bloom_EQ_ART_06_v1_Cable_Review/README.md",
+        "implementationAuthority": "Owner Architect authorization 2026-12-03; NEXT_ACTIONS CURRENT"
+      },
+      "integration": {
+        "verified": false,
+        "state": "LOCAL_ATTACHMENT_SELECTOR_INTEGRATED; tower reference compositions contain fixed QA loads and are not activated as configured machines.",
+        "componentAssetIdReferenced": true
+      },
+      "equipmentIllustrations": [
+        {
+          "equipmentIds": [
+            "equipment.cable-rope-attachment",
+            "equipment.rope-attachment"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_06_v1_Cable_Review/svg/rope.svg",
+          "sha256": "cd8f8354a188b26154472ee7b8c8c5af2ada782fe6cd68b918443a67ee9ca5f0",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_06_v1_Cable_Review/svg/rope.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "equipment.straight-bar-attachment"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_06_v1_Cable_Review/svg/straight-bar.svg",
+          "sha256": "cf692132f4ed2cc69b94fa37fc870c484669e5885fe933f00950f31412a56745",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_06_v1_Cable_Review/svg/straight-bar.svg",
+          "usage": "representative-type-selector"
+        }
+      ],
+      "scientificAccuracy": "Generic original illustrative apparatus. Does not assert physical dimensions, fit, owned quantities, selector positions, assistance, force, actual mass or clinical outcomes.",
+      "licensing": {
+        "basis": "Owner-supplied original unbranded artwork; exact source and visual approval documents retained. Manufacturer links are references, not endorsements or apparatus specifications."
+      }
+    },
+    {
+      "id": "BVA-0108",
+      "name": "Equipment visualization — kettlebells",
+      "route": "/activity | /athlete (existing Equipment & access manager)",
+      "component": "EquipmentAccessControls / EquipmentIllustration",
+      "purpose": "Representative equipment-type selection; future validated assembly reuses this family. Never inventory, recorded mass or effective resistance.",
+      "category": "equipment-illustration",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "lifecycle": "Integrated",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "source": "design/bloom/equipment/approved-20261128/approvals/Bloom_Kettlebell_Visual_Approval.md",
+        "scope": "Exact original visual approval; no physical compatibility or independent runtime acceptance claim."
+      },
+      "currentRendition": {
+        "id": "Bloom_EQ_ART_07_v1.1_Kettlebell_Review",
+        "status": "quality-reviewed"
+      },
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_07_v1.1_Kettlebell_Review/svg/cast-iron-16kg.svg"
+      ],
+      "sourceRelation": {
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "EQ-ART-07",
+        "requestKey": "EQ-ART-07",
+        "originalReadme": "design/bloom/equipment/approved-20261128/Bloom_EQ_ART_07_v1.1_Kettlebell_Review/README.md",
+        "implementationAuthority": "Owner Architect authorization 2026-12-03; NEXT_ACTIONS CURRENT"
+      },
+      "integration": {
+        "verified": false,
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic configuration and independent acceptance outstanding",
+        "componentAssetIdReferenced": true
+      },
+      "equipmentIllustrations": [
+        {
+          "equipmentIds": [
+            "equipment.kettlebell"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_07_v1.1_Kettlebell_Review/svg/cast-iron-16kg.svg",
+          "sha256": "a2421dd3d4f485bc391a217b3f2adcb855ec61bfa0ab7d18066baa8f492262a8",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_07_v1.1_Kettlebell_Review/svg/cast-iron-16kg.svg",
+          "usage": "representative-type-selector"
+        }
+      ],
+      "scientificAccuracy": "Generic original illustrative apparatus. Does not assert physical dimensions, fit, owned quantities, selector positions, assistance, force, actual mass or clinical outcomes.",
+      "licensing": {
+        "basis": "Owner-supplied original unbranded artwork; exact source and visual approval documents retained. Manufacturer links are references, not endorsements or apparatus specifications."
+      }
+    },
+    {
+      "id": "BVA-0109",
+      "name": "Equipment visualization — fitness plate carrier",
+      "route": "/activity | /athlete (existing Equipment & access manager)",
+      "component": "EquipmentAccessControls / EquipmentIllustration",
+      "purpose": "Representative equipment-type selection; future validated assembly reuses this family. Never inventory, recorded mass or effective resistance.",
+      "category": "equipment-illustration",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "lifecycle": "Integrated",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "source": "design/bloom/equipment/approved-20261128/approvals/Bloom_Tactical_Vest_Visual_Approval.md",
+        "scope": "Exact original visual approval; no physical compatibility or independent runtime acceptance claim."
+      },
+      "currentRendition": {
+        "id": "Bloom_EQ_ART_08_v1.1_Tactical_Vest_Review",
+        "status": "quality-reviewed"
+      },
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_08_v1.1_Tactical_Vest_Review/svg/carrier-front.svg"
+      ],
+      "sourceRelation": {
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "EQ-ART-08",
+        "requestKey": "EQ-ART-08",
+        "originalReadme": "design/bloom/equipment/approved-20261128/Bloom_EQ_ART_08_v1.1_Tactical_Vest_Review/README.md",
+        "implementationAuthority": "Owner Architect authorization 2026-12-03; NEXT_ACTIONS CURRENT"
+      },
+      "integration": {
+        "verified": false,
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic configuration and independent acceptance outstanding",
+        "componentAssetIdReferenced": true
+      },
+      "equipmentIllustrations": [
+        {
+          "equipmentIds": [
+            "equipment.weighted-vest"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_08_v1.1_Tactical_Vest_Review/svg/carrier-front.svg",
+          "sha256": "de04f5300cc8f4040b327f45bcebef2a5c9d7f5d486973a930b861aa41f090db",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_08_v1.1_Tactical_Vest_Review/svg/carrier-front.svg",
+          "usage": "representative-type-selector"
+        }
+      ],
+      "scientificAccuracy": "Generic original illustrative apparatus. Does not assert physical dimensions, fit, owned quantities, selector positions, assistance, force, actual mass or clinical outcomes.",
+      "licensing": {
+        "basis": "Owner-supplied original unbranded artwork; exact source and visual approval documents retained. Manufacturer links are references, not endorsements or apparatus specifications."
+      }
+    },
+    {
+      "id": "BVA-0110",
+      "name": "Equipment visualization — bands and assistance",
+      "route": "/activity | /athlete (existing Equipment & access manager)",
+      "component": "EquipmentAccessControls / EquipmentIllustration",
+      "purpose": "Representative equipment-type selection; future validated assembly reuses this family. Never inventory, recorded mass or effective resistance.",
+      "category": "equipment-illustration",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "lifecycle": "Integrated",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "source": "design/bloom/equipment/approved-20261128/approvals/Bloom_Bands_Visual_Approval.md",
+        "scope": "Exact original visual approval; no physical compatibility or independent runtime acceptance claim."
+      },
+      "currentRendition": {
+        "id": "Bloom_EQ_ART_09_v1_Bands_Assistance_Review",
+        "status": "quality-reviewed"
+      },
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/loop-3.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/tube-2.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/assist-0lb.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/anchor.svg"
+      ],
+      "sourceRelation": {
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "EQ-ART-09",
+        "requestKey": "EQ-ART-09",
+        "originalReadme": "design/bloom/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/README.md",
+        "implementationAuthority": "Owner Architect authorization 2026-12-03; NEXT_ACTIONS CURRENT"
+      },
+      "integration": {
+        "verified": false,
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic configuration and independent acceptance outstanding",
+        "componentAssetIdReferenced": true
+      },
+      "equipmentIllustrations": [
+        {
+          "equipmentIds": [
+            "equipment.resistance-band",
+            "extra.long-loop-band"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/loop-3.svg",
+          "sha256": "3b663ec0bb824677405041bf5d4093e956df3b356ffdd641d512e1b0145c816f",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/loop-3.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "extra.tube-handle-band"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/tube-2.svg",
+          "sha256": "3ad7d1336f589c07a57115b6f7f34c7948d34c761394b557a147954485aaefcf",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/tube-2.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "extra.assisted-pull-up-dip-machine"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/assist-0lb.svg",
+          "sha256": "8a904d82d282ddf9bc59390ac6f825042c93220eac08f8ee5e2c4db816358651",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/assist-0lb.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "extra.door-anchor"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/anchor.svg",
+          "sha256": "c8b92f54609244e4a03c657d3ebf55325f4c25459116bb7ef735865c64aa9b88",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_09_v1_Bands_Assistance_Review/svg/anchor.svg",
+          "usage": "representative-type-selector"
+        }
+      ],
+      "scientificAccuracy": "Generic original illustrative apparatus. Does not assert physical dimensions, fit, owned quantities, selector positions, assistance, force, actual mass or clinical outcomes.",
+      "licensing": {
+        "basis": "Owner-supplied original unbranded artwork; exact source and visual approval documents retained. Manufacturer links are references, not endorsements or apparatus specifications."
+      }
+    },
+    {
+      "id": "BVA-0111",
+      "name": "Equipment visualization — specialty apparatus",
+      "route": "/activity | /athlete (existing Equipment & access manager)",
+      "component": "EquipmentAccessControls / EquipmentIllustration",
+      "purpose": "Representative equipment-type selection; future validated assembly reuses this family. Never inventory, recorded mass or effective resistance.",
+      "category": "equipment-illustration",
+      "mode": [
+        "everyday-green-light",
+        "everyday-green-dark",
+        "athlete-blue-light",
+        "athlete-blue-dark"
+      ],
+      "lifecycle": "Integrated",
+      "ownerApproval": {
+        "approved": true,
+        "date": "2026-11-28",
+        "source": "design/bloom/equipment/approved-20261128/approvals/Bloom_Specialty_Visual_Approval.md",
+        "scope": "Exact original visual approval; no physical compatibility or independent runtime acceptance claim."
+      },
+      "currentRendition": {
+        "id": "Bloom_EQ_ART_10_v1_Specialty_Review",
+        "status": "quality-reviewed"
+      },
+      "filePaths": [
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/ez-unloaded.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/trap-unloaded.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/smith-unloaded.svg",
+        "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/landmine-unloaded.svg"
+      ],
+      "sourceRelation": {
+        "existingRegistry": "client/src/content/equipment-illustrations.ts",
+        "existingSlot": "EQ-ART-10",
+        "requestKey": "EQ-ART-10",
+        "originalReadme": "design/bloom/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/README.md",
+        "implementationAuthority": "Owner Architect authorization 2026-12-03; NEXT_ACTIONS CURRENT"
+      },
+      "integration": {
+        "verified": false,
+        "state": "LOCAL_SELECTOR_INTEGRATED; dynamic configuration and independent acceptance outstanding",
+        "componentAssetIdReferenced": true
+      },
+      "equipmentIllustrations": [
+        {
+          "equipmentIds": [
+            "equipment.ez-curl-bar"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/ez-unloaded.svg",
+          "sha256": "850b9e5b605daec14e98bb3914b35f8d660aad8cee715d61d3ddb7aa7bdf141a",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_10_v1_Specialty_Review/svg/ez-unloaded.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "equipment.trap-bar"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/trap-unloaded.svg",
+          "sha256": "9e1f4c9f2766ec159804a0018919f0de4ad2d99ba94dda38b5d948d5c0bd5989",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_10_v1_Specialty_Review/svg/trap-unloaded.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "equipment.smith-machine"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/smith-unloaded.svg",
+          "sha256": "1f4e5ace8dff12aca824e85fd360cb072ca1f43e982c4c0307fe8ba7076edfaa",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_10_v1_Specialty_Review/svg/smith-unloaded.svg",
+          "usage": "representative-type-selector"
+        },
+        {
+          "equipmentIds": [
+            "equipment.landmine-attachment"
+          ],
+          "path": "/images/equipment/approved-20261128/Bloom_EQ_ART_10_v1_Specialty_Review/svg/landmine-unloaded.svg",
+          "sha256": "a87785a8e737398887979544cbd88eb6b689a307c5cdb1927174725e51114271",
+          "sourceArchiveSha256": "2214fa488d60c267c4464d19593e7c252d764014d473c9ae9e089cd0dc2cd188",
+          "sourcePath": "equipment/Bloom_EQ_ART_10_v1_Specialty_Review/svg/landmine-unloaded.svg",
+          "usage": "representative-type-selector"
+        }
+      ],
+      "scientificAccuracy": "Generic original illustrative apparatus. Does not assert physical dimensions, fit, owned quantities, selector positions, assistance, force, actual mass or clinical outcomes.",
+      "licensing": {
+        "basis": "Owner-supplied original unbranded artwork; exact source and visual approval documents retained. Manufacturer links are references, not endorsements or apparatus specifications."
       }
     }
   ],

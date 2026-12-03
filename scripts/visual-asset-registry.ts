@@ -1,3 +1,4 @@
+import {equipmentChoice} from '../shared/equipment-access';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,access} from 'node:fs/promises';
 import {visualAssetRegistrySchema,editorialVisualProjection,exerciseDemonstrationProjection,equipmentIllustrationProjection} from '../shared/visual-asset-registry';
@@ -21,6 +22,6 @@ const mediaText=`// Generated from the canonical visual asset registry. No indep
 if(mode==='--write')await writeFile(mediaTarget,mediaText);else if(await readFile(mediaTarget,'utf8')!==mediaText)throw Error('Exercise demonstration projection is stale');
 
 const equipment=equipmentIllustrationProjection(registry);
-for(const illustration of equipment){const bytes=await readFile(new URL('../client/public'+illustration.path,import.meta.url));if(createHash('sha256').update(bytes).digest('hex')!==illustration.sha256)throw Error('Equipment original checksum mismatch: '+illustration.path);}
+for(const illustration of equipment){if(illustration.equipmentIds.some(id=>!equipmentChoice(id)))throw Error('Unknown canonical equipment identity');const bytes=await readFile(new URL('../client/public'+illustration.path,import.meta.url));if(createHash('sha256').update(bytes).digest('hex')!==illustration.sha256)throw Error('Equipment original checksum mismatch: '+illustration.path);}
 const equipmentTarget=new URL('../client/src/content/equipment-illustrations.ts',import.meta.url),equipmentText=`// Generated from the canonical visual asset registry. Representative types, never inventory or calibrated mass.\nexport const equipmentIllustrations=${JSON.stringify(equipment,null,2)} as const;\n`;
 if(mode==='--write')await writeFile(equipmentTarget,equipmentText);else if(await readFile(equipmentTarget,'utf8')!==equipmentText)throw Error('Equipment illustration projection is stale');
