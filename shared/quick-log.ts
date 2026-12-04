@@ -1,5 +1,5 @@
 /** Fixed canonical editors, not arbitrary URL redirects or a new event writer. */
-export const quickLogPaths={food:'/log-meal',activity:'/activity'}as const;
+export const quickLogPaths={food:'/log-meal',activity:'/activity',symptom:'/pain-preview'}as const;
 export type QuickLogPath=typeof quickLogPaths[keyof typeof quickLogPaths];
 export type QuickLogReturn='/'|'/athlete';
 export function quickLogHref(kind:keyof typeof quickLogPaths,returnTo:QuickLogReturn){

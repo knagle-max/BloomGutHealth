@@ -1,7 +1,7 @@
 import {validateLocalizedSymptomReceipt} from '@shared/localized-symptom-receipt';
 import {accountContextGuard} from '@/lib/request-actor';
 import ExerciseCataloguePicker from './ExerciseCataloguePicker';
-import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {apiRequest,ApiRequestError} from '@/lib/queryClient';
 import {refreshExperience,useExperienceRecords} from '@/lib/experience';
@@ -10,8 +10,10 @@ import type {ExperienceRecord} from '@shared/experience';
 import AnatomyRegionSelector from './AnatomyRegionSelector';
 const localTime=(d=new Date())=>new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
 /** Parent is keyed by actor. The held command survives uncertain HTTP responses,
- * so Retry sends the same revision rather than creating another observation. */
-export default function LocalizedSymptomEditor({actor,mode,contextual=false,initialLocation,initialRecord,onDirtyChange,onBusyChange,onSaved}:{actor:string;mode:'everyday'|'athlete';contextual?:boolean;initialLocation?:{view:'front'|'back';regionId:string};onDirtyChange?:(dirty:boolean)=>void;onBusyChange?:(busy:boolean)=>void;onSaved?:()=>void;initialRecord?:Extract<ExperienceRecord,{kind:'localized-symptom'}>}){
+ * so Retry sends the same revision rather than creating another observation.
+ * Optional presentation wraps this controller outside a dismissible portal: hiding
+ * a retained Quick Log route must not destroy its draft or held command. */
+export default function LocalizedSymptomEditor({actor,mode,contextual=false,initialLocation,initialRecord,onDirtyChange,onBusyChange,onSaved,render}:{actor:string;mode:'everyday'|'athlete';contextual?:boolean;initialLocation?:{view:'front'|'back';regionId:string};onDirtyChange?:(dirty:boolean)=>void;onBusyChange?:(busy:boolean)=>void;onSaved?:()=>void;initialRecord?:Extract<ExperienceRecord,{kind:'localized-symptom'}>;render?:(content:ReactNode)=>ReactNode}){
  const records=useExperienceRecords('localized-symptom'),context=useQuery<{lifecycleId:string}>({queryKey:['/api/experience/localized-symptom-context',actor],queryFn:async()=>(await apiRequest('GET','/api/experience/localized-symptom-context')).json()});
  const [editing,setEditing]=useState<Extract<ExperienceRecord,{kind:'localized-symptom'}>|null>(null),[draft,setDraft]=useState(()=>blank()),[pending,setPending]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[choosingMovement,setChoosingMovement]=useState(false);
  useEffect(()=>{if(initialRecord)edit(initialRecord);},[initialRecord?.id]);
@@ -42,7 +44,7 @@ export default function LocalizedSymptomEditor({actor,mode,contextual=false,init
  async function remove(id:string){onBusyChange?.(true);setPending(true);setError('');try{await apiRequest('DELETE','/api/experience/records/'+id);if(editing?.id===id){setEditing(null);attempt.current=null;setDraft(blank());}refreshExperience();setMessage('Observation deleted.');onDirtyChange?.(false);onSaved?.();}catch{setError('Deletion could not be confirmed. Refresh saved observations before retrying.');}finally{setPending(false);onBusyChange?.(false);}}
  const saved=records.fetchStatus==='idle'&&!records.isError&&!records.isStale?records.data:undefined;
  const Container=contextual?'div':'details';
- return <Container className={contextual?'contextual-symptom-editor':undefined}>{!contextual&&<summary>Record or correct a localized symptom</summary>}<div className="space-y-3 pt-3">
+ const content=<Container className={contextual?'contextual-symptom-editor':undefined}>{!contextual&&<summary>Record or correct a localized symptom</summary>}<div className="space-y-3 pt-3">
   {!contextual&&<p>Self-reported observations, not a diagnosis. Blank severity and duration remain unknown. Laterality describes your body and is always chosen explicitly.</p>}
   {!contextual&&<details><summary>Choose a location on the body</summary><p>Tap a location, then choose the body side.</p><AnatomyRegionSelector initialLayer="locations" lockedLayer="locations" mode={mode} onSelect={selection=>{if(selection?.layer==='locations'&&selection.source==='unified-symptom-v1'&&selection.view&&symptomRegionChoices[selection.view].some(r=>r.id===selection.sourceTargetId))change({view:selection.view,regionId:selection.sourceTargetId!});}}/></details>}
   <form onSubmit={e=>{e.preventDefault();void save();}} className="grid gap-3">
@@ -78,4 +80,5 @@ export default function LocalizedSymptomEditor({actor,mode,contextual=false,init
   {!contextual&&<details><summary>Saved observations</summary><button className="min-h-11 px-3" type="button" disabled={pending} onClick={()=>{void records.refetch();void context.refetch();}}>Refresh saved observations</button>
   {!saved?<p role="status">Checking saved observations…</p>:<ul>{saved.flatMap(row=>row.kind==='localized-symptom'?[<li key={row.id}>{row.payload.observedAt} · {row.payload.type} · {symptomRegionChoices[row.payload.location.view].find(r=>r.id===row.payload.location.regionId)?.label} · {row.payload.location.laterality} <button className="min-h-11 px-3" type="button" disabled={pending||!!attempt.current} onClick={()=>edit(row)}>Edit observation</button> <button className="min-h-11 px-3" type="button" disabled={pending||!!attempt.current} onClick={()=>void remove(row.id)}>Delete observation</button></li>]:[])}</ul>}
  </details>}</div></Container>;
+ return render?render(content):content;
 }

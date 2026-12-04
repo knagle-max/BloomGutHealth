@@ -153,7 +153,7 @@ function AppContent() {
           <Route path="/nutrition">
             {() => <ProtectedRoute component={NutritionHistory} />}
           </Route>
-          <Route path="/pain-preview"><ProtectedRoute component={PainMapPreview}/></Route>
+          <Route path="/pain-preview">{()=>null}</Route>
           <Route path="/body-map-preview"><ProtectedRoute component={BodyMapPreview}/></Route>
           <Route path="/activity">{()=>null}</Route>
           <Route path="/log-meal">{()=>null}</Route>
@@ -201,6 +201,7 @@ function AppContent() {
         </Switch>
         <QuickLogCaptureRoute path="/activity"><ProtectedRoute component={ActivityLog}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/log-meal"><ProtectedRoute component={LogMeal}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/pain-preview"><ProtectedRoute component={PainMapPreview}/></QuickLogCaptureRoute>
       </Suspense>
       </div>
       {showNav && <BottomNav />}
