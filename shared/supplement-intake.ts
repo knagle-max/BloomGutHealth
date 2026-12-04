@@ -78,3 +78,20 @@ export function supplementSourceContributions(record:{id:string;userId:string;pa
    };
   })};
 }
+
+/** Identity shortcuts from loaded owned history, not current-label verification or an intake draft. */
+export function supplementHistoryChoices(owner:string,records:readonly unknown[],now=new Date()){
+ if(!owner||!Number.isFinite(+now))return[];
+ const valid=new Map<string,SupplementIntakeRecord>(),signatures=new Map<string,string>(),conflicts=new Set<string>();
+ for(const raw of records){
+  if(!raw||typeof raw!=='object'||!('userId'in raw)||raw.userId!==owner||!('id'in raw)||typeof raw.id!=='string')continue;
+  const parsed=supplementIntakeRecordSchema.safeParse(raw);
+  if(!parsed.success){conflicts.add(raw.id);continue;}
+  const record=parsed.data,signature=JSON.stringify(record),prior=signatures.get(record.id);
+  if(prior!==undefined&&prior!==signature)conflicts.add(record.id);else{signatures.set(record.id,signature);valid.set(record.id,record);}
+ }
+ const seen=new Set<string>();
+ return Array.from(valid.values()).filter(row=>!conflicts.has(row.id)&&row.payload.current.label!==null&&Date.parse(row.payload.current.takenAt)<=Date.parse(row.payload.current.confirmedAt)&&Date.parse(row.payload.current.confirmedAt)<=+now).sort((a,b)=>Date.parse(b.payload.current.takenAt)-Date.parse(a.payload.current.takenAt)||a.id.localeCompare(b.id)).flatMap(row=>{
+  const label=row.payload.current.label!,key=JSON.stringify([label.source,label.id]);if(seen.has(key))return[];seen.add(key);return[{label,sourceIntakeId:row.id}];
+ }).slice(0,4);
+}
