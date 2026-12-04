@@ -1,3 +1,4 @@
+import RestTimer from '@/components/RestTimer';
 import {canRecordCarriedLoad} from '@shared/activity-carried-load';
 import {customCatalogueChoices} from '@shared/exercise-catalogue';
 import ExerciseCataloguePicker from '@/components/ExerciseCataloguePicker';
@@ -20,7 +21,7 @@ const fresh=():Draft=>({when:localStamp(),effort:'',notes:''});
 type Row=Extract<ExperienceRecord,{kind:'activity'}>;
 type Attempt={payload:Activity;id?:string;key:string};
 function ActivityWorkspace(){
- const {settings,ready:settingsReady}=useExperience(),records=useExperienceRecords('activity');
+ const {mode,settings,ready:settingsReady}=useExperience(),records=useExperienceRecords('activity');
  const requestedRecord=new URLSearchParams(useSearch()).get('record'),historyFocus=useRef<string|null>(null);
  const [routineSetup,setRoutineSetup]=useState<Row>();
  const [method,setMethod]=useState<'describe'|'select'|'repeat'>('select'),[description,setDescription]=useState(''),[composerOpen,setComposerOpen]=useState(true);
@@ -86,6 +87,7 @@ function ActivityWorkspace(){
     {unreviewed&&<p role="status">Review the latest description before saving.</p>}
     <Button type="submit" disabled={unreviewed||!parts.length}>{pending?'Saving activity…':editing?'Save activity correction':'Save activity'}</Button>{editing&&<Button type="button" variant="outline" onClick={()=>{setEditing(null);reset();}}>Cancel correction</Button>}
    </fieldset></form>
+   {parts.some(part=>part.actualSets&&!canRecordCarriedLoad(part))&&<RestTimer key={`${mode}:${reviewKey}`} compact/>}
   </section>}
   {held&&!pending&&<p role="status">Save not confirmed. Your draft stays on this page. Retry safely or check history; leaving may lose the draft.</p>}
   {held&&!pending&&(definite?<Button type="button" variant="outline" onClick={()=>{setHeld(null);setError('');}}>Review details</Button>:<Button type="button" onClick={()=>void save(held)}>Retry same activity</Button>)}

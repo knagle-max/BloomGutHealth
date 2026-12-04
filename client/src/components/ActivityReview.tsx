@@ -20,7 +20,7 @@ export default function ActivityReview({items,onChange,unit,details,sourceText,s
  const described=sets.filter(set=>set.state!=='planned'&&set.state!=='cancelled');
  const bouts=described.filter(set=>set.reportedBout).length,statedSets=described.length-bouts;
  const onlyCarried=sets.length>0&&items.every(part=>canRecordCarriedLoad(part));
- const rowCount=onlyCarried?`${sets.length} carried ${sets.length===1?'segment':'segments'}`:plannedReferences?`${sets.length} reference set rows`:bouts?`${statedSets?`${statedSets} ${statedSets===1?'set':'sets'} · `:''}${bouts} reported ${bouts===1?'bout':'bouts'}`:`${described.length} sets`;
+ const rowCount=onlyCarried?`${sets.length} carried ${sets.length===1?'segment':'segments'}`:plannedReferences?`${sets.length} reference set rows`:bouts?`${statedSets?`${statedSets} ${statedSets===1?'set':'sets'} · `:''}${bouts} reported ${bouts===1?'bout':'bouts'}`:`${described.length} ${described.length===1?'set':'sets'}`;
  const update=(id:string,patch:Partial<ActivityDraftComponent>)=>onChange(items.map(part=>part.id===id?{...part,...patch}:part));
  return <div className="space-y-4" onKeyDown={event=>{if(event.key==='Enter'&&!event.nativeEvent.isComposing&&event.target instanceof HTMLInputElement&&['number','search','text'].includes(event.target.type))event.preventDefault();}} onInvalidCapture={event=>{for(let node=(event.target as HTMLElement).parentElement;node&&node!==event.currentTarget;node=node.parentElement){if(node instanceof HTMLDetailsElement)node.open=true;}}}>
   {items.length>1&&<label className="activity-exercise-switch">Current exercise<select className="bloom-input" aria-label="Current exercise" value={items.find(part=>expanded.has(part.id))?.id??''} onChange={event=>{const id=event.target.value;focusExercise.current=id||null;setExpanded(new Set(id?[id]:[]));}}><option value="">Choose exercise</option>{items.map(part=><option key={part.id} value={part.id}>{part.title||'Unnamed activity'}</option>)}</select></label>}
@@ -44,11 +44,10 @@ export default function ActivityReview({items,onChange,unit,details,sourceText,s
   </details>;})}
   <Button type="button" variant="outline" disabled={items.length>=20} onClick={()=>{const id=crypto.randomUUID();setExpanded(old=>new Set([...Array.from(old),id]));onChange([...items,{id,title:'Other activity',activityId:'other',match:'unclassified',minutes:null,distanceM:null}]);}}>Add another activity</Button>
   {details}
-  <section className="activity-summary" aria-label="Activity summary"><h3>Activity summary</h3>
-   <div className="activity-summary-values"><div><strong>{known.length?`${known.reduce((a,b)=>a+b,0)} min`:'Not recorded'}</strong><span>Reported time</span></div>{sets.length>0&&<div><strong>{rowCount}</strong><span>Described, not inferred completion</span></div>}</div>
-   {known.length<items.length&&<p className="panel-note">{items.length-known.length} activity duration(s) unrecorded. Strength duration is not guessed.</p>}
-   {sets.length>0&&<><p aria-live="polite">{onlyCarried?`${sets.filter(set=>set.completed).length} of ${sets.length} segments completed`:activityCompletionSummary(sets)}{sets.length>described.length?` · ${sets.length-described.length} planned or cancelled`:''}</p>{!onlyCarried&&<p>{described.length&&described.every(set=>set.reps!==null&&set.exercise===described[0].exercise&&set.side===described[0].side)?`${described.reduce((total,set)=>total+set.reps!,0)} reported reps`:'Repetition total incomplete or not combined'}</p>}</>}
-   <p className="panel-note">Minutes and load records stay separate. No calories estimated.</p>
-  </section>
+  {(known.length>0||sets.length>0)&&<section className="activity-summary" aria-label="Activity summary"><h3>Activity summary</h3>
+   <div className="activity-summary-values">{known.length>0&&<div><strong>{`${known.reduce((a,b)=>a+b,0)} min`}</strong><span>{known.length<items.length?'Known time':'Reported time'}</span></div>}{sets.length>0&&<div><strong>{rowCount}</strong><span>Described, not inferred completion</span></div>}</div>
+   {sets.length>0&&<><p aria-live="polite">{onlyCarried?`${sets.filter(set=>set.completed).length} of ${sets.length} segments completed`:activityCompletionSummary(sets)}{sets.length>described.length?` · ${sets.length-described.length} planned or cancelled`:''}</p>{!onlyCarried&&described.length>0&&described.every(set=>set.reps!==null&&set.exercise===described[0].exercise&&set.side===described[0].side)&&<p>{`${described.reduce((total,set)=>total+set.reps!,0)} reported reps`}</p>}</>}
+   <details><summary className="min-h-11 cursor-pointer">Recording details</summary>{known.length<items.length&&<p className="panel-note">{items.length-known.length} activity duration(s) unrecorded. Strength duration is not guessed.</p>}{!onlyCarried&&described.some(set=>set.reps===null||set.exercise!==described[0]?.exercise||set.side!==described[0]?.side)&&<p className="panel-note">Repetition total incomplete or not combined.</p>}<p className="panel-note">Minutes and load records stay separate. No calories estimated.</p></details>
+  </section>}
  </div>;
 }
