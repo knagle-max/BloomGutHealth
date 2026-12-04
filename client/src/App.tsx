@@ -145,8 +145,7 @@ function AppContent() {
           <Route path="/biology/reports"><ProtectedRoute component={ReportManagement}/></Route>
           <Route path="/explore"><ProtectedRoute component={Explore}/></Route>
           <Route path="/progress"><ProtectedRoute component={Progress}/></Route>
-          <Route path="/athlete/:section"><ProtectedRoute component={AthleteWorkspace}/></Route>
-          <Route path="/athlete"><ProtectedRoute component={AthleteWorkspace}/></Route>
+          <Route path="/athlete/:section?"><ProtectedRoute component={AthleteWorkspace}/></Route>
           <Route path="/plan-day"><ProtectedRoute component={PlanDay}/></Route>
           <Route path="/weekly-review">{()=>null}</Route>
           <Route path="/saved-meals"><ProtectedRoute component={SavedMeals}/></Route>
