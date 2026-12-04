@@ -1,6 +1,6 @@
 import {equipmentAccessSchema} from './equipment-access';
 import {exerciseCatalogueReferenceSchema} from './exercise-catalogue-reference';
-import {setLoadContextSchema} from './training-set-context';
+import {setLoadContextSchema,setWorkoutGroupSchema,invalidWorkoutGroups} from './training-set-context';
 import {localizedSymptomSchema} from './localized-symptoms';
 import {athleteReferenceEntrySourceSchema,sessionEntrySourceSchema,hydrationEntrySourceSchema,athleteEntrySourceMatches} from "./athlete-entry-source";
 import {restaurantRegions} from "./restaurant-entry";
@@ -94,6 +94,7 @@ export type ExperienceSettingsPatch=z.infer<typeof settingsPatchSchema>;
 export const actualSetsSchema = z.object({
   version: z.literal(1),
   sets: z.array(z.object({
+    workoutGroup:setWorkoutGroupSchema.nullable().optional(),
     loadContext:setLoadContextSchema.nullable().optional(),
     catalogueRef:exerciseCatalogueReferenceSchema.optional(),
     exercise: z.string().trim().min(1).max(120),
@@ -103,7 +104,7 @@ export const actualSetsSchema = z.object({
     id:z.string().uuid().optional(),loadUnit:z.enum(['kg','lb']).optional(),
     state:z.enum(['described','planned','cancelled']).optional(),side:z.enum(['left','right','both']).nullable().optional(),
   }).strict().refine(set=>!set.loadContext||!!set.id,'Load context requires a stable set identity')).max(100),
-}).strict();
+}).strict().superRefine((value,ctx)=>{if(invalidWorkoutGroups(value.sets).size)ctx.addIssue({code:'custom',path:['sets'],message:'A superset needs two distinct exercise slots with unique stable set identities'});});
 export type ActualSets = z.infer<typeof actualSetsSchema>;
 const actualStepsFields={steps:z.number().int().nonnegative().safe().nullable().optional(),stepScope:z.enum(['session','whole-day']).nullable().optional()};
 const validStepsScope=(value:{steps?:number|null;stepScope?:'session'|'whole-day'|null})=>value.steps==null||value.stepScope!=null;
