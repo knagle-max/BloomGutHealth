@@ -1,3 +1,4 @@
+import CheckinOverview from '@/components/CheckinOverview';
 import TrainingProgress from '@/components/TrainingProgress';
 import SleepObservations from '@/components/SleepObservations';
 import ProgressCompare from '@/components/ProgressCompare';
@@ -52,6 +53,7 @@ export default function Progress() {
   const currentHydration=sessions.fetchStatus==="idle"&&!sessions.isError?sessions.data:undefined;
   const checkingReport=report.isPending||report.fetchStatus!=="idle";
   const activeView=selectedView ?? (mode === "athlete" ? "activity" : "nutrition");
+  useEffect(()=>{if(activeView!=='overview'||!user)return;const refresh=()=>void routines.refetch({cancelRefetch:false});refresh();window.addEventListener('focus',refresh);return()=>window.removeEventListener('focus',refresh);},[activeView,user?.id,routines.refetch]);
   return (
     <main className="science-page progress-workspace space-y-5">
       <div className="science-heading">
@@ -66,7 +68,7 @@ export default function Progress() {
           <TabsTrigger value="activity">{mode === "athlete" ? "Training" : "Activity"}</TabsTrigger>
           <TabsTrigger value="biology">Biology</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/><TrainingProgress key={user?.id??'signed-out'} records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/><Link className="text-link inline-flex min-h-11 items-center" href="/progress?view=overview&timeline=1">View timeline</Link></TabsContent>
+        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/><TrainingProgress key={user?.id??'signed-out'} records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/><CheckinOverview records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/><Link className="text-link inline-flex min-h-11 items-center" href="/progress?view=overview&timeline=1">View timeline</Link></TabsContent>
         <TabsContent value="nutrition" forceMount className="space-y-5 data-[state=inactive]:hidden">
 
           <FoodProgress />

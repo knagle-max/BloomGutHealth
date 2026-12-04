@@ -16,3 +16,13 @@ export function projectSleepHistory(actor:string,ownerId:string,records:readonly
  const signature=JSON.stringify(r),previous=seen.get(r.id);if(previous!==undefined&&previous!==signature){rows.delete(r.id);conflicts.add(r.id);continue;}seen.set(r.id,signature);if(conflicts.has(r.id))continue;if(p.data.date>through){future++;continue;}const{date,mode,sleepHours,energy,soreness}=p.data;rows.set(r.id,{id:r.id,date,mode,sleepHours,energy,soreness});}
  return{ready,limited:records.length>=2000,unsupported,future,conflicting:conflicts.size,rows:Array.from(rows.values()).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))};
 }
+
+/** Latest loaded check-in for each mode. Separate reviews are never averaged into a night. */
+export function latestCheckinSummaries(actor:string,ownerId:string,records:readonly unknown[],through:string){
+ const history=projectSleepHistory(actor,ownerId,records,through);let ambiguous=0;
+ const latest=(['everyday','athlete']as const).flatMap(mode=>{
+  const rows=history.rows.filter(row=>row.mode===mode),date=rows[0]?.date,candidates=rows.filter(row=>row.date===date);
+  if(candidates.length>1){ambiguous++;return[];}return candidates;
+ });
+ return{...history,latest,ambiguous};
+}
