@@ -33,7 +33,7 @@ export const athleteNavigationGroups=[
  {label:'Shared tools',items:[{path:'/explore',label:'Explore biology',icon:Network},{path:'/progress',label:'Progress',icon:TrendingUp},{path:'/nutrition',label:'Food journal',icon:UtensilsCrossed},{path:'/saved-meals',label:'Saved meals',icon:UtensilsCrossed},{path:'/precision',label:'My biology',icon:Dna},{path:'/microbiome',label:'Gut reports',icon:Activity}]},navigationGroups[2],
 ];
 const sectionRoutes:Record<string,readonly string[]>={
- '/nutrition':['/log-meal','/saved-meals','/meal-planner','/plan-day'],
+ '/nutrition':['/log-supplement','/log-meal','/saved-meals','/meal-planner','/plan-day'],
  '/precision':['/biology/reports','/microbiome','/upload'],
  '/progress':['/weekly-review'],
 };

@@ -18,6 +18,7 @@ const FeatureManagement = lazy(() => import('@/pages/FeatureManagement'));
 const Progress = lazy(() => import("@/pages/Progress"));
 const AthleteWorkspace = lazy(() => import("@/pages/AthleteWorkspace"));
 const PlanDay = lazy(() => import("@/pages/PlanDay"));
+const LogSupplement = lazy(() => import("@/pages/LogSupplement"));
 const WeeklyReview = lazy(() => import("@/components/WeeklyReview"));
 const SavedMeals = lazy(() => import("@/components/SavedMeals"));
 const BodyMapPreview = lazy(() => import("@/pages/BodyMapPreview"));
@@ -109,7 +110,7 @@ function AppContent() {
   };
 
   useEffect(() => {
-    const labels: Record<string, string> = { "/pain-preview":"Pain & discomfort", "/body-map-preview":"Explore body regions", "/admin/features":"Feature management", "/biology/reports":"Manage reports", "/explore":"Explore", "/progress":"Progress", "/activity":"Activity log", "/athlete":"Training day", "/athlete/fueling":"Athlete fueling", "/athlete/recovery":"Athlete recovery", "/athlete/competition":"Competition", "/plan-day":"Plan my day", "/weekly-review":"Weekly review", "/saved-meals":"Saved meals", "/": "Today", "/nutrition": "Food journal", "/meal-planner": "Meal plans", "/precision": "My biology", "/microbiome": "Gut reports", "/log-meal": "Log a meal", "/upload": "Add a report", "/profile": "Profile", "/insights": "Diet coach", "/health-insights": "Progress & insights" };
+    const labels: Record<string, string> = { "/log-supplement":"Log supplement", "/pain-preview":"Pain & discomfort", "/body-map-preview":"Explore body regions", "/admin/features":"Feature management", "/biology/reports":"Manage reports", "/explore":"Explore", "/progress":"Progress", "/activity":"Activity log", "/athlete":"Training day", "/athlete/fueling":"Athlete fueling", "/athlete/recovery":"Athlete recovery", "/athlete/competition":"Competition", "/plan-day":"Plan my day", "/weekly-review":"Weekly review", "/saved-meals":"Saved meals", "/": "Today", "/nutrition": "Food journal", "/meal-planner": "Meal plans", "/precision": "My biology", "/microbiome": "Gut reports", "/log-meal": "Log a meal", "/upload": "Add a report", "/profile": "Profile", "/insights": "Diet coach", "/health-insights": "Progress & insights" };
     document.title = `${labels[location] || "Welcome"} · Bloom`;
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location]);
@@ -147,6 +148,7 @@ function AppContent() {
           <Route path="/progress"><ProtectedRoute component={Progress}/></Route>
           <Route path="/athlete/:section?"><ProtectedRoute component={AthleteWorkspace}/></Route>
           <Route path="/plan-day"><ProtectedRoute component={PlanDay}/></Route>
+          <Route path="/log-supplement">{()=>null}</Route>
           <Route path="/weekly-review">{()=>null}</Route>
           <Route path="/saved-meals"><ProtectedRoute component={SavedMeals}/></Route>
           <Route path="/nutrition">
@@ -201,6 +203,7 @@ function AppContent() {
         <QuickLogCaptureRoute path="/activity"><ProtectedRoute component={ActivityLog}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/log-meal"><ProtectedRoute component={LogMeal}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/pain-preview"><ProtectedRoute component={PainMapPreview}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/log-supplement"><ProtectedRoute component={LogSupplement}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/weekly-review"><ProtectedRoute component={WeeklyReview}/></QuickLogCaptureRoute>
       </Suspense>
       </div>
