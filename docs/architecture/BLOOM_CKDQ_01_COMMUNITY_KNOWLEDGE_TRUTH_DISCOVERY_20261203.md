@@ -1,0 +1,184 @@
+# BLOOM — Community Knowledge, Truth Discovery & Continuous Data Quality
+**BLOOM-CKDQ-01 | 2026-12-03 | Architect accepted for retained incremental scope; not current execution priority, implementation receipt or release authorization.**
+
+## A. Owner initiative (verbatim)
+Proposed initiative: BLOOM-CKDQ-01
+Scope: Cross-domain shared factual knowledge infrastructure.
+
+Product objective
+
+Bloom should progressively expand and improve its nonpersonal factual knowledge through ordinary user contributions, authorized external datasets, manufacturer documentation, independent measurements and scientific research.
+
+Combine the low-friction contribution experience of GasBuddy, the quality and relevance ranking principles of search engines, the source provenance and revision history of Wikidata, and established truth-discovery methods.
+
+The system must prioritize factual accuracy over popularity or contribution volume.
+
+Architecture
+
+Extend the existing canonical source registry, scientific knowledge architecture, product catalogues and evidence lifecycle.
+
+Do not create competing independent nutrition, supplement, equipment or scientific truth engines.
+
+Support reusable capabilities for:
+
+* Stable entity identity and source-native identifiers.
+* Individual factual claims and values.
+* Measurement units and applicable conditions.
+* Original source and supporting evidence.
+* Source and product versions.
+* Independent corroboration.
+* Source reliability.
+* Contributor reliability by domain.
+* Conflict detection.
+* Quality assessment and uncertainty.
+* Preferred-record selection.
+* Correction, supersession, withdrawal and rollback.
+* Historical provenance.
+
+Initial eligible domains
+
+* Packaged food and nutritional composition.
+* Supplement products and ingredients.
+* Resistance bands.
+* Exercise machines and equipment.
+* Equipment attachments and available increments.
+* Recipes and preparation information.
+* Restaurant nutrition.
+* Household portions and package quantities.
+* Exercise terminology and factual catalogue corrections.
+
+Scientific research contributions remain candidates until admitted through the existing evidence and scientific review architecture.
+
+Resistance band database
+
+Acquire rights-qualified manufacturer specifications, published experimental measurements and eligible community contributions.
+
+Preserve exact manufacturer, product line, model, construction, dimensions, resistance rating, units, elongation conditions, measurement method and uncertainty.
+
+Distinguish manufacturer-reported resistance from experimentally measured force.
+
+Do not assign equivalent dumbbell weights or assume resistance values are interchangeable across manufacturers, colours or product lines.
+
+Support force-versus-elongation profiles where sufficiently supported.
+
+Integrate with existing equipment inventory and progression contracts.
+
+Quality engine
+
+Assess factual quality at the individual claim level.
+
+Consider source authority, original evidence, identity certainty, independent corroboration, measurement validity, version applicability and historically demonstrated source reliability.
+
+Separate factual quality from search relevance, popularity, subjective preference and scientific eligibility.
+
+Do not use a simple majority vote to establish truth.
+
+Detect duplicate and dependent sources so copied information does not create artificial confidence.
+
+Initially implement transparent deterministic quality rules. More advanced Bayesian or statistical truth-discovery models may be evaluated later against independently verified ground truth.
+
+Contribution workflow
+
+Allow users to benefit immediately from creating or correcting their own private records.
+
+Offer a separate, voluntary contribution of eligible nonpersonal product or factual information to the shared catalogue.
+
+Support photographs, structured data, source documents and correction reports.
+
+Use AI-assisted extraction where permitted, followed by user confirmation and automated validation.
+
+Remove private information, metadata and unrelated personal content before admitting public evidence.
+
+Do not automatically submit private health records or personal activity history.
+
+Data lifecycle
+
+Support submitted, provisional, corroborated, preferred, disputed, superseded, deprecated and rejected states.
+
+Maintain multiple source claims where necessary.
+
+Automatically select the highest-quality eligible value for ordinary use.
+
+Remove known inaccurate or incompatible values from active catalogue selection without silently destroying legitimate historical provenance.
+
+Preserve original logged nutrient and equipment snapshots. Material corrections should support transparent user-controlled recalculation.
+
+Abuse and quality protection
+
+Protect against duplicate submissions, account manipulation, coordinated voting, fabricated labels, AI-generated evidence, malicious content and commercial manipulation.
+
+Apply appropriate rate limits, anomaly detection, moderation and independent evidence checks.
+
+New contributors must be able to provide excellent evidence without requiring an established reputation.
+
+Contributor reliability must be domain-specific and based on independently assessed accuracy.
+
+High-risk information, including allergens, supplement safety and scientific or clinical claims, requires stricter admission rules.
+
+Privacy and research separation
+
+Maintain independent boundaries between:
+
+1. Shared nonpersonal factual knowledge.
+2. Private account-owned biological and behavioural records.
+3. Separately consented research and collective learning.
+
+Ordinary catalogue contribution must not imply permission for medical-data sharing, research participation, model training or external AI processing.
+
+Execution
+
+Reconcile this initiative against the existing canonical source, persistent scientific learning, nutrition, supplement, workout, privacy and research contracts.
+
+Identify already implemented infrastructure before creating new components.
+
+Preserve the initiative in the existing authoritative backlog.
+
+Do not interrupt currently selected development or immediately implement a large community platform.
+
+Begin with independently useful factual provenance, quality validation and contribution slices.
+
+The system must remain useful with few contributors and without paid AI services.
+
+Final principle
+
+Every eligible contribution should have the potential to make Bloom more useful for everyone, but no contribution should reduce the reliability of the platform simply because it is popular, frequently used or repeatedly copied.
+
+Knowledge should improve through evidence, independent verification, transparent correction and appropriate uncertainty.
+
+## B. Architect reconciliation and binding constraints
+Sources inspected on enhance/bloom-experience: [persistent scientific learning](BLOOM_PERSISTENT_SCIENTIFIC_LEARNING_LLM_INTEGRATION_ARCHITECT_DECISION_20261118.md), [private data/MyFoodData](BLOOM_PRIVATE_DATA_AND_MYFOODDATA_ARCHITECT_IMPLEMENTATION_DECISION_20261118.md), [WTI-A02](BLOOM_WTI_A02_EXERCISE_PROGRESSION_20261127_ARCHITECT_CODEX_HANDOFF.md), NEXT_ACTIONS, BACKLOG, shared/nutrient-source-snapshot.ts (ff448a89), server/food-catalog.ts (80db5d59), shared/scientific-contracts.ts (a4d5f5ed), shared/experience.ts (a59d4548). Static scoped review, not exhaustive runtime inventory. Reinspect HEAD when selected; map existing source registry, supplement catalogue, research/consent/release and current band consumers before writing code. Existing generic-usda-composition snapshot v1 is immutable; extend compatibly, not reinterpret historical bytes. Existing food-catalog lookup/household logic, scientific claimKind and evidence admission, private source ownership and workout source/comparability remain authoritative. Do not overload scientific claimKind with catalogue moderation status. Reuse durable nonpersonal release/withdrawal policy; independent research/model training permission remains separate. No automatic scope expansion into clinical advice. Current named band inventory support is independent; no restart or forced product identity/force estimate for manual logging.
+
+### Claim model and preferred selection
+Logical contract (names/schema illustrative; reuse actual infrastructure): canonical entity + source-native ID/variant/version/market + property + typed value/native unit + normalized unit if exact conversion + basis/conditions/method + precision/uncertainty + evidence locator/hash + source version/rights + revision/admission state. Product identity must distinguish formulation, package, geography and effective date where material; barcode alone does not prove identical product/version. Store evidence links and dependency lineage; don't redistribute restricted originals. Unknown/zero, manufacturer declaration, label transcription, independent measurement and derived computation are distinct. Multiple applicable claims can coexist; compare only compatible scope and units. Lifecycle states owner specified; keep preferred as a reversible projection of eligible claims, not blanket certification. No deletion of historical facts just because preference changes; respect legal deletion/rights requirements and withdrawal tombstones across restores/rollback.
+
+Deterministic first version: hard eligibility checks (identity, rights, privacy, current applicability, domain risk, valid units/evidence) precede ranking. Assess claim-level evidence/method authority, original vs copy, independence, uncertainty and verified accuracy. Collapse correlated/copy clusters before corroboration; don't count AI transcription as a source or repeated labels as independent experiments. Keep quality separate from search relevance and popularity. Do not force a winner when material eligible conflict remains unresolved; return disputed/unknown or a clearly qualified value appropriate to risk. Manufacturer evidence is authoritative for declared specs, not proof of measured performance or universal clinical safety. No universal confidence percentage without calibration. Version deterministic rules and preserve reason codes, decision references and replayability; private contributor identity not exposed. Domain reliability uses independent adjudications with uncertainty/small-sample protection, not a feedback loop from preferred claims or contribution counts. New contributor with strong evidence can qualify immediately. No scores/leaderboards or gamified truth voting required.
+
+### Resistance bands
+Exact manufacturer/model/product line/construction/geometry, source version, force unit, unloaded reference length, elongation definition/conditions and test method/uncertainty when available; distinguish declared range from measured points, single strand vs loop/configuration, wear/temperature and loading/unloading where material. Force is not mass; no pounds-force to dumbbell equivalence, universal color scale, or unverified force curves. Preserve raw points and valid range; no extrapolation or unsupported interpolation, or training equivalence. Connect only verified exact product/variant and configuration to current WTI inventory/comparability, preserve private manual named band identity and previous actual records. No mandatory force data to log band exercises. Research measurements require rights and method review. No inferred physiological load or individual injury claims.
+
+### Contribution and trust boundaries
+Private create/edit/save works independently. Explicit voluntary separate contribution preview of minimal eligible product facts/evidence; no auto-submission, bundled research consent, training or external AI permission. Server-side allowlist/redaction and quarantine; strip EXIF/metadata, detect visible names, addresses, faces, receipts, health data or other unrelated content; user preview and fail closed when sanitization uncertain. No public image/document access until rights/privacy/security cleared. Upload validation, size limits, safe decoding, malware/content checks, authorization, idempotency, rate limits, audit/moderation and anti-Sybil/dependency checks. Treat OCR/LLM and submitted documents as untrusted candidates, validate and confirm extraction; deterministic manual route available without paid AI. No unapproved external transfer. Preserve independent consent epochs and deletion policies; no user/account identifier in public release, no linkage to activity history. Contributor reliability may use purpose-limited protected internal records; avoid public personal profile and leakage. High-risk allergens, contraindications, dose/safety, scientific/clinical claims: stricter applicable domain gates, abstain on conflict; user contributions cannot certify medical truth or allergy safety. Corrections generate new revisions, invalidate dependent current projections/search caches, keep old logged snapshot immutable and offer explicit preview/confirm recalculation where safe; never rewrite historic workouts, nutrient values or personal records in background.
+
+## C. Incremental retained work, not a second queue
+Suggested order only when selected under NEXT_ACTIONS. Crosswalk stable CKDQ-01 child labels against canonical IDs before creating backlog items; no duplicate registries or engines.
+- CKDQ-A: scoped source/identity/version/rights inventory and one independently useful deterministic provenance/quality/preferred-selection slice in existing catalogue; manual source trace and conflicts; no platform build.
+- CKDQ-B: one bounded resistance band product factual specification slice with qualified sources, exact conditions and inventory linkage; no force conversion or mandatory lookup; acquire rights-qualified data only when selected, no scraping/paid vendor.
+- CKDQ-C: one existing food or supplement private-correction-to-voluntary-contribution journey, minimal sanitized payload, validation, receipts, moderation/withdrawal and safe historical snapshot behavior; existing premium first-pass UI/structural containment rules. No public social platform or bulk data exposure.
+- CKDQ-D: extend proven shared capability to remaining owner-listed domains using domain adapters/eligibility rules, not separate truth engines; reuse scientific candidate intake unchanged.
+- CKDQ-E: evaluate advanced Bayesian/statistical methods only after deterministic baseline, independent labelled ground truth, held-out source families, conflict/copy/cold-start/adversarial and calibration evaluation. No auto-admission or model training from contributions.
+Recommended classification: retained future cross-domain infrastructure (P1/P2 quality/science support and P3 consumer slices when eligible; existing P0 safety defects follow existing policy). No new priority overrides; complete selected fitness/Quick Log and existing scoped release conditions without interruption. No authorization for public contribution release, new spend, paid AI, deployment or clinical/rights/privacy gate bypass. If dependency blocked continue existing eligible work.
+
+## D. Acceptance targets (not executed)
+T01 distinct variants/versions/units/conditions; unknown not zero; original source preserved.
+T02 repeated copied claims do not increase independent corroboration; credible new contributor outranks popular weak claim.
+T03 deterministic replay, reason codes, conflict/no eligible result, preferred update, withdrawal persists across rollback.
+T04 manufacturer rating vs measured force; no color/brand/mass equivalence, missing force still allows manual band logging.
+T05 immediate private edit; no contribution without explicit opt-in; account isolation, sanitized preview, metadata/PII and malicious upload negatives, revoked consent and external provider disabled.
+T06 high-risk allergens/safety/scientific gates withstand coordinated/fabricated submissions; independent source checks.
+T07 historical nutrient/equipment snapshots byte-compatible; explicit recalculation preview, confirmation, audit/correction; no silent rewrite.
+T08 usefulness with one/no contributors and no paid AI; manual and deterministic source workflows.
+T09 rights-qualified nonpersonal release restore, withdrawal and cache invalidation; no private source/identifier leakage.
+T10 focused functional and actual rendered first-pass UX/STRUCT-01..04 checks when selected; no per-feature specialist gate. Independent verification, rights/security/science and public release authority remain separate.
+
+## E. Routing
+This is retained owner scope in the existing authoritative backlog; NEXT_ACTIONS remains sole active selector. Codex must reconcile existing implementation and exact current source paths before each selected increment. No new community platform, research dataset acquisition or immediate implementation implied. No runtime tests performed for this architecture review.
