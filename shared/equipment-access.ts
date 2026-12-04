@@ -3,7 +3,7 @@ import {z} from 'zod';
 import {displayToKg} from './display-units';
 import {setLoadContextSchema} from './training-set-context';
 export const equipmentAccessHeader='X-Bloom-Equipment-Fields';
-export const equipmentAccessFormat='equipment-access-v3';
+export const equipmentAccessFormat='equipment-access-v4';
 /** Stable choice IDs are independent of presentation groups; source labels are
  * requirements, aliases only aid search and never establish interchangeability. */
 export const equipmentId=(label:string)=>'equipment.'+label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -47,17 +47,24 @@ export const equipmentLoadProfileSchema=z.object({
  if(q.kind==='bar-plates'&&(p.convention!=='barbell-total'||q.bar!==null&&q.bar<=0))ctx.addIssue({code:'custom',message:'Use total barbell load with a known positive bar weight'});
 });
 export type EquipmentLoadProfile=z.infer<typeof equipmentLoadProfileSchema>;
+export const bandEquipmentIds=[equipmentId('Resistance band'),'extra.mini-loop-band','extra.long-loop-band','extra.tube-handle-band','extra.assisted-pull-up-bands'] as const;
+const bandText=z.string().trim().min(1).max(80).refine(v=>!/[\u0000-\u001f\u007f]/.test(v),'Use a plain label');
+export const equipmentBandSchema=z.object({id:z.string().uuid(),revision:z.string().uuid(),equipmentId:z.string().refine(id=>(bandEquipmentIds as readonly string[]).includes(id)),name:bandText,level:bandText.optional(),manufacturer:bandText.optional(),product:bandText.optional(),colour:bandText.optional(),construction:bandText.optional(),quantity:z.number().int().min(0).max(1000).nullable()}).strict();
+export type EquipmentBand=z.infer<typeof equipmentBandSchema>;
 export const equipmentContextSchema=z.object({
  id:z.string().uuid(),name:z.string().trim().min(1).max(40),reviewedAt:z.string().datetime({offset:true}),
  items:z.array(z.object({id:choiceId,availability:z.enum(['usually','sometimes','unknown']),quantity:z.number().int().min(0).max(1000).nullable().optional()}).strict()).max(250),
+ bands:z.array(equipmentBandSchema).max(50).optional(),
  customEquipment:z.array(z.string().trim().min(1).max(120)).max(20),profiles:z.array(equipmentLoadProfileSchema).max(30),
 }).strict().superRefine((c,ctx)=>{
  if(new Set(c.items.map(i=>i.id)).size!==c.items.length||new Set(c.profiles.map(p=>p.id)).size!==c.profiles.length)ctx.addIssue({code:'custom',message:'Keep equipment identities unique'});
+ if(new Set(c.bands?.map(b=>b.id)).size!==(c.bands?.length??0)||c.bands?.some(b=>!c.items.some(i=>i.id===b.equipmentId)))ctx.addIssue({code:'custom',message:'Keep named bands unique and attached to selected band equipment'});
  if(c.profiles.some(p=>!c.items.some(i=>i.id===p.equipmentId)))ctx.addIssue({code:'custom',message:'A load profile needs selected equipment'});
 });
 export type EquipmentContext=z.infer<typeof equipmentContextSchema>;
 export const equipmentAccessSchema=z.object({version:z.literal(1),defaultContextId:z.string().uuid().nullable(),contexts:z.array(equipmentContextSchema).max(10)}).strict().superRefine((a,ctx)=>{
  if(new Set(a.contexts.map(c=>c.id)).size!==a.contexts.length||new Set(a.contexts.flatMap(c=>c.profiles.map(p=>p.id))).size!==a.contexts.flatMap(c=>c.profiles).length)ctx.addIssue({code:'custom',message:'Keep setup and profile identities unique'});
+ if(new Set(a.contexts.flatMap(c=>c.bands?.map(b=>b.id)??[])).size!==a.contexts.reduce((sum,c)=>sum+(c.bands?.length??0),0))ctx.addIssue({code:'custom',message:'Keep band identities unique across setups'});
  if(a.defaultContextId!==null&&!a.contexts.some(c=>c.id===a.defaultContextId))ctx.addIssue({code:'custom',message:'Choose an existing default setup'});
 });
 export type EquipmentAccess=z.infer<typeof equipmentAccessSchema>;
@@ -116,3 +123,6 @@ export function supplementaryEquipmentOptions(context:EquipmentContext|null|unde
  const additional=new Set(['Exercise mat','Stability ball'].map(equipmentId).concat(['extra.yoga-block','extra.balance-pad','extra.yoga-bolster']));
  return (context?.items??[]).filter(item=>item.availability==='usually'&&item.quantity!==0&&(equipmentChoice(item.id)?.groupId==='benches-racks'||additional.has(item.id))).map(item=>({equipmentId:item.id,label:equipmentChoice(item.id)!.label,key:`support:${context!.id}:${item.id}`}));
 }
+
+/** Inventory edits may remove current entries, never historical set snapshots. */
+export function bandsForEquipment(bands:EquipmentBand[]|undefined,items:readonly {id:string}[]){return bands?.filter(b=>items.some(i=>i.id===b.equipmentId));}
