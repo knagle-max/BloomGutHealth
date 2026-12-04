@@ -148,7 +148,7 @@ function AppContent() {
           <Route path="/athlete/:section"><ProtectedRoute component={AthleteWorkspace}/></Route>
           <Route path="/athlete"><ProtectedRoute component={AthleteWorkspace}/></Route>
           <Route path="/plan-day"><ProtectedRoute component={PlanDay}/></Route>
-          <Route path="/weekly-review"><ProtectedRoute component={WeeklyReview}/></Route>
+          <Route path="/weekly-review">{()=>null}</Route>
           <Route path="/saved-meals"><ProtectedRoute component={SavedMeals}/></Route>
           <Route path="/nutrition">
             {() => <ProtectedRoute component={NutritionHistory} />}
@@ -202,6 +202,7 @@ function AppContent() {
         <QuickLogCaptureRoute path="/activity"><ProtectedRoute component={ActivityLog}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/log-meal"><ProtectedRoute component={LogMeal}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/pain-preview"><ProtectedRoute component={PainMapPreview}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/weekly-review"><ProtectedRoute component={WeeklyReview}/></QuickLogCaptureRoute>
       </Suspense>
       </div>
       {showNav && <BottomNav />}

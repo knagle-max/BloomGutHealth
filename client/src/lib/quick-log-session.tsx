@@ -2,14 +2,15 @@ import {createContext,useContext,useEffect,useLayoutEffect,useRef,useState,type 
 import {useLocation,useSearch} from 'wouter';
 import {useAuth} from './auth';
 import {quickLogReturn,type QuickLogPath,type QuickLogReturn} from '@shared/quick-log';
-const CaptureActive=createContext(true);
+const CaptureActive=createContext(true),CaptureMode=createContext(false);
+export const useQuickLogCaptureMode=()=>useContext(CaptureMode);
 export const useQuickLogCaptureActive=()=>useContext(CaptureActive);
 const Context=createContext<{begin:()=>void;takeReturnFocus:()=>boolean}>({begin:()=>{},takeReturnFocus:()=>false});
 /** UI lifetime only: no event store, browser storage, personal payload copy or writer. */
 function Session({children}:{children:ReactNode}){const focus=useRef(false);return <Context.Provider value={{begin:()=>{focus.current=true;},takeReturnFocus:()=>{const value=focus.current;focus.current=false;return value;}}}>{children}</Context.Provider>;}
 export function QuickLogSessionProvider({children}:{children:ReactNode}){const{user}=useAuth();return <Session key={user?.id??'anonymous'}>{children}</Session>;}
 export const useQuickLogSession=()=>useContext(Context);
-/** Retain at most the three ORIGINAL editor instances in this account/tab. The
+/** Retain at most the four ORIGINAL editor instances in this account/tab. The
  * hidden page is not an active route; reload/logout destroys its private draft.
  * Direct visits stay ordinary unmounted routes until explicitly launched here. */
 export function QuickLogCaptureRoute({path,children}:{path:QuickLogPath;children:ReactNode}){
@@ -18,9 +19,9 @@ export function QuickLogCaptureRoute({path,children}:{path:QuickLogPath;children
  useEffect(()=>{if(active&&requested)setRetainedReturn(requested);},[active,requested]);
  const returnTo=requested??retainedReturn;
  if(!active&&!retainedReturn)return null;
- return <CaptureActive.Provider value={active}><div hidden={!active} data-quick-log-capture={path} data-quick-log-retained={returnTo?'true':undefined}>
+ return <CaptureActive.Provider value={active}><CaptureMode.Provider value={!!returnTo}><div hidden={!active} data-quick-log-capture={path} data-quick-log-retained={returnTo?'true':undefined}>
   {returnTo&&<nav className="quick-log-return" aria-label="Quick Log return"><button type="button" className="text-link min-h-11" onClick={()=>navigate(returnTo)}>Return to Today</button><p className="panel-note">Your draft stays here until you reload or sign out.</p></nav>}
   {children}
- </div></CaptureActive.Provider>;
+ </div></CaptureMode.Provider></CaptureActive.Provider>;
 }
 export function useQuickLogReturnFocus(trigger:React.RefObject<HTMLButtonElement>){const session=useQuickLogSession();useLayoutEffect(()=>{if(!session.takeReturnFocus())return;const frame=requestAnimationFrame(()=>trigger.current?.focus());return()=>cancelAnimationFrame(frame);},[]);}
