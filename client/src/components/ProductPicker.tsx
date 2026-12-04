@@ -26,6 +26,7 @@ export default function ProductPicker({
   active = true,
   showBarcode = true,
   initialGrams,
+  lockKind = false,
   onDescribeIngredients,
 }: {
   onPick: (i: Ingredient,source?:Product) => void;
@@ -39,6 +40,7 @@ export default function ProductPicker({
   active?: boolean;
   showBarcode?: boolean;
   initialGrams?:number|null;
+  lockKind?:boolean;
   onDescribeIngredients?:()=>void;
 }) {
   const [query, setQuery] = useState(productSearchText(initialQuery)),
@@ -191,25 +193,22 @@ export default function ProductPicker({
   if(previousOwner.current!==user?.id)return <p role="status">Checking label sources for the current account…</p>;
   return (
     <div className="space-y-3 border rounded-xl p-3 min-w-0 break-words [overflow-wrap:anywhere]">
-      <h3>Find a food or supplement</h3>
-      {showBarcode&&<BarcodeScanner active={active&&!remove.isPending&&!labelFrozen} startImmediately={startScanner} onScan={code=>{if(labelFrozen)return;setQuery(code);setChoice(null);setVariants([]);search.mutate(code);}}/>}
-      <p className="panel-note">
-        Search by product name or barcode, then confirm the exact variant and
-        serving. The search sends only this query to public product databases.
-        No database covers every product; saved label entry is available below.
-      </p>
+      <h3>{initialKind==='supplement'?'Find your supplement':'Find a food or supplement'}</h3>
+      {showBarcode&&initialKind!=="supplement"&&<BarcodeScanner active={active&&!remove.isPending&&!labelFrozen} startImmediately={startScanner} onScan={code=>{if(labelFrozen)return;setQuery(code);setChoice(null);setVariants([]);search.mutate(code);}}/>}
+      <p className="panel-note">{initialKind==='supplement'?'Check the exact product and serving. Only your search goes to public product sources.':'Search by product name or barcode, then confirm the exact variant and serving. The search sends only this query to public product databases. No database covers every product; saved label entry is available below.'}</p>
       <div className="precision-grid">
         <label>
           Product name / barcode
           <input
             className="bloom-input w-full"
             maxLength={120}
+            data-product-search
             value={query}
             disabled={labelFrozen}
             onChange={(e) => {lookupEpoch.current++;search.reset();resolve.reset();setError("");setQuery(e.target.value);setVariants([]);chooseProduct(null);}}
           />
         </label>
-        <label>
+        {!lockKind&&<label>
           Search in
           <select
             aria-label="Search in"
@@ -222,7 +221,7 @@ export default function ProductPicker({
             <option value="food">Foods</option>
             <option value="supplement">Supplement labels</option>
           </select>
-        </label>
+        </label>}
       </div>
       <Button
         type="button"
@@ -231,6 +230,7 @@ export default function ProductPicker({
       >
         {search.isPending ? "Searching…" : "Search products"}
       </Button>
+      {showBarcode&&initialKind==="supplement"&&<BarcodeScanner active={active&&!remove.isPending&&!labelFrozen} startImmediately={startScanner} onScan={code=>{if(labelFrozen)return;setQuery(code);setChoice(null);setVariants([]);search.mutate(code);}}/>}
       {[(barcodeUnresolved?null:search.error), (barcodeUnresolved?null:resolve.error), (labelUncertain?null:create.error), remove.error, saved.error]
         .filter(Boolean)
         .map((e, i) => (
@@ -239,7 +239,7 @@ export default function ProductPicker({
           </p>
         ))}
       {error&&!barcodeUnresolved && <p role="alert">{error}</p>}
-      {barcodeUnresolved?<div className="report-context space-y-2"><p>{barcodeStatus==='invalid-barcode'?'Check the barcode length and check digit. You can correct it in your private label entry.':barcodeStatus==='provider-unavailable'||search.isError||resolve.isError||!!error?'Barcode verification could not complete. Keep the code and enter your package label.':barcodeStatus==='possible-not-verified'?'The checked sources did not provide a usable verified label for this barcode. Enter the label on your package.':'No exact source label was found for this barcode. You can save your own package label.'}</p>{!manual&&<Button type="button" variant="outline" onClick={()=>setManual(true)}>Save my package label</Button>}</div>:(search.error || (searchResult && !searchResult.products.some(p=>["usda-branded","off","manual","dsld"].includes(p.source))))&&<div className="report-context space-y-2">
+      {barcodeUnresolved?<div className="report-context space-y-2"><p>{barcodeStatus==='invalid-barcode'?'Check the barcode length and check digit. You can correct it in your private label entry.':barcodeStatus==='provider-unavailable'||search.isError||resolve.isError||!!error?'Barcode verification could not complete. Keep the code and enter your package label.':barcodeStatus==='possible-not-verified'?'The checked sources did not provide a usable verified label for this barcode. Enter the label on your package.':'No exact source label was found for this barcode. You can save your own package label.'}</p>{!manual&&<Button type="button" variant="outline" onClick={()=>setManual(true)}>Save my package label</Button>}</div>:(searchResult && !search.error && !searchResult.products.some(p=>["usda-branded","off","manual","dsld"].includes(p.source)))&&<div className="report-context space-y-2">
         <p>No verified package match is available for “{query}”. A generic estimate is not the same product. You can still log the nutrition printed on your package; unlisted values stay unknown.</p>
         <Button type="button" variant="outline" onClick={()=>setManual(true)}>Enter package nutrition</Button>
       </div>}
