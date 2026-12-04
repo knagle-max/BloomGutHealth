@@ -60,3 +60,10 @@ export function projectProgressTimeline(actorId:string,meals:TimelineSource,reco
 export function timelinePeriod(rows:readonly ProgressTimelineRow[],period:7|28|'all',now=new Date()){
  const start=period==='all'?-Infinity:+new Date(now.getFullYear(),now.getMonth(),now.getDate()-(period-1));return rows.filter(r=>r.precision==='date'?Number.isFinite(+now)&&r.at<=calendarDay(now)&&(period==='all'||r.at>=calendarDay(new Date(start))):Date.parse(r.at)>=start&&Date.parse(r.at)<=+now);
 }
+
+/** Summarize admitted source sessions only. An empty calendar day is not zero training. */
+export function summarizeTrainingPeriod(rows:readonly ProgressTimelineRow[],period:7|28,now=new Date()){
+ const sessions=timelinePeriod(rows,period,now).filter(row=>row.kind==='session');
+ const known=sessions.filter(row=>row.minutes!==null);
+ return{rows:sessions,sessions:sessions.length,days:new Set(sessions.map(row=>calendarDay(new Date(row.at)))).size,minutes:known.length?known.reduce((sum,row)=>sum+row.minutes!,0):null};
+}

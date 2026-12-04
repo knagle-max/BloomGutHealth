@@ -1,3 +1,4 @@
+import TrainingProgress from '@/components/TrainingProgress';
 import SleepObservations from '@/components/SleepObservations';
 import ProgressCompare from '@/components/ProgressCompare';
 import ProgressTimeline from '@/components/ProgressTimeline';
@@ -65,7 +66,7 @@ export default function Progress() {
           <TabsTrigger value="activity">{mode === "athlete" ? "Training" : "Activity"}</TabsTrigger>
           <TabsTrigger value="biology">Biology</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/><Link className="text-link inline-flex min-h-11 items-center" href="/progress?view=overview&timeline=1">View timeline</Link></TabsContent>
+        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/><TrainingProgress key={user?.id??'signed-out'} records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/><Link className="text-link inline-flex min-h-11 items-center" href="/progress?view=overview&timeline=1">View timeline</Link></TabsContent>
         <TabsContent value="nutrition" forceMount className="space-y-5 data-[state=inactive]:hidden">
 
           <FoodProgress />

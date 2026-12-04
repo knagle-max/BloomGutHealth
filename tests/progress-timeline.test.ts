@@ -58,3 +58,11 @@ test('Training timeline updates abstain on invalid/future/conflicting sources an
  const source=session(),changed={...source,payload:{...source.payload,title:'Synthetic correction',minutes:45}};assert.equal(projectProgressTimeline('a',view([]),view([changed]),now).rows[0].minutes,45);assert.equal(projectProgressTimeline('a',view([]),view([source,changed]),now).withheld.conflict,1);assert.equal(projectProgressTimeline('a',view([]),view([]),now).rows.length,0);assert.equal(projectProgressTimeline('a',view([]),view([source],'b'),now).rows.length,0);assert.equal(projectProgressTimeline('a',view([]),view([{...source,userId:'b'}]),now).rows.length,0);assert.equal(projectProgressTimeline('a',view([]),view([source],'a',false),now).rows.length,0);
  const future={...source,payload:{...source.payload,startsAt:'2027-01-01T00:00:00Z'}};assert.equal(projectProgressTimeline('a',view([]),view([future]),now).withheld.future,1);for(const payload of[{...source.payload,startsAt:''},{...source.payload,minutes:null},{...source.payload,status:'unknown'}])assert.equal(projectProgressTimeline('a',view([]),view([{...source,payload}]),now).rows.length,0);
 });
+
+test('Training overview totals only admitted completed sessions in the chosen calendar window, never manual activity or missing days',async()=>{
+ const {summarizeTrainingPeriod}=await import('../shared/progress-timeline');
+ const rows=projectProgressTimeline('a',view([]),view([session(),session('second'),session('plan','planned'),activity(),{...session('older'),payload:{...session().payload,startsAt:'2026-11-10T12:00:00Z'}}]),now).rows;
+ const summary=summarizeTrainingPeriod(rows,7,now);assert.equal(summary.sessions,2);assert.equal(summary.minutes,70);assert.equal(summary.days,1);assert.equal(summary.rows.length,2);
+ assert.equal(summarizeTrainingPeriod(rows,28,now).minutes,105);assert.equal(summarizeTrainingPeriod([],7,now).minutes,null);assert.equal(summarizeTrainingPeriod(rows,7,new Date('2027-01-01T00:00:00Z')).minutes,null);
+ const corrected=projectProgressTimeline('a',view([]),view([{...session(),payload:{...session().payload,minutes:40}}]),now).rows;assert.equal(summarizeTrainingPeriod(corrected,7,now).minutes,40);
+});
