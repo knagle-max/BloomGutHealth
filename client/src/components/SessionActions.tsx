@@ -1,0 +1,16 @@
+import {useEffect,useRef,useState} from 'react';
+import {useIsMutating} from '@tanstack/react-query';
+import type {ExperienceRecord} from '@shared/experience';
+import {Button} from './ui/button';
+import {AlertDialog,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter,AlertDialogCancel,AlertDialogAction} from './ui/alert-dialog';
+type SessionRecord=Extract<ExperienceRecord,{kind:'session'}>;
+type Intent={kind:'cancel'|'remove';id:string;revision:SessionRecord['updatedAt']};
+/** Confirmation only; the existing calendar mutation still owns canonical writes. */
+export default function SessionActions({record,ready,active,pending,onComplete,onCancel,onRemove}:{record:SessionRecord;ready:boolean;active:boolean;pending:boolean;onComplete:()=>void;onCancel:()=>void;onRemove:()=>void}){
+ const [intent,setIntent]=useState<Intent|null>(null),origin=useRef<HTMLButtonElement|null>(null);
+ const sourceWrites=useIsMutating({predicate:mutation=>(mutation.state.variables as {id?:unknown}|undefined)?.id===record.id});
+ const busy=pending||sourceWrites>0,valid=!!intent&&intent.id===record.id&&intent.revision===record.updatedAt&&ready&&active&&!busy;
+ useEffect(()=>{if(!ready||!active||busy||intent&&(intent.id!==record.id||intent.revision!==record.updatedAt))setIntent(null);},[ready,active,busy,record.id,record.updatedAt,intent]);
+ const request=(kind:Intent['kind'],button:HTMLButtonElement)=>{if(!ready||!active||busy)return;origin.current=button;setIntent({kind,id:record.id,revision:record.updatedAt});};
+ return <div className="athlete-session-actions flex flex-wrap gap-2">{record.payload.status==='planned'&&<Button type="button" variant="outline" className="min-h-11" disabled={!ready||busy} onClick={()=>{if(active&&ready&&!busy)onComplete();}}>Mark completed</Button>}{record.payload.status!=='cancelled'&&<Button type="button" variant="ghost" className="min-h-11" disabled={!ready||busy} onClick={event=>request('cancel',event.currentTarget)}>Cancel session</Button>}<Button type="button" variant="ghost" className="min-h-11" disabled={!ready||busy} onClick={event=>request('remove',event.currentTarget)}>Remove</Button><AlertDialog open={valid} onOpenChange={open=>{if(!open)setIntent(null);}}><AlertDialogContent onCloseAutoFocus={event=>{event.preventDefault();if(active&&origin.current?.isConnected&&!origin.current.disabled)origin.current.focus();}}><AlertDialogHeader><AlertDialogTitle>{intent?.kind==='cancel'?'Cancel this session?':'Remove this session?'}</AlertDialogTitle><AlertDialogDescription>{intent?.kind==='cancel'?'Keep this session in your history as cancelled. Set completion stays unchanged.':'Remove this session and its recorded sets from your history.'}</AlertDialogDescription></AlertDialogHeader><p className="font-medium [overflow-wrap:anywhere]">{record.payload.title}<span className="block panel-note">{new Date(record.payload.startsAt).toLocaleString()}</span></p><AlertDialogFooter><AlertDialogCancel className="min-h-11">Keep session</AlertDialogCancel><AlertDialogAction className="min-h-11" disabled={!valid} onClick={()=>{if(valid){if(intent!.kind==='cancel')onCancel();else onRemove();}}}>{intent?.kind==='cancel'?'Cancel session':'Remove session'}</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog></div>;
+}
