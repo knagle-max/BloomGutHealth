@@ -1,7 +1,7 @@
 import {equipmentReferenceSignature} from './training-set-context';
 import type {ActualSets} from './experience';
 import type {completedExerciseHistory,CompletedExerciseObservation} from './training-set-history';
-export const exerciseProgressionVersion='double-progression-v4' as const;
+export const exerciseProgressionVersion='double-progression-v5' as const;
 type Set=ActualSets['sets'][number];
 type History=ReturnType<typeof completedExerciseHistory>;
 /** A draft-only coaching heuristic, never a completed set or physiological estimate.

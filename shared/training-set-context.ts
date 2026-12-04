@@ -1,29 +1,35 @@
+import {bandSnapshotSchema,type BandSnapshot} from './equipment-band';
 import {z} from 'zod';
 import type {ActualSets} from './experience';
 export const setContextHeader='X-Bloom-Set-Fields';
-export const setContextVersion='load-context-v3';
+export const setContextVersion='load-context-v4';
 const equipmentReferenceSchema=z.object({role:z.enum(['attachment','support','assistance','additional-resistance','configuration']),equipmentKey:z.string().trim().min(1).max(120).refine(v=>!/[\u0000-\u001f\u007f]/.test(v)),label:z.string().trim().min(1).max(80),quantity:z.number().int().min(1).max(10)}).strict();
 /** User-reported measurement semantics, not measured activation or an equipment inventory. */
 export const setLoadContextSchema=z.object({
+ band:bandSnapshotSchema.nullable().optional(),
  equipmentReferences:z.array(equipmentReferenceSchema).max(8).refine(refs=>new Set(refs.map(r=>r.role+":"+r.equipmentKey)).size===refs.length,"Keep references unique").optional(),
  version:z.literal(1),
  setRole:z.enum(['working','warm-up']).nullable().optional(),
  effortRpe:z.number().min(1).max(10).nullable().optional(),
  convention:z.enum(['barbell-total','per-dumbbell','combined-dumbbell','single-limb','machine-stack','assistance','bodyweight','external-total']),
  equipmentKey:z.string().trim().min(1).max(120).refine(v=>!/[\u0000-\u001f\u007f]/.test(v),'Use a plain equipment label'),
-}).strict();
+}).strict().superRefine((context,ctx)=>{if(context.band){const parts=context.equipmentKey.split(':');if(parts.length!==4||parts[0]!=='band'||!z.string().uuid().safeParse(parts[1]).success||parts[2]!==context.band.id||parts[3]!==context.band.revision)ctx.addIssue({code:'custom',path:['band'],message:'Keep the band snapshot and source identity together'});}});
 /** Names are frozen display context, not mechanical identity. Omission is unknown;
  * an explicitly empty list is a known configuration without extra references. */
-export function equipmentReferenceSignature(context:{equipmentReferences?:z.infer<typeof equipmentReferenceSchema>[]} | null | undefined){return context?.equipmentReferences===undefined?null:JSON.stringify(context.equipmentReferences.map(r=>[r.role,r.equipmentKey,r.quantity]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));}
+export function equipmentReferenceSignature(context:{equipmentReferences?:z.infer<typeof equipmentReferenceSchema>[];band?:BandSnapshot|null}|null|undefined){
+ const refs=context?.equipmentReferences===undefined?null:context.equipmentReferences.map(r=>[r.role,r.equipmentKey,r.quantity]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+ const band=context?.band;
+ return band?JSON.stringify([refs,[band.id,band.revision,band.equipmentId,band.level??null,band.manufacturer??null,band.product??null,band.construction??null]]):refs===null?null:JSON.stringify(refs);
+}
 export type SetLoadContext=z.infer<typeof setLoadContextSchema>;
 /** A new occurrence may reuse equipment/role, never the previous occurrence's effort. */
-export function freshSetLoadContext(context:SetLoadContext|null|undefined){return context?{...context,...(context.equipmentReferences?{equipmentReferences:context.equipmentReferences.map(r=>({...r}))}:{}),effortRpe:null}:context;}
+export function freshSetLoadContext(context:SetLoadContext|null|undefined){return context?{...context,...(context.band?{band:{...context.band}}:{}),...(context.equipmentReferences?{equipmentReferences:context.equipmentReferences.map(r=>({...r}))}:{}),effortRpe:null}:context;}
 
 
 /** Preserve omitted metadata only through a unique stable identity. Null clears;
  * an empty set list deletes; a new exercise never inherits the previous context. */
 export function mergeSetLoadContexts(previous:ActualSets|undefined,next:ActualSets|undefined):ActualSets|undefined {
- const clone=(sets:ActualSets):ActualSets=>({...sets,sets:sets.sets.map(s=>({...s,...(s.loadContext?{loadContext:{...s.loadContext,...(s.loadContext.equipmentReferences?{equipmentReferences:s.loadContext.equipmentReferences.map(r=>({...r}))}:{})}}:{})}))});
+ const clone=(sets:ActualSets):ActualSets=>({...sets,sets:sets.sets.map(s=>({...s,...(s.loadContext?{loadContext:{...s.loadContext,...(s.loadContext.band?{band:{...s.loadContext.band}}:{}),...(s.loadContext.equipmentReferences?{equipmentReferences:s.loadContext.equipmentReferences.map(r=>({...r}))}:{})}}:{})}))});
  if(next===undefined)return previous?clone(previous):undefined;
  const prior=new Map<string,ActualSets['sets'][number]|null>();
  for(const set of previous?.sets??[]){if(!set.id)continue;const key=set.id.toLowerCase();prior.set(key,prior.has(key)?null:set);}
@@ -32,7 +38,7 @@ export function mergeSetLoadContexts(previous:ActualSets|undefined,next:ActualSe
   const same=old&&old.exercise===set.exercise&&!(old.catalogueRef&&set.catalogueRef&&old.catalogueRef.id!==set.catalogueRef.id);
   let context=set.loadContext===undefined&&same?old.loadContext:set.loadContext;
   if(context&&same&&old.loadContext?.convention===context.convention&&old.loadContext.equipmentKey===context.equipmentKey){
-   context={...context,...(context.equipmentReferences===undefined&&old.loadContext.equipmentReferences!==undefined?{equipmentReferences:old.loadContext.equipmentReferences.map(r=>({...r}))}:{}),...(context.setRole===undefined&&old.loadContext.setRole!==undefined?{setRole:old.loadContext.setRole}:{}),...(context.effortRpe===undefined&&old.loadContext.effortRpe!==undefined?{effortRpe:old.loadContext.effortRpe}:{})};
+   context={...context,...(context.band===undefined&&old.loadContext.band!==undefined?{band:old.loadContext.band?{...old.loadContext.band}:null}:{}),...(context.equipmentReferences===undefined&&old.loadContext.equipmentReferences!==undefined?{equipmentReferences:old.loadContext.equipmentReferences.map(r=>({...r}))}:{}),...(context.setRole===undefined&&old.loadContext.setRole!==undefined?{setRole:old.loadContext.setRole}:{}),...(context.effortRpe===undefined&&old.loadContext.effortRpe!==undefined?{effortRpe:old.loadContext.effortRpe}:{})};
   }
   return{...set,...(context!==undefined?{loadContext:context?{...context}:null}:{})};
  })};

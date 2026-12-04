@@ -1,3 +1,5 @@
+import {bandEquipmentIds,equipmentBandSchema,type EquipmentBand} from './equipment-band';
+export {bandEquipmentIds,equipmentBandSchema,type EquipmentBand} from './equipment-band';
 import {pairedNativeConfigurations} from './paired-native-loads';
 import {z} from 'zod';
 import {displayToKg} from './display-units';
@@ -47,10 +49,6 @@ export const equipmentLoadProfileSchema=z.object({
  if(q.kind==='bar-plates'&&(p.convention!=='barbell-total'||q.bar!==null&&q.bar<=0))ctx.addIssue({code:'custom',message:'Use total barbell load with a known positive bar weight'});
 });
 export type EquipmentLoadProfile=z.infer<typeof equipmentLoadProfileSchema>;
-export const bandEquipmentIds=[equipmentId('Resistance band'),'extra.mini-loop-band','extra.long-loop-band','extra.tube-handle-band','extra.assisted-pull-up-bands'] as const;
-const bandText=z.string().trim().min(1).max(80).refine(v=>!/[\u0000-\u001f\u007f]/.test(v),'Use a plain label');
-export const equipmentBandSchema=z.object({id:z.string().uuid(),revision:z.string().uuid(),equipmentId:z.string().refine(id=>(bandEquipmentIds as readonly string[]).includes(id)),name:bandText,level:bandText.optional(),manufacturer:bandText.optional(),product:bandText.optional(),colour:bandText.optional(),construction:bandText.optional(),quantity:z.number().int().min(0).max(1000).nullable()}).strict();
-export type EquipmentBand=z.infer<typeof equipmentBandSchema>;
 export const equipmentContextSchema=z.object({
  id:z.string().uuid(),name:z.string().trim().min(1).max(40),reviewedAt:z.string().datetime({offset:true}),
  items:z.array(z.object({id:choiceId,availability:z.enum(['usually','sometimes','unknown']),quantity:z.number().int().min(0).max(1000).nullable().optional()}).strict()).max(250),
@@ -114,7 +112,7 @@ export function qualitativeEquipmentOptions(context:EquipmentContext|null|undefi
 
 /** Until multi-role recording is available, never replace an established primary
  * source with a qualitative attachment/type reference. */
-export function canRecordQualitativeEquipment(context:{equipmentKey:string}|null|undefined){return !context||context.equipmentKey.startsWith('qualitative:');}
+export function canRecordQualitativeEquipment(context:{equipmentKey:string;band?:unknown}|null|undefined){return !context||context.equipmentKey.startsWith('qualitative:')||context.band!=null;}
 
 /** Functional roles are explicit source references, not a compatibility or force
  * model. Keep published attachment keys unchanged for historical comparison. */
@@ -126,3 +124,9 @@ export function supplementaryEquipmentOptions(context:EquipmentContext|null|unde
 
 /** Inventory edits may remove current entries, never historical set snapshots. */
 export function bandsForEquipment(bands:EquipmentBand[]|undefined,items:readonly {id:string}[]){return bands?.filter(b=>items.some(i=>i.id===b.equipmentId));}
+
+/** Available named sources are distinct from generic type references. Stock is
+ * inventory context, not the number of bands used in a performed exercise. */
+export function namedBandOptions(context:EquipmentContext|null|undefined){
+ return (context?.bands??[]).filter(b=>b.quantity!==0&&context?.items.some(i=>i.id===b.equipmentId&&i.availability==='usually'&&i.quantity!==0)).map(({quantity,...band})=>({key:`band:${context!.id}:${band.id}:${band.revision}`,label:band.name,equipmentId:band.equipmentId,band:{...band}}));
+}

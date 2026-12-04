@@ -89,3 +89,12 @@ test('attachment configurations retain universal history but only identical expl
  assert.equal(exerciseProgression(current,h).target,null,'Unknown attachment context is not confirmed equivalent');
  assert.equal(exerciseProgression({...current,loadContext:{...sourceContext,equipmentReferences:[{...rope,label:'Renamed rope'}]}},h).target?.reps,11,'Renaming a stable inventory reference does not change mechanics');
 });
+
+test('qualitative band history preserves named snapshots while numeric rules abstain and configuration changes retain references',()=>{
+ const entry=exerciseCatalogue.find(e=>e.name==='Band pull-apart')!,band={id:crypto.randomUUID(),revision:crypto.randomUUID(),equipmentId:'equipment.resistance-band',name:'Synthetic medium',level:'Medium'},key=`band:${crypto.randomUUID()}:${band.id}:${band.revision}`;
+ const set={...current,exercise:entry.name,catalogueRef:{...current.catalogueRef,id:entry.id},loadKg:null,loadUnit:'kg' as const,loadContext:{version:1 as const,convention:'external-total' as const,equipmentKey:key,band}};
+ const h=history([row('latest','session',10,{...set,reps:10,id:crypto.randomUUID(),completed:true})]);assert.equal(h.observations[0].band?.name,band.name);assert.equal(h.observations[0].loadKg,null);
+ const result=exerciseProgression(set,h);assert.equal(result.status,'COMPARABLE_VERIFIED');assert.equal(result.target,null,'Band level is never converted into numeric load');
+ const other=exerciseProgression({...set,loadContext:{...set.loadContext,band:{...band,level:'Heavy'}}},h);assert.equal(other.status,'HISTORY_AVAILABLE_NOT_COMPARABLE');assert.equal(other.previous?.band?.name,band.name);assert.equal(other.previous?.reps,10);
+ assert.equal(exerciseProgression(set,history([])).previous,null);assert.equal(h.observations[0].band?.level,'Medium');
+});
