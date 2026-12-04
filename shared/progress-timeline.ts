@@ -1,10 +1,10 @@
 import {z} from 'zod';
 import {projectSleepHistory} from './checkin-sleep';
 import {localizedSymptomSchema,symptomRegionChoices} from './localized-symptoms';
-import {activitySchema} from './experience';
+import {activitySchema,trainingSessionSchema} from './experience';
 import {recognizedMealTimeZone} from './meal-time';
 export type TimelineSource={ownerId:string;available:boolean;rows:readonly unknown[]};
-export type ProgressTimelineRow={key:string;sourceId:string;kind:'food'|'activity'|'symptom'|'checkin';title:string;at:string;precision?:'date';timeBasis:'reported-occurrence'|'recorded-timestamp'|'reported-review-date';sourceTimeZone:string|null;recordedAt:string|null;updatedAt:string|null;minutes:number|null;observation?:{severity:number|null};checkin?:{sleepHours:number;energy:number};href:string};
+export type ProgressTimelineRow={key:string;sourceId:string;kind:'food'|'activity'|'symptom'|'checkin'|'session';title:string;at:string;precision?:'date';timeBasis:'reported-occurrence'|'recorded-timestamp'|'reported-review-date';sourceTimeZone:string|null;recordedAt:string|null;updatedAt:string|null;minutes:number|null;observation?:{severity:number|null};checkin?:{sleepHours:number;energy:number};href:string};
 const stamp=z.string().datetime({offset:true}),identity=z.string().trim().min(1).max(100);
 const clock=(v:unknown)=>{const s=v instanceof Date&&Number.isFinite(+v)?v.toISOString():v;return stamp.safeParse(s).success?s as string:null;};
 const calendarDay=(date:Date)=>Number.isFinite(+date)?[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-'):'';
@@ -15,7 +15,8 @@ const rowDay=(row:ProgressTimelineRow)=>row.precision==='date'?row.at:calendarDa
  * in their domain views, and conflicting duplicate identities abstain. */
 export function projectProgressTimeline(actorId:string,meals:TimelineSource,records:TimelineSource,now=new Date()){
  const recordReady=!!actorId&&records.available&&records.ownerId===actorId,checkins=projectSleepHistory(actorId,records.ownerId,recordReady?records.rows:[],calendarDay(now)),checkinRows=new Map(checkins.rows.map(row=>[row.id,row]));
- const sources={food:actorId&&meals.available&&meals.ownerId===actorId?'ready':'unavailable',activity:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',symptom:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',checkin:recordReady&&checkins.ready?'ready':'unavailable'}as const;
+ const sessionSources=new Map<string,string>();
+ const sources={session:recordReady?'ready':'unavailable',food:actorId&&meals.available&&meals.ownerId===actorId?'ready':'unavailable',activity:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',symptom:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',checkin:recordReady&&checkins.ready?'ready':'unavailable'}as const;
  const withheld={invalid:recordReady?checkins.unsupported:0,future:recordReady?checkins.future:0,conflict:recordReady?checkins.conflicting:0},entries=new Map<string,ProgressTimelineRow>(),conflicts=new Set<string>();
  const add=(row:ProgressTimelineRow)=>{if(!Number.isFinite(+now)||(row.precision==='date'?row.at>calendarDay(now):Date.parse(row.at)>+now)){withheld.future++;return;}if(conflicts.has(row.key))return;const existing=entries.get(row.key);if(existing&&JSON.stringify(existing)!==JSON.stringify(row)){entries.delete(row.key);conflicts.add(row.key);withheld.conflict++;return;}entries.set(row.key,row);};
  if(sources.food==='ready')for(const raw of meals.rows){
@@ -34,6 +35,13 @@ export function projectProgressTimeline(actorId:string,meals:TimelineSource,reco
    const a=parsed.data,id=r.id as string,region=symptomRegionChoices[a.location.view].find(region=>region.id===a.location.regionId)!;
    const side=a.location.laterality==='unspecified'?'':' · '+a.location.laterality[0].toUpperCase()+a.location.laterality.slice(1);
    add({key:'symptom:'+id,sourceId:id,kind:'symptom',title:a.type[0].toUpperCase()+a.type.slice(1)+' · '+region.label+side,at:a.observedAt,timeBasis:'reported-occurrence',sourceTimeZone:a.timeZone,recordedAt:clock(r.createdAt),updatedAt:clock(r.updatedAt),minutes:a.durationMinutes,observation:{severity:a.severity},href:'/pain-preview?record='+encodeURIComponent(id)+'#history'});continue;
+  }
+  if(r.kind==='session'){
+   const parsed=trainingSessionSchema.safeParse(r.payload);if(!identity.safeParse(r.id).success||!parsed.success){withheld.invalid++;continue;}
+   const a=parsed.data,id=r.id as string,key='session:'+id,signature=JSON.stringify(a),prior=sessionSources.get(id);
+   if(prior!==undefined&&prior!==signature){entries.delete(key);if(!conflicts.has(key))withheld.conflict++;conflicts.add(key);}else sessionSources.set(id,signature);
+   if(a.status!=='completed')continue;
+   add({key,sourceId:id,kind:'session',title:a.title,at:a.startsAt,timeBasis:'reported-occurrence',sourceTimeZone:null,recordedAt:clock(r.createdAt),updatedAt:clock(r.updatedAt),minutes:a.minutes,href:'/athlete?session='+encodeURIComponent(id)});continue;
   }
   if(r.kind!=='activity')continue;const activity=activitySchema.safeParse(r.payload);
   if(!identity.safeParse(r.id).success||!activity.success){withheld.invalid++;continue;}const a=activity.data,id=r.id as string;
