@@ -1,10 +1,11 @@
+import {supplementIntakeRecordSchema} from './supplement-intake';
 import {z} from 'zod';
 import {projectSleepHistory} from './checkin-sleep';
 import {localizedSymptomSchema,symptomRegionChoices} from './localized-symptoms';
 import {activitySchema,trainingSessionSchema} from './experience';
 import {recognizedMealTimeZone} from './meal-time';
 export type TimelineSource={ownerId:string;available:boolean;rows:readonly unknown[]};
-export type ProgressTimelineRow={key:string;sourceId:string;kind:'food'|'activity'|'symptom'|'checkin'|'session';title:string;at:string;precision?:'date';timeBasis:'reported-occurrence'|'recorded-timestamp'|'reported-review-date';sourceTimeZone:string|null;recordedAt:string|null;updatedAt:string|null;minutes:number|null;observation?:{severity:number|null};checkin?:{sleepHours:number;energy:number};href:string};
+export type ProgressTimelineRow={key:string;sourceId:string;kind:'food'|'activity'|'symptom'|'checkin'|'session'|'supplement';title:string;at:string;precision?:'date';timeBasis:'reported-occurrence'|'recorded-timestamp'|'reported-review-date';sourceTimeZone:string|null;recordedAt:string|null;updatedAt:string|null;minutes:number|null;supplement?:{servings:number|null;servingDescription:string|null;intakeId:string;revision:string;labelId:string|null;labelProvider:string|null;labelVersion:string|null;batch:string|null;confirmedAt:string};observation?:{severity:number|null};checkin?:{sleepHours:number;energy:number};href:string};
 const stamp=z.string().datetime({offset:true}),identity=z.string().trim().min(1).max(100);
 const clock=(v:unknown)=>{const s=v instanceof Date&&Number.isFinite(+v)?v.toISOString():v;return stamp.safeParse(s).success?s as string:null;};
 const calendarDay=(date:Date)=>Number.isFinite(+date)?[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-'):'';
@@ -13,10 +14,10 @@ const rowDay=(row:ProgressTimelineRow)=>row.precision==='date'?row.at:calendarDa
  * Envelopes must come from current owned API queries; no upload/creation clock is
  * silently substituted for an unknown reported occurrence. Unsupported kinds stay
  * in their domain views, and conflicting duplicate identities abstain. */
-export function projectProgressTimeline(actorId:string,meals:TimelineSource,records:TimelineSource,now=new Date()){
+export function projectProgressTimeline(actorId:string,meals:TimelineSource,records:TimelineSource,now=new Date(),supplements?:TimelineSource){
  const recordReady=!!actorId&&records.available&&records.ownerId===actorId,checkins=projectSleepHistory(actorId,records.ownerId,recordReady?records.rows:[],calendarDay(now)),checkinRows=new Map(checkins.rows.map(row=>[row.id,row]));
  const sessionSources=new Map<string,string>();
- const sources={session:recordReady?'ready':'unavailable',food:actorId&&meals.available&&meals.ownerId===actorId?'ready':'unavailable',activity:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',symptom:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',checkin:recordReady&&checkins.ready?'ready':'unavailable'}as const;
+ const sources={supplement:actorId&&supplements?.available&&supplements.ownerId===actorId?'ready':'unavailable',session:recordReady?'ready':'unavailable',food:actorId&&meals.available&&meals.ownerId===actorId?'ready':'unavailable',activity:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',symptom:actorId&&records.available&&records.ownerId===actorId?'ready':'unavailable',checkin:recordReady&&checkins.ready?'ready':'unavailable'}as const;
  const withheld={invalid:recordReady?checkins.unsupported:0,future:recordReady?checkins.future:0,conflict:recordReady?checkins.conflicting:0},entries=new Map<string,ProgressTimelineRow>(),conflicts=new Set<string>();
  const add=(row:ProgressTimelineRow)=>{if(!Number.isFinite(+now)||(row.precision==='date'?row.at>calendarDay(now):Date.parse(row.at)>+now)){withheld.future++;return;}if(conflicts.has(row.key))return;const existing=entries.get(row.key);if(existing&&JSON.stringify(existing)!==JSON.stringify(row)){entries.delete(row.key);conflicts.add(row.key);withheld.conflict++;return;}entries.set(row.key,row);};
  if(sources.food==='ready')for(const raw of meals.rows){
@@ -46,6 +47,13 @@ export function projectProgressTimeline(actorId:string,meals:TimelineSource,reco
   if(r.kind!=='activity')continue;const activity=activitySchema.safeParse(r.payload);
   if(!identity.safeParse(r.id).success||!activity.success){withheld.invalid++;continue;}const a=activity.data,id=r.id as string;
   add({key:'activity:'+id,sourceId:id,kind:'activity',title:a.title,at:a.startedAt,timeBasis:'reported-occurrence',sourceTimeZone:a.timeZone,recordedAt:clock(r.createdAt),updatedAt:clock(r.updatedAt),minutes:a.minutes,href:'/activity?record='+encodeURIComponent(id)});
+ }
+ if(sources.supplement==='ready')for(const raw of supplements!.rows){
+  const parsed=supplementIntakeRecordSchema.safeParse(raw);if(!parsed.success||parsed.data.userId!==actorId){withheld.invalid++;continue;}
+  const r=parsed.data,v=r.payload.current;
+  if(Date.parse(v.takenAt)>Date.parse(v.confirmedAt)){withheld.invalid++;continue;}
+  if(Date.parse(v.confirmedAt)>+now){withheld.future++;continue;}
+  add({key:'supplement:'+r.id,sourceId:r.id,kind:'supplement',title:v.label?.name??v.unlabelled!.name,at:v.takenAt,timeBasis:'reported-occurrence',sourceTimeZone:null,recordedAt:r.createdAt,updatedAt:r.updatedAt,minutes:null,href:'/nutrition?intake='+encodeURIComponent(r.id)+'#supplement-intakes',supplement:{servings:v.servings,servingDescription:v.label?.servingDescription||v.unlabelled?.servingDescription||null,intakeId:r.payload.intentId,revision:r.payload.revision,labelId:v.label?.id??null,labelProvider:v.label?.source??null,labelVersion:v.formulation.labelVersion,batch:v.formulation.batch,confirmedAt:v.confirmedAt}});
  }
  return{sources,withheld,rows:Array.from(entries.values()).sort((a,b)=>{const day=rowDay(b).localeCompare(rowDay(a));if(day)return day;/* Date-only entries appear first within the day; no time order is asserted. */if(a.precision==='date'||b.precision==='date')return a.precision===b.precision?a.key.localeCompare(b.key):a.precision==='date'?-1:1;return Date.parse(b.at)-Date.parse(a.at)||a.key.localeCompare(b.key);})};
 }
