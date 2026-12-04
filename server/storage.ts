@@ -249,7 +249,7 @@ export class DatabaseStorage implements IStorage {
   deleteWellnessChoiceHistory(...args:Parameters<ExperienceStorage["deleteWellnessChoiceHistory"]>){return this.experience.deleteWellnessChoiceHistory(...args);}
   getExperienceRecords: ExperienceStore["getExperienceRecords"] = (id,kind) => this.experience.getExperienceRecords(id,kind);
   insertExperienceRecord: ExperienceStore["insertExperienceRecord"] = (id,p) => this.experience.insertExperienceRecord(id,p);
-  updateExperienceRecord: ExperienceStore["updateExperienceRecord"] = (id,r,p) => this.experience.updateExperienceRecord(id,r,p);
+  updateExperienceRecord: ExperienceStore["updateExperienceRecord"] = (id,r,p,revision) => this.experience.updateExperienceRecord(id,r,p,revision);
   deleteExperienceRecord: ExperienceStore["deleteExperienceRecord"] = (id,r) => this.experience.deleteExperienceRecord(id,r);
   clearExperienceData: ExperienceStore["clearExperienceData"] = (id) => this.experience.clearExperienceData(id);
   private readonly precision = new PrecisionStorage(db);

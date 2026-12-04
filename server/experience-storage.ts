@@ -1,3 +1,4 @@
+import {sessionSourceRevision,SessionCorrectionConflict} from './session-source';
 import {sleepCorrectionSchema,sleepCorrectionKey,type SleepCorrection} from '../shared/checkin-sleep';
 import {checkinSleepView,SleepCorrectionConflict} from './checkin-sleep-source';
 import {catalogueExercise,exerciseCatalogueVersion} from '../shared/exercise-catalogue';
@@ -30,7 +31,7 @@ function assertOwnedSymptomMovement(settings:ReturnType<typeof experienceSetting
  if(!known||!ref.confirmed||!movement.confirmedByUser)throw Error('LOCALIZED_SYMPTOM_MOVEMENT');
 }
 
-const decode = (r: typeof experienceRecords.$inferSelect, userId:string):ExperienceRecord => ({...experienceEntrySchema.parse({kind:r.kind,payload:decryptPrecision(r.encryptedPayload,userId)}),id:r.id,createdAt:r.createdAt.toISOString(),updatedAt:r.updatedAt.toISOString()});
+const decode = (r: typeof experienceRecords.$inferSelect, userId:string):ExperienceRecord => {const entry=experienceEntrySchema.parse({kind:r.kind,payload:decryptPrecision(r.encryptedPayload,userId)}),record={...entry,id:r.id,createdAt:r.createdAt.toISOString(),updatedAt:r.updatedAt.toISOString()};return entry.kind==='session'?{...record,sourceRevision:sessionSourceRevision(userId,record)}:record;};
 export class ExperienceStorage {
  constructor(private readonly db:Database) {}
  async getExperienceSettings(userId:string) {
@@ -255,7 +256,7 @@ export class ExperienceStorage {
    return decode(r,userId);
   });
  }
- async updateExperienceRecord(userId:string,id:string,entry:ExperienceEntry) {
+ async updateExperienceRecord(userId:string,id:string,entry:ExperienceEntry,expectedRevision?:string) {
   if(entry.kind==='supplement-intake')throw Error('SUPPLEMENT_INTAKE_ACTION_REQUIRED');
   if(entry.kind==='lab-response-context')throw Error('LAB_CONTEXT_ACTION_REQUIRED');
   if(entry.kind==="activity-routine")throw new ActivityRoutineConflict(400,"Use the versioned routine controls.");
@@ -266,6 +267,7 @@ export class ExperienceStorage {
    const [existing]=await tx.select().from(experienceRecords).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id),eq(experienceRecords.kind,entry.kind))).for("update");
    if(!existing)return null;
    const previous=decryptPrecision(existing.encryptedPayload,userId);
+   if(expectedRevision!==undefined&&(entry.kind!=='session'||expectedRevision!==sessionSourceRevision(userId,{id,payload:previous,updatedAt:existing.updatedAt.toISOString()})))throw new SessionCorrectionConflict();
    if(entry.kind==='localized-symptom'){
     const[settings]=await tx.select().from(experienceSettings).where(eq(experienceSettings.userId,userId));
     if(!settings||experienceSettingsSchema.parse(decryptPrecision(settings.encryptedPayload,userId)).lifecycleId!==entry.payload.lifecycleId)throw Error('LOCALIZED_SYMPTOM_SCOPE');
@@ -364,7 +366,7 @@ export interface ExperienceStore {
  getExperimentHistory?(userId:string,recordId?:string):Promise<ExperimentHistory|null>;
  getExperienceRecords(userId:string,kind?:ExperienceEntry["kind"]):Promise<ExperienceRecord[]>;
  insertExperienceRecord(userId:string,entry:ExperienceEntry):Promise<ExperienceRecord>;
- updateExperienceRecord(userId:string,id:string,entry:ExperienceEntry):Promise<ExperienceRecord|null>;
+ updateExperienceRecord(userId:string,id:string,entry:ExperienceEntry,expectedRevision?:string):Promise<ExperienceRecord|null>;
  deleteExperienceRecord(userId:string,id:string):Promise<boolean>;
  clearExperienceData(userId:string):Promise<void>;
 }

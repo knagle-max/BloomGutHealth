@@ -12,7 +12,7 @@ export function invalidWorkoutGroups(sets:readonly GroupSet[]){
  const groups=new Map<string,GroupSet[]>(),ids=new Map<string,number>();
  for(const set of sets){if(set.id)ids.set(set.id.toLowerCase(),(ids.get(set.id.toLowerCase())??0)+1);if(set.workoutGroup){const id=set.workoutGroup.id.toLowerCase();groups.set(id,[...(groups.get(id)??[]),set]);}}
  const invalid=new Set<string>();
- for(const[id,members]of groups){const slots=new Map<number,Set<string>>();for(const set of members){if(!set.id||ids.get(set.id.toLowerCase())!==1)invalid.add(id);const slot=set.workoutGroup!.slot,key=set.catalogueRef?.confirmed?'catalogue:'+set.catalogueRef.id:'label:'+set.exercise.trim().toLowerCase();slots.set(slot,new Set([...(slots.get(slot)??[]),key]));}if(slots.size!==2||Array.from(slots.values()).some(keys=>keys.size!==1)||new Set(Array.from(slots.values()).flatMap(keys=>Array.from(keys))).size!==2)invalid.add(id);}
+ for(const[id,members]of Array.from(groups.entries())){const slots=new Map<number,Set<string>>();for(const set of members){if(!set.id||ids.get(set.id.toLowerCase())!==1)invalid.add(id);const slot=set.workoutGroup!.slot,key=set.catalogueRef?.confirmed?'catalogue:'+set.catalogueRef.id:'label:'+set.exercise.trim().toLowerCase();slots.set(slot,new Set([...Array.from(slots.get(slot)??[]),key]));}if(slots.size!==2||Array.from(slots.values()).some(keys=>keys.size!==1)||new Set(Array.from(slots.values()).flatMap(keys=>Array.from(keys))).size!==2)invalid.add(id);}
  return invalid;
 }
 

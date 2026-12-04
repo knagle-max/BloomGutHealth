@@ -269,5 +269,5 @@ export const experienceEntrySchema = z.discriminatedUnion("kind", [
   z.object({kind:z.literal("food-memory"), payload:memorySchema}).strict(),
 ]);
 export type ExperienceEntry = z.infer<typeof experienceEntrySchema>;
-export type ExperienceRecord = ExperienceEntry & { id:string; createdAt:string; updatedAt:string };
+export type ExperienceRecord = ExperienceEntry & { id:string; createdAt:string; updatedAt:string; sourceRevision?:string };
 export const memoryKey = (s:string) => s.toLowerCase().replace(/\s+/g," ").trim();
