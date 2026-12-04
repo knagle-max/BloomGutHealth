@@ -1,3 +1,5 @@
+import {moveTrainingSet} from '@shared/training-set-order';
+import SetOrderActions from './SetOrderActions';
 import {carriedWeightContext} from '@shared/activity-carried-load';
 import {freshSetLoadContext} from '@shared/training-set-context';
 import ExerciseSetGuidance from './ExerciseSetGuidance';
@@ -56,6 +58,7 @@ export default function ActivitySetEditor({exercise,value,onChange,unit,canAdd,p
     <label className="block">Side<select aria-label={`Side for set ${index+1}`} className="bloom-input w-full" value={set.side||''} onChange={e=>change(set.id!,{side:e.target.value?e.target.value as 'left'|'right'|'both':null})}><option value="">Not recorded</option><option value="left">Left</option><option value="right">Right</option><option value="both">Both</option></select></label>
     <label className="flex min-h-11 items-center gap-2"><input type="checkbox" aria-label={`Confirm set ${index+1} completed`} checked={set.completed} disabled={set.state==='planned'||set.state==='cancelled'} onChange={e=>change(set.id!,{completed:e.target.checked})}/>{loadOnly?'I completed this segment':'I completed this set'}</label>
    </details>
+   <SetOrderActions index={index} count={value.sets.length} noun={loadOnly?'segment':'set'} onMove={direction=>{const next=moveTrainingSet(value,set.id!,direction);if(next===value)return false;onChange(next);return true;}}/>
    <div className="flex flex-wrap gap-2"><Button type="button" className="min-h-11" disabled={set.state==='cancelled'||set.state==='planned'&&!plannedReferences} onClick={()=>toggleCompletion(set,index)}>{set.completed?'Undo completion':loadOnly?'Complete segment':'Complete set'}</Button><Button type="button" variant="outline" onClick={()=>{focusAfterRender.current=()=>document.getElementById(`set-editor-${set.id}-toggle`)?.focus();setEditing(new Set());}}>{loadOnly?'Close weight':'Back to sets'}</Button><Button type="button" variant="ghost" disabled={!canAdd} onClick={()=>duplicate(set)}>{loadOnly?'Duplicate segment':'Duplicate set'} {index+1}</Button><Button type="button" variant="ghost" className="text-destructive hover:text-destructive" onClick={()=>remove(set,index)}>{loadOnly?'Remove segment':'Remove set'} {index+1}</Button></div>
   </fieldset></div>;})}
   <Button ref={addControl} type="button" data-add-set variant="outline" disabled={!canAdd} onClick={append}>{loadOnly?'Add weight segment':'Add set'}</Button>
