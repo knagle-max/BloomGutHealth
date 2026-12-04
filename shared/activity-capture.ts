@@ -1,3 +1,4 @@
+import {canRecordCarriedLoad} from './activity-carried-load';
 import {freshSetLoadContext} from './training-set-context';
 import {matchCatalogueExercises,exerciseCatalogueVersion,type CatalogueExercise} from './exercise-catalogue';
 import type {Activity,ActualSets,ActivityComponent} from './experience';
@@ -94,8 +95,8 @@ export function activityAmountText(activity:Pick<Activity,'minutes'|'distanceM'|
  const stepObservations=activity.components?activity.components.items:[activity];
  const stepText=stepObservations.filter(part=>part.steps!==undefined||part.stepScope!==undefined).map(part=>`${part.steps==null?'Step count not recorded':`${part.steps.toLocaleString('en-CA')} steps`} (${part.stepScope==='whole-day'?'whole day, manual':part.stepScope==='session'?'session, manual':'scope not recorded'})`).join(' · ');
  const missing=activity.components?.items.filter(part=>part.minutes===null).length||0;
- const sets=activity.components?.items.flatMap(part=>part.actualSets?.sets||[]);
- return `${activity.minutes===null?'Duration not recorded':`${activity.minutes} minutes`}${missing&&activity.minutes!==null?` known · ${missing} duration(s) unrecorded`:''}${activity.distanceM==null?'':` · ${Number((activity.distanceM/1000).toFixed(3))} km reported`}${sets?.length?` · ${sets.length} set rows (completion recorded separately)`:''}${stepText?` · ${stepText}`:''}${activity.routineSource?` · Logged time, start not recorded · Routine: ${activity.routineSource.planSnapshot.name}${activity.routineSource.scheduledDate!==activity.routineSource.localDate?` (moved from ${activity.routineSource.scheduledDate})`:''}`:''}`;
+ const sets=activity.components?.items.flatMap(part=>part.actualSets?.sets||[]),carried=!!activity.components?.items.length&&activity.components.items.every(canRecordCarriedLoad);
+ return `${activity.minutes===null?'Duration not recorded':`${activity.minutes} minutes`}${missing&&activity.minutes!==null?` known · ${missing} duration(s) unrecorded`:''}${activity.distanceM==null?'':` · ${Number((activity.distanceM/1000).toFixed(3))} km reported`}${sets?.length?` · ${sets.length} ${carried?(sets.length===1?'carried segment':'carried segments'):'set rows'} (completion recorded separately)`:''}${stepText?` · ${stepText}`:''}${activity.routineSource?` · Logged time, start not recorded · Routine: ${activity.routineSource.planSnapshot.name}${activity.routineSource.scheduledDate!==activity.routineSource.localDate?` (moved from ${activity.routineSource.scheduledDate})`:''}`:''}`;
 }
 
 export function activityParts(activity:Activity,id=()=>crypto.randomUUID()):ActivityComponent[]{
