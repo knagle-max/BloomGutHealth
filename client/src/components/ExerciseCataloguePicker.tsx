@@ -1,7 +1,7 @@
 import EquipmentAccessControls from './EquipmentAccessControls';
 import {useEquipmentScope} from '@/lib/equipment-scope';
 import {equipmentFit,rankEquipmentChoices} from '@shared/equipment-access';
-import {useRef,useState} from 'react';
+import {useRef,useState,useEffect} from 'react';
 import ExerciseDetailPreview from './ExerciseDetailPreview';
 import {Star,Plus} from 'lucide-react';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
@@ -16,7 +16,7 @@ import {exerciseCatalogue,exerciseCatalogueVersion,customCatalogueChoices,search
 import {useExperience,useExperienceRecords} from '@/lib/experience';
 import type {ActivityComponent} from '@shared/experience';
 type Choice={id:string;name:string;category:string;equipment:readonly string[]};
-export default function ExerciseCataloguePicker({onChoose,actionLabel='Log exercise',selectionOnly=false}:{selectionOnly?:boolean;actionLabel?:string;onChoose:(choice:Choice,ref:NonNullable<ActivityComponent['catalogueRef']>)=>void}){
+export default function ExerciseCataloguePicker({onChoose,actionLabel='Log exercise',selectionOnly=false,active=true}:{active?:boolean;selectionOnly?:boolean;actionLabel?:string;onChoose:(choice:Choice,ref:NonNullable<ActivityComponent['catalogueRef']>)=>void}){
  const {settings,mode,patchAsync,ready,saving}=useExperience(),records=useExperienceRecords(),scope=useEquipmentScope();
  const [useEquipment,setUseEquipment]=useState(true),[onlyEquipment,setOnlyEquipment]=useState(false);
  const [limit,setLimit]=useState(10),[query,setQuery]=useState(''),[equipment,setEquipment]=useState(''),[muscle,setMuscle]=useState(''),[category,setCategory]=useState(''),[filter,setFilter]=useState('all'),[customName,setCustomName]=useState(''),[error,setError]=useState('');
@@ -24,6 +24,7 @@ export default function ExerciseCataloguePicker({onChoose,actionLabel='Log exerc
  const detailOrigin=useRef<HTMLElement|null>(null),pendingChoice=useRef<Choice|null>(null);
  const [allOpen,setAllOpen]=useState(false),[browseOpen,setBrowseOpen]=useState(false),[surface,setSurface]=useState<{id:string;label:string}|null>(null),[browseError,setBrowseError]=useState('');
  const searchInput=useRef<HTMLInputElement>(null),browseOrigin=useRef<HTMLElement|null>(null);
+ useEffect(()=>{if(!active){pendingChoice.current=null;setDetailOpen(false);setBrowseOpen(false);}},[active]);
  const recordsReady=!records.isError&&!records.isStale&&records.fetchStatus==='idle'&&!!records.data;
  const prefs=settings.exerciseCatalogue,favourites=new Set(prefs.favourites),recent=new Set(recentlyPerformedCatalogueIds(recordsReady?records.data??[]:[]));
  const custom=customCatalogueChoices(prefs.custom);
@@ -68,10 +69,10 @@ export default function ExerciseCataloguePicker({onChoose,actionLabel='Log exerc
    {renderRows((filter==='recent'&&!query?recentChoices.filter(e=>matches.some(m=>m.id===e.id)):matches).slice(0,limit))}
    {matches.length>limit&&<button type="button" className="text-link min-h-11" onClick={()=>setLimit(n=>n+10)}>Show more exercises</button>}
   </>}
-  <Dialog open={browseOpen} onOpenChange={setBrowseOpen}><DialogContent className="exercise-browse-dialog" onCloseAutoFocus={event=>{event.preventDefault();if(browseOrigin.current?.isConnected)browseOrigin.current.focus();else searchInput.current?.focus();}}><DialogHeader><DialogTitle>Explore by muscle</DialogTitle><DialogDescription>Select a broad surface to find associated exercises.</DialogDescription></DialogHeader><div className="exercise-browse-scroll"><AnatomyRegionSelector compact lockedLayer="muscles" mode={mode} onSelect={selection=>{if(!selection?.sourceTargetId)return;const ids=catalogueIdsForSurfacePath(selection.sourceTargetId);if(!ids.length){setBrowseError('Choose an overview region with catalogue associations.');return;}setSurface({id:selection.sourceTargetId,label:selection.label});setAllOpen(true);setFilter('all');setBrowseOpen(false);setLimit(10);}}/></div>{browseError&&<p role="status">{browseError}</p>}</DialogContent></Dialog>
+  <Dialog open={active&&browseOpen} onOpenChange={setBrowseOpen}><DialogContent className="exercise-browse-dialog" onCloseAutoFocus={event=>{event.preventDefault();if(!active)return;if(browseOrigin.current?.isConnected)browseOrigin.current.focus();else searchInput.current?.focus();}}><DialogHeader><DialogTitle>Explore by muscle</DialogTitle><DialogDescription>Select a broad surface to find associated exercises.</DialogDescription></DialogHeader><div className="exercise-browse-scroll"><AnatomyRegionSelector compact lockedLayer="muscles" mode={mode} onSelect={selection=>{if(!selection?.sourceTargetId)return;const ids=catalogueIdsForSurfacePath(selection.sourceTargetId);if(!ids.length){setBrowseError('Choose an overview region with catalogue associations.');return;}setSurface({id:selection.sourceTargetId,label:selection.label});setAllOpen(true);setFilter('all');setBrowseOpen(false);setLimit(10);}}/></div>{browseError&&<p role="status">{browseError}</p>}</DialogContent></Dialog>
   <details><summary>Add a custom exercise</summary><label>Exercise name<input className="bloom-input w-full" maxLength={120} value={customName} onChange={e=>setCustomName(e.target.value)}/></label><button type="button" disabled={!ready||saving||!customName.trim()} onClick={()=>void addCustom()}>Save custom exercise</button><p>Custom exercises belong to your account. No muscle mapping is guessed.</p></details>
   <details><summary>About the catalogue</summary><p>All {exerciseCatalogue.length} catalogue exercises are available in both modes. Muscle associations may be preliminary; that does not prevent logging.</p></details>
-  {detail&&<ExerciseDetailPreview key={detail.id} choice={detail} actionLabel={actionLabel} open={detailOpen} onOpenChange={setDetailOpen} onLog={()=>{pendingChoice.current=detail;setDetailOpen(false);}} onCloseAutoFocus={event=>{event.preventDefault();detailOrigin.current?.focus({preventScroll:true});const choice=pendingChoice.current;pendingChoice.current=null;if(choice)choose(choice);}}/>}
+  {detail&&<ExerciseDetailPreview key={detail.id} choice={detail} actionLabel={actionLabel} open={active&&detailOpen} onOpenChange={setDetailOpen} onLog={()=>{if(!active)return;pendingChoice.current=detail;setDetailOpen(false);}} onCloseAutoFocus={event=>{event.preventDefault();if(!active){pendingChoice.current=null;return;}detailOrigin.current?.focus({preventScroll:true});const choice=pendingChoice.current;pendingChoice.current=null;if(choice)choose(choice);}}/>}
   {error&&<p role="alert">{error}</p>}
  </section>;
 }
