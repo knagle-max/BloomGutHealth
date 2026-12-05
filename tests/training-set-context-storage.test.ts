@@ -14,7 +14,7 @@ import {activityRoutinePlanSchema} from '../shared/experience';
 import {activityProjection} from '../shared/activity-capture';
 import {setContextHeader,setContextVersion} from '../shared/training-set-context';
 
-for(const mode of ['numeric','qualitative','band'] as const)test(`encrypted ${mode} set context survives corrections, old clients, export and account isolation`,async()=>{
+for(const mode of ['numeric','qualitative','band'] as const)test(`encrypted ${mode} set context survives conditional corrections, old field readers, export and account isolation`,async()=>{
  const qualitative=mode!=='numeric',named=mode==='band';
  const oldKey=process.env.PRECISION_DATA_KEY;process.env.PRECISION_DATA_KEY=randomBytes(32).toString('base64');
  const pg=new PGlite();let server:ReturnType<ReturnType<typeof express>['listen']>|undefined;
@@ -31,7 +31,8 @@ for(const mode of ['numeric','qualitative','band'] as const)test(`encrypted ${mo
   server=app.listen(0,'127.0.0.1');await new Promise<void>(resolve=>server!.once('listening',resolve));
   const origin=`http://127.0.0.1:${(server.address()as any).port}/api/experience`;
   const request=async(path:string,method='GET',body?:unknown,user='a',aware=false)=>{
-   const response=await fetch(origin+path,{method,headers:{'content-type':'application/json','x-user':user,...(aware?{[setContextHeader]:setContextVersion}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+   const revision=method==='PUT'&&(body as any)?.kind==='session'?(await store.getExperienceRecords(user,'session')).find(row=>row.id===path.split('/').at(-1))?.sourceRevision??'0'.repeat(64):undefined;
+   const response=await fetch(origin+path,{method,headers:{'content-type':'application/json','x-user':user,...(revision?{'If-Match':'"'+revision+'"'}:{}),...(aware?{[setContextHeader]:setContextVersion}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
    return{status:response.status,vary:response.headers.get('vary'),body:await response.json()as any};
   };
   const legacy=await request('/records?kind=session');assert.equal(legacy.status,200);assert.match(legacy.vary!,/X-Bloom-Set-Fields/i);assert.equal(legacy.body[0].payload.actualSets.sets[0].loadContext,undefined);

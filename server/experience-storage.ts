@@ -1,4 +1,4 @@
-import {sessionSourceRevision,SessionCorrectionConflict} from './session-source';
+import {sessionSourceRevision,SessionCorrectionConflict,SessionRevisionRequired} from './session-source';
 import {sleepCorrectionSchema,sleepCorrectionKey,type SleepCorrection} from '../shared/checkin-sleep';
 import {checkinSleepView,SleepCorrectionConflict} from './checkin-sleep-source';
 import {catalogueExercise,exerciseCatalogueVersion} from '../shared/exercise-catalogue';
@@ -325,14 +325,16 @@ export class ExperienceStorage {
  getWellnessActionView(userId:string,day:WellnessDay){return new WellnessChoiceStorage(this.db).view(userId,day);}
  createWellnessChoice(userId:string,command:WellnessChoiceCommand){return new WellnessChoiceStorage(this.db).create(userId,command);}
  deleteWellnessChoiceHistory(userId:string,command:WellnessHistoryDelete){return new WellnessChoiceStorage(this.db).removeHistory(userId,command);}
- async deleteExperienceRecord(userId:string,id:string) {
+ async deleteExperienceRecord(userId:string,id:string,condition?:{expectedRevision?:string;requireSessionRevision?:boolean}) {
   return this.db.transaction(async tx=>{
    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${userId},1))`);
-   const [row]=await tx.select({kind:experienceRecords.kind}).from(experienceRecords).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id)));
+   const [row]=await tx.select().from(experienceRecords).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id))).for("update");
    if(row?.kind==='localized-symptom-receipt')throw Error('LOCALIZED_SYMPTOM_ACTION_REQUIRED');
    if(row?.kind==="wellness-choice")throw new WellnessChoiceConflict("dedicated-action");
    if(row?.kind==='lab-response-context')throw Error('LAB_CONTEXT_ACTION_REQUIRED');
     if(row?.kind==='supplement-intake'||row?.kind==='supplement-intent')throw Error('SUPPLEMENT_INTAKE_ACTION_REQUIRED');
+   if(row?.kind==='session'&&condition?.requireSessionRevision&&condition.expectedRevision===undefined)throw new SessionRevisionRequired();
+   if(row&&condition?.expectedRevision!==undefined&&(row.kind!=='session'||condition.expectedRevision!==sessionSourceRevision(userId,{id,payload:decryptPrecision(row.encryptedPayload,userId),updatedAt:row.updatedAt.toISOString()})))throw new SessionCorrectionConflict();
    const result=await tx.delete(experienceRecords).where(and(eq(experienceRecords.userId,userId),eq(experienceRecords.id,id))).returning({id:experienceRecords.id});return !!result.length;
   });
  }
@@ -367,6 +369,6 @@ export interface ExperienceStore {
  getExperienceRecords(userId:string,kind?:ExperienceEntry["kind"]):Promise<ExperienceRecord[]>;
  insertExperienceRecord(userId:string,entry:ExperienceEntry):Promise<ExperienceRecord>;
  updateExperienceRecord(userId:string,id:string,entry:ExperienceEntry,expectedRevision?:string):Promise<ExperienceRecord|null>;
- deleteExperienceRecord(userId:string,id:string):Promise<boolean>;
+ deleteExperienceRecord(userId:string,id:string,condition?:{expectedRevision?:string;requireSessionRevision?:boolean}):Promise<boolean>;
  clearExperienceData(userId:string):Promise<void>;
 }

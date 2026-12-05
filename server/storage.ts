@@ -250,7 +250,7 @@ export class DatabaseStorage implements IStorage {
   getExperienceRecords: ExperienceStore["getExperienceRecords"] = (id,kind) => this.experience.getExperienceRecords(id,kind);
   insertExperienceRecord: ExperienceStore["insertExperienceRecord"] = (id,p) => this.experience.insertExperienceRecord(id,p);
   updateExperienceRecord: ExperienceStore["updateExperienceRecord"] = (id,r,p,revision) => this.experience.updateExperienceRecord(id,r,p,revision);
-  deleteExperienceRecord: ExperienceStore["deleteExperienceRecord"] = (id,r) => this.experience.deleteExperienceRecord(id,r);
+  deleteExperienceRecord: ExperienceStore["deleteExperienceRecord"] = (id,r,condition) => this.experience.deleteExperienceRecord(id,r,condition);
   clearExperienceData: ExperienceStore["clearExperienceData"] = (id) => this.experience.clearExperienceData(id);
   private readonly precision = new PrecisionStorage(db);
   getConditionContext: PrecisionStorage["getConditionContext"] = (...args) => this.precision.getConditionContext(...args);
