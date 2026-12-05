@@ -1,0 +1,2 @@
+# Bloom EQ-ART-05 — owner visual approval
+2026-11-28: owner explicitly approved the plate-loaded machine v1 review ("Approved. Next."). Freeze Bloom_EQ_ART_05_v1_Plate_Loaded_Machine_Review.zip, SHA256 24ad8cd635e872919c0dba11e4a502000102c350f66fef924bd044f988ed1b10. Visual approval only; Architect physical compatibility, canonical registry reconciliation and authorized Codex integration remain pending. No release or queue change.

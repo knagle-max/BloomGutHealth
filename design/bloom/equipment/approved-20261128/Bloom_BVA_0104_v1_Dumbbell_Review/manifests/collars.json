@@ -1,0 +1,18 @@
+[
+  {
+    "hardware": "standard-1-inch",
+    "file": "svg/standard-1-inch-collar.svg",
+    "inner_mount_x": 0,
+    "outer_edge_x": 14,
+    "center_y": 0,
+    "mirror_left": true
+  },
+  {
+    "hardware": "olympic-50mm",
+    "file": "svg/olympic-50mm-collar.svg",
+    "inner_mount_x": 0,
+    "outer_edge_x": 14,
+    "center_y": 0,
+    "mirror_left": true
+  }
+]

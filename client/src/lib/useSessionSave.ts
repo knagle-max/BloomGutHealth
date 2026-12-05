@@ -22,5 +22,5 @@ export function useSessionSave(){
   mutation.mutate(attempt.current);
  }
  function retry(){if(attempt.current&&active.current&&actor.current===attempt.current.owner)mutation.mutate(attempt.current);}
- return{mutate,retry,isPending:mutation.isPending,isPaused:mutation.isPaused,isSuccess:mutation.isSuccess,error:mutation.error,unknown};
+ return{mutate,retry,reset:()=>{if(!mutation.isPending&&!unknown){attempt.current=null;mutation.reset();}},isPending:mutation.isPending,isPaused:mutation.isPaused,isSuccess:mutation.isSuccess,error:mutation.error,unknown};
 }
