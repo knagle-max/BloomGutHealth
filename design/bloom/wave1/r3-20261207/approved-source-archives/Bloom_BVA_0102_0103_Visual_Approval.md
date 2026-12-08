@@ -1,0 +1,3 @@
+# BVA-0102 v2 / BVA-0103 v2.3 — owner visual approval
+2026-11-28. Owner: “Approved.” Applies to exact strict orthographic review candidate ZIP, not earlier v2.1/v2.2. Use the enclosed README and compatibility manifest, with their pending-owner wording superseded only by this record. Architect must independently validate physical compatibility and accepted anchors; Codex integration requires separate authorization and canonical registry reconciliation. No production or deployment acceptance. Browser/real-device/AT/live synchronization outstanding. Preserve original masters and existing asset IDs. Next: BVA-0104.
+0f7668a9d1325345d67dfaa7d6a95513c5819a78996c506dbf151b7cf0fd47c0  /mnt/data/Bloom_BVA_0103_v2.3_Orthographic_Review.zip

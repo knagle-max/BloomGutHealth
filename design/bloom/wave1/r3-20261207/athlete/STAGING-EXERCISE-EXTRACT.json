@@ -1,0 +1,464 @@
+{
+  "barbell": {
+    "exercise_name": "Barbell bench press",
+    "equipment": [
+      "Barbell",
+      "Flat weight bench"
+    ],
+    "primary_muscles": [
+      "Pectoralis major"
+    ],
+    "secondary_muscles": [
+      "Anterior deltoid",
+      "Triceps brachii"
+    ],
+    "stabilizing_muscles": [
+      "Rotator cuff",
+      "Scapular stabilizers"
+    ],
+    "unilateral_bilateral": "Bilateral",
+    "anatomical_map_ids": {
+      "primary": [
+        {
+          "muscle": "Pectoralis major",
+          "map_id": "anat.pectoral_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Pectoralis major",
+          "map_id": "anat.pectoral_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ],
+      "secondary": [
+        {
+          "muscle": "Anterior deltoid",
+          "map_id": "anat.anterior_shoulder.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Anterior deltoid",
+          "map_id": "anat.anterior_shoulder.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Triceps brachii",
+          "map_id": "anat.posterior_upper_arm.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Triceps brachii",
+          "map_id": "anat.posterior_upper_arm.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ],
+      "stabilizer": [
+        {
+          "muscle": "Rotator cuff",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.rotator_cuff",
+          "mapping_scope": "no_baseline_hit_path"
+        },
+        {
+          "muscle": "Scapular stabilizers",
+          "map_id": "anat.scapular_upper_back_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Scapular stabilizers",
+          "map_id": "anat.scapular_upper_back_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ]
+    }
+  },
+  "dumbbell": {
+    "exercise_name": "Dumbbell bench press",
+    "equipment": [
+      "Dumbbell",
+      "Weight bench"
+    ],
+    "primary_muscles": [
+      "Pectoralis major"
+    ],
+    "secondary_muscles": [
+      "Anterior deltoid",
+      "Triceps brachii"
+    ],
+    "stabilizing_muscles": [
+      "Rotator cuff",
+      "Serratus anterior"
+    ],
+    "unilateral_bilateral": "Bilateral",
+    "anatomical_map_ids": {
+      "primary": [
+        {
+          "muscle": "Pectoralis major",
+          "map_id": "anat.pectoral_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Pectoralis major",
+          "map_id": "anat.pectoral_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ],
+      "secondary": [
+        {
+          "muscle": "Anterior deltoid",
+          "map_id": "anat.anterior_shoulder.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Anterior deltoid",
+          "map_id": "anat.anterior_shoulder.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Triceps brachii",
+          "map_id": "anat.posterior_upper_arm.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Triceps brachii",
+          "map_id": "anat.posterior_upper_arm.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ],
+      "stabilizer": [
+        {
+          "muscle": "Rotator cuff",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.rotator_cuff",
+          "mapping_scope": "no_baseline_hit_path"
+        },
+        {
+          "muscle": "Serratus anterior",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.serratus_anterior",
+          "mapping_scope": "no_baseline_hit_path"
+        }
+      ]
+    }
+  },
+  "stack": {
+    "exercise_name": "Lat pulldown",
+    "equipment": [
+      "Lat pulldown machine"
+    ],
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Teres major"
+    ],
+    "secondary_muscles": [
+      "Biceps brachii",
+      "Brachialis",
+      "Lower trapezius"
+    ],
+    "stabilizing_muscles": [
+      "Rotator cuff",
+      "Erector spinae",
+      "Scapular stabilizers"
+    ],
+    "unilateral_bilateral": "Bilateral",
+    "anatomical_map_ids": {
+      "primary": [
+        {
+          "muscle": "Latissimus dorsi",
+          "map_id": "anat.posterolateral_back_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Latissimus dorsi",
+          "map_id": "anat.posterolateral_back_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Teres major",
+          "map_id": "anat.posterolateral_back_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Teres major",
+          "map_id": "anat.posterolateral_back_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ],
+      "secondary": [
+        {
+          "muscle": "Biceps brachii",
+          "map_id": "anat.anterior_upper_arm.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Biceps brachii",
+          "map_id": "anat.anterior_upper_arm.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Brachialis",
+          "map_id": "anat.anterior_upper_arm.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Brachialis",
+          "map_id": "anat.anterior_upper_arm.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Lower trapezius",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.lower_trapezius",
+          "mapping_scope": "no_baseline_hit_path"
+        }
+      ],
+      "stabilizer": [
+        {
+          "muscle": "Rotator cuff",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.rotator_cuff",
+          "mapping_scope": "no_baseline_hit_path"
+        },
+        {
+          "muscle": "Erector spinae",
+          "map_id": "anat.lumbar_erector_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Erector spinae",
+          "map_id": "anat.lumbar_erector_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Scapular stabilizers",
+          "map_id": "anat.scapular_upper_back_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Scapular stabilizers",
+          "map_id": "anat.scapular_upper_back_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ]
+    }
+  },
+  "bodyweight": {
+    "exercise_name": "Push-up",
+    "equipment": [
+      "Bodyweight"
+    ],
+    "primary_muscles": [
+      "Pectoralis major"
+    ],
+    "secondary_muscles": [
+      "Triceps brachii",
+      "Anterior deltoid"
+    ],
+    "stabilizing_muscles": [
+      "Rotator cuff",
+      "Serratus anterior",
+      "Transversus abdominis"
+    ],
+    "unilateral_bilateral": "Bilateral",
+    "anatomical_map_ids": {
+      "primary": [
+        {
+          "muscle": "Pectoralis major",
+          "map_id": "anat.pectoral_region.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Pectoralis major",
+          "map_id": "anat.pectoral_region.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ],
+      "secondary": [
+        {
+          "muscle": "Triceps brachii",
+          "map_id": "anat.posterior_upper_arm.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Triceps brachii",
+          "map_id": "anat.posterior_upper_arm.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Anterior deltoid",
+          "map_id": "anat.anterior_shoulder.right",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        },
+        {
+          "muscle": "Anterior deltoid",
+          "map_id": "anat.anterior_shoulder.left",
+          "map_version": "baseline-44",
+          "mapping_status": "canonical_baseline",
+          "visual_mapping_scope": "coarse_surface_nonadditive",
+          "visual_projection_role": "surface_component",
+          "do_not_sum_with_same_muscle": true
+        }
+      ],
+      "stabilizer": [
+        {
+          "muscle": "Rotator cuff",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.rotator_cuff",
+          "mapping_scope": "no_baseline_hit_path"
+        },
+        {
+          "muscle": "Serratus anterior",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.serratus_anterior",
+          "mapping_scope": "no_baseline_hit_path"
+        },
+        {
+          "muscle": "Transversus abdominis",
+          "map_id": null,
+          "map_version": "none",
+          "mapping_status": "deferred_unmapped",
+          "deferred_anatomy_id": "anat.deferred.transversus_abdominis",
+          "mapping_scope": "no_baseline_hit_path"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1203 @@
+{
+  "frames": [
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": null,
+      "navHeight": 66,
+      "stageHeight": null,
+      "headerTargets": [
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Navigation menu",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 2368,
+      "dialogOverflow": false,
+      "frame": "athlete-dark-768-planned.png",
+      "theme": "dark",
+      "width": 768,
+      "state": "planned",
+      "actionTitle": "Upper body strength",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": null,
+      "navHeight": 66,
+      "stageHeight": null,
+      "headerTargets": [
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Navigation menu",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 2016,
+      "dialogOverflow": false,
+      "frame": "athlete-dark-768-completed.png",
+      "theme": "dark",
+      "width": 768,
+      "state": "completed",
+      "actionTitle": "Review session",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": null,
+      "navHeight": 66,
+      "stageHeight": null,
+      "headerTargets": [
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Navigation menu",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1966,
+      "dialogOverflow": false,
+      "frame": "athlete-dark-768-empty.png",
+      "theme": "dark",
+      "width": 768,
+      "state": "empty",
+      "actionTitle": "Plan a session",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": null,
+      "navHeight": 66,
+      "stageHeight": null,
+      "headerTargets": [
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Navigation menu",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 2461,
+      "dialogOverflow": false,
+      "frame": "athlete-dark-768-partial.png",
+      "theme": "dark",
+      "width": 768,
+      "state": "partial",
+      "actionTitle": "Upper body strength",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": null,
+      "navHeight": 66,
+      "stageHeight": null,
+      "headerTargets": [
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Navigation menu",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1892,
+      "dialogOverflow": false,
+      "frame": "athlete-dark-768-unavailable.png",
+      "theme": "dark",
+      "width": 768,
+      "state": "unavailable",
+      "actionTitle": "Training calendar",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": null,
+      "navHeight": 66,
+      "stageHeight": null,
+      "headerTargets": [
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Navigation menu",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1892,
+      "dialogOverflow": false,
+      "frame": "athlete-dark-768-unconfirmed.png",
+      "theme": "dark",
+      "width": 768,
+      "state": "unconfirmed",
+      "actionTitle": "Training calendar",
+      "actionFocusRestored": true
+    }
+  ],
+  "interactions": [
+    {
+      "theme": "dark",
+      "width": 768,
+      "olympicTotal": "80 kg",
+      "appearanceUnchanged": true,
+      "standardTotal": "67 kg",
+      "standardHistoryNotMatched": true,
+      "fixedDumbbell": "30 lb",
+      "loadablePlateMass": "15 lb",
+      "stackFixture": "160 lb",
+      "bodyweightNoImage": true,
+      "barbellAssociationPresent": true,
+      "associationChanges": true,
+      "reportedLocationCorrect": true,
+      "focusRestored": true,
+      "quickLogCount": 5,
+      "quickLogFocusRestored": true,
+      "views": [
+        {
+          "context": "equipment-olympic",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-standard",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-fixed-dumbbell",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-loadable-olympic",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-loadable-standard",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-stack",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-bodyweight",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2325,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-muscle",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-dumbbell-associations",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-pain-front",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-pain-back",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-pain-history",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "history",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-calendar",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-plan",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-setup",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-activity",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-fueling",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-recovery",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-quick",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-completed",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": null,
+          "navHeight": 66,
+          "stageHeight": null,
+          "headerTargets": [
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Navigation menu",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 2368,
+          "dialogOverflow": false
+        }
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "theme": "dark",
+      "width": 768,
+      "context": "home",
+      "normalSafeArea": {
+        "applicable": true,
+        "inset": 34,
+        "navHeight": 87,
+        "endClearance": 24,
+        "activityEndClearance": 283,
+        "activityScrollClearance": 119,
+        "pass": true
+      },
+      "expandedSafeArea": {
+        "applicable": true,
+        "inset": 34,
+        "navHeight": 91,
+        "endClearance": 24,
+        "activityEndClearance": 429,
+        "activityScrollClearance": 123,
+        "pass": true
+      },
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 59,
+        "atlasHeight": null,
+        "navHeight": 91,
+        "stageHeight": null,
+        "headerTargets": [
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "label": "Navigation menu",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 3452,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "context": "session",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": null,
+        "navHeight": 66,
+        "stageHeight": null,
+        "headerTargets": [
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "label": "Navigation menu",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 2368,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "context": "muscles",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": null,
+        "navHeight": 66,
+        "stageHeight": null,
+        "headerTargets": [
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "label": "Navigation menu",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 2368,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "context": "pain",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": null,
+        "navHeight": 66,
+        "stageHeight": null,
+        "headerTargets": [
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "label": "Navigation menu",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 2368,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "context": "plan",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": null,
+        "navHeight": 66,
+        "stageHeight": null,
+        "headerTargets": [
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "label": "Navigation menu",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 2368,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "context": "calendar",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": null,
+        "navHeight": 66,
+        "stageHeight": null,
+        "headerTargets": [
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "label": "Navigation menu",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 2368,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "context": "history",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": null,
+        "navHeight": 66,
+        "stageHeight": null,
+        "headerTargets": [
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "label": "Navigation menu",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 2368,
+        "dialogOverflow": false
+      }
+    }
+  ],
+  "pageErrors": [],
+  "manifest": [
+    {
+      "file": "frames/athlete-dark-768-planned.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-dark-768-planned-full.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "home full scroll",
+      "context": "",
+      "fullScroll": true
+    },
+    {
+      "file": "frames/athlete-dark-768-completed.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "completed",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-dark-768-empty.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "empty",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-dark-768-partial.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "partial",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-dark-768-unavailable.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "unavailable",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-dark-768-unconfirmed.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "unconfirmed",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-olympic-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-olympic",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-standard-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-standard",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-fixed-dumbbell-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-fixed-dumbbell",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-loadable-olympic-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-loadable-olympic",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-loadable-standard-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-loadable-standard",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-stack-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-stack",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-bodyweight-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-bodyweight",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-muscle-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-muscle",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-dumbbell-associations-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-dumbbell-associations",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-pain-front-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-pain-front",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-pain-back-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-pain-back",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-pain-history-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-pain-history",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/history-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "history",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-calendar-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-calendar",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-plan-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-plan",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-setup-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-setup",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-activity-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-activity",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-fueling-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-fueling",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-recovery-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-recovery",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-quick-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-quick",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-completed-dark-768.png",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-completed",
+      "fullScroll": false
+    }
+  ]
+}

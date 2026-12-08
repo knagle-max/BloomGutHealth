@@ -1,0 +1,32 @@
+{
+  "baseline": "5b0406ff24dfc13723cee5e12de693003398e0c6",
+  "everyday": {
+    "checks": 24,
+    "passed": 24,
+    "png_count": 40
+  },
+  "athlete": {
+    "home_checks": 48,
+    "home_pass": 48,
+    "connected_checks": 168,
+    "connected_pass": 168,
+    "expanded_checks": 56,
+    "expanded_pass": 56,
+    "png_count": 244,
+    "desktop_stage_heights": [
+      448
+    ],
+    "page_errors": 0,
+    "safe_area_checks_pass": true,
+    "anatomy_fingerprints_connector_verified": 4,
+    "anatomy_local_renders": "NOT TESTED: actual art transfer unavailable; text-only fallback in screenshots"
+  },
+  "limitations": [
+    "Standalone synthetic design references, not application implementation",
+    "200% computed font-size stress is not accessibility certification",
+    "Source anatomy visual and neutral art independently Git-blob verified via repository connector but not mounted in local screenshots",
+    "Georgia fallback used where unavailable",
+    "No actual production route/API/DB/clinical verification",
+    "Prototype timestamps and fixtures are not user records"
+  ]
+}

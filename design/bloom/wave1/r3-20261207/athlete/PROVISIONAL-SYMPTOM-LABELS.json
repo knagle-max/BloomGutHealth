@@ -1,0 +1,202 @@
+{
+  "front": [
+    [
+      "head",
+      "Head"
+    ],
+    [
+      "neck",
+      "Neck"
+    ],
+    [
+      "chest_right",
+      "Chest \u00b7 anatomical right"
+    ],
+    [
+      "chest_left",
+      "Chest \u00b7 anatomical left"
+    ],
+    [
+      "upper_abdomen",
+      "Upper abdomen"
+    ],
+    [
+      "lower_abdomen",
+      "Lower abdomen"
+    ],
+    [
+      "pelvis",
+      "Pelvic / groin area"
+    ],
+    [
+      "shoulder_right",
+      "Shoulder \u00b7 anatomical right"
+    ],
+    [
+      "shoulder_left",
+      "Shoulder \u00b7 anatomical left"
+    ],
+    [
+      "upper_arm_right",
+      "Upper arm \u00b7 anatomical right"
+    ],
+    [
+      "upper_arm_left",
+      "Upper arm \u00b7 anatomical left"
+    ],
+    [
+      "forearm_right",
+      "Forearm \u00b7 anatomical right"
+    ],
+    [
+      "forearm_left",
+      "Forearm \u00b7 anatomical left"
+    ],
+    [
+      "hand_right",
+      "Hand \u00b7 anatomical right"
+    ],
+    [
+      "hand_left",
+      "Hand \u00b7 anatomical left"
+    ],
+    [
+      "thigh_right",
+      "Thigh \u00b7 anatomical right"
+    ],
+    [
+      "thigh_left",
+      "Thigh \u00b7 anatomical left"
+    ],
+    [
+      "knee_right",
+      "Knee \u00b7 anatomical right"
+    ],
+    [
+      "knee_left",
+      "Knee \u00b7 anatomical left"
+    ],
+    [
+      "lower_leg_right",
+      "Lower leg \u00b7 anatomical right"
+    ],
+    [
+      "lower_leg_left",
+      "Lower leg \u00b7 anatomical left"
+    ],
+    [
+      "foot_right",
+      "Foot \u00b7 anatomical right"
+    ],
+    [
+      "foot_left",
+      "Foot \u00b7 anatomical left"
+    ]
+  ],
+  "back": [
+    [
+      "posterior_head",
+      "Back of head"
+    ],
+    [
+      "posterior_neck",
+      "Back of neck"
+    ],
+    [
+      "upper_back_left",
+      "Upper back \u00b7 anatomical left"
+    ],
+    [
+      "upper_back_right",
+      "Upper back \u00b7 anatomical right"
+    ],
+    [
+      "mid_back",
+      "Mid back \u00b7 spine area"
+    ],
+    [
+      "lower_back_left",
+      "Lower back \u00b7 anatomical left"
+    ],
+    [
+      "lower_back_right",
+      "Lower back \u00b7 anatomical right"
+    ],
+    [
+      "sacrum",
+      "Sacral / tailbone area"
+    ],
+    [
+      "shoulder_left",
+      "Rear shoulder \u00b7 anatomical left"
+    ],
+    [
+      "shoulder_right",
+      "Rear shoulder \u00b7 anatomical right"
+    ],
+    [
+      "upper_arm_left",
+      "Back of upper arm \u00b7 anatomical left"
+    ],
+    [
+      "upper_arm_right",
+      "Back of upper arm \u00b7 anatomical right"
+    ],
+    [
+      "forearm_left",
+      "Back of forearm \u00b7 anatomical left"
+    ],
+    [
+      "forearm_right",
+      "Back of forearm \u00b7 anatomical right"
+    ],
+    [
+      "hand_left",
+      "Back of hand \u00b7 anatomical left"
+    ],
+    [
+      "hand_right",
+      "Back of hand \u00b7 anatomical right"
+    ],
+    [
+      "glute_left",
+      "Buttock \u00b7 anatomical left"
+    ],
+    [
+      "glute_right",
+      "Buttock \u00b7 anatomical right"
+    ],
+    [
+      "posterior_thigh_left",
+      "Back of thigh \u00b7 anatomical left"
+    ],
+    [
+      "posterior_thigh_right",
+      "Back of thigh \u00b7 anatomical right"
+    ],
+    [
+      "posterior_knee_left",
+      "Back of knee \u00b7 anatomical left"
+    ],
+    [
+      "posterior_knee_right",
+      "Back of knee \u00b7 anatomical right"
+    ],
+    [
+      "calf_left",
+      "Calf \u00b7 anatomical left"
+    ],
+    [
+      "calf_right",
+      "Calf \u00b7 anatomical right"
+    ],
+    [
+      "heel_foot_left",
+      "Heel / foot \u00b7 anatomical left"
+    ],
+    [
+      "heel_foot_right",
+      "Heel / foot \u00b7 anatomical right"
+    ]
+  ]
+}

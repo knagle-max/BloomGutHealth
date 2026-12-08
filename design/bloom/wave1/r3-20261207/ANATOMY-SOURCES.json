@@ -1,0 +1,12 @@
+{
+  "repository": "knagle-max/BloomGutHealth",
+  "referenceCommit": "5b0406ff24dfc13723cee5e12de693003398e0c6",
+  "verification": "Four original bytes independently git-blob-hashed via GitHub connector. Local renderer fallback only; source files already exist in authorized repo checkout. No production/scientific/region-hit review implied.",
+  "assets": [
+    {"kind":"muscle presentation","path":"design/bloom/anatomy/presentation-20261126/front-athlete.svg","gitBlob":"98531e4b5bdebf697730e3eb5454fd5372257f34","bytes":294799,"prototypePath":"athlete/assets/canonical-front-athlete.svg"},
+    {"kind":"muscle presentation","path":"design/bloom/anatomy/presentation-20261126/back-athlete.svg","gitBlob":"feea9cfa4931b48eeadaea730fb116b598916540","bytes":293572,"prototypePath":"athlete/assets/canonical-back-athlete.svg"},
+    {"kind":"neutral symptom location reference","path":"design/bloom/anatomy/stages-1-3/assets/body-front.png","gitBlob":"7ba28105a96c96de7c288112e20340dc27445881","bytes":193644,"prototypePath":"athlete/assets/canonical-body-front.png"},
+    {"kind":"neutral symptom location reference","path":"design/bloom/anatomy/stages-1-3/assets/body-back.png","gitBlob":"5182cd662e64b2c14b0b70e43cc8006676a0eacf","bytes":193987,"prototypePath":"athlete/assets/canonical-body-back.png"}
+  ],
+  "holds": "Presentation bytes are not hit geometry or clinical certification. Maintain source regions, 44 protected paths, Option B, 37 resolved / 16 text-only, staged 553-exercise mapping restrictions, independent pain workflow."
+}
