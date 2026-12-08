@@ -1,0 +1,70 @@
+{
+  "reference": "Athlete Connected R7",
+  "testedLocalBlob": "6aa01cbbd68a7a78c5d983910e453635977ac884",
+  "repositoryAnatomyBlob": "fa2ebacdf6bbbb254e0c1b161a89109e30518439",
+  "anatomySources": [
+    {
+      "key": "front-athlete",
+      "path": "design/bloom/anatomy/presentation-20261126/front-athlete.svg",
+      "gitBlob": "98531e4b5bdebf697730e3eb5454fd5372257f34",
+      "bytes": 294799
+    },
+    {
+      "key": "back-athlete",
+      "path": "design/bloom/anatomy/presentation-20261126/back-athlete.svg",
+      "gitBlob": "feea9cfa4931b48eeadaea730fb116b598916540",
+      "bytes": 293572
+    },
+    {
+      "key": "front-everyday",
+      "path": "design/bloom/anatomy/presentation-20261126/front-everyday.svg",
+      "gitBlob": "3825665ea817439434691bfd66a8244ce2053782",
+      "bytes": 294800
+    },
+    {
+      "key": "back-everyday",
+      "path": "design/bloom/anatomy/presentation-20261126/back-everyday.svg",
+      "gitBlob": "0e1971a7fb7ca7a589cd74959451d9941e975082",
+      "bytes": 293573
+    },
+    {
+      "key": "body-front",
+      "path": "design/bloom/anatomy/stages-1-3/assets/body-front.png",
+      "gitBlob": "7ba28105a96c96de7c288112e20340dc27445881",
+      "bytes": 193644
+    },
+    {
+      "key": "body-back",
+      "path": "design/bloom/anatomy/stages-1-3/assets/body-back.png",
+      "gitBlob": "5182cd662e64b2c14b0b70e43cc8006676a0eacf",
+      "bytes": 193987
+    },
+    {
+      "key": "geometry",
+      "path": "client/src/content/anatomy-source-geometry.json",
+      "gitBlob": "06a7c9a2d6d9cf1e5c8898ae12da790ef750704e"
+    },
+    {
+      "key": "front",
+      "path": "design/bloom/anatomy/unified-symptom/v1/assets/front-regions-provisional.json",
+      "gitBlob": "59da6d050fded130859fc42d0ad216793371aae7"
+    },
+    {
+      "key": "back",
+      "path": "design/bloom/anatomy/unified-symptom/v1/assets/back-regions-provisional.json",
+      "gitBlob": "045b9040d6a9c653fad5b4245ff5c2c86e8b50e3"
+    },
+    {
+      "key": "crosswalk",
+      "path": "design/bloom/anatomy/canonical-baseline44-20261126/canonical_to_svg_crosswalk.json",
+      "gitBlob": "86be876987439c87b52011cfd992dc7bd10a4a3b"
+    }
+  ],
+  "baselineRegions": 44,
+  "symptomRegionCounts": {
+    "front": 23,
+    "back": 26
+  },
+  "geometryDisposition": "Exact original broad runtime paths; no regenerated geometry or inferred patient side; existing canonical crosswalk matches all 44 IDs. No promotion of provisional detailed muscle roles or symptom geography.",
+  "artVerification": "All six original Git blobs verified by re-creating the exact fetched base64 bytes and comparing Git SHA. Repository hydration not browser-tested in current container."
+}

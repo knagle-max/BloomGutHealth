@@ -1,0 +1,61 @@
+{
+  "source": "index-tested-local.html",
+  "sha256": "f5a21d276ae21f1a0b0d30e392e8d9398f166a03f961db591fde204ca35ed3a3",
+  "anatomyEmbedded": false,
+  "layoutChecks": 736,
+  "layoutPassed": 736,
+  "failures": [],
+  "pageErrors": [],
+  "journeys": [
+    {
+      "name": "Explicit set completion, edit clears confirmation, review and save",
+      "ok": true
+    },
+    {
+      "name": "Visual weight stages only the selected unperformed set",
+      "ok": true
+    },
+    {
+      "name": "Routine changes do not mutate active session snapshot",
+      "ok": true
+    },
+    {
+      "name": "Saved history survives a new workout draft",
+      "ok": true
+    },
+    {
+      "name": "Equipment filter retains catalogue and filters mismatches",
+      "ok": true
+    },
+    {
+      "name": "Unconfirmed equipment is unknown, not silently available",
+      "ok": true
+    },
+    {
+      "name": "Fuel plan separate from immutable actual intake receipt",
+      "ok": true
+    },
+    {
+      "name": "Hydration requires actual confirmation; cancel leaves totals unchanged",
+      "ok": true
+    },
+    {
+      "name": "Distinct Olympic/standard hardware and archived load variants",
+      "ok": true
+    },
+    {
+      "name": "Anatomy selection is not recording; explicit zero and unspecified side preserved (text-only fallback)",
+      "ok": true
+    },
+    {
+      "name": "Five global destinations; training tools are scoped",
+      "ok": true
+    },
+    {
+      "name": "Unknown load distinct from explicitly recorded zero",
+      "ok": true
+    }
+  ],
+  "nativeBrowser": "NOT_TESTED",
+  "scope": "Actual local Chromium 23 states x 4 themes x 4 widths x 2 root font sizes; document-width and HTML img decode; synthetic interaction journeys. No production/API/clinical/source-admission, assistive-technology, full WCAG, physical-device or real browser zoom certification."
+}
