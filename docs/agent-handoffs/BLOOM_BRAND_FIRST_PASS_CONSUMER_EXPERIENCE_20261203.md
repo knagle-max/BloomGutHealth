@@ -83,3 +83,8 @@ Architect / Codex must treat this Dec 3 document and original UX source `UX-FIRS
 **Independent final outcomes:** `ENGINEERING TESTED`, `BRAND VISUAL REVIEW`, `UX USABILITY REVIEW`, `SCIENCE/RIGHTS/SECURITY` and `OWNER CONSUMER RELEASE AUTHORIZATION` must remain separate. Final gate is one consolidated review stage; corrections and retesting occur there until authorized.
 
 **Current implementation:** documentation only. No application UI change, screenshot capture, new original art, BVA mutation, release action, or official final sign-off is asserted.
+
+
+## 8. Settled Wave 1 design references — December 7 owner handoff
+
+The owner has directed that Today, My Biology and Athlete Home R3 be finalized and available for Codex. See [BLOOM-WAVE1-R3-20261207](BLOOM_WAVE1_R3_CODEX_HANDOFF_20261207.md) and the [repository design quick start](../../design/bloom/wave1/r3-20261207/REPOSITORY-README.md). These are concrete editorial reference layouts, approved artwork derivatives, connected interaction references and verification evidence for relevant existing implementation work. Preserve the Dec 3 first-pass consumer standard, scoped scientific/rights/privacy/consent requirements and single assembled-app review. Use the single NEXT_ACTIONS.md selector, not a new design queue. No runtime/deployment authorization or automatic maturity promotion. Athlete exact artwork is available in the mounted reference; mounted browser render QA remains outstanding.
