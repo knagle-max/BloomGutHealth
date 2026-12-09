@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "thirteenPackages": true,
+    "uniqueRelationships": true,
+    "endpointIntegrity": true,
+    "sourceIntegrity": true,
+    "detailCoverage": true,
+    "contextOnly": true,
+    "reactionReferences": true,
+    "modelReferences": true
+  },
+  "scope": "In-memory structural validation only. No Zod, solver, application tests or independent review run."
+}

@@ -1,0 +1,423 @@
+{
+  "manifest": {
+    "id": "BIO-010",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 19,
+      "relationships": 0,
+      "sources": 4,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-010",
+    "summary": "Microbial strain and enzyme identity catalogue",
+    "entities": [
+      {
+        "id": "candidate:bio:akk-muct",
+        "label": "Akkermansia muciniphila MucT",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "cultureCollections": [
+            "ATCC BAA-835",
+            "CIP 107961"
+          ],
+          "typeStrain": true
+        }
+      },
+      {
+        "id": "candidate:bio:c-scindens-vpi12708",
+        "label": "Clostridium scindens VPI 12708",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "nameAsPublished": true
+        }
+      },
+      {
+        "id": "candidate:bio:c-scindens-atcc35704",
+        "label": "Clostridium scindens ATCC 35704",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "cultureCollection": "ATCC 35704"
+        }
+      },
+      {
+        "id": "candidate:bio:g-pamelaeae-dsm19378",
+        "label": "Gordonibacter pamelaeae DSM 19378T",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "cultureCollection": "DSM 19378",
+          "typeStrain": true
+        }
+      },
+      {
+        "id": "candidate:bio:g-urolithinfaciens-study",
+        "label": "Gordonibacter urolithinfaciens studied isolate",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolate; accession pending"
+        }
+      },
+      {
+        "id": "candidate:bio:c-sporogenes-study",
+        "label": "Clostridium sporogenes studied isolate",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolate; accession pending"
+        }
+      },
+      {
+        "id": "candidate:bio:e-faecalis-study",
+        "label": "Enterococcus faecalis studied isolates",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolates"
+        }
+      },
+      {
+        "id": "candidate:bio:e-lenta-study",
+        "label": "Eggerthella lenta studied isolates",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolates"
+        }
+      },
+      {
+        "id": "candidate:scfa:ba-l2-32",
+        "label": "Bifidobacterium adolescentis L2-32",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:scfa:ac-l1-92",
+        "label": "Anaerostipes caccae L1-92",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending",
+          "cultureCollection": "DSM 14662"
+        }
+      },
+      {
+        "id": "candidate:scfa:eh-l2-7",
+        "label": "Eubacterium hallii-like L2-7",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending",
+          "cultureCollection": "DSM 17630",
+          "nameAsPublished": true,
+          "currentTaxonomy": "pending"
+        }
+      },
+      {
+        "id": "candidate:scfa:cop-l2-50",
+        "label": "Coprococcus sp. L2-50",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:baiG",
+        "label": "BaiG bile acid transporter",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:baiB",
+        "label": "BaiB bile acid CoA ligase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:baiJ",
+        "label": "BaiJ oxidoreductase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:tyrosine-decarboxylase",
+        "label": "Microbial tyrosine decarboxylase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:dopamine-dehydroxylase",
+        "label": "Microbial dopamine dehydroxylase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:scfa:but-transferase",
+        "label": "Butyryl-CoA:acetate CoA-transferase",
+        "kind": "enzyme",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:but-kinase",
+        "label": "Butyrate kinase",
+        "kind": "enzyme",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      }
+    ],
+    "relationships": [],
+    "sources": [
+      {
+        "id": "bacdive-api",
+        "title": "BacDive API v2 strain fields",
+        "url": "https://api.bacdive.dsmz.de/strain_fields_information",
+        "design": "database documentation",
+        "population": "bacterial and archaeal strain records",
+        "limitation": "Missing fields are omitted; database release and redistribution rights require acquisition review.",
+        "locator": "Taxonomy, sequence and culture collection fields",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "derrien2004",
+        "title": "Derrien et al. A. muciniphila type strain",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15388697/",
+        "design": "isolation and phenotypic characterization",
+        "population": "Human intestinal type strain MucT",
+        "limitation": "Culture phenotype is not a measure of mucus barrier thickness or integrity.",
+        "locator": "Abstract; type strain designation",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "selma2014",
+        "title": "Selma et al. Ellagic acid conversion by Gordonibacter",
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2014/fo/c4fo00092g",
+        "design": "isolate culture time course",
+        "population": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+        "limitation": "Culture results are not personal urolithin metabotype or clinical effects.",
+        "locator": "Figure 2 description and study summary",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "baij2024",
+        "title": "BaiJ and BaiB in C. scindens ATCC 35704",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10936602/",
+        "design": "biochemical enzyme study",
+        "population": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "locator": "Introduction; pathway description and receptor context",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-010",
+  "title": "Microbial strain and enzyme identity catalogue",
+  "claimDetails": [],
+  "scientificEvidence": [
+    {
+      "sourceId": "derrien2004",
+      "entityId": "candidate:bio:akk-muct",
+      "field": "cultureCollection",
+      "value": [
+        "ATCC BAA-835",
+        "CIP 107961"
+      ],
+      "status": "source-supported; mapping pending"
+    },
+    {
+      "sourceId": "selma2014",
+      "entityId": "candidate:bio:g-pamelaeae-dsm19378",
+      "field": "cultureCollection",
+      "value": "DSM 19378",
+      "status": "source-supported; mapping pending"
+    },
+    {
+      "sourceId": "baij2024",
+      "entityId": "candidate:bio:c-scindens-atcc35704",
+      "field": "cultureCollection",
+      "value": "ATCC 35704",
+      "status": "source-supported; mapping pending"
+    }
+  ],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Can a genus-only report resolve a strain's enzyme activity?",
+      "alternatives": [
+        "multiple species",
+        "multiple strains",
+        "taxonomy version mismatch"
+      ],
+      "requiredMeasurements": [
+        "strain-resolved assay",
+        "gene or enzyme assay where applicable"
+      ],
+      "boundary": "Never fuzzy-match to functional identity."
+    }
+  ],
+  "acquisitionCandidates": [
+    {
+      "provider": "BacDive",
+      "url": "https://api.bacdive.dsmz.de/",
+      "fields": [
+        "culture collection number",
+        "morphology",
+        "oxygen tolerance",
+        "growth conditions",
+        "strain taxonomy",
+        "genome accession"
+      ],
+      "sourceId": "bacdive-api",
+      "action": "resolve existing Bloom identities first; preserve unknowns",
+      "release": null,
+      "rights": "pending"
+    }
+  ],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:akk-muct",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:c-scindens-vpi12708",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:c-scindens-atcc35704",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:g-pamelaeae-dsm19378",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:g-urolithinfaciens-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:c-sporogenes-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:e-faecalis-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:e-lenta-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:scfa:ba-l2-32",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:scfa:ac-l1-92",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:scfa:eh-l2-7",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:scfa:cop-l2-50",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:baiG",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:baiB",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:baiJ",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:tyrosine-decarboxylase",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:dopamine-dehydroxylase",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:scfa:but-transferase",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:scfa:but-kinase",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}
