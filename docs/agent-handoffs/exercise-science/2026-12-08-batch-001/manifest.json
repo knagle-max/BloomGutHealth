@@ -1,0 +1,36 @@
+{
+  "packageId": "BLOOM-EXSCI-001",
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "sourceCommit": "e2472a5e0edde67b40d5d95615a1e7e14f5c6447",
+  "sourceIndexBlob": "f06d0e5c321bc7c976efee831d6ab49da2023ff4",
+  "sourceAssociationBlob": "41c44643cccc820e825e5832eb42624f34cebf48",
+  "counts": {
+    "exercises": 25,
+    "associationRows": 187,
+    "retained": 125,
+    "added": 31,
+    "removedFromRole": 31,
+    "sourceCatalogueRows": 553,
+    "sourceAssociations": 3102
+  },
+  "files": [
+    "exercise-enrichment.json",
+    "exercise-substitutions.json",
+    "muscle-association-review.csv",
+    "scientific-sources.json",
+    "movement-and-progression-rules.json",
+    "review-status.json",
+    "validation.json",
+    "limitations.md",
+    "integration-instructions.md",
+    "manifest.json"
+  ],
+  "deferred": [
+    "equipment-specifications.json",
+    "band-resistance-sources.json",
+    "workouts.json",
+    "training-programs.json"
+  ],
+  "approval": "pending independent review"
+}

@@ -1,0 +1,17 @@
+{
+  "methodology": "BIO-EXERCISE-553-01 approved",
+  "batch": "agent descriptive review completed; independent specialist acceptance pending",
+  "releaseAuthorized": false,
+  "sourceRevision": "e2472a5e0edde67b40d5d95615a1e7e14f5c6447",
+  "associationRevision": "bloom-553-3102-baseline44-20261126",
+  "priorityQueue": "151-item original missing; selected common movements, not claimed queue members",
+  "counts": {
+    "exercises": 25,
+    "associationRows": 187,
+    "retained": 125,
+    "added": 31,
+    "removedFromRole": 31,
+    "sourceCatalogueRows": 553,
+    "sourceAssociations": 3102
+  }
+}

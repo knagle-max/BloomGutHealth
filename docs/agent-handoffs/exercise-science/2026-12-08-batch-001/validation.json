@@ -1,0 +1,22 @@
+{
+  "exercises": 25,
+  "associationRows": 187,
+  "retained": 125,
+  "added": 31,
+  "removedFromRole": 31,
+  "sourceCatalogueRows": 553,
+  "sourceAssociations": 3102,
+  "checks": {
+    "canonicalExerciseIdsExist": true,
+    "uniqueExerciseIds": true,
+    "muscleIdsExist": true,
+    "uniqueAssociationKeys": true,
+    "substitutionIdsExist": true
+  },
+  "notRun": [
+    "application tests",
+    "independent scientific review",
+    "visual crosswalk validation",
+    "deployment"
+  ]
+}
