@@ -1,0 +1,545 @@
+{
+  "version": "bio-011-sensitivity-v0.3.1",
+  "sourceFixtureCommit": "f45e6728bc5c672f165f5c9a29afb8d37cfaa106",
+  "sourceModel": "e_coli_core",
+  "sourceUrl": "https://raw.githubusercontent.com/opencobra/cobrapy/327e9b6a744db452862b70f848e7818dca22641d/tests/data/e_coli_core.xml",
+  "method": "Execute existing v0.3 two-phase simplex formulation. Sweep glucose and oxygen uptake ceilings; optimize biomass; FVA for 4 secreted exchange reactions at 100%, 90%, 50% of condition-specific growth optimum; independent numerical formulation not tested in this run.",
+  "units": {
+    "growth": "h^-1 model biomass objective",
+    "exchange": "mmol/gDW/h model flux"
+  },
+  "scenarios": [
+    {
+      "glucoseUptakeLimit": 0,
+      "oxygenUptakeLimit": 0,
+      "status": "infeasible"
+    },
+    {
+      "glucoseUptakeLimit": 0,
+      "oxygenUptakeLimit": 2,
+      "status": "infeasible"
+    },
+    {
+      "glucoseUptakeLimit": 0,
+      "oxygenUptakeLimit": 10,
+      "status": "infeasible"
+    },
+    {
+      "glucoseUptakeLimit": 0,
+      "oxygenUptakeLimit": 1000,
+      "status": "infeasible"
+    },
+    {
+      "glucoseUptakeLimit": 1,
+      "oxygenUptakeLimit": 0,
+      "status": "infeasible"
+    },
+    {
+      "glucoseUptakeLimit": 1,
+      "oxygenUptakeLimit": 2,
+      "status": "optimal",
+      "growth": 0.006223432446006122,
+      "maxBalanceResidual": 1.049116349349788e-11,
+      "maxBoundViolation": 1.1282816410401675e-12,
+      "exchange": {
+        "EX_ac_e": 1.8639819050695452,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    },
+    {
+      "glucoseUptakeLimit": 1,
+      "oxygenUptakeLimit": 10,
+      "status": "optimal",
+      "growth": 0.048384972294330454,
+      "maxBalanceResidual": 1.0960216290188954e-11,
+      "maxBoundViolation": 8.877425460968021e-13,
+      "exchange": {
+        "EX_ac_e": 0,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    },
+    {
+      "glucoseUptakeLimit": 1,
+      "oxygenUptakeLimit": 1000,
+      "status": "optimal",
+      "growth": 0.04838497229537261,
+      "maxBalanceResidual": 1.060329601898502e-11,
+      "maxBoundViolation": 6.930268510657866e-13,
+      "exchange": {
+        "EX_ac_e": 0,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    },
+    {
+      "glucoseUptakeLimit": 2,
+      "oxygenUptakeLimit": 0,
+      "status": "infeasible"
+    },
+    {
+      "glucoseUptakeLimit": 2,
+      "oxygenUptakeLimit": 2,
+      "status": "optimal",
+      "growth": 0.03910429499856868,
+      "maxBalanceResidual": 9.314327087395213e-12,
+      "maxBoundViolation": 3.868141917884316e-12,
+      "exchange": {
+        "EX_ac_e": 3.29392568030705,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 3.4056746758335543
+      }
+    },
+    {
+      "glucoseUptakeLimit": 2,
+      "oxygenUptakeLimit": 10,
+      "status": "optimal",
+      "growth": 0.14060353596464542,
+      "maxBalanceResidual": 8.939662385814501e-12,
+      "maxBoundViolation": 1.1368683772161603e-12,
+      "exchange": {
+        "EX_ac_e": 0,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    },
+    {
+      "glucoseUptakeLimit": 2,
+      "oxygenUptakeLimit": 1000,
+      "status": "optimal",
+      "growth": 0.1406035359660311,
+      "maxBalanceResidual": 1.195421539534891e-11,
+      "maxBoundViolation": 6.907666184267982e-13,
+      "exchange": {
+        "EX_ac_e": 0,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    },
+    {
+      "glucoseUptakeLimit": 5,
+      "oxygenUptakeLimit": 0,
+      "status": "optimal",
+      "growth": 0.0593675254090018,
+      "maxBalanceResidual": 8.775202786637237e-12,
+      "maxBoundViolation": 3.617367337219047e-12,
+      "exchange": {
+        "EX_ac_e": 4.580283468844581,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 4.5174191961965295,
+        "EX_for_e": 9.384251899933947
+      }
+    },
+    {
+      "glucoseUptakeLimit": 5,
+      "oxygenUptakeLimit": 2,
+      "status": "optimal",
+      "growth": 0.1313617259987973,
+      "maxBalanceResidual": 1.1964651491780387e-11,
+      "maxBoundViolation": 2.2059483277321616e-12,
+      "exchange": {
+        "EX_ac_e": 6.071298869489601,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 1.9321999378581078,
+        "EX_for_e": 8.637542450245984
+      }
+    },
+    {
+      "glucoseUptakeLimit": 5,
+      "oxygenUptakeLimit": 10,
+      "status": "optimal",
+      "growth": 0.3735079703280882,
+      "maxBalanceResidual": 1.1211370917397541e-11,
+      "maxBoundViolation": 9.653186078519992e-13,
+      "exchange": {
+        "EX_ac_e": 1.8366845020238591,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    },
+    {
+      "glucoseUptakeLimit": 5,
+      "oxygenUptakeLimit": 1000,
+      "status": "optimal",
+      "growth": 0.4155977750916561,
+      "maxBalanceResidual": 1.1296297230956043e-11,
+      "maxBoundViolation": 1.5916157281026244e-12,
+      "exchange": {
+        "EX_ac_e": 0,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "status": "optimal",
+      "growth": 0.21166294973453606,
+      "maxBalanceResidual": 7.617018127348274e-12,
+      "maxBoundViolation": 4.585146134495788e-12,
+      "exchange": {
+        "EX_ac_e": 8.503585277949384,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 8.279455380482414,
+        "EX_for_e": 17.80467421791476
+      }
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 2,
+      "status": "optimal",
+      "growth": 0.28365715032423455,
+      "maxBalanceResidual": 1.305089369907364e-11,
+      "maxBoundViolation": 3.2824263213673132e-12,
+      "exchange": {
+        "EX_ac_e": 9.994600678591418,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 5.694236122142314,
+        "EX_for_e": 17.057964768223357
+      }
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 10,
+      "status": "optimal",
+      "growth": 0.5590505997108138,
+      "maxBalanceResidual": 1.5489021579725047e-11,
+      "maxBoundViolation": 3.2361335833286375e-12,
+      "exchange": {
+        "EX_ac_e": 9.905679878953466,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 11.503288095238435
+      }
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "status": "optimal",
+      "growth": 0.8739215069669783,
+      "maxBalanceResidual": 1.3265807878165375e-11,
+      "maxBoundViolation": 9.651603630160645e-13,
+      "exchange": {
+        "EX_ac_e": 0,
+        "EX_lac__D_e": 0,
+        "EX_etoh_e": 0,
+        "EX_for_e": 0
+      }
+    }
+  ],
+  "fva": [
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 1,
+      "target": "EX_ac_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 8.503535426396658,
+      "max": 8.503585984912837,
+      "maxBalanceResidual": 9.43600753089413e-12,
+      "maxBoundViolation": 5.061515538448836e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 1,
+      "target": "EX_lac__D_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 0.000024075481495160328,
+      "maxBalanceResidual": 9.43600753089413e-12,
+      "maxBoundViolation": 2.4008828779227936e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 1,
+      "target": "EX_etoh_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 8.279444155599888,
+      "max": 8.279492306559595,
+      "maxBalanceResidual": 9.43600753089413e-12,
+      "maxBoundViolation": 3.3789402702823776e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 1,
+      "target": "EX_for_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 17.80460302863151,
+      "max": 17.80467525507132,
+      "maxBalanceResidual": 9.43600753089413e-12,
+      "maxBoundViolation": 4.58516285197385e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.9,
+      "target": "EX_ac_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0.4648125143497328,
+      "max": 8.653227457114568,
+      "maxBalanceResidual": 7.617018127348274e-12,
+      "maxBoundViolation": 4.525141379407691e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.9,
+      "target": "EX_lac__D_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 5.096024075423353,
+      "maxBalanceResidual": 7.617018127348274e-12,
+      "maxBoundViolation": 4.582570434230604e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.9,
+      "target": "EX_etoh_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 5.903498617574998,
+      "max": 16.095546768441306,
+      "maxBalanceResidual": 7.617018127348274e-12,
+      "maxBoundViolation": 4.5251413794077274e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.9,
+      "target": "EX_for_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 2.736135606957362,
+      "max": 18.02420783327466,
+      "maxBalanceResidual": 7.617018127348274e-12,
+      "maxBoundViolation": 4.582411783979033e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.5,
+      "target": "EX_ac_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 9.251793345921353,
+      "maxBalanceResidual": 7.547740210611664e-12,
+      "maxBoundViolation": 4.58189032902515e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.5,
+      "target": "EX_lac__D_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 18.391521849001908,
+      "maxBalanceResidual": 7.599254558954271e-12,
+      "maxBoundViolation": 4.59082077908235e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.5,
+      "target": "EX_etoh_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 18.391521849004402,
+      "maxBalanceResidual": 7.653433442555979e-12,
+      "maxBoundViolation": 4.5061688619932676e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 0,
+      "growthFraction": 0.5,
+      "target": "EX_for_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 18.902338146087832,
+      "maxBalanceResidual": 7.601030915793672e-12,
+      "maxBoundViolation": 4.590732640090712e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 1,
+      "target": "EX_ac_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 0.00000436360563352807,
+      "maxBalanceResidual": 1.2612831352302438e-11,
+      "maxBoundViolation": 9.650924148545283e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 1,
+      "target": "EX_lac__D_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 0.000002454528168859296,
+      "maxBalanceResidual": 1.2754940037198417e-11,
+      "maxBoundViolation": 9.650924155391085e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 1,
+      "target": "EX_etoh_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 0.0000025337064968874536,
+      "maxBalanceResidual": 1.2811783463939687e-11,
+      "maxBoundViolation": 9.650924146335434e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 1,
+      "target": "EX_for_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 0.000013090815763706477,
+      "maxBalanceResidual": 1.2612831352302438e-11,
+      "maxBoundViolation": 9.65092422339019e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.9,
+      "target": "EX_ac_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 3.8135599191815555,
+      "maxBalanceResidual": 1.310701471322136e-11,
+      "maxBoundViolation": 9.647672831777587e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.9,
+      "target": "EX_lac__D_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 2.1451274545394132,
+      "maxBalanceResidual": 1.2882661827643071e-11,
+      "maxBoundViolation": 9.65372598858333e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.9,
+      "target": "EX_etoh_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 2.214325114363648,
+      "maxBalanceResidual": 1.2799150628239886e-11,
+      "maxBoundViolation": 9.645803427454717e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.9,
+      "target": "EX_for_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 11.322335148179777,
+      "maxBalanceResidual": 1.2799150628239886e-11,
+      "maxBoundViolation": 9.70864950998782e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.5,
+      "target": "EX_ac_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 13.35885350800316,
+      "maxBalanceResidual": 1.2629492458562549e-11,
+      "maxBoundViolation": 2.026782080665615e-12
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.5,
+      "target": "EX_lac__D_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 10.725627454580687,
+      "maxBalanceResidual": 1.3109827893416542e-11,
+      "maxBoundViolation": 9.671445435381174e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.5,
+      "target": "EX_etoh_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 11.071615436988429,
+      "maxBalanceResidual": 1.3144279193972283e-11,
+      "maxBoundViolation": 9.6318290648383e-13
+    },
+    {
+      "glucoseUptakeLimit": 10,
+      "oxygenUptakeLimit": 1000,
+      "growthFraction": 0.5,
+      "target": "EX_for_e",
+      "minStatus": "optimal",
+      "maxStatus": "optimal",
+      "min": 0,
+      "max": 28.826785002170944,
+      "maxBalanceResidual": 1.3086135608726989e-11,
+      "maxBoundViolation": 9.765250977986473e-13
+    }
+  ],
+  "checks": {
+    "allOptimalResidualsWithinTolerance": true,
+    "allFvaBoundsFeasible": true,
+    "noCarbonDoesNotProduceGrowth": true,
+    "growthMonotoneWithOxygen": true,
+    "fvaExpandsWithRelaxedObjective": true
+  },
+  "summary": {
+    "scenarios": 20,
+    "optimal": 14,
+    "infeasible": 6,
+    "fvaIntervals": 24,
+    "checksPassed": 5,
+    "checksTotal": 5
+  },
+  "limitations": "E. coli reference model, not human gut community. Uptake ceilings are synthetic conditions, not diet estimates. Growth objective assumption and alternate optima affect exchange. No clinical interpretation, no measured metabolism."
+}
