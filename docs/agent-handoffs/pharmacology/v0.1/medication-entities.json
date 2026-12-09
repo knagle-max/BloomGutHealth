@@ -1,0 +1,316 @@
+[
+  {
+    "id": "candidate:drug:pantoprazole",
+    "generic_name": "pantoprazole",
+    "class": "proton pump inhibitor",
+    "route_form_candidates": [
+      "oral delayed release",
+      "IV"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [
+      "ppi"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:omeprazole",
+    "generic_name": "omeprazole",
+    "class": "proton pump inhibitor",
+    "route_form_candidates": [
+      "oral delayed release"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:metformin",
+    "generic_name": "metformin",
+    "class": "biguanide",
+    "route_form_candidates": [
+      "oral immediate/extended release"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [
+      "metmicro"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:levothyroxine",
+    "generic_name": "levothyroxine",
+    "class": "thyroid hormone",
+    "route_form_candidates": [
+      "oral",
+      "IV"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [
+      "thyroid"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:warfarin",
+    "generic_name": "warfarin",
+    "class": "vitamin K antagonist",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:atorvastatin",
+    "generic_name": "atorvastatin",
+    "class": "statin",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:rosuvastatin",
+    "generic_name": "rosuvastatin",
+    "class": "statin",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:lisinopril",
+    "generic_name": "lisinopril",
+    "class": "ACE inhibitor",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:losartan",
+    "generic_name": "losartan",
+    "class": "angiotensin receptor blocker",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:amlodipine",
+    "generic_name": "amlodipine",
+    "class": "calcium channel blocker",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:hydrochlorothiazide",
+    "generic_name": "hydrochlorothiazide",
+    "class": "thiazide",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:furosemide",
+    "generic_name": "furosemide",
+    "class": "loop diuretic",
+    "route_form_candidates": [
+      "oral",
+      "IV"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:spironolactone",
+    "generic_name": "spironolactone",
+    "class": "mineralocorticoid antagonist",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:ibuprofen",
+    "generic_name": "ibuprofen",
+    "class": "NSAID",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:acetaminophen",
+    "generic_name": "acetaminophen",
+    "class": "analgesic",
+    "route_form_candidates": [
+      "oral",
+      "IV",
+      "rectal"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:amoxicillin",
+    "generic_name": "amoxicillin",
+    "class": "beta-lactam antibiotic",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:doxycycline",
+    "generic_name": "doxycycline",
+    "class": "tetracycline",
+    "route_form_candidates": [
+      "oral",
+      "IV"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:ciprofloxacin",
+    "generic_name": "ciprofloxacin",
+    "class": "fluoroquinolone",
+    "route_form_candidates": [
+      "oral",
+      "IV"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:sertraline",
+    "generic_name": "sertraline",
+    "class": "SSRI",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:fluoxetine",
+    "generic_name": "fluoxetine",
+    "class": "SSRI",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:clopidogrel",
+    "generic_name": "clopidogrel",
+    "class": "antiplatelet prodrug",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:apixaban",
+    "generic_name": "apixaban",
+    "class": "factor Xa inhibitor",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:semaglutide",
+    "generic_name": "semaglutide",
+    "class": "GLP-1 receptor agonist",
+    "route_form_candidates": [
+      "subcutaneous",
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:loperamide",
+    "generic_name": "loperamide",
+    "class": "peripheral opioid agonist",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:cetirizine",
+    "generic_name": "cetirizine",
+    "class": "antihistamine",
+    "route_form_candidates": [
+      "oral"
+    ],
+    "rxnorm_id": null,
+    "brand_ids": [],
+    "source_ids": [],
+    "consumer_eligible": false
+  }
+]

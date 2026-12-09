@@ -1,0 +1,135 @@
+[
+  {
+    "id": "ods",
+    "url": "https://ods.od.nih.gov/factsheets/list-all/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "dri",
+    "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "units",
+    "url": "https://dsid.od.nih.gov/unit-conversions",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "exercise",
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "probiotic",
+    "url": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "turmeric",
+    "url": "https://www.nccih.nih.gov/health/turmeric",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "ppi",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5566b4b1-b4f5-4020-e063-6394a90a5257",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "thyroid",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6091bf18-81e9-9a74-e063-6394a90a815c",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "metmicro",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28530702/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "metmicro2",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34006565/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "biotin",
+    "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/biotin-risk-false-lab-test-results.html",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "dsld",
+    "url": "https://dsld.od.nih.gov/label/241142",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "dsld2",
+    "url": "https://dsld.od.nih.gov/label/73053",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "search_excerpt_reviewed"
+  },
+  {
+    "id": "drug",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "acquisition_locator_only"
+  },
+  {
+    "id": "lnhpd",
+    "url": "https://health-products.canada.ca/api/documentation/lnhpd-documentation-en.html",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "acquisition_locator_only"
+  },
+  {
+    "id": "nhpid",
+    "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "acquisition_locator_only"
+  },
+  {
+    "id": "rxnorm",
+    "url": "https://www.nlm.nih.gov/research/umls/rxnorm/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "acquisition_locator_only"
+  },
+  {
+    "id": "dpd",
+    "url": "https://health-products.canada.ca/dpd-bdpp/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "acquisition_locator_only"
+  },
+  {
+    "id": "openfda",
+    "url": "https://open.fda.gov/apis/drug/",
+    "version": null,
+    "rights": "unresolved; link and original summary only",
+    "verification": "acquisition_locator_only"
+  }
+]

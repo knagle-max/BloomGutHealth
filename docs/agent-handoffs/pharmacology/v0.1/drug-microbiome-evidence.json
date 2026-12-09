@@ -1,0 +1,30 @@
+[
+  {
+    "id": "DM1",
+    "subject": "candidate:drug:metformin",
+    "outcome": "gut community composition changed",
+    "population": "treatment-naive type 2 diabetes",
+    "duration_months": 4,
+    "design": "double-blind randomized placebo controlled",
+    "source_ids": [
+      "metmicro"
+    ],
+    "dose": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "DM2",
+    "subject": "candidate:drug:metformin",
+    "outcome": "microbiome composition and functional pathway differences",
+    "duration_months": [
+      6,
+      12
+    ],
+    "design": "randomized trial",
+    "source_ids": [
+      "metmicro2"
+    ],
+    "dose": null,
+    "consumer_eligible": false
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "DN1",
+    "subject": "candidate:drug:pantoprazole",
+    "object": "candidate:ingredient:vitamin-b12",
+    "outcome": "possible reduced absorption",
+    "source_ids": [
+      "ppi"
+    ],
+    "conditions": "prolonged daily acid suppression; label warning",
+    "review_status": "candidate",
+    "consumer_eligible": false,
+    "no_treatment_change": true
+  },
+  {
+    "id": "DN2",
+    "subject": "candidate:drug:pantoprazole",
+    "object": "candidate:ingredient:magnesium",
+    "outcome": "hypomagnesemia reported",
+    "source_ids": [
+      "ppi"
+    ],
+    "conditions": "prolonged exposure; individual susceptibility",
+    "review_status": "candidate",
+    "consumer_eligible": false,
+    "no_treatment_change": true
+  },
+  {
+    "id": "DN3",
+    "subject": "candidate:drug:levothyroxine",
+    "object": "candidate:ingredient:calcium",
+    "outcome": "reduced oral absorption",
+    "source_ids": [
+      "thyroid"
+    ],
+    "conditions": "coadministration; exact formulation label requires review",
+    "review_status": "candidate",
+    "consumer_eligible": false,
+    "no_treatment_change": true
+  },
+  {
+    "id": "DN4",
+    "subject": "candidate:drug:levothyroxine",
+    "object": "candidate:ingredient:iron",
+    "outcome": "reduced oral absorption",
+    "source_ids": [
+      "thyroid"
+    ],
+    "conditions": "coadministration; exact formulation label requires review",
+    "review_status": "candidate",
+    "consumer_eligible": false,
+    "no_treatment_change": true
+  },
+  {
+    "id": "DN5",
+    "subject": "candidate:drug:metformin",
+    "object": "candidate:ingredient:vitamin-b12",
+    "outcome": "possible lower B12 status",
+    "source_ids": [],
+    "conditions": "long-term use; source audit needed",
+    "review_status": "candidate",
+    "consumer_eligible": false,
+    "no_treatment_change": true
+  }
+]

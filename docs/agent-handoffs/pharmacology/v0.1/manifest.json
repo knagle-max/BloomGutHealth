@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-08",
+  "base_commit": "ba2df533ff37a9050f5d5f29392da445b49892db",
+  "status": "candidate seed",
+  "batches": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006"
+  ],
+  "counts": {
+    "ingredients": 50,
+    "forms": 101,
+    "medications": 25,
+    "pharmacological_relationships": 25,
+    "drug_nutrient": 5,
+    "drug_microbiome": 2,
+    "safety": 50,
+    "interactions": 10,
+    "product_candidates": 2,
+    "fixtures": 9,
+    "rules": 12
+  },
+  "files": [
+    "supplement-ingredients.json",
+    "chemical-forms.json",
+    "ingredient-equivalence-rules.json",
+    "product-ingredient-mappings.json",
+    "medication-entities.json",
+    "pharmacological-relationships.json",
+    "drug-nutrient-evidence.json",
+    "drug-microbiome-evidence.json",
+    "supplement-safety-evidence.json",
+    "formulation-comparison-fixtures.json",
+    "interaction-evidence.json",
+    "sources.json",
+    "review-status.json",
+    "rights.md",
+    "limitations.md",
+    "integration-instructions.md",
+    "validation.json",
+    "manifest.json"
+  ],
+  "consumer_eligible": false
+}
