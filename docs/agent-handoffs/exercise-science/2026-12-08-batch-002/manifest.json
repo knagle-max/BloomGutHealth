@@ -1,0 +1,20 @@
+{
+  "packageId": "BLOOM-EXSCI-002",
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "sourceCommit": "ba2df533ff37a9050f5d5f29392da445b49892db",
+  "files": [
+    "scientific-sources.json",
+    "equipment-specifications.json",
+    "band-resistance-sources.json",
+    "movement-and-progression-rules.json",
+    "priority-queue-reconciliation.json",
+    "review-status.json",
+    "validation.json",
+    "limitations.md",
+    "integration-instructions.md",
+    "manifest.json"
+  ],
+  "reviewStatus": "pending independent approval",
+  "priorPackage": "BLOOM-EXSCI-001"
+}

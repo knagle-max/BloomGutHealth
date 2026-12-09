@@ -1,0 +1,380 @@
+[
+  {
+    "id": "fixed-dumbbell",
+    "equipmentId": "equipment.dumbbell",
+    "model": "Rogue rubber hex",
+    "measurementBasis": "per-dumbbell",
+    "properties": {
+      "massRange": {
+        "min": 2.5,
+        "max": 125,
+        "unit": "lb"
+      }
+    },
+    "sourceIds": [
+      "HEX"
+    ],
+    "convention": "Record one bell mass, count and side; do not double automatically.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "adjustable-dumbbell",
+    "equipmentId": "equipment.dumbbell",
+    "model": "BowFlex Results Series 552",
+    "measurementBasis": "per-dumbbell",
+    "properties": {
+      "massRange": {
+        "min": 5,
+        "max": 52.5,
+        "unit": "lb"
+      },
+      "increments": null
+    },
+    "sourceIds": [
+      "BOW",
+      "RECALL"
+    ],
+    "convention": "Record selectable values from exact model; verify recall eligibility before use, do not infer safety from a catalogue match.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "loadable-dumbbell",
+    "equipmentId": "equipment.dumbbell",
+    "model": null,
+    "measurementBasis": "per-dumbbell",
+    "properties": {
+      "baseMass": null,
+      "plateBore": null,
+      "collarMass": null
+    },
+    "sourceIds": [],
+    "convention": "Confirm handle and collars mass, both sides, plate compatibility; no universal tare.",
+    "status": "generic_measurement_guidance_only",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "olympic-barbell",
+    "equipmentId": "equipment.barbell",
+    "model": "IWF competition reference / Rogue sleeve class",
+    "measurementBasis": "barbell-total",
+    "properties": {
+      "sleeveDiameterMm": 50,
+      "competitionBarMassKg": [
+        15,
+        20
+      ]
+    },
+    "sourceIds": [
+      "IWF",
+      "ROGUEBAR"
+    ],
+    "convention": "Competition masses are examples, not default for unknown bar; include verified bar mass and plates/collars when known.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "standard-barbell",
+    "equipmentId": "equipment.barbell",
+    "model": "York 1-inch standard family",
+    "measurementBasis": "barbell-total",
+    "properties": {
+      "nominalSleeveIn": 1,
+      "nominalSleeveMm": 25.4,
+      "barMass": null
+    },
+    "sourceIds": [
+      "YORK"
+    ],
+    "convention": "Confirm actual sleeve, usable length, bore and collar; do not infer bar weight.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "weight-plates",
+    "equipmentId": "equipment.weight-plate",
+    "model": null,
+    "measurementBasis": "individual plate mass",
+    "properties": {
+      "hardwareClasses": [
+        "olympic-50mm",
+        "standard-1-inch"
+      ],
+      "actualBore": null
+    },
+    "sourceIds": [
+      "ROGUEBAR",
+      "YORK"
+    ],
+    "convention": "Hardware compatibility requires actual bore/sleeve clearance and capacity; color is finish, not hardware class.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "fixed-kettlebell",
+    "equipmentId": "equipment.kettlebell",
+    "model": "Rogue competition",
+    "measurementBasis": "per bell",
+    "properties": {
+      "massRangeKg": [
+        8,
+        48
+      ],
+      "baseDiameterIn": 5.5,
+      "heightMm": 282,
+      "handleWidthMm": 33
+    },
+    "sourceIds": [
+      "KB"
+    ],
+    "convention": "Record one or two bells separately; do not infer available increments from range.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "cable-machine",
+    "equipmentId": "equipment.cable-machine",
+    "model": "REP Athena selectorized",
+    "measurementBasis": "stack indicated",
+    "properties": {
+      "pulleyRatio": {
+        "cableTravel": 2,
+        "stackTravel": 1
+      },
+      "stackMassLb": 170,
+      "upgradeStackMassLb": 220
+    },
+    "sourceIds": [
+      "REP"
+    ],
+    "convention": "Store raw indication, cable position, stack count and attachment; ideal ratio is not measured handle force.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "cable-attachment",
+    "equipmentId": "equipment.rope-attachment",
+    "model": null,
+    "measurementBasis": "accessory",
+    "properties": {
+      "attachmentMass": null
+    },
+    "sourceIds": [
+      "REP"
+    ],
+    "convention": "Record geometry, grip and single/dual cable; do not automatically add attachment mass to stack.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "selectorized-machine",
+    "equipmentId": "equipment.resistance-machine",
+    "model": null,
+    "measurementBasis": "stack indicated",
+    "properties": {
+      "stackMass": null,
+      "leverRatio": null
+    },
+    "sourceIds": [
+      "REP"
+    ],
+    "convention": "Pin position, unit/number, machine model, seat and lever; unknown unit remains unknown.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "plate-loaded-machine",
+    "equipmentId": "extra.leg-press",
+    "model": "Life Fitness linear leg press",
+    "measurementBasis": "plates-added",
+    "properties": {
+      "manufacturerStartingResistance": {
+        "value": 103,
+        "unit": "lb",
+        "reportedKg": 47
+      }
+    },
+    "sourceIds": [
+      "LEG1"
+    ],
+    "convention": "Starting resistance is stated mechanical property; not bar mass or universal equivalent.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "plate-loaded-machine-variant",
+    "equipmentId": "extra.leg-press",
+    "model": "Hammer Strength linear leg press (shop listing)",
+    "measurementBasis": "plates-added",
+    "properties": {
+      "manufacturerStartingResistance": {
+        "value": 118,
+        "unit": "lb",
+        "reportedKg": 53
+      }
+    },
+    "sourceIds": [
+      "LEG2"
+    ],
+    "convention": "Do not conflate with 103 lb model; confirm model and machine setup.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "assisted-pullup-dip",
+    "equipmentId": "extra.assisted-pull-up-dip-machine",
+    "model": "Force USA Solitude",
+    "measurementBasis": "assistance",
+    "properties": {
+      "counterweightRange": null
+    },
+    "sourceIds": [
+      "ASSIST"
+    ],
+    "convention": "Higher indicated assistance generally makes movement easier; do not calculate effective load by bodyweight minus indication unless system is verified.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "band-flat-or-loop",
+    "equipmentId": "equipment.resistance-band",
+    "model": null,
+    "measurementBasis": "qualitative band",
+    "properties": {
+      "force": null
+    },
+    "sourceIds": [
+      "TBCLX",
+      "TBFORCE16",
+      "CLX23",
+      "ROGUEBAND"
+    ],
+    "convention": "Exact manufacturer/product, nominal level, resting length, active strands, anchor, condition and elongation; no guessed kg.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "bench",
+    "equipmentId": "equipment.weight-bench",
+    "model": null,
+    "measurementBasis": "support",
+    "properties": {
+      "ratedCapacity": null,
+      "angleDegrees": null
+    },
+    "sourceIds": [
+      "BENCH"
+    ],
+    "convention": "Record stable support and angle; capacity from exact model; not an exercise load.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "weighted-vest",
+    "equipmentId": "equipment.weighted-vest",
+    "model": "Rogue USA cast vest plates",
+    "measurementBasis": "added mass",
+    "properties": {
+      "plateOptionsLb": [
+        5,
+        7.5,
+        10,
+        20
+      ],
+      "plateDimensionsIn": [
+        11.25,
+        9.25
+      ],
+      "emptyVestMass": null
+    },
+    "sourceIds": [
+      "VEST"
+    ],
+    "convention": "Record vest tare if known and actual inserted mass; plate compatibility and balance matter.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "chains",
+    "equipmentId": null,
+    "model": null,
+    "measurementBasis": "variable external resistance",
+    "properties": {
+      "hangingMass": null,
+      "totalChainMass": null
+    },
+    "sourceIds": [],
+    "convention": "Record chain identity, links suspended at known positions, anchor and total mass separately; do not equate chain mass with resistance throughout range; no current canonical chain equipment choice verified.",
+    "status": "generic_measurement_guidance_only",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "treadmill",
+    "equipmentId": "equipment.treadmill",
+    "model": null,
+    "measurementBasis": "time distance speed grade",
+    "properties": {
+      "speedAccuracy": null,
+      "gradeAccuracy": null
+    },
+    "sourceIds": [],
+    "convention": "Record device, pace, slope percent, time, support use; not interchangeable with outdoor running.",
+    "status": "generic_measurement_guidance_only",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "bike",
+    "equipmentId": "equipment.exercise-bike",
+    "model": null,
+    "measurementBasis": "time power cadence",
+    "properties": {
+      "powerAccuracy": null
+    },
+    "sourceIds": [],
+    "convention": "Record device, duration, cadence, displayed power if available and resistance setting; setting alone not comparable cross-device.",
+    "status": "generic_measurement_guidance_only",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "rower",
+    "equipmentId": "equipment.rowing-machine",
+    "model": "Concept2 PM5",
+    "measurementBasis": "time distance pace power",
+    "properties": {
+      "paceDistanceM": 500
+    },
+    "sourceIds": [
+      "PM5"
+    ],
+    "convention": "Record monitor/device, drag factor, duration and distance; do not infer metabolic expenditure.",
+    "status": "source_qualified_candidate",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "elliptical",
+    "equipmentId": "equipment.elliptical-trainer",
+    "model": null,
+    "measurementBasis": "time displayed resistance",
+    "properties": {
+      "resistanceCalibration": null
+    },
+    "sourceIds": [],
+    "convention": "Record machine, cadence, incline, level; displayed distance is device-defined.",
+    "status": "generic_measurement_guidance_only",
+    "unknownsMustRemainNull": true
+  },
+  {
+    "id": "stair-stepper",
+    "equipmentId": "equipment.stair-stepper",
+    "model": null,
+    "measurementBasis": "time cadence",
+    "properties": {
+      "stepHeight": null
+    },
+    "sourceIds": [],
+    "convention": "Track machine settings, step rate and support; no cross-device conversion.",
+    "status": "generic_measurement_guidance_only",
+    "unknownsMustRemainNull": true
+  }
+]
