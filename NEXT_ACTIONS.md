@@ -20,6 +20,8 @@ Dated local receipts through Dec 5 include equipment profiles/illustrations/load
 
 Revenue-funded dependencies: apply [RCE](docs/architecture/BLOOM_REVENUE_GATED_CAPABILITY_EXPANSION_20261208.md) within selected slices; rank and assess paid unlocks when monetization permits, without blocking Core or starting another queue.
 
+Source acquisition: [DATA-ACQ-A01](docs/architecture/BLOOM_DATA_ACQ_A01_PROGRESSIVE_INTEGRATION_20261208.md) applies when selected; 35-category inventory is retained, not a new queue. Reconcile existing work, progress one useful eligible source slice, no exhaustive upfront assessment.
+
 ## Source and status (read selected subsection only)
 [Scoped contract index](docs/operations/BLOOM_SCOPED_CONTRACT_INDEX_20261208.md) · [scope/acceptance preservation](docs/operations/BLOOM_PRODUCT_SCOPE_TRACEABILITY_AND_CHANGE_CONTROL_20261128.md) · [delivery ledger](docs/operations/V06_DELIVERY_STATUS_LEDGER_20261115.md) · [development log](DEVELOPMENT_LOG.md) · [backlog](BACKLOG.md) · [blockers](BLOCKED_USER_INPUT.md). All prior task details, receipts and candidate inventory preserved verbatim in [Dec 8 historical queue](docs/operations/NEXT_ACTIONS_FULL_QUEUE_SNAPSHOT_20261208_PRE_STARTUP_CLEANUP.md), not mandatory reading. Use task-specific search/sections if necessary.
 

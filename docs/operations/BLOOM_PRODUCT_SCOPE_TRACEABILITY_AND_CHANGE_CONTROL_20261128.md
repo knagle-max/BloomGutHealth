@@ -79,3 +79,7 @@ Active task selection and operating instructions compacted under UI-first/Core b
 
 ## December 8 revenue-funded expansion amendment
 [ RCE-01–06 ](../architecture/BLOOM_REVENUE_GATED_CAPABILITY_EXPANSION_20261208.md) extends all existing domains with funding-independent canonical contracts, provider seams, independent activation gates and cost-aware future source investment. SPECIFIED standing constraint, not proof of generic integration or actual billing. UI-first/Core breadth and all existing holds remain.
+
+
+## December 8 master acquisition amendment
+[DATA-ACQ-A01](../architecture/BLOOM_DATA_ACQ_A01_PROGRESSIVE_INTEGRATION_20261208.md) preserves owner 35-category inventory and original 28-point rubric in one planning manifest; all domain, scientific, CKDQ/CPSL, RCE and source/rights requirements retained. SPECIFIED planning constraint; discovery seed only, no source activation or completion promotion. Existing task selector unchanged.
