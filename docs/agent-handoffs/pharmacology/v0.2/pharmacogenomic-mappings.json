@@ -1,0 +1,112 @@
+[
+  {
+    "id": "PGX-1",
+    "drug_id": "candidate:drug:clopidogrel",
+    "genes_or_variant": [
+      "CYP2C19"
+    ],
+    "guideline": "CPIC",
+    "publication_year": 2022,
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/35034351/",
+    "summary": "reduced active metabolite formation in intermediate and poor metabolizers; indication-specific implications",
+    "requires": [
+      "verified clinical genotype",
+      "validated diplotype-to-phenotype mapping",
+      "indication",
+      "concurrent medications",
+      "clinician review"
+    ],
+    "automated_prescribing": false,
+    "consumer_eligible": false,
+    "latest_version_confirmed": false
+  },
+  {
+    "id": "PGX-2",
+    "drug_id": "candidate:drug:warfarin",
+    "genes_or_variant": [
+      "CYP2C9",
+      "VKORC1",
+      "CYP4F2",
+      "rs12777823"
+    ],
+    "guideline": "CPIC",
+    "publication_year": 2017,
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/28198005/",
+    "summary": "genotype-informed dosing evidence in INR target 2–3; ancestry and clinical variables matter",
+    "requires": [
+      "verified clinical genotype",
+      "validated diplotype-to-phenotype mapping",
+      "indication",
+      "concurrent medications",
+      "clinician review"
+    ],
+    "automated_prescribing": false,
+    "consumer_eligible": false,
+    "latest_version_confirmed": false
+  },
+  {
+    "id": "PGX-3",
+    "drug_id": "candidate:drug:atorvastatin",
+    "genes_or_variant": [
+      "SLCO1B1"
+    ],
+    "guideline": "CPIC",
+    "publication_year": 2022,
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/35152405/",
+    "summary": "statin-specific musculoskeletal risk guideline; exact phenotype table pending",
+    "requires": [
+      "verified clinical genotype",
+      "validated diplotype-to-phenotype mapping",
+      "indication",
+      "concurrent medications",
+      "clinician review"
+    ],
+    "automated_prescribing": false,
+    "consumer_eligible": false,
+    "latest_version_confirmed": false
+  },
+  {
+    "id": "PGX-4",
+    "drug_id": "candidate:drug:rosuvastatin",
+    "genes_or_variant": [
+      "SLCO1B1",
+      "ABCG2"
+    ],
+    "guideline": "CPIC",
+    "publication_year": 2022,
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/35152405/",
+    "summary": "statin-specific transport and exposure relevance; exact phenotype table pending",
+    "requires": [
+      "verified clinical genotype",
+      "validated diplotype-to-phenotype mapping",
+      "indication",
+      "concurrent medications",
+      "clinician review"
+    ],
+    "automated_prescribing": false,
+    "consumer_eligible": false,
+    "latest_version_confirmed": false
+  },
+  {
+    "id": "PGX-5",
+    "drug_id": "candidate:drug:fluvastatin",
+    "genes_or_variant": [
+      "CYP2C9",
+      "SLCO1B1"
+    ],
+    "guideline": "CPIC",
+    "publication_year": 2022,
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/35152405/",
+    "summary": "statin-specific metabolism and transport; exact phenotype table pending",
+    "requires": [
+      "verified clinical genotype",
+      "validated diplotype-to-phenotype mapping",
+      "indication",
+      "concurrent medications",
+      "clinician review"
+    ],
+    "automated_prescribing": false,
+    "consumer_eligible": false,
+    "latest_version_confirmed": false
+  }
+]

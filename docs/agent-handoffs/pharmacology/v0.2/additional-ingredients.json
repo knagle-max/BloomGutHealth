@@ -1,0 +1,151 @@
+[
+  {
+    "id": "candidate:ingredient:chromium",
+    "name": "Chromium",
+    "form_candidates": [
+      "chromium picolinate",
+      "chromium chloride"
+    ],
+    "biological_role_candidate": "trace element; human essentiality debated",
+    "safety_candidate": "form-specific toxicology",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:molybdenum",
+    "name": "Molybdenum",
+    "form_candidates": [
+      "sodium molybdate"
+    ],
+    "biological_role_candidate": "molybdoenzyme cofactor",
+    "safety_candidate": "excess exposure concern",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:taurine",
+    "name": "Taurine",
+    "form_candidates": [
+      "taurine"
+    ],
+    "biological_role_candidate": "organic osmolyte and bile acid conjugation",
+    "safety_candidate": "clinical benefit context-specific",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:tryptophan",
+    "name": "L-Tryptophan",
+    "form_candidates": [
+      "L-tryptophan"
+    ],
+    "biological_role_candidate": "essential amino acid; serotonin precursor",
+    "safety_candidate": "serotonergic drug interaction candidate",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:arginine",
+    "name": "L-Arginine",
+    "form_candidates": [
+      "L-arginine",
+      "arginine hydrochloride"
+    ],
+    "biological_role_candidate": "nitric oxide substrate",
+    "safety_candidate": "blood pressure interaction candidate",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:beta-glucan",
+    "name": "Beta-glucan",
+    "form_candidates": [
+      "oat beta-glucan",
+      "yeast beta-glucan"
+    ],
+    "biological_role_candidate": "polysaccharide; linkage dependent properties",
+    "safety_candidate": "source and molecular structure not interchangeable",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:lactase",
+    "name": "Lactase",
+    "form_candidates": [
+      "beta-galactosidase"
+    ],
+    "biological_role_candidate": "lactose hydrolysis",
+    "safety_candidate": "activity units and assay required",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:melatonin",
+    "name": "Melatonin",
+    "form_candidates": [
+      "melatonin"
+    ],
+    "biological_role_candidate": "circadian signaling",
+    "safety_candidate": "sedation and timing dependent effects",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:ashwagandha",
+    "name": "Ashwagandha",
+    "form_candidates": [
+      "Withania somnifera root extract"
+    ],
+    "biological_role_candidate": "botanical mixture",
+    "safety_candidate": "liver and thyroid safety signals require audit",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:green-tea-extract",
+    "name": "Green tea extract",
+    "form_candidates": [
+      "Camellia sinensis extract",
+      "EGCG"
+    ],
+    "biological_role_candidate": "catechin mixture",
+    "safety_candidate": "concentrated extracts and liver injury concern",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:ginger",
+    "name": "Ginger",
+    "form_candidates": [
+      "Zingiber officinale rhizome"
+    ],
+    "biological_role_candidate": "botanical mixture",
+    "safety_candidate": "extract and powder not interchangeable",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:garlic",
+    "name": "Garlic",
+    "form_candidates": [
+      "Allium sativum",
+      "aged garlic extract"
+    ],
+    "biological_role_candidate": "organosulfur mixture",
+    "safety_candidate": "bleeding interaction candidate",
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  }
+]

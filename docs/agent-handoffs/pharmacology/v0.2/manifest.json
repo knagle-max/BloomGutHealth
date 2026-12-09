@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-08",
+  "parent_commit": "3c6b1175c13eee0d25c4e71ffebbcc88b7a24935",
+  "kind": "additive candidate evidence delta",
+  "counts": {
+    "studies": 8,
+    "conflict_groups": 3,
+    "chemical_identifiers": 5,
+    "pgx_mappings": 5,
+    "additional_ingredients": 12,
+    "additional_medications": 15,
+    "product_candidates": 2
+  },
+  "files": [
+    "study-evidence.json",
+    "contradictory-findings.json",
+    "chemical-identifiers.json",
+    "pharmacogenomic-mappings.json",
+    "additional-ingredients.json",
+    "additional-medications.json",
+    "product-formulation-verification.json",
+    "limitations.md",
+    "integration-instructions.md",
+    "validation.json",
+    "manifest.json"
+  ],
+  "consumer_eligible": false
+}
