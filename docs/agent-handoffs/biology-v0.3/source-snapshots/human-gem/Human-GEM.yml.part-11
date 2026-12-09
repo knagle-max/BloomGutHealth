@@ -1,0 +1,765 @@
+00197563
+    - name: PIGN
+  - !!omap
+    - id: ENSG00000197579
+    - name: TOPORS
+  - !!omap
+    - id: ENSG00000197580
+    - name: BCO2
+  - !!omap
+    - id: ENSG00000197586
+    - name: ENTPD6
+  - !!omap
+    - id: ENSG00000197594
+    - name: ENPP1
+  - !!omap
+    - id: ENSG00000197601
+    - name: FAR1
+  - !!omap
+    - id: ENSG00000197713
+    - name: RPE
+  - !!omap
+    - id: ENSG00000197746
+    - name: PSAP
+  - !!omap
+    - id: ENSG00000197763
+    - name: TXNRD3
+  - !!omap
+    - id: ENSG00000197818
+    - name: SLC9A8
+  - !!omap
+    - id: ENSG00000197838
+    - name: CYP2A13
+  - !!omap
+    - id: ENSG00000197858
+    - name: GPAA1
+  - !!omap
+    - id: ENSG00000197888
+    - name: UGT2B17
+  - !!omap
+    - id: ENSG00000197891
+    - name: SLC22A12
+  - !!omap
+    - id: ENSG00000197894
+    - name: ADH5
+  - !!omap
+    - id: ENSG00000197901
+    - name: SLC22A6
+  - !!omap
+    - id: ENSG00000197943
+    - name: PLCG2
+  - !!omap
+    - id: ENSG00000197959
+    - name: DNM3
+  - !!omap
+    - id: ENSG00000197977
+    - name: ELOVL2
+  - !!omap
+    - id: ENSG00000198060
+    - name: MARCHF5
+  - !!omap
+    - id: ENSG00000198074
+    - name: AKR1B10
+  - !!omap
+    - id: ENSG00000198075
+    - name: SULT1C4
+  - !!omap
+    - id: ENSG00000198077
+    - name: CYP2A7
+  - !!omap
+    - id: ENSG00000198099
+    - name: ADH4
+  - !!omap
+    - id: ENSG00000198108
+    - name: CHSY3
+  - !!omap
+    - id: ENSG00000198130
+    - name: HIBCH
+  - !!omap
+    - id: ENSG00000198162
+    - name: MAN1A2
+  - !!omap
+    - id: ENSG00000198189
+    - name: HSD17B11
+  - !!omap
+    - id: ENSG00000198203
+    - name: SULT1C2
+  - !!omap
+    - id: ENSG00000198216
+    - name: CACNA1E
+  - !!omap
+    - id: ENSG00000198246
+    - name: SLC29A3
+  - !!omap
+    - id: ENSG00000198276
+    - name: UCKL1
+  - !!omap
+    - id: ENSG00000198363
+    - name: ASPH
+  - !!omap
+    - id: ENSG00000198373
+    - name: WWP2
+  - !!omap
+    - id: ENSG00000198380
+    - name: GFPT1
+  - !!omap
+    - id: ENSG00000198431
+    - name: TXNRD1
+  - !!omap
+    - id: ENSG00000198488
+    - name: B3GNT6
+  - !!omap
+    - id: ENSG00000198569
+    - name: SLC34A3
+  - !!omap
+    - id: ENSG00000198610
+    - name: AKR1C4
+  - !!omap
+    - id: ENSG00000198626
+    - name: RYR2
+  - !!omap
+    - id: ENSG00000198650
+    - name: TAT
+  - !!omap
+    - id: ENSG00000198668
+    - name: CALM1
+  - !!omap
+    - id: ENSG00000198682
+    - name: PAPSS2
+  - !!omap
+    - id: ENSG00000198691
+    - name: ABCA4
+  - !!omap
+    - id: ENSG00000198695
+    - name: MT-ND6
+  - !!omap
+    - id: ENSG00000198704
+    - name: GPX6
+  - !!omap
+    - id: ENSG00000198712
+    - name: MT-CO2
+  - !!omap
+    - id: ENSG00000198721
+    - name: ECI2
+  - !!omap
+    - id: ENSG00000198727
+    - name: MT-CYB
+  - !!omap
+    - id: ENSG00000198742
+    - name: SMURF1
+  - !!omap
+    - id: ENSG00000198743
+    - name: SLC5A3
+  - !!omap
+    - id: ENSG00000198754
+    - name: OXCT2
+  - !!omap
+    - id: ENSG00000198756
+    - name: COLGALT2
+  - !!omap
+    - id: ENSG00000198763
+    - name: MT-ND2
+  - !!omap
+    - id: ENSG00000198786
+    - name: MT-ND5
+  - !!omap
+    - id: ENSG00000198804
+    - name: MT-CO1
+  - !!omap
+    - id: ENSG00000198805
+    - name: PNP
+  - !!omap
+    - id: ENSG00000198814
+    - name: GK
+  - !!omap
+    - id: ENSG00000198825
+    - name: INPP5F
+  - !!omap
+    - id: ENSG00000198833
+    - name: UBE2J1
+  - !!omap
+    - id: ENSG00000198838
+    - name: RYR3
+  - !!omap
+    - id: ENSG00000198840
+    - name: MT-ND3
+  - !!omap
+    - id: ENSG00000198848
+    - name: CES1
+  - !!omap
+    - id: ENSG00000198881
+    - name: ASB12
+  - !!omap
+    - id: ENSG00000198886
+    - name: MT-ND4
+  - !!omap
+    - id: ENSG00000198888
+    - name: MT-ND1
+  - !!omap
+    - id: ENSG00000198899
+    - name: MT-ATP6
+  - !!omap
+    - id: ENSG00000198919
+    - name: DZIP3
+  - !!omap
+    - id: ENSG00000198931
+    - name: APRT
+  - !!omap
+    - id: ENSG00000198938
+    - name: MT-CO3
+  - !!omap
+    - id: ENSG00000198951
+    - name: NAGA
+  - !!omap
+    - id: ENSG00000198959
+    - name: TGM2
+  - !!omap
+    - id: ENSG00000198961
+    - name: PJA2
+  - !!omap
+    - id: ENSG00000198964
+    - name: SGMS1
+  - !!omap
+    - id: ENSG00000203797
+    - name: DDO
+  - !!omap
+    - id: ENSG00000203805
+    - name: PLPP4
+  - !!omap
+    - id: ENSG00000203837
+    - name: PNLIPRP3
+  - !!omap
+    - id: ENSG00000203857
+    - name: HSD3B1
+  - !!omap
+    - id: ENSG00000203859
+    - name: HSD3B2
+  - !!omap
+    - id: ENSG00000204007
+    - name: GLT6D1
+  - !!omap
+    - id: ENSG00000204084
+    - name: INPP5B
+  - !!omap
+    - id: ENSG00000204099
+    - name: NEU4
+  - !!omap
+    - id: ENSG00000204195
+    - name: AWAT1
+  - !!omap
+    - id: ENSG00000204227
+    - name: RING1
+  - !!omap
+    - id: ENSG00000204228
+    - name: HSD17B8
+  - !!omap
+    - id: ENSG00000204308
+    - name: RNF5
+  - !!omap
+    - id: ENSG00000204310
+    - name: AGPAT1
+  - !!omap
+    - id: ENSG00000204370
+    - name: SDHD
+  - !!omap
+    - id: ENSG00000204371
+    - name: EHMT2
+  - !!omap
+    - id: ENSG00000204385
+    - name: SLC44A4
+  - !!omap
+    - id: ENSG00000204386
+    - name: NEU1
+  - !!omap
+    - id: ENSG00000204394
+    - name: VARS1
+  - !!omap
+    - id: ENSG00000205060
+    - name: SLC35B4
+  - !!omap
+    - id: ENSG00000205186
+    - name: FABP9
+  - !!omap
+    - id: ENSG00000205268
+    - name: PDE7A
+  - !!omap
+    - id: ENSG00000205309
+    - name: NT5M
+  - !!omap
+    - id: ENSG00000205560
+    - name: CPT1B
+  - !!omap
+    - id: ENSG00000205669
+    - name: ACOT6
+  - !!omap
+    - id: ENSG00000205678
+    - name: TECRL
+  - !!omap
+    - id: ENSG00000205808
+    - name: PLPP6
+  - !!omap
+    - id: ENSG00000205923
+    - name: CEMP1
+  - !!omap
+    - id: ENSG00000206077
+    - name: ZDHHC11B
+  - !!omap
+    - id: ENSG00000206190
+    - name: ATP10A
+  - !!omap
+    - id: ENSG00000206527
+    - name: HACD2
+  - !!omap
+    - id: ENSG00000211445
+    - name: GPX3
+  - !!omap
+    - id: ENSG00000211448
+    - name: DIO2
+  - !!omap
+    - id: ENSG00000211452
+    - name: DIO1
+  - !!omap
+    - id: ENSG00000211456
+    - name: SACM1L
+  - !!omap
+    - id: ENSG00000212907
+    - name: MT-ND4L
+  - !!omap
+    - id: ENSG00000213024
+    - name: NUP62
+  - !!omap
+    - id: ENSG00000213160
+    - name: KLHL23
+  - !!omap
+    - id: ENSG00000213316
+    - name: LTC4S
+  - !!omap
+    - id: ENSG00000213339
+    - name: QTRT1
+  - !!omap
+    - id: ENSG00000213366
+    - name: GSTM2
+  - !!omap
+    - id: ENSG00000213398
+    - name: LCAT
+  - !!omap
+    - id: ENSG00000213614
+    - name: HEXA
+  - !!omap
+    - id: ENSG00000213619
+    - name: NDUFS3
+  - !!omap
+    - id: ENSG00000213648
+    - name: SULT1A4
+  - !!omap
+    - id: ENSG00000213689
+    - name: TREX1
+  - !!omap
+    - id: ENSG00000213759
+    - name: UGT2B11
+  - !!omap
+    - id: ENSG00000213760
+    - name: ATP6V1G2
+  - !!omap
+    - id: ENSG00000213920
+    - name: MDP1
+  - !!omap
+    - id: ENSG00000213930
+    - name: GALT
+  - !!omap
+    - id: ENSG00000214013
+    - name: GANC
+  - !!omap
+    - id: ENSG00000214113
+    - name: LYRM4
+  - !!omap
+    - id: ENSG00000214160
+    - name: ALG3
+  - !!omap
+    - id: ENSG00000214357
+    - name: NEURL1B
+  - !!omap
+    - id: ENSG00000214435
+    - name: AS3MT
+  - !!omap
+    - id: ENSG00000214530
+    - name: STARD10
+  - !!omap
+    - id: ENSG00000215009
+    - name: ACSM4
+  - !!omap
+    - id: ENSG00000215218
+    - name: UBE2QL1
+  - !!omap
+    - id: ENSG00000215883
+    - name: CYB5RL
+  - !!omap
+    - id: ENSG00000218823
+    - name: PAPOLB
+  - !!omap
+    - id: ENSG00000221968
+    - name: FADS3
+  - !!omap
+    - id: ENSG00000221988
+    - name: PPT2
+  - !!omap
+    - id: ENSG00000223443
+    - name: USP17L2
+  - !!omap
+    - id: ENSG00000223572
+    - name: CKMT1A
+  - !!omap
+    - id: ENSG00000223802
+    - name: CERS1
+  - !!omap
+    - id: ENSG00000224586
+    - name: GPX5
+  - !!omap
+    - id: ENSG00000225697
+    - name: SLC26A6
+  - !!omap
+    - id: ENSG00000226784
+    - name: PGAM4
+  - !!omap
+    - id: ENSG00000227140
+    - name: USP17L5
+  - !!omap
+    - id: ENSG00000227471
+    - name: AKR1B15
+  - !!omap
+    - id: ENSG00000228253
+    - name: MT-ATP8
+  - !!omap
+    - id: ENSG00000228716
+    - name: DHFR
+  - !!omap
+    - id: ENSG00000228727
+    - name: SAPCD1
+  - !!omap
+    - id: ENSG00000228856
+    - name: USP17L30
+  - !!omap
+    - id: ENSG00000229579
+    - name: USP17L26
+  - !!omap
+    - id: ENSG00000229894
+    - name: GK3P
+  - !!omap
+    - id: ENSG00000229937
+    - name: PRPS1L1
+  - !!omap
+    - id: ENSG00000230430
+    - name: USP17L25
+  - !!omap
+    - id: ENSG00000231051
+    - name: USP17L28
+  - !!omap
+    - id: ENSG00000231637
+    - name: USP17L29
+  - !!omap
+    - id: ENSG00000231852
+    - name: CYP21A2
+  - !!omap
+    - id: ENSG00000232264
+    - name: USP17L24
+  - !!omap
+    - id: ENSG00000233276
+    - name: GPX1
+  - !!omap
+    - id: ENSG00000234906
+    - name: APOC2
+  - !!omap
+    - id: ENSG00000235376
+    - name: RPEL1
+  - !!omap
+    - id: ENSG00000235780
+    - name: USP17L27
+  - !!omap
+    - id: ENSG00000235863
+    - name: B3GALT4
+  - !!omap
+    - id: ENSG00000236334
+    - name: PPIAL4G
+  - !!omap
+    - id: ENSG00000237172
+    - name: B3GNT9
+  - !!omap
+    - id: ENSG00000237289
+    - name: CKMT1B
+  - !!omap
+    - id: ENSG00000237763
+    - name: AMY1A
+  - !!omap
+    - id: ENSG00000238205
+    - name: MPC1L
+  - !!omap
+    - id: ENSG00000239305
+    - name: RNF103
+  - !!omap
+    - id: ENSG00000239672
+    - name: NME1
+  - !!omap
+    - id: ENSG00000239900
+    - name: ADSL
+  - !!omap
+    - id: ENSG00000240038
+    - name: AMY2B
+  - !!omap
+    - id: ENSG00000240303
+    - name: ACAD11
+  - !!omap
+    - id: ENSG00000240344
+    - name: PPIL3
+  - !!omap
+    - id: ENSG00000240583
+    - name: AQP1
+  - !!omap
+    - id: ENSG00000240857
+    - name: RDH14
+  - !!omap
+    - id: ENSG00000240891
+    - name: PLCXD2
+  - !!omap
+    - id: ENSG00000240972
+    - name: MIF
+  - !!omap
+    - id: ENSG00000241119
+    - name: UGT1A9
+  - !!omap
+    - id: ENSG00000241360
+    - name: PDXP
+  - !!omap
+    - id: ENSG00000241404
+    - name: EGFL8
+  - !!omap
+    - id: ENSG00000241468
+    - name: ATP5MF
+  - !!omap
+    - id: ENSG00000241635
+    - name: UGT1A1
+  - !!omap
+    - id: ENSG00000241644
+    - name: INMT
+  - !!omap
+    - id: ENSG00000241837
+    - name: ATP5PO
+  - !!omap
+    - id: ENSG00000241878
+    - name: PISD
+  - !!omap
+    - id: ENSG00000241935
+    - name: HOGA1
+  - !!omap
+    - id: ENSG00000241973
+    - name: PI4KA
+  - !!omap
+    - id: ENSG00000242110
+    - name: AMACR
+  - !!omap
+    - id: ENSG00000242366
+    - name: UGT1A8
+  - !!omap
+    - id: ENSG00000242515
+    - name: UGT1A10
+  - !!omap
+    - id: ENSG00000242612
+    - name: DECR2
+  - !!omap
+    - id: ENSG00000243477
+    - name: NAA80
+  - !!omap
+    - id: ENSG00000243480
+    - name: AMY2A
+  - !!omap
+    - id: ENSG00000243678
+    - name: NME2
+  - !!omap
+    - id: ENSG00000243708
+    - name: PLA2G4B
+  - !!omap
+    - id: ENSG00000243955
+    - name: GSTA1
+  - !!omap
+    - id: ENSG00000243989
+    - name: ACY1
+  - !!omap
+    - id: ENSG00000244005
+    - name: NFS1
+  - !!omap
+    - id: ENSG00000244038
+    - name: DDOST
+  - !!omap
+    - id: ENSG00000244067
+    - name: GSTA2
+  - !!omap
+    - id: ENSG00000244122
+    - name: UGT1A7
+  - !!omap
+    - id: ENSG00000244474
+    - name: UGT1A4
+  - !!omap
+    - id: ENSG00000244486
+    - name: SCARF2
+  - !!omap
+    - id: ENSG00000247626
+    - name: MARS2
+  - !!omap
+    - id: ENSG00000247746
+    - name: USP51
+  - !!omap
+    - id: ENSG00000248098
+    - name: BCKDHA
+  - !!omap
+    - id: ENSG00000248144
+    - name: ADH1C
+  - !!omap
+    - id: ENSG00000248933
+    - name: USP17L22
+  - !!omap
+    - id: ENSG00000249222
+    - name: ATP5MGL
+  - !!omap
+    - id: ENSG00000249853
+    - name: HS3ST5
+  - !!omap
+    - id: ENSG00000249948
+    - name: GBA3
+  - !!omap
+    - id: ENSG00000250565
+    - name: ATP6V1E2
+  - !!omap
+    - id: ENSG00000250799
+    - name: PRODH2
+  - !!omap
+    - id: ENSG00000251287
+    - name: ALG1L2
+  - !!omap
+    - id: ENSG00000253710
+    - name: ALG11
+  - !!omap
+    - id: ENSG00000254685
+    - name: FPGT
+  - !!omap
+    - id: ENSG00000255072
+    - name: PIGY
+  - !!omap
+    - id: ENSG00000255974
+    - name: CYP2A6
+  - !!omap
+    - id: ENSG00000256043
+    - name: CTSO
+  - !!omap
+    - id: ENSG00000256269
+    - name: HMBS
+  - !!omap
+    - id: ENSG00000256525
+    - name: POLG2
+  - !!omap
+    - id: ENSG00000256870
+    - name: SLC5A8
+  - !!omap
+    - id: ENSG00000257335
+    - name: MGAM
+  - !!omap
+    - id: ENSG00000257365
+    - name: FNTB
+  - !!omap
+    - id: ENSG00000257594
+    - name: GALNT4
+  - !!omap
+    - id: ENSG00000258429
+    - name: PDF
+  - !!omap
+    - id: ENSG00000259431
+    - name: THTPA
+  - !!omap
+    - id: ENSG00000261052
+    - name: SULT1A3
+  - !!omap
+    - id: ENSG00000263353
+    - name: PPIAL4A
+  - !!omap
+    - id: ENSG00000263464
+    - name: PPIAL4C
+  - !!omap
+    - id: ENSG00000265203
+    - name: RBP3
+  - !!omap
+    - id: ENSG00000265491
+    - name: RNF115
+  - !!omap
+    - id: ENSG00000266200
+    - name: PNLIPRP2
+  - !!omap
+    - id: ENSG00000267673
+    - name: FDX2
+  - !!omap
+    - id: ENSG00000267855
+    - name: NDUFA7
+  - !!omap
+    - id: ENSG00000268104
+    - name: SLC6A14
+  - !!omap
+    - id: ENSG00000271567
+    - name: PPIAL4E
+  - !!omap
+    - id: ENSG00000272325
+    - name: NUDT3
+  - !!omap
+    - id: ENSG00000272333
+    - name: KMT2B
+  - !!omap
+    - id: ENSG00000273820
+    - name: USP27X
+  - !!omap
+    - id: ENSG00000273841
+    - name: TAF9
+  - !!omap
+    - id: ENSG00000274252
+    - name: GGTLC3
+  - !!omap
+    - id: ENSG00000274588
+    - name: DGKK
+  - !!omap
+    - id: ENSG00000276043
+    - name: UHRF1
+  - !!omap
+    - id: ENSG00000276045
+    - name: ORAI1
+  - !!omap
+    - id: ENSG00000276293
+    - name: PIP4K2B
+  - !!omap
+    - id: ENSG00000276747
+    - name: PADI6
+  - !!omap
+    - id: ENSG00000277161
+    - name: PIGW
+  - !!omap
+    - id: ENSG00000277494
+    - name: GPIHBP1
+  - !!omap
+    - id: ENSG00000277893
+    - name: SRD5A2
+  - !!omap
+    - id: ENSG00000278540
+    - name: ACACA
+  - !!omap
+    - id: ENSG00000281500
+    - name: SLC37A4
+  - !!omap
+    - id: ENSG00000288702
+    - name: UGT1A3
+  - !!omap
+    - id: ENSG00000288705
+    - name: UGT1A5
+- compartments: !!omap
+  - c: Cytosol
+  - e: Extracellular
+  - g: Golgi apparatus
+  - i: Inner mitochondria
+  - l: Lysosome
+  - m: Mitochondria
+  - n: Nucleus
+  - r: Endoplasmic reticulum
+  - x: Peroxisome
