@@ -1,0 +1,2620 @@
+[
+  {
+    "programId": "BPS-001",
+    "title": "Two day dumbbell foundations",
+    "audience": "beginner",
+    "goal": "strength",
+    "weeks": 6,
+    "sessionsPerWeek": 2,
+    "sourceSeedId": "BP-001",
+    "sourceOriginalWorkoutIds": [
+      "BW-001",
+      "BW-002"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-002",
+    "title": "Three day home strength",
+    "audience": "beginner",
+    "goal": "strength",
+    "weeks": 8,
+    "sessionsPerWeek": 3,
+    "sourceSeedId": "BP-002",
+    "sourceOriginalWorkoutIds": [
+      "BW-001",
+      "BW-002",
+      "BW-003"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 7,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 8,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-045",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-003",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-003",
+    "title": "Four day gym upper lower",
+    "audience": "intermediate",
+    "goal": "strength",
+    "weeks": 8,
+    "sessionsPerWeek": 4,
+    "sourceSeedId": "BP-003",
+    "sourceOriginalWorkoutIds": [
+      "BW-002",
+      "BW-012",
+      "BW-014",
+      "BW-013"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [
+              {
+                "exerciseSequence": 1,
+                "sets": 3
+              },
+              {
+                "exerciseSequence": 2,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 3,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 4,
+                "sets": 2
+              }
+            ],
+            "weeklyIntent": "Consolidation week: lower set count and keep or reduce load; 3–4 RIR.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [
+              {
+                "exerciseSequence": 1,
+                "sets": 3
+              },
+              {
+                "exerciseSequence": 2,
+                "sets": 2
+              }
+            ],
+            "weeklyIntent": "Consolidation week: lower set count and keep or reduce load; 3–4 RIR.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [
+              {
+                "exerciseSequence": 1,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 2,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 4,
+                "sets": 2
+              }
+            ],
+            "weeklyIntent": "Consolidation week: lower set count and keep or reduce load; 3–4 RIR.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [
+              {
+                "exerciseSequence": 1,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 2,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 3,
+                "sets": 2
+              }
+            ],
+            "weeklyIntent": "Consolidation week: lower set count and keep or reduce load; 3–4 RIR.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 7,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 8,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-046",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-048",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-047",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-049",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-004",
+    "title": "Three day gym push pull legs",
+    "audience": "intermediate",
+    "goal": "hypertrophy",
+    "weeks": 8,
+    "sessionsPerWeek": 3,
+    "sourceSeedId": "BP-004",
+    "sourceOriginalWorkoutIds": [
+      "BW-010",
+      "BW-011",
+      "BW-012"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [
+              {
+                "exerciseSequence": 1,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 2,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 3,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 4,
+                "sets": 2
+              }
+            ],
+            "weeklyIntent": "Consolidation week: lower set count and keep or reduce load; 3–4 RIR.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [
+              {
+                "exerciseSequence": 1,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 2,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 5,
+                "sets": 2
+              }
+            ],
+            "weeklyIntent": "Consolidation week: lower set count and keep or reduce load; 3–4 RIR.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [
+              {
+                "exerciseSequence": 1,
+                "sets": 2
+              },
+              {
+                "exerciseSequence": 2,
+                "sets": 2
+              }
+            ],
+            "weeklyIntent": "Consolidation week: lower set count and keep or reduce load; 3–4 RIR.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 7,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 8,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-010",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-011",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-012",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-005",
+    "title": "Travel band maintenance",
+    "audience": "beginner",
+    "goal": "maintenance",
+    "weeks": 4,
+    "sessionsPerWeek": 2,
+    "sourceSeedId": "BP-005",
+    "sourceOriginalWorkoutIds": [
+      "BW-015",
+      "BW-017"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-015",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-015",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-015",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-015",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Repeat same session or reduce volume when travel demands; no mandated escalation.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-006",
+    "title": "Beginner walk to run",
+    "audience": "beginner",
+    "goal": "cardio",
+    "weeks": 8,
+    "sessionsPerWeek": 3,
+    "sourceSeedId": "BP-006",
+    "sourceOriginalWorkoutIds": [
+      "BW-035",
+      "BW-034"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-035",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 60,
+                "restSeconds": 120,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-035",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 75,
+                "restSeconds": 120,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-035",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 90,
+                "restSeconds": 120,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 6,
+                "targetDurationSeconds": 120,
+                "restSeconds": 60,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-035",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 6,
+                "targetDurationSeconds": 90,
+                "restSeconds": 120,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 6,
+                "targetDurationSeconds": 120,
+                "restSeconds": 60,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-035",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 120,
+                "restSeconds": 120,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 7,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 6,
+                "targetDurationSeconds": 120,
+                "restSeconds": 60,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-035",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 150,
+                "restSeconds": 120,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 8,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-033",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 6,
+                "targetDurationSeconds": 120,
+                "restSeconds": 60,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-035",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 180,
+                "restSeconds": 120,
+                "activeRecovery": "easy walking"
+              }
+            ],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-032",
+            "overrides": [],
+            "weeklyIntent": "Repeat previous week or walk instead if not comfortable. No increase in pace and duration together.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-007",
+    "title": "Indoor cycling base",
+    "audience": "beginner",
+    "goal": "cardio",
+    "weeks": 6,
+    "sessionsPerWeek": 3,
+    "sourceSeedId": "BP-007",
+    "sourceOriginalWorkoutIds": [
+      "BW-037",
+      "BW-038"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 900
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 900
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 900
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 900
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 900
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 900
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1020
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1020
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-038",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 120,
+                "restSeconds": 120,
+                "activeRecovery": "easy cycling"
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1080
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1080
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-038",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 120,
+                "restSeconds": 120,
+                "activeRecovery": "easy cycling"
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1200
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1200
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-038",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 120,
+                "restSeconds": 120,
+                "activeRecovery": "easy cycling"
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1320
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-037",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "targetDurationSeconds": 1320
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-038",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 5,
+                "targetDurationSeconds": 120,
+                "restSeconds": 120,
+                "activeRecovery": "easy cycling"
+              }
+            ],
+            "weeklyIntent": "Easy-to-moderate, not maximal. Repeat a week if needed.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-008",
+    "title": "Indoor rowing foundations",
+    "audience": "beginner",
+    "goal": "cardio",
+    "weeks": 6,
+    "sessionsPerWeek": 3,
+    "sourceSeedId": "BP-008",
+    "sourceOriginalWorkoutIds": [
+      "BW-039",
+      "BW-040"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-040",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 240,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-040",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 3,
+                "targetDurationSeconds": 240,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-039",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 180,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-040",
+            "overrides": [
+              {
+                "exerciseSequence": 2,
+                "sets": 4,
+                "targetDurationSeconds": 240,
+                "restSeconds": 60,
+                "activeRecovery": "easy rowing"
+              }
+            ],
+            "weeklyIntent": "Technique before power; moderate effort.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-009",
+    "title": "Balance and strength foundations",
+    "audience": "beginner",
+    "goal": "balance",
+    "weeks": 6,
+    "sessionsPerWeek": 3,
+    "sourceSeedId": "BP-009",
+    "sourceOriginalWorkoutIds": [
+      "BW-019",
+      "BW-028",
+      "BW-017"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-019",
+            "overrides": [],
+            "weeklyIntent": "Use full stable hand support, controlled steps and short sets.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-028",
+            "overrides": [],
+            "weeklyIntent": "Use full stable hand support, controlled steps and short sets.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Use full stable hand support, controlled steps and short sets.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-019",
+            "overrides": [],
+            "weeklyIntent": "Use full stable hand support, controlled steps and short sets.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-028",
+            "overrides": [],
+            "weeklyIntent": "Use full stable hand support, controlled steps and short sets.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Use full stable hand support, controlled steps and short sets.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-019",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-028",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-019",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-028",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-019",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-028",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-019",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 3,
+            "workoutId": "BWS-028",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          },
+          {
+            "day": 5,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Retain support; improve control without deliberately adding instability.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  },
+  {
+    "programId": "BPS-010",
+    "title": "Mixed general fitness",
+    "audience": "beginner",
+    "goal": "mixed",
+    "weeks": 8,
+    "sessionsPerWeek": 4,
+    "sourceSeedId": "BP-010",
+    "sourceOriginalWorkoutIds": [
+      "BW-001",
+      "BW-033",
+      "BW-017",
+      "BW-037"
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Baseline week: conservative loads, 3–4 RIR, no maximum tests.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 2,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 3,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 4,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 5,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 6,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 7,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Add repetitions within range before verified small load increments, if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      },
+      {
+        "week": 8,
+        "sessions": [
+          {
+            "day": 1,
+            "workoutId": "BWS-001",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 2,
+            "workoutId": "BWS-033",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          },
+          {
+            "day": 4,
+            "workoutId": "BWS-017",
+            "overrides": [],
+            "weeklyIntent": "Consolidate prior tolerable targets; review performance without maximum testing.",
+            "completionState": "planned"
+          },
+          {
+            "day": 6,
+            "workoutId": "BWS-037",
+            "overrides": [],
+            "weeklyIntent": "Keep effort moderate; repeat duration or extend only if comfortable.",
+            "completionState": "planned"
+          }
+        ],
+        "otherDays": "Rest or optional easy activity; no requirement to make up missed sessions.",
+        "progressionGate": "Advance only when previous comparable sessions are tolerable; repeat, reduce or substitute otherwise. Pause automatic escalation for new/worsening movement discomfort."
+      }
+    ],
+    "planOnly": true,
+    "eligibility": "General adult wellness; review experience, equipment, symptoms and clinical restrictions; not treatment.",
+    "sourceIds": [
+      "ACSM26",
+      "WHO",
+      "CDC",
+      "NIA"
+    ],
+    "reviewStatus": "complete authored schedule, independent review pending"
+  }
+]

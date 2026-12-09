@@ -1,0 +1,1352 @@
+[
+  {
+    "from": "exercise.ede77da13c8fe14ce10b70fb",
+    "fromName": "Goblet squat",
+    "to": "exercise.4506e388b67eeaa2417c7c80",
+    "toName": "Bodyweight squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.43934973c028358e7979cbaf",
+    "fromName": "Dumbbell floor press",
+    "to": "exercise.df22d37f49633a11ee8782ab",
+    "toName": "Incline push-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4dbca541863638e230e641da",
+    "fromName": "Single-arm dumbbell row",
+    "to": "exercise.28982d97bc816e0f4599dd19",
+    "toName": "Resistance-band row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.594ecd24795137cc08365ce4",
+    "fromName": "Dumbbell Romanian deadlift",
+    "to": "exercise.c94de413bbc56658f212af54",
+    "toName": "Glute bridge",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.5870523a3d3a118f53515b15",
+    "fromName": "Dead bug",
+    "to": "exercise.8cd9ed8234a242ace94f2026",
+    "toName": "Bird dog",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f9e1f8613a4d18773045cc6d",
+    "fromName": "Dumbbell bench press",
+    "to": "exercise.43934973c028358e7979cbaf",
+    "toName": "Dumbbell floor press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4dbca541863638e230e641da",
+    "fromName": "Single-arm dumbbell row",
+    "to": "exercise.c24e2e41c5b358d9b789acd4",
+    "toName": "Chest-supported dumbbell row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.52c05b3808f8f9f25bd0afaf",
+    "fromName": "Seated dumbbell shoulder press",
+    "to": "exercise.d4119883ad9efd56d97acf11",
+    "toName": "Standing dumbbell overhead press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.3e344b2588a75bfe2165be39",
+    "fromName": "Dumbbell lateral raise",
+    "to": "exercise.737f3baf751898a0edacd118",
+    "toName": "Resistance-band lateral raise",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.de7bd210c6a6908e9a500d53",
+    "fromName": "Dumbbell biceps curl",
+    "to": "exercise.6ae5b4dec1ff373dc7b79a02",
+    "toName": "Hammer curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.ede77da13c8fe14ce10b70fb",
+    "fromName": "Goblet squat",
+    "to": "exercise.6ed9f793297628e3fd46580d",
+    "toName": "Squat to chair",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.0afcb918d3d6be03f2a61dbd",
+    "fromName": "Reverse dumbbell lunge",
+    "to": "exercise.6e3ba5d0ad12132c3d9a81de",
+    "toName": "Bodyweight reverse lunge",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.66db79dce949f577e80d11c7",
+    "fromName": "Dumbbell step-up",
+    "to": "exercise.48a45e78d0529dbf59abec62",
+    "toName": "Low box step-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.3e344b2588a75bfe2165be39",
+    "fromName": "Dumbbell lateral raise",
+    "to": "exercise.3c501fa045eb4a17c1ae70ac",
+    "toName": "Seated dumbbell lateral raise",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.b882a2a6307de04262ac4b94",
+    "fromName": "Bent-over dumbbell reverse fly",
+    "to": "exercise.3ba4ff85d93a3d00c463dde2",
+    "toName": "Dumbbell rear-delt row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.6ae5b4dec1ff373dc7b79a02",
+    "fromName": "Hammer curl",
+    "to": "exercise.de7bd210c6a6908e9a500d53",
+    "toName": "Dumbbell biceps curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4231826dedd6b04407c24da7",
+    "fromName": "Dumbbell overhead triceps extension",
+    "to": "exercise.18ee2594310700633a0a412c",
+    "toName": "Resistance-band overhead triceps extension",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.9a31f41d7887c9e219df99c1",
+    "fromName": "Incline dumbbell bench press",
+    "to": "exercise.860383ce355c8ed824156730",
+    "toName": "Neutral-grip dumbbell bench press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.0e1559233b2e9cd9e23fa0d5",
+    "fromName": "Push-up",
+    "to": "exercise.df22d37f49633a11ee8782ab",
+    "toName": "Incline push-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4231826dedd6b04407c24da7",
+    "fromName": "Dumbbell overhead triceps extension",
+    "to": "exercise.55c5dd6edcc46c43ce2d0edf",
+    "toName": "Cable triceps pushdown",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4dbca541863638e230e641da",
+    "fromName": "Single-arm dumbbell row",
+    "to": "exercise.42e47dbc0deb257398728604",
+    "toName": "Seated cable row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c24e2e41c5b358d9b789acd4",
+    "fromName": "Chest-supported dumbbell row",
+    "to": "exercise.b3a9f3a145aa4c656c414d09",
+    "toName": "Incline bench dumbbell row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.de7bd210c6a6908e9a500d53",
+    "fromName": "Dumbbell biceps curl",
+    "to": "exercise.7fe9b2844c6c99644c2ba384",
+    "toName": "Alternating dumbbell curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.6ae5b4dec1ff373dc7b79a02",
+    "fromName": "Hammer curl",
+    "to": "exercise.ea0fca81d59141f02fb0a43c",
+    "toName": "Cross-body hammer curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.600096d08957b2dcb9fc97ea",
+    "fromName": "Barbell back squat",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "toName": "Goblet squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.3d18d6eed29e8dfb4edccbcf",
+    "fromName": "Barbell bench press",
+    "to": "exercise.f9e1f8613a4d18773045cc6d",
+    "toName": "Dumbbell bench press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f229fa50f1ce81653cc76c83",
+    "fromName": "Bent-over barbell row",
+    "to": "exercise.c24e2e41c5b358d9b789acd4",
+    "toName": "Chest-supported dumbbell row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.1e4235a85d041b9d8f238a03",
+    "fromName": "Dumbbell farmer carry",
+    "to": "exercise.af8cbac1fd64096f786e3761",
+    "toName": "Kettlebell farmer carry",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.1adbf2ebc14fcb7bd4c01141",
+    "fromName": "Conventional barbell deadlift",
+    "to": "exercise.985536611fe97e2b30602141",
+    "toName": "Kettlebell deadlift",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.b0dc1c7902bd5b072e92e6ae",
+    "fromName": "Standing barbell overhead press",
+    "to": "exercise.52c05b3808f8f9f25bd0afaf",
+    "toName": "Seated dumbbell shoulder press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f52ab0715e00591d6dc87d73",
+    "fromName": "Dumbbell split squat",
+    "to": "exercise.6e3ba5d0ad12132c3d9a81de",
+    "toName": "Bodyweight reverse lunge",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.de2896118f44874eda296dfc",
+    "fromName": "Lat pulldown",
+    "to": "exercise.dbb97dc153479c92e8402b14",
+    "toName": "Resistance-band lat pulldown",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4b8ea6d1222eeb4e08ab30c0",
+    "fromName": "Leg press",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "toName": "Goblet squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.92813a79347279004563bc3b",
+    "fromName": "Machine chest press",
+    "to": "exercise.f9e1f8613a4d18773045cc6d",
+    "toName": "Dumbbell bench press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.99d18e56b9955f053db33d41",
+    "fromName": "Seated leg curl",
+    "to": "exercise.7dee0d6687e1273f2bdd5a46",
+    "toName": "Lying leg curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.80dc79dadf388504dba27690",
+    "fromName": "Machine seated row",
+    "to": "exercise.42e47dbc0deb257398728604",
+    "toName": "Seated cable row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.9a31f41d7887c9e219df99c1",
+    "fromName": "Incline dumbbell bench press",
+    "to": "exercise.387ba67dac4a54292f60fcc8",
+    "toName": "Incline machine chest press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f7ad0a3ab98035dea4b58608",
+    "fromName": "Cable lateral raise",
+    "to": "exercise.3e344b2588a75bfe2165be39",
+    "toName": "Dumbbell lateral raise",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.55c5dd6edcc46c43ce2d0edf",
+    "fromName": "Cable triceps pushdown",
+    "to": "exercise.07295a1caab2f7e78b66b097",
+    "toName": "Resistance-band triceps pushdown",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.de2896118f44874eda296dfc",
+    "fromName": "Lat pulldown",
+    "to": "exercise.9d5afd54cb3d0ffd86c5fc31",
+    "toName": "Pull-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.42e47dbc0deb257398728604",
+    "fromName": "Seated cable row",
+    "to": "exercise.80dc79dadf388504dba27690",
+    "toName": "Machine seated row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c24e2e41c5b358d9b789acd4",
+    "fromName": "Chest-supported dumbbell row",
+    "to": "exercise.2c6b292ed0a492f3a3ead5ef",
+    "toName": "Chest-supported barbell row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f41cdeb429e744b7cb6c151d",
+    "fromName": "Face pull",
+    "to": "exercise.04e8f817fc19bd861d3cf6e9",
+    "toName": "Cable reverse fly",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.de7bd210c6a6908e9a500d53",
+    "fromName": "Dumbbell biceps curl",
+    "to": "exercise.25b72b71d42fd4e6244fd51b",
+    "toName": "Cable biceps curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.600096d08957b2dcb9fc97ea",
+    "fromName": "Barbell back squat",
+    "to": "exercise.4b8ea6d1222eeb4e08ab30c0",
+    "toName": "Leg press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.5f238ccaee1b13a469ecdfd9",
+    "fromName": "Romanian deadlift",
+    "to": "exercise.594ecd24795137cc08365ce4",
+    "toName": "Dumbbell Romanian deadlift",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.ca2bcb6b4d696f82cc62a8d0",
+    "fromName": "Leg extension",
+    "to": "exercise.e22cc387e2fef37f946e8914",
+    "toName": "Machine leg extension",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.61a6527dbddaf77de30ac8cd",
+    "fromName": "Barbell hip thrust",
+    "to": "exercise.886a77dfb9e33e7670506810",
+    "toName": "Dumbbell hip thrust",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f1704dbc9a563f08c4fefe68",
+    "fromName": "Bulgarian split squat",
+    "to": "exercise.f52ab0715e00591d6dc87d73",
+    "toName": "Dumbbell split squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.656f7f7e245b66fd5aa15499",
+    "fromName": "Standing cable hip abduction",
+    "to": "exercise.ef780fb16e74bfc1534a4cc0",
+    "toName": "Standing band hip abduction",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c16294d9cb4e9eb8d7c5fc34",
+    "fromName": "Standing cable chest press",
+    "to": "exercise.b4ef68f4d228419562c631fe",
+    "toName": "Seated cable chest press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.25b72b71d42fd4e6244fd51b",
+    "fromName": "Cable biceps curl",
+    "to": "exercise.de7bd210c6a6908e9a500d53",
+    "toName": "Dumbbell biceps curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c1e3c66517d63b27a9fdb8a6",
+    "fromName": "Resistance-band squat",
+    "to": "exercise.4506e388b67eeaa2417c7c80",
+    "toName": "Bodyweight squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.28982d97bc816e0f4599dd19",
+    "fromName": "Resistance-band row",
+    "to": "exercise.4dbca541863638e230e641da",
+    "toName": "Single-arm dumbbell row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.327d9e7595358b44de63df97",
+    "fromName": "Resistance-band chest press",
+    "to": "exercise.df22d37f49633a11ee8782ab",
+    "toName": "Incline push-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.af0ff1a4ac76925d05e0c5cd",
+    "fromName": "Banded good morning",
+    "to": "exercise.c94de413bbc56658f212af54",
+    "toName": "Glute bridge",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.bffd08929348b05859e01861",
+    "fromName": "Standing band anti-rotation hold",
+    "to": "exercise.11381c867b7a9ceb48307a1f",
+    "toName": "Side plank",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.985536611fe97e2b30602141",
+    "fromName": "Kettlebell deadlift",
+    "to": "exercise.938543721f610d43c7f214bc",
+    "toName": "Dumbbell deadlift",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.51045a3c4d862ed93758542f",
+    "fromName": "Kettlebell goblet squat",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "toName": "Goblet squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.a30a2474fefcade0b5f3e7cf",
+    "fromName": "Single-arm kettlebell press",
+    "to": "exercise.6ac8e618ca47cea1599e4ace",
+    "toName": "Single-arm dumbbell overhead press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.af8cbac1fd64096f786e3761",
+    "fromName": "Kettlebell farmer carry",
+    "to": "exercise.1e4235a85d041b9d8f238a03",
+    "toName": "Dumbbell farmer carry",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.6ed9f793297628e3fd46580d",
+    "fromName": "Squat to chair",
+    "to": "exercise.4506e388b67eeaa2417c7c80",
+    "toName": "Bodyweight squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.df22d37f49633a11ee8782ab",
+    "fromName": "Incline push-up",
+    "to": "exercise.3060c719a0468ae156fa5755",
+    "toName": "Knee push-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c94de413bbc56658f212af54",
+    "fromName": "Glute bridge",
+    "to": "exercise.6e3ba5d0ad12132c3d9a81de",
+    "toName": "Bodyweight reverse lunge",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.8cd9ed8234a242ace94f2026",
+    "fromName": "Bird dog",
+    "to": "exercise.5870523a3d3a118f53515b15",
+    "toName": "Dead bug",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.48a45e78d0529dbf59abec62",
+    "fromName": "Low box step-up",
+    "to": "exercise.6ed9f793297628e3fd46580d",
+    "toName": "Squat to chair",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.9d5afd54cb3d0ffd86c5fc31",
+    "fromName": "Pull-up",
+    "to": "exercise.be820a035b14a09e5450879c",
+    "toName": "Band-assisted pull-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4a770227f456bfce2323b1cd",
+    "fromName": "Barbell inverted row",
+    "to": "exercise.aa24291dc64a59deac8ff8bc",
+    "toName": "Ring row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.6e3ba5d0ad12132c3d9a81de",
+    "fromName": "Bodyweight reverse lunge",
+    "to": "exercise.6ed9f793297628e3fd46580d",
+    "toName": "Squat to chair",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f63d87a89ba841a7fa935fc0",
+    "fromName": "Hollow-body hold",
+    "to": "exercise.5870523a3d3a118f53515b15",
+    "toName": "Dead bug",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.52c05b3808f8f9f25bd0afaf",
+    "fromName": "Seated dumbbell shoulder press",
+    "to": "exercise.87e5cd81a6921918757b461e",
+    "toName": "Neutral-grip dumbbell shoulder press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.121e68f87e222fe492a7a226",
+    "fromName": "Seated knee extension with ankle weight",
+    "to": "exercise.ca2bcb6b4d696f82cc62a8d0",
+    "toName": "Leg extension",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.486b7d3f0b6a58b7df5af67a",
+    "fromName": "Seated ankle circles",
+    "to": "exercise.8d5cbb29ca2f00f300e5b45b",
+    "toName": "Standing knee circles",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c40f949e051c931617d99974",
+    "fromName": "Marching in place",
+    "to": "exercise.37ff20583960759de8bb0200",
+    "toName": "Walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.8b49aa16e2b59991935e5a67",
+    "fromName": "Standing calf stretch",
+    "to": "exercise.888279937c8e337bd617a379",
+    "toName": "Bent-knee soleus stretch",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c80bf876dd9ec503d72e9cfc",
+    "fromName": "Plank",
+    "to": "exercise.4a544188965c0a15c8b518e7",
+    "toName": "Bear plank",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c94de413bbc56658f212af54",
+    "fromName": "Glute bridge",
+    "to": "exercise.80ceb5ce4b4b1013fc07ec4f",
+    "toName": "Pelvic tilt",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.9360606e36648fcf3b581ca6",
+    "fromName": "Pallof press",
+    "to": "exercise.bffd08929348b05859e01861",
+    "toName": "Standing band anti-rotation hold",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.5f6c9e828919da51ac20ba87",
+    "fromName": "Suitcase carry",
+    "to": "exercise.e002bff616a0bb0ec1248def",
+    "toName": "Single-arm farmer carry",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.11381c867b7a9ceb48307a1f",
+    "fromName": "Side plank",
+    "to": "exercise.c80bf876dd9ec503d72e9cfc",
+    "toName": "Plank",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.23e4630aae5b2bd01fca3b94",
+    "fromName": "Standing thoracic rotation",
+    "to": "exercise.db5e24ba6fc775b1468bb606",
+    "toName": "Quadruped thoracic rotation",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.8df099a137537fab3bc7f9b5",
+    "fromName": "Standing side bend",
+    "to": "exercise.57c8bb1c1862b3ca15a16848",
+    "toName": "Seated spinal twist",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.a685120acc4c1f7e28303cad",
+    "fromName": "Half-kneeling hip flexor stretch",
+    "to": "exercise.b93b8aef6157757658eb6622",
+    "toName": "Hip flexor stretch",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.6246059a323677fb5f3c68b8",
+    "fromName": "90/90 hip rotation",
+    "to": "exercise.fe3b56a1e6dee740b9f4c987",
+    "toName": "90/90 hip switches",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.cba999e7aed7b502f5e0a8e5",
+    "fromName": "Adductor rock-back",
+    "to": "exercise.7044e2d108a5879f9ac31aad",
+    "toName": "Butterfly stretch",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.02b24e847689bfdd92186468",
+    "fromName": "Scapular wall slide",
+    "to": "exercise.5e4fb7b1c4876ab4d912ac46",
+    "toName": "Wall shoulder flexion slide",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.23e4630aae5b2bd01fca3b94",
+    "fromName": "Standing thoracic rotation",
+    "to": "exercise.cea6f9bf3d14f3760acba117",
+    "toName": "Thoracic open book",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.11ed51880be7e5c6f55400a2",
+    "fromName": "Shoulder circles",
+    "to": "exercise.b7133975ed898c9b993453b3",
+    "toName": "Arm circles",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.7396ba9e1cf8b6c097e9073a",
+    "fromName": "Doorway chest stretch",
+    "to": "exercise.ef5c96adf0a2d7ad4d2a63c5",
+    "toName": "Cross-body shoulder stretch",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.a3f5b296786bebd2cc25e01f",
+    "fromName": "Standing hip hinge drill",
+    "to": "exercise.963f654361f9bf08c069f840",
+    "toName": "Dowel hip hinge drill",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.fa6ee057be108c6212fc9082",
+    "fromName": "Knee-to-wall ankle drill",
+    "to": "exercise.fbc51ab83d06c72e7fded786",
+    "toName": "Ankle dorsiflexion wall mobilization",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.ba6e47f1374d2334df10ffdc",
+    "fromName": "Split-squat isometric hold",
+    "to": "exercise.4780481cfd9a6c07ca084c5c",
+    "toName": "Wall sit",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.37ff20583960759de8bb0200",
+    "fromName": "Walking",
+    "to": "exercise.c40f949e051c931617d99974",
+    "toName": "Marching in place",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.350c19bfc69cf7acf1b52bce",
+    "fromName": "Kettlebell swing",
+    "to": "exercise.985536611fe97e2b30602141",
+    "toName": "Kettlebell deadlift",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.3eb129163b89edf57a030abe",
+    "fromName": "Dumbbell squat",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "toName": "Goblet squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.43934973c028358e7979cbaf",
+    "fromName": "Dumbbell floor press",
+    "to": "exercise.f9e1f8613a4d18773045cc6d",
+    "toName": "Dumbbell bench press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.37ff20583960759de8bb0200",
+    "fromName": "Walking",
+    "to": "exercise.c7c425be3fb6c781a2ae236b",
+    "toName": "Treadmill walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.8eb005a2efd7bc2ba36c5f1c",
+    "fromName": "Brisk walking",
+    "to": "exercise.ff5bd186046f94d637dede2a",
+    "toName": "Incline treadmill walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c7c425be3fb6c781a2ae236b",
+    "fromName": "Treadmill walking",
+    "to": "exercise.37ff20583960759de8bb0200",
+    "toName": "Walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.ff5bd186046f94d637dede2a",
+    "fromName": "Incline treadmill walking",
+    "to": "exercise.aea56d94d2dda5f581a22398",
+    "toName": "Hill walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.0dd1ebb4ff63a8432f381b87",
+    "fromName": "Easy jogging",
+    "to": "exercise.8eb005a2efd7bc2ba36c5f1c",
+    "toName": "Brisk walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.0dd1ebb4ff63a8432f381b87",
+    "fromName": "Easy jogging",
+    "to": "exercise.c15bde0ef37dccd71485bfd9",
+    "toName": "Treadmill running",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.ad3bafc6cf6fe76b5f6531d8",
+    "fromName": "Stationary cycling",
+    "to": "exercise.8e96d671b87b2ceaaf98bc07",
+    "toName": "Recumbent cycling",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c57a80d0de83b5ba84d832e7",
+    "fromName": "Rowing ergometer",
+    "to": "exercise.ad3bafc6cf6fe76b5f6531d8",
+    "toName": "Stationary cycling",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.97f2228ba76de0ff90a62865",
+    "fromName": "Elliptical trainer",
+    "to": "exercise.ad3bafc6cf6fe76b5f6531d8",
+    "toName": "Stationary cycling",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.a884780ba3d713b1ea9f660b",
+    "fromName": "Road cycling",
+    "to": "exercise.ad3bafc6cf6fe76b5f6531d8",
+    "toName": "Stationary cycling",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.e2b3ad274cd7c165fd3452b1",
+    "fromName": "Swimming freestyle",
+    "to": "exercise.480910e503d5c52ef4e35b0a",
+    "toName": "Pool walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.d4119883ad9efd56d97acf11",
+    "fromName": "Standing dumbbell overhead press",
+    "to": "exercise.52c05b3808f8f9f25bd0afaf",
+    "toName": "Seated dumbbell shoulder press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c24e2e41c5b358d9b789acd4",
+    "fromName": "Chest-supported dumbbell row",
+    "to": "exercise.4dbca541863638e230e641da",
+    "toName": "Single-arm dumbbell row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.886a77dfb9e33e7670506810",
+    "fromName": "Dumbbell hip thrust",
+    "to": "exercise.c94de413bbc56658f212af54",
+    "toName": "Glute bridge",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c80bf876dd9ec503d72e9cfc",
+    "fromName": "Plank",
+    "to": "exercise.5870523a3d3a118f53515b15",
+    "toName": "Dead bug",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.9d5afd54cb3d0ffd86c5fc31",
+    "fromName": "Pull-up",
+    "to": "exercise.de2896118f44874eda296dfc",
+    "toName": "Lat pulldown",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.42e47dbc0deb257398728604",
+    "fromName": "Seated cable row",
+    "to": "exercise.c24e2e41c5b358d9b789acd4",
+    "toName": "Chest-supported dumbbell row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.9a31f41d7887c9e219df99c1",
+    "fromName": "Incline dumbbell bench press",
+    "to": "exercise.92813a79347279004563bc3b",
+    "toName": "Machine chest press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.3e344b2588a75bfe2165be39",
+    "fromName": "Dumbbell lateral raise",
+    "to": "exercise.f7ad0a3ab98035dea4b58608",
+    "toName": "Cable lateral raise",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.4506e388b67eeaa2417c7c80",
+    "fromName": "Bodyweight squat",
+    "to": "exercise.6ed9f793297628e3fd46580d",
+    "toName": "Squat to chair",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.28982d97bc816e0f4599dd19",
+    "fromName": "Resistance-band row",
+    "to": "exercise.42e47dbc0deb257398728604",
+    "toName": "Seated cable row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.737f3baf751898a0edacd118",
+    "fromName": "Resistance-band lateral raise",
+    "to": "exercise.3e344b2588a75bfe2165be39",
+    "toName": "Dumbbell lateral raise",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.567b4faae7a5ffcfc368f37d",
+    "fromName": "Resistance-band biceps curl",
+    "to": "exercise.de7bd210c6a6908e9a500d53",
+    "toName": "Dumbbell biceps curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.07295a1caab2f7e78b66b097",
+    "fromName": "Resistance-band triceps pushdown",
+    "to": "exercise.55c5dd6edcc46c43ce2d0edf",
+    "toName": "Cable triceps pushdown",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c1e3c66517d63b27a9fdb8a6",
+    "fromName": "Resistance-band squat",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "toName": "Goblet squat",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.af0ff1a4ac76925d05e0c5cd",
+    "fromName": "Banded good morning",
+    "to": "exercise.594ecd24795137cc08365ce4",
+    "toName": "Dumbbell Romanian deadlift",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.b34c378d2543338184db6708",
+    "fromName": "Resistance-band leg curl",
+    "to": "exercise.99d18e56b9955f053db33d41",
+    "toName": "Seated leg curl",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f979bb59aec9c53627ec5ab1",
+    "fromName": "Banded lateral walk",
+    "to": "exercise.ef780fb16e74bfc1534a4cc0",
+    "toName": "Standing band hip abduction",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.c4c9803a08cbe48ae3a23fe0",
+    "fromName": "Single-arm dumbbell bench press",
+    "to": "exercise.6ac8e618ca47cea1599e4ace",
+    "toName": "Single-arm dumbbell overhead press",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.e93c9b5f524955efc7f67aff",
+    "fromName": "Single-leg Romanian deadlift",
+    "to": "exercise.c94de413bbc56658f212af54",
+    "toName": "Glute bridge",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.e1594880fef2b2a278c26f91",
+    "fromName": "Lateral step-up",
+    "to": "exercise.48a45e78d0529dbf59abec62",
+    "toName": "Low box step-up",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.d588cb21955b4476d767f6d4",
+    "fromName": "Cat-cow",
+    "to": "exercise.80ceb5ce4b4b1013fc07ec4f",
+    "toName": "Pelvic tilt",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.cea6f9bf3d14f3760acba117",
+    "fromName": "Thoracic open book",
+    "to": "exercise.db5e24ba6fc775b1468bb606",
+    "toName": "Quadruped thoracic rotation",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.f340ea4b216ca5cf7f74ab14",
+    "fromName": "Figure-four stretch",
+    "to": "exercise.d95051dceb876358279e0516",
+    "toName": "Supine piriformis stretch",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.43ca17117c2ed5a502f5ddc0",
+    "fromName": "Child's pose",
+    "to": "exercise.14fee4f1965964eb97f263ac",
+    "toName": "Double knee-to-chest",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.8eb005a2efd7bc2ba36c5f1c",
+    "fromName": "Brisk walking",
+    "to": "exercise.c7c425be3fb6c781a2ae236b",
+    "toName": "Treadmill walking",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.8e96d671b87b2ceaaf98bc07",
+    "fromName": "Recumbent cycling",
+    "to": "exercise.ad3bafc6cf6fe76b5f6531d8",
+    "toName": "Stationary cycling",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.7db1f71897479639fba0b463",
+    "fromName": "Trap-bar deadlift",
+    "to": "exercise.1adbf2ebc14fcb7bd4c01141",
+    "toName": "Conventional barbell deadlift",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  },
+  {
+    "from": "exercise.de2896118f44874eda296dfc",
+    "fromName": "Lat pulldown",
+    "to": "exercise.42e47dbc0deb257398728604",
+    "toName": "Seated cable row",
+    "scope": "goal-dependent alternative",
+    "reason": "Goal-related alternative, not equivalent load, range or stimulus.",
+    "resetBaseline": true,
+    "reviewStatus": "proposal"
+  }
+]

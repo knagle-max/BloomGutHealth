@@ -1,0 +1,48 @@
+{
+  "packageId": "BLOOM-EXSCI-003",
+  "version": "1.0.0",
+  "date": "2026-12-08",
+  "sourceCommit": "ba2df533ff37a9050f5d5f29392da445b49892db",
+  "priorPackage": "BLOOM-EXSCI-002",
+  "files": [
+    "workouts.json",
+    "training-programs.json",
+    "exercise-substitutions.json",
+    "workout-seed-reconciliation.json",
+    "equipment-corrections-for-planning.json",
+    "validation.json",
+    "review-status.json",
+    "scientific-sources.json",
+    "limitations.md",
+    "integration-instructions.md",
+    "manifest.json"
+  ],
+  "counts": {
+    "workouts": 60,
+    "programs": 10,
+    "weeklySchedules": 68,
+    "programSessionOccurrences": 210,
+    "exercisePrescriptions": 244,
+    "distinctCanonicalExercises": 106,
+    "substitutionPairs": 135,
+    "seedWorkoutsReconciled": 44,
+    "sourceLabelsUnresolved": 95,
+    "sourceLabelsAmbiguous": 0,
+    "checks": {
+      "uniqueWorkoutIds": true,
+      "uniquePrescriptions": true,
+      "canonicalIdsExist": true,
+      "completeWeeks": true,
+      "validSessionReferences": true,
+      "positivePrescriptions": true,
+      "plannedOnly": true
+    },
+    "notRun": [
+      "human specialist acceptance",
+      "app import/test",
+      "actual time trials",
+      "semantic duplicate audit against other unpublished content"
+    ]
+  },
+  "approval": "pending independent review"
+}

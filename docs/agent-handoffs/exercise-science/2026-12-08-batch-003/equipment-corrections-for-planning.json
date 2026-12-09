@@ -1,0 +1,547 @@
+[
+  {
+    "canonicalExerciseId": "exercise.4b8ea6d1222eeb4e08ab30c0",
+    "name": "Leg press",
+    "requiredEquipment": [
+      "Leg press machine"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.99d18e56b9955f053db33d41",
+    "name": "Seated leg curl",
+    "requiredEquipment": [
+      "Seated leg curl machine"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.c24e2e41c5b358d9b789acd4",
+    "name": "Chest-supported dumbbell row",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Incline weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.2c6b292ed0a492f3a3ead5ef",
+    "name": "Chest-supported barbell row",
+    "requiredEquipment": [
+      "Barbell",
+      "Incline weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.b3a9f3a145aa4c656c414d09",
+    "name": "Incline bench dumbbell row",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Incline weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.ede77da13c8fe14ce10b70fb",
+    "name": "Goblet squat",
+    "requiredEquipment": [
+      "Dumbbell or kettlebell"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.51045a3c4d862ed93758542f",
+    "name": "Kettlebell goblet squat",
+    "requiredEquipment": [
+      "Kettlebell"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.df22d37f49633a11ee8782ab",
+    "name": "Incline push-up",
+    "requiredEquipment": [
+      "Stable elevated support"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.6ed9f793297628e3fd46580d",
+    "name": "Squat to chair",
+    "requiredEquipment": [
+      "Stable chair"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.48a45e78d0529dbf59abec62",
+    "name": "Low box step-up",
+    "requiredEquipment": [
+      "Stable low step"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.5f6c9e828919da51ac20ba87",
+    "name": "Suitcase carry",
+    "requiredEquipment": [
+      "One dumbbell or kettlebell"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.e002bff616a0bb0ec1248def",
+    "name": "Single-arm farmer carry",
+    "requiredEquipment": [
+      "One dumbbell or kettlebell"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.dbb97dc153479c92e8402b14",
+    "name": "Resistance-band lat pulldown",
+    "requiredEquipment": [
+      "Resistance band",
+      "Secure overhead anchor"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.bffd08929348b05859e01861",
+    "name": "Standing band anti-rotation hold",
+    "requiredEquipment": [
+      "Resistance band",
+      "Secure anchor"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.af0ff1a4ac76925d05e0c5cd",
+    "name": "Banded good morning",
+    "requiredEquipment": [
+      "Resistance band"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.f979bb59aec9c53627ec5ab1",
+    "name": "Banded lateral walk",
+    "requiredEquipment": [
+      "Resistance band"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.b34c378d2543338184db6708",
+    "name": "Resistance-band leg curl",
+    "requiredEquipment": [
+      "Resistance band",
+      "Secure anchor"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.28982d97bc816e0f4599dd19",
+    "name": "Resistance-band row",
+    "requiredEquipment": [
+      "Resistance band",
+      "Secure anchor or documented self-anchor"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.327d9e7595358b44de63df97",
+    "name": "Resistance-band chest press",
+    "requiredEquipment": [
+      "Resistance band",
+      "Secure anchor or documented self-anchor"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.07295a1caab2f7e78b66b097",
+    "name": "Resistance-band triceps pushdown",
+    "requiredEquipment": [
+      "Resistance band",
+      "Secure high anchor"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.486b7d3f0b6a58b7df5af67a",
+    "name": "Seated ankle circles",
+    "requiredEquipment": [
+      "Stable chair"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.121e68f87e222fe492a7a226",
+    "name": "Seated knee extension with ankle weight",
+    "requiredEquipment": [
+      "Stable chair",
+      "Ankle weight"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.52c05b3808f8f9f25bd0afaf",
+    "name": "Seated dumbbell shoulder press",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Upright weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.886a77dfb9e33e7670506810",
+    "name": "Dumbbell hip thrust",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Stable bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.4a770227f456bfce2323b1cd",
+    "name": "Barbell inverted row",
+    "requiredEquipment": [
+      "Secure fixed bar/rack"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.f41cdeb429e744b7cb6c151d",
+    "name": "Face pull",
+    "requiredEquipment": [
+      "Cable machine",
+      "Rope attachment"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.9360606e36648fcf3b581ca6",
+    "name": "Pallof press",
+    "requiredEquipment": [
+      "Cable machine",
+      "Handle attachment"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.e2b3ad274cd7c165fd3452b1",
+    "name": "Swimming freestyle",
+    "requiredEquipment": [
+      "Supervised swimming pool"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.ad3bafc6cf6fe76b5f6531d8",
+    "name": "Stationary cycling",
+    "requiredEquipment": [
+      "Exercise bike"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.8e96d671b87b2ceaaf98bc07",
+    "name": "Recumbent cycling",
+    "requiredEquipment": [
+      "Recumbent bike"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.a884780ba3d713b1ea9f660b",
+    "name": "Road cycling",
+    "requiredEquipment": [
+      "Road bicycle",
+      "Helmet"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.c57a80d0de83b5ba84d832e7",
+    "name": "Rowing ergometer",
+    "requiredEquipment": [
+      "Rowing machine"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.e93c9b5f524955efc7f67aff",
+    "name": "Single-leg Romanian deadlift",
+    "requiredEquipment": [
+      "Bodyweight or dumbbell as planned"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.ba6e47f1374d2334df10ffdc",
+    "name": "Split-squat isometric hold",
+    "requiredEquipment": [
+      "Bodyweight"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.600096d08957b2dcb9fc97ea",
+    "name": "Barbell back squat",
+    "requiredEquipment": [
+      "Barbell",
+      "Squat rack",
+      "Safeties"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.3d18d6eed29e8dfb4edccbcf",
+    "name": "Barbell bench press",
+    "requiredEquipment": [
+      "Barbell",
+      "Flat weight bench",
+      "Safeties or spotter"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.61a6527dbddaf77de30ac8cd",
+    "name": "Barbell hip thrust",
+    "requiredEquipment": [
+      "Barbell",
+      "Stable bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.7db1f71897479639fba0b463",
+    "name": "Trap-bar deadlift",
+    "requiredEquipment": [
+      "Trap bar",
+      "Compatible plates"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.42e47dbc0deb257398728604",
+    "name": "Seated cable row",
+    "requiredEquipment": [
+      "Cable machine",
+      "Seated row attachment"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.80dc79dadf388504dba27690",
+    "name": "Machine seated row",
+    "requiredEquipment": [
+      "Seated row machine"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.92813a79347279004563bc3b",
+    "name": "Machine chest press",
+    "requiredEquipment": [
+      "Chest press machine"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.ca2bcb6b4d696f82cc62a8d0",
+    "name": "Leg extension",
+    "requiredEquipment": [
+      "Leg extension machine"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.e22cc387e2fef37f946e8914",
+    "name": "Machine leg extension",
+    "requiredEquipment": [
+      "Leg extension machine"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.37ff20583960759de8bb0200",
+    "name": "Walking",
+    "requiredEquipment": [
+      "Open space or walking pad if explicitly selected"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.af8cbac1fd64096f786e3761",
+    "name": "Kettlebell farmer carry",
+    "requiredEquipment": [
+      "Kettlebells"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.1e4235a85d041b9d8f238a03",
+    "name": "Dumbbell farmer carry",
+    "requiredEquipment": [
+      "Dumbbells"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.e1594880fef2b2a278c26f91",
+    "name": "Lateral step-up",
+    "requiredEquipment": [
+      "Stable low step"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.43934973c028358e7979cbaf",
+    "name": "Dumbbell floor press",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Clear floor space"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.02b24e847689bfdd92186468",
+    "name": "Scapular wall slide",
+    "requiredEquipment": [
+      "Wall"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.66db79dce949f577e80d11c7",
+    "name": "Dumbbell step-up",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Stable step"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.be820a035b14a09e5450879c",
+    "name": "Band-assisted pull-up",
+    "requiredEquipment": [
+      "Secure pull-up bar",
+      "Resistance band appropriate for assistance"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.c4c9803a08cbe48ae3a23fe0",
+    "name": "Single-arm dumbbell bench press",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.f9e1f8613a4d18773045cc6d",
+    "name": "Dumbbell bench press",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Flat weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.9a31f41d7887c9e219df99c1",
+    "name": "Incline dumbbell bench press",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Incline weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.860383ce355c8ed824156730",
+    "name": "Neutral-grip dumbbell bench press",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Weight bench"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.3c501fa045eb4a17c1ae70ac",
+    "name": "Seated dumbbell lateral raise",
+    "requiredEquipment": [
+      "Dumbbell",
+      "Stable seat"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.f1704dbc9a563f08c4fefe68",
+    "name": "Bulgarian split squat",
+    "requiredEquipment": [
+      "Stable rear-foot support"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.f7ad0a3ab98035dea4b58608",
+    "name": "Cable lateral raise",
+    "requiredEquipment": [
+      "Cable machine",
+      "Single-hand attachment"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.656f7f7e245b66fd5aa15499",
+    "name": "Standing cable hip abduction",
+    "requiredEquipment": [
+      "Cable machine",
+      "Ankle attachment"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.18ee2594310700633a0a412c",
+    "name": "Resistance-band overhead triceps extension",
+    "requiredEquipment": [
+      "Resistance band"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.4231826dedd6b04407c24da7",
+    "name": "Dumbbell overhead triceps extension",
+    "requiredEquipment": [
+      "Dumbbell"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.f229fa50f1ce81653cc76c83",
+    "name": "Bent-over barbell row",
+    "requiredEquipment": [
+      "Barbell"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.5f238ccaee1b13a469ecdfd9",
+    "name": "Romanian deadlift",
+    "requiredEquipment": [
+      "Barbell"
+    ],
+    "status": "proposal; canonical source unchanged"
+  },
+  {
+    "canonicalExerciseId": "exercise.1adbf2ebc14fcb7bd4c01141",
+    "name": "Conventional barbell deadlift",
+    "requiredEquipment": [
+      "Barbell",
+      "Compatible plates"
+    ],
+    "status": "proposal; canonical source unchanged"
+  }
+]

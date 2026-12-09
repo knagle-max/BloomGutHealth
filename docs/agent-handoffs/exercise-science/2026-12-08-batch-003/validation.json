@@ -1,0 +1,27 @@
+{
+  "workouts": 60,
+  "programs": 10,
+  "weeklySchedules": 68,
+  "programSessionOccurrences": 210,
+  "exercisePrescriptions": 244,
+  "distinctCanonicalExercises": 106,
+  "substitutionPairs": 135,
+  "seedWorkoutsReconciled": 44,
+  "sourceLabelsUnresolved": 95,
+  "sourceLabelsAmbiguous": 0,
+  "checks": {
+    "uniqueWorkoutIds": true,
+    "uniquePrescriptions": true,
+    "canonicalIdsExist": true,
+    "completeWeeks": true,
+    "validSessionReferences": true,
+    "positivePrescriptions": true,
+    "plannedOnly": true
+  },
+  "notRun": [
+    "human specialist acceptance",
+    "app import/test",
+    "actual time trials",
+    "semantic duplicate audit against other unpublished content"
+  ]
+}
