@@ -29,3 +29,6 @@ Shared Library /Bloom gut health/Agent Handoffs/ contains bloom_ai_eval_v0.1.0.z
 
 ## Biology v0.3 update — Dec 9
 [Architect reconciliation](BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md), [original release manifest](biology-v0.3/manifest.json), exact source commit c761f22b97316ebeeb7139a9b38b79c627897094. 259 handoff files retained in active branch including original source chunks, class exports and additive v0.3.1 audits. No duplicate runtime import, scientific promotion or new queue. Large collections: selective justified acquisition per scoped contract.
+
+## Chief Architect intake — Dec 9
+[Reconciliation](BLOOM_CHIEF_ARCHITECT_INTAKE_RECONCILIATION_20261209.md) incorporates useful historical BIO-2026-102 verification and mapping constraints while superseding outdated missing-delivery statements. Shared original preserved; no duplicate package register or broad import. Current specialist index remains the live handoff reference.
