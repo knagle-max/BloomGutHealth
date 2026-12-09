@@ -21,6 +21,8 @@ Current: 2026-12-08. Read this and [NEXT_ACTIONS.md](NEXT_ACTIONS.md), then only
 
 - [OUP-01](docs/architecture/BLOOM_ORDINARY_USE_AND_PERFORMANCE_20261209.md): seven reusable synthetic personas, ordinary-week journey outcomes at phase transitions, measured performance budgets; use existing local QA, no new queue or public demo accounts.
 
+- Architect owns [delivery assurance and specialist feedback](docs/agent-handoffs/BLOOM_SPECIALIST_DELIVERY_RECONCILIATION_20261208.md#chief-architect-standing-assurance-and-specialist-feedback--dec-9); Codex records scoped defects and continues eligible work, no additional gate.
+
 ## Read only as needed
 - [Current designs and launcher](docs/agent-handoffs/BLOOM_DESIGN_IMPLEMENTATION_ENTRYPOINT_20261208.md); [first-pass FP01–15](docs/agent-handoffs/BLOOM_FIRST_PASS_UIUX_EXECUTION_PREPRODUCTION_20261203.md); [structural containment](docs/agent-handoffs/BLOOM_ARCHITECT_STRUCTURAL_CONTAINMENT_20261203.md).
 - [Scoped contract index](docs/operations/BLOOM_SCOPED_CONTRACT_INDEX_20261208.md) for the selected domain, [scope preservation](docs/operations/BLOOM_PRODUCT_SCOPE_TRACEABILITY_AND_CHANGE_CONTROL_20261128.md) for full product/acceptance traceability. All existing 116 families, 152 scenarios (four sealed evaluator-only), later amendments and release gates retained. Do not open the complete catalogue or archives for routine unrelated tasks.
