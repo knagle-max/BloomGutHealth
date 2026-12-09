@@ -1,0 +1,2 @@
+# Madin et al. (2020) species-level phenotypic trait synthesis
+Source release v1.0.0, NCBI species aggregate table, unchanged bytes divided into parts for transport. Dataset attribution and CC BY declaration: https://jmadinlab.github.io/datasets/madin-2020 . DOI: https://doi.org/10.1038/s41597-020-0497-4 . Original source data and citations remain in the file. Aggregated records are not strain-specific measurements, and individual component rights should be reviewed before downstream redistribution of extracted content. This is not a human gut-only catalogue.

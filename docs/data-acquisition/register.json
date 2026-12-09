@@ -8726,9 +8726,20 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 2
+        "tier": 2,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
-      "classifications": []
+      "classifications": [],
+      "integration": {
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
+        ],
+        "knownGaps": [
+          "Taxonomy dump and synonyms prioritized for identity reconciliation; not acquired in specialist execution."
+        ]
+      }
     },
     {
       "id": "ACQ-0233",
@@ -8746,9 +8757,20 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": null
+        "tier": null,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
-      "classifications": []
+      "classifications": [],
+      "integration": {
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
+        ],
+        "knownGaps": [
+          "Release taxonomy/metadata prioritized, full genomes not needed for identity; rights review."
+        ]
+      }
     },
     {
       "id": "ACQ-0234",
@@ -8768,9 +8790,20 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 2
+        "tier": 2,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
-      "classifications": []
+      "classifications": [],
+      "integration": {
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
+        ],
+        "knownGaps": [
+          "Target strain traits/growth conditions; verify access and reuse terms."
+        ]
+      }
     },
     {
       "id": "ACQ-0235",
@@ -8790,7 +8823,8 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 2
+        "tier": 2,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
       "classifications": [],
       "integration": {
@@ -8798,7 +8832,13 @@
           "docs/scientific-models/dataset-source-rights-catalogue.csv#DATA-MGNIFY"
         ],
         "knownGaps": [
-          "Prior candidate; depositor-specific rights and predicted potential vs measured output."
+          "Prior candidate; depositor-specific rights and predicted potential vs measured output.",
+          "Selected metadata and representative sequences first; no full acquisition established."
+        ],
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
         ]
       }
     },
@@ -8818,9 +8858,20 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": null
+        "tier": null,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
-      "classifications": []
+      "classifications": [],
+      "integration": {
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
+        ],
+        "knownGaps": [
+          "4744 accession metadata rows inspected, full genome files not acquired; original component rights pending."
+        ]
+      }
     },
     {
       "id": "ACQ-0237",
@@ -8838,9 +8889,20 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": null
+        "tier": null,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
-      "classifications": []
+      "classifications": [],
+      "integration": {
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
+        ],
+        "knownGaps": [
+          "Metadata/selected representative proteins first; no full binary acquisition established."
+        ]
+      }
     },
     {
       "id": "ACQ-0238",
@@ -9346,7 +9408,8 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 2
+        "tier": 2,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
       "classifications": [],
       "integration": {
@@ -9354,7 +9417,13 @@
           "docs/scientific-models/dataset-source-rights-catalogue.csv#DATA-AGORA2"
         ],
         "knownGaps": [
-          "Alias/component reconciliation with AGORA2 required."
+          "Alias/component reconciliation with AGORA2 required.",
+          "Same AGORA2 metadata evidence; alias reconciliation, not independent acquisition."
+        ],
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
         ]
       }
     },
@@ -11365,14 +11434,25 @@
       "status": {
         "discovery": "Discovered",
         "rights": "Not assessed",
-        "acquisition": null,
+        "acquisition": "Subset acquired",
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": null
+        "tier": null,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
-      "classifications": []
+      "classifications": [],
+      "integration": {
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
+        ],
+        "knownGaps": [
+          "Full Human-GEM 2.1.1 YAML and three annotation TSVs reported acquired and verified; selected 577 reaction candidate subset, 559 both-balanced; exact source rights and canonical mapping remain."
+        ]
+      }
     },
     {
       "id": "ACQ-0359",
@@ -11410,7 +11490,8 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 2
+        "tier": 2,
+        "nextIndependentlyUsefulImplementationSlice": "Follow scoped biology v0.3 acquisition policy; reuse existing native identity and model-rights records; verify exact release and rights before acquisition."
       },
       "classifications": [],
       "integration": {
@@ -11418,7 +11499,13 @@
           "docs/scientific-models/dataset-source-rights-catalogue.csv#DATA-AGORA2"
         ],
         "knownGaps": [
-          "Prior model candidate; exact model license and scientific qualification unresolved."
+          "Prior model candidate; exact model license and scientific qualification unresolved.",
+          "7302 metadata rows inspected, full SBML collection not acquired; model-specific rights unresolved. Start relevant subset after clearance."
+        ],
+        "testEvidence": [
+          "docs/agent-handoffs/biology-v0.3/manifest.json",
+          "docs/agent-handoffs/biology-v0.3/BIO-010/acquisition-inventory.json",
+          "docs/agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md"
         ]
       }
     },

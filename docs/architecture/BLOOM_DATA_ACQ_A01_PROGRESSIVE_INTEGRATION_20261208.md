@@ -38,3 +38,7 @@ Reconciled five specialist receipts at 57accf395afeca8ebf8a6ee8ad40d994a6ec836a 
 
 ## Owner transfer correction and duplicate cleanup
 Owner reports database files transferred to Codex; inspect received staging before downloading, verify actual hashes/versions/rights. Prior blanket transfer-blocker wording superseded; exact byte access not independently verified. After reproducible integration/tests and recovery proof, remove redundant temporary and duplicate working-tree files, preserve required immutable original or reproducible retrieval, rights/provenance/checksums/history. No Git history rewrite or deletion of unique/Library/runtime records. See [specialist reconciliation](../agent-handoffs/BLOOM_SPECIALIST_DELIVERY_RECONCILIATION_20261208.md). Further FNDDS supporting files and SR Legacy metadata reported received, pending validation; missing large public files deferred to Codex, not additional manual uploads.
+
+
+## December 9 biological source collection update
+[Biology v0.3 reconciliation](../agent-handoffs/BLOOM_BIOLOGY_V03_ARCHITECT_RECONCILIATION_20261209.md) specifies selective large collection acquisition authorized by owner where useful and rights-qualified. Taxonomy/metadata first, AGORA2 relevant model subset, UHGG/UHGP representative sequences only as needed, full collections only with demonstrated scientific requirement and affordable existing resources. Preserve existing source bytes and provenance; no raw binary duplication or new infrastructure. Existing queue unchanged.

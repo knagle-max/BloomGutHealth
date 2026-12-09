@@ -1,0 +1,2 @@
+# Limitations
+E. coli core numerical feasibility and objective agreement are solver regression tests only. They do not validate AGORA2, MICOM, personalized flux, gut community behavior or treatment. Full Human-GEM source structure checks are in BIO-007. Experimental phenotype benchmarks, held-out community data, diet/media constraints and prospective calibration remain outstanding. No app deployment.

@@ -1,0 +1,79 @@
+{
+  "sourceRepository": "SysBioChalmers/Human-GEM",
+  "sourceCommit": "6812be2a5c1504a89ea9e84d770786a84f5f3ce2",
+  "version": "2.1.1",
+  "attribution": "SysBioChalmers/Human-GEM contributors; Robinson et al. 2020 doi:10.1126/scisignal.aaz1482",
+  "license": "CC-BY-4.0",
+  "files": [
+    {
+      "path": "model/reactions.tsv",
+      "sourceBlob": "0e5662321de8a98acc58c378430bdba23a3c90f7",
+      "sourceUrl": "https://github.com/SysBioChalmers/Human-GEM/blob/6812be2a5c1504a89ea9e84d770786a84f5f3ce2/model/reactions.tsv",
+      "parts": [
+        {
+          "name": "reactions.tsv.part-01",
+          "blob": "ce95725fbbd6687172bc38342ccf978c49868058",
+          "bytes": 750000
+        },
+        {
+          "name": "reactions.tsv.part-02",
+          "blob": "26b94737df4fabe4b770f123436a7428c33d7925",
+          "bytes": 203268
+        }
+      ],
+      "bytes": 953268,
+      "copyVerification": "part hashes recorded; verify reassembled blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "model/metabolites.tsv",
+      "sourceBlob": "6727e8851bc77ef23a5f77332e1c37ac18b0905a",
+      "sourceUrl": "https://github.com/SysBioChalmers/Human-GEM/blob/6812be2a5c1504a89ea9e84d770786a84f5f3ce2/model/metabolites.tsv",
+      "parts": [
+        {
+          "name": "metabolites.tsv.part-01",
+          "blob": "1b9da3d55018b617e4b0a091774ef575e73b80da",
+          "bytes": 750000
+        },
+        {
+          "name": "metabolites.tsv.part-02",
+          "blob": "e47264423ea04acad2d1062378258c63f6d0d15a",
+          "bytes": 750000
+        },
+        {
+          "name": "metabolites.tsv.part-03",
+          "blob": "cee7bef87970f09371888de3a54d8179745c9276",
+          "bytes": 750000
+        },
+        {
+          "name": "metabolites.tsv.part-04",
+          "blob": "410cf581803be94c7f4786bb2f0fdf7e7a8c41d6",
+          "bytes": 249013
+        }
+      ],
+      "bytes": 2499013,
+      "copyVerification": "part hashes recorded; verify reassembled blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "model/genes.tsv",
+      "sourceBlob": "cc67706849e88c4829cd2345777f156e6e5d6243",
+      "sourceUrl": "https://github.com/SysBioChalmers/Human-GEM/blob/6812be2a5c1504a89ea9e84d770786a84f5f3ce2/model/genes.tsv",
+      "parts": [
+        {
+          "name": "genes.tsv.part-01",
+          "blob": "3e71d730dca22c5358f5b765f737ceb4aa157d34",
+          "bytes": 750000
+        },
+        {
+          "name": "genes.tsv.part-02",
+          "blob": "8cb8e3268de02e8a6c1087f07c3414a59e982c05",
+          "bytes": 342372
+        }
+      ],
+      "bytes": 1092372,
+      "copyVerification": "part hashes recorded; verify reassembled blob",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

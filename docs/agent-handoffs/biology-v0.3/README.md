@@ -1,0 +1,2 @@
+# Biology v0.3 research handoff
+Expanded BIO-007, BIO-010 and BIO-011 with source-native acquisitions, class-separated data, numerical benchmark and independent reanalysis of published paired SCFA data. See manifest.json. Previous packages remain intact. All five acquired raw source files were checked byte-for-byte against their pinned upstream source and matched. The evidence contradicts universal accuracy claims; keep personalized flux and recommendation activation disabled pending independent review. No production code, personal data, deployment or spending.

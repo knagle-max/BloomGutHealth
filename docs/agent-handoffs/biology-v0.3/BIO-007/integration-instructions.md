@@ -1,0 +1,2 @@
+# Handoff
+Keep v0.2 evidence and canonical entities intact. Stage source-derived entities and reactions, reconcile exact external IDs, compartment, stereochemistry and molecular form before canonical promotion. Expand the relationship defaults when adapting to the existing registry schema; preserve predicates and Boolean GPR. All records context-only until independent scientific and app-schema review. Do not add a second graph or deploy. Source-specific IDs and units must survive import. See source snapshots for the entire model beyond this subset.

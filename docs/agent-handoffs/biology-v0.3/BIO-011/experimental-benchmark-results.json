@@ -1,0 +1,426 @@
+{
+  "sourceStudy": "Mathematical models of the colonic microbiota: an evaluation of accuracy using in vitro fecal fermentation data (2025)",
+  "doi": "10.3389/fnut.2025.1623418",
+  "sourceDataUrl": "https://raw.githubusercontent.com/vgenisel/Assessing-the-accuracy-of-a-gut-microbiota-modelling-tool/aa54291b6b06a248e78c73feb47c724a4b53581e/analyses/data_z_scores.csv",
+  "sourceRevision": "aa54291b6b06a248e78c73feb47c724a4b53581e",
+  "sourceRows": 636,
+  "sourceColumns": [
+    "Sample",
+    "Treatment",
+    "Analyte",
+    "Measured",
+    "Predicted"
+  ],
+  "method": "Independent recomputation from authors' public paired standardized measured/predicted values, not rerunning MICOM. Pearson, standardized RMSE and MAE at replicate and sample-treatment mean levels. No raw participant records published.",
+  "limitations": "Z scores are dimensionless; RMSE is not mmol/gDW/h. Repeated technical replicates do not constitute independent participants. Weaning infant pooled fecal fermentation does not validate adult personalized prediction. No new model trained or fitted.",
+  "results": [
+    {
+      "subset": "all",
+      "analyte": "Acetate",
+      "replicateLevel": {
+        "n": 159,
+        "pearsonR": 0.16920013219481117,
+        "rmseStandardized": 1.289030540993392,
+        "meanAbsoluteStandardizedError": 1.0536803478113208
+      },
+      "sampleTreatmentMean": {
+        "n": 53,
+        "pearsonR": 0.21372837102343792,
+        "rmseStandardized": 1.1350439518266475,
+        "meanAbsoluteStandardizedError": 0.9399876945283018
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "all",
+      "analyte": "Propionate",
+      "replicateLevel": {
+        "n": 159,
+        "pearsonR": -0.11196784654211973,
+        "rmseStandardized": 1.491286589914964,
+        "meanAbsoluteStandardizedError": 1.2216650497547166
+      },
+      "sampleTreatmentMean": {
+        "n": 53,
+        "pearsonR": -0.15041022250039263,
+        "rmseStandardized": 1.333451000477138,
+        "meanAbsoluteStandardizedError": 1.116923940660377
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "all",
+      "analyte": "Butyrate",
+      "replicateLevel": {
+        "n": 159,
+        "pearsonR": 0.06715620242536581,
+        "rmseStandardized": 1.365901751660535,
+        "meanAbsoluteStandardizedError": 0.9988439771886795
+      },
+      "sampleTreatmentMean": {
+        "n": 53,
+        "pearsonR": 0.09127954231313892,
+        "rmseStandardized": 1.186158419699156,
+        "meanAbsoluteStandardizedError": 0.9245702581949685
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "all",
+      "analyte": "total_SCFAs",
+      "replicateLevel": {
+        "n": 159,
+        "pearsonR": 0.09219902520211753,
+        "rmseStandardized": 1.3474427444842356,
+        "meanAbsoluteStandardizedError": 1.1010442168742138
+      },
+      "sampleTreatmentMean": {
+        "n": 53,
+        "pearsonR": 0.11763003393324648,
+        "rmseStandardized": 1.1958061912244016,
+        "meanAbsoluteStandardizedError": 0.9465307415408802
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-and-food-food",
+      "analyte": "Acetate",
+      "replicateLevel": {
+        "n": 81,
+        "pearsonR": 0.30900054994998877,
+        "rmseStandardized": 1.1755844929517734,
+        "meanAbsoluteStandardizedError": 0.9429841094691357
+      },
+      "sampleTreatmentMean": {
+        "n": 27,
+        "pearsonR": 0.3766828209883083,
+        "rmseStandardized": 1.0270950444555946,
+        "meanAbsoluteStandardizedError": 0.8499783512222225
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-and-food-food",
+      "analyte": "Propionate",
+      "replicateLevel": {
+        "n": 81,
+        "pearsonR": -0.19132573312648427,
+        "rmseStandardized": 1.5435839680819197,
+        "meanAbsoluteStandardizedError": 1.2800897980000006
+      },
+      "sampleTreatmentMean": {
+        "n": 27,
+        "pearsonR": -0.24898631141649874,
+        "rmseStandardized": 1.4046774492983314,
+        "meanAbsoluteStandardizedError": 1.1710458691111112
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-and-food-food",
+      "analyte": "Butyrate",
+      "replicateLevel": {
+        "n": 81,
+        "pearsonR": 0.2066907058341367,
+        "rmseStandardized": 1.259610490756682,
+        "meanAbsoluteStandardizedError": 0.9239740087037039
+      },
+      "sampleTreatmentMean": {
+        "n": 27,
+        "pearsonR": 0.2704361527630313,
+        "rmseStandardized": 1.082013156903986,
+        "meanAbsoluteStandardizedError": 0.8275924224814815
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-and-food-food",
+      "analyte": "total_SCFAs",
+      "replicateLevel": {
+        "n": 81,
+        "pearsonR": 0.13887893305456464,
+        "rmseStandardized": 1.3123422320804905,
+        "meanAbsoluteStandardizedError": 1.0709830893209873
+      },
+      "sampleTreatmentMean": {
+        "n": 27,
+        "pearsonR": 0.16882775454728033,
+        "rmseStandardized": 1.18276151608713,
+        "meanAbsoluteStandardizedError": 0.9596068847777778
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-only",
+      "analyte": "Acetate",
+      "replicateLevel": {
+        "n": 42,
+        "pearsonR": 0.1966124915410918,
+        "rmseStandardized": 1.267586295646204,
+        "meanAbsoluteStandardizedError": 1.0426483597857144
+      },
+      "sampleTreatmentMean": {
+        "n": 14,
+        "pearsonR": 0.21845670635121187,
+        "rmseStandardized": 1.1902886256697531,
+        "meanAbsoluteStandardizedError": 1.0009826058333335
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-only",
+      "analyte": "Propionate",
+      "replicateLevel": {
+        "n": 42,
+        "pearsonR": -0.08599456461960742,
+        "rmseStandardized": 1.4737669861651672,
+        "meanAbsoluteStandardizedError": 1.2288413480714286
+      },
+      "sampleTreatmentMean": {
+        "n": 14,
+        "pearsonR": -0.09994943696262137,
+        "rmseStandardized": 1.3828391249184298,
+        "meanAbsoluteStandardizedError": 1.2099216485
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-only",
+      "analyte": "Butyrate",
+      "replicateLevel": {
+        "n": 42,
+        "pearsonR": 0.2847526400753541,
+        "rmseStandardized": 1.1960329092755377,
+        "meanAbsoluteStandardizedError": 0.8640626941190477
+      },
+      "sampleTreatmentMean": {
+        "n": 14,
+        "pearsonR": 0.3973460464146001,
+        "rmseStandardized": 0.9716287610197865,
+        "meanAbsoluteStandardizedError": 0.7181494805952381
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-only",
+      "analyte": "total_SCFAs",
+      "replicateLevel": {
+        "n": 42,
+        "pearsonR": -0.10897861568901912,
+        "rmseStandardized": 1.4892807765981015,
+        "meanAbsoluteStandardizedError": 1.2598199452857142
+      },
+      "sampleTreatmentMean": {
+        "n": 14,
+        "pearsonR": -0.12063518238615553,
+        "rmseStandardized": 1.426198002950228,
+        "meanAbsoluteStandardizedError": 1.2145728742380952
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-formula",
+      "analyte": "Acetate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.03458472153293531,
+        "rmseStandardized": 1.3895432908096659,
+        "meanAbsoluteStandardizedError": 1.184329416307692
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.04268664315146256,
+        "rmseStandardized": 1.2598629768673153,
+        "meanAbsoluteStandardizedError": 1.0896523885128206
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-formula",
+      "analyte": "Propionate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": -0.19101515537464042,
+        "rmseStandardized": 1.543382749334375,
+        "meanAbsoluteStandardizedError": 1.2796628283333331
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": -0.25168454264073375,
+        "rmseStandardized": 1.3992964011334421,
+        "meanAbsoluteStandardizedError": 1.1783175494102567
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-formula",
+      "analyte": "Butyrate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": -0.24455256936207648,
+        "rmseStandardized": 1.5776898106593906,
+        "meanAbsoluteStandardizedError": 1.2207605106153845
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": -0.32563745812006945,
+        "rmseStandardized": 1.4328645366983812,
+        "meanAbsoluteStandardizedError": 1.1878629765641024
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-formula",
+      "analyte": "total_SCFAs",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.017789157010508646,
+        "rmseStandardized": 1.4015782838020854,
+        "meanAbsoluteStandardizedError": 1.190880083769231
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.022963062315604407,
+        "rmseStandardized": 1.2508236035972249,
+        "meanAbsoluteStandardizedError": 1.0891290082307692
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food",
+      "analyte": "Acetate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.4300338436255975,
+        "rmseStandardized": 1.0676761272506894,
+        "meanAbsoluteStandardizedError": 0.8356533783589742
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.5933372400860573,
+        "rmseStandardized": 0.8156137870782878,
+        "meanAbsoluteStandardizedError": 0.6873583847179489
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food",
+      "analyte": "Propionate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": -0.30475929921386746,
+        "rmseStandardized": 1.6154004453024147,
+        "meanAbsoluteStandardizedError": 1.3352804363846147
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": -0.46520954207037224,
+        "rmseStandardized": 1.4278221514881657,
+        "meanAbsoluteStandardizedError": 1.129179645153846
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food",
+      "analyte": "Butyrate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.12262400740375234,
+        "rmseStandardized": 1.3246705194550876,
+        "meanAbsoluteStandardizedError": 0.9884938859487179
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.1509250613436214,
+        "rmseStandardized": 1.189487363624414,
+        "meanAbsoluteStandardizedError": 0.9454540522051282
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food",
+      "analyte": "total_SCFAs",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.40580244705979757,
+        "rmseStandardized": 1.0901353613597031,
+        "meanAbsoluteStandardizedError": 0.8676203213589744
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.5592310427980215,
+        "rmseStandardized": 0.8455494024425569,
+        "meanAbsoluteStandardizedError": 0.6850281268974358
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food-formula",
+      "analyte": "Acetate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.013460829071575444,
+        "rmseStandardized": 1.404663070584452,
+        "meanAbsoluteStandardizedError": 1.1529388512564103
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.01901612301420679,
+        "rmseStandardized": 1.2141457066619463,
+        "meanAbsoluteStandardizedError": 0.9772654827948718
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food-formula",
+      "analyte": "Propionate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.1318996882960002,
+        "rmseStandardized": 1.317649658833296,
+        "meanAbsoluteStandardizedError": 1.0423235632820511
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.19513503211243813,
+        "rmseStandardized": 1.0922894770390525,
+        "meanAbsoluteStandardizedError": 0.9431232497435897
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food-formula",
+      "analyte": "Butyrate",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.0890625440311557,
+        "rmseStandardized": 1.3497684660431453,
+        "meanAbsoluteStandardizedError": 0.9324266090769234
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.1358859173606783,
+        "rmseStandardized": 1.1186832348073468,
+        "meanAbsoluteStandardizedError": 0.8626930447692308
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    },
+    {
+      "subset": "food-food-formula",
+      "analyte": "total_SCFAs",
+      "replicateLevel": {
+        "n": 39,
+        "pearsonR": 0.0696583155227944,
+        "rmseStandardized": 1.3640686819574628,
+        "meanAbsoluteStandardizedError": 1.073642999512821
+      },
+      "sampleTreatmentMean": {
+        "n": 13,
+        "pearsonR": 0.09860013316484861,
+        "rmseStandardized": 1.1660991529303495,
+        "meanAbsoluteStandardizedError": 0.7767743312051282
+      },
+      "warning": "Technical replicates are not independent participants; grouped means are a sensitivity analysis, not a new validation cohort."
+    }
+  ]
+}

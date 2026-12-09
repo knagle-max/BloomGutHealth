@@ -1,0 +1,2 @@
+# Limitations
+This is the complete model-defined selected subnetwork, not all human one-carbon biology. Missing target symbols are explicit in validation.json. Source models can omit reactions or regulators and contain alternate directions. GPR membership is not a causal or clinical claim. Clinical biomarker ranges, genetic interpretation and individualized dosing are outside this package. Reactome event release and exact cross-source equivalence require review.

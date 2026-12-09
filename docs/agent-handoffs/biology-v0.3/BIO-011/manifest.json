@@ -1,0 +1,1 @@
+{"package":"BIO-011","version":"0.3.0","model":"E. coli K-12 MG1655 core reference model","reactions":95,"metabolites":72,"benchmarkChecks":7,"passed":7,"status":"executed numerical benchmark; external experimental validation pending"}

@@ -1,0 +1,1 @@
+[{"provider":"BacDive","url":"https://api.bacdive.dsmz.de/","fields":["culture collection number","morphology","oxygen tolerance","growth conditions","strain taxonomy","genome accession"],"sourceId":"bacdive-api","action":"resolve existing Bloom identities first; preserve unknowns","release":null,"rights":"pending"}]
