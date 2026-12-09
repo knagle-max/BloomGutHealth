@@ -3530,8 +3530,8 @@
       ],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -3539,7 +3539,9 @@
       "planning": {
         "tier": 1
       },
-      "classifications": [],
+      "classifications": [
+        "Authoritative factual database"
+      ],
       "integration": {
         "existingBloomImplementationReferences": [
           "server/food-catalog.ts",
@@ -3549,6 +3551,28 @@
         "knownGaps": [
           "Reconcile components independently; do not duplicate USDA local sources."
         ]
+      },
+      "identity": {
+        "sourceOwner": "USDA Agricultural Research Service",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "documentationUrl": "https://fdc.nal.usda.gov/api-guide/",
+        "evidenceReference": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Component or combined archives published; exact selected version not retrieved",
+        "apiAvailability": "FDC API documented; actual live availability untested",
+        "authenticationRequirements": "API key for API access; download route separate",
+        "licenceIdentifier": "CC0 1.0 Universal (FDC official statement)",
+        "licenceEvidence": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/",
+        "accessRestrictions": "Official FDC data described as public domain/CC0; validate exact component and any separately included material before approval.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending",
+        "attributionRequirements": [
+          "USDA requests source acknowledgement"
+        ]
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Selective local subset"
       }
     },
     {
@@ -3560,8 +3584,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -3569,7 +3593,31 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Analytical reference dataset"
+      ],
+      "identity": {
+        "sourceOwner": "USDA Agricultural Research Service",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "documentationUrl": "https://fdc.nal.usda.gov/api-guide/",
+        "evidenceReference": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Component or combined archives published; exact selected version not retrieved",
+        "apiAvailability": "FDC API documented; actual live availability untested",
+        "authenticationRequirements": "API key for API access; download route separate",
+        "licenceIdentifier": "CC0 1.0 Universal (FDC official statement)",
+        "licenceEvidence": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/",
+        "accessRestrictions": "Official FDC data described as public domain/CC0; validate exact component and any separately included material before approval.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending",
+        "attributionRequirements": [
+          "USDA requests source acknowledgement"
+        ]
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Selective local subset"
+      }
     },
     {
       "id": "ACQ-0003",
@@ -3580,8 +3628,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -3589,7 +3637,31 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Authoritative factual database"
+      ],
+      "identity": {
+        "sourceOwner": "USDA Agricultural Research Service",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "documentationUrl": "https://fdc.nal.usda.gov/api-guide/",
+        "evidenceReference": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Component or combined archives published; exact selected version not retrieved",
+        "apiAvailability": "FDC API documented; actual live availability untested",
+        "authenticationRequirements": "API key for API access; download route separate",
+        "licenceIdentifier": "CC0 1.0 Universal (FDC official statement)",
+        "licenceEvidence": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/",
+        "accessRestrictions": "Official FDC data described as public domain/CC0; validate exact component and any separately included material before approval.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending",
+        "attributionRequirements": [
+          "USDA requests source acknowledgement"
+        ]
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Selective local subset"
+      }
     },
     {
       "id": "ACQ-0004",
@@ -3600,8 +3672,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -3609,7 +3681,9 @@
       "planning": {
         "tier": 1
       },
-      "classifications": [],
+      "classifications": [
+        "Authoritative factual database"
+      ],
       "integration": {
         "existingBloomImplementationReferences": [
           "server/food-catalog.ts",
@@ -3620,6 +3694,28 @@
         "knownGaps": [
           "Existing versioned local catalogue 2021–2023; verify current manifest/rights and remaining coverage only when selected."
         ]
+      },
+      "identity": {
+        "sourceOwner": "USDA Agricultural Research Service",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "documentationUrl": "https://fdc.nal.usda.gov/api-guide/",
+        "evidenceReference": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Component or combined archives published; exact selected version not retrieved",
+        "apiAvailability": "FDC API documented; actual live availability untested",
+        "authenticationRequirements": "API key for API access; download route separate",
+        "licenceIdentifier": "CC0 1.0 Universal (FDC official statement)",
+        "licenceEvidence": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/",
+        "accessRestrictions": "Official FDC data described as public domain/CC0; validate exact component and any separately included material before approval.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending",
+        "attributionRequirements": [
+          "USDA requests source acknowledgement"
+        ]
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Compact local search index"
       }
     },
     {
@@ -3632,8 +3728,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -3641,7 +3737,9 @@
       "planning": {
         "tier": 1
       },
-      "classifications": [],
+      "classifications": [
+        "Authoritative factual database"
+      ],
       "integration": {
         "existingBloomImplementationReferences": [
           "server/usda-branded.ts",
@@ -3651,6 +3749,28 @@
         "knownGaps": [
           "Existing conditional API and normalization code; actual key/live availability not inspected."
         ]
+      },
+      "identity": {
+        "sourceOwner": "USDA Agricultural Research Service",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "documentationUrl": "https://fdc.nal.usda.gov/api-guide/",
+        "evidenceReference": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Component or combined archives published; exact selected version not retrieved",
+        "apiAvailability": "FDC API documented; actual live availability untested",
+        "authenticationRequirements": "API key for API access; download route separate",
+        "licenceIdentifier": "CC0 1.0 Universal (FDC official statement)",
+        "licenceEvidence": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/",
+        "accessRestrictions": "Official FDC data described as public domain/CC0; validate exact component and any separately included material before approval.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending",
+        "attributionRequirements": [
+          "USDA requests source acknowledgement"
+        ]
+      },
+      "technical": {
+        "supportedIngestionStrategy": "On-demand API retrieval"
       }
     },
     {
@@ -3662,8 +3782,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -3671,7 +3791,31 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Analytical reference dataset"
+      ],
+      "identity": {
+        "sourceOwner": "USDA Agricultural Research Service",
+        "officialUrl": "https://fdc.nal.usda.gov/",
+        "documentationUrl": "https://fdc.nal.usda.gov/api-guide/",
+        "evidenceReference": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Component or combined archives published; exact selected version not retrieved",
+        "apiAvailability": "FDC API documented; actual live availability untested",
+        "authenticationRequirements": "API key for API access; download route separate",
+        "licenceIdentifier": "CC0 1.0 Universal (FDC official statement)",
+        "licenceEvidence": "https://fdc.nal.usda.gov/download-datasets/ ; https://fdc.nal.usda.gov/api-guide/",
+        "accessRestrictions": "Official FDC data described as public domain/CC0; validate exact component and any separately included material before approval.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending",
+        "attributionRequirements": [
+          "USDA requests source acknowledgement"
+        ]
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Selective local subset"
+      }
     },
     {
       "id": "ACQ-0007",
@@ -3682,8 +3826,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -3691,7 +3835,9 @@
       "planning": {
         "tier": 1
       },
-      "classifications": [],
+      "classifications": [
+        "Authoritative factual database"
+      ],
       "integration": {
         "existingBloomImplementationReferences": [
           "shared/source-coverage.ts",
@@ -3704,7 +3850,22 @@
       "identity": {
         "officialUrl": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109",
         "sourceOwner": "Health Canada",
-        "evidenceReference": "docs/architecture/BLOOM_CANADIAN_NUTRITION_LNHPD_SOURCE_NATIVE_HANDOFF_20261122.md"
+        "evidenceReference": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109?res_page=1",
+        "documentationUrl": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109/resource/e0cafc22-f564-4524-b82a-9ad7554f57ef"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "2026 relational ZIP and component CSVs listed",
+        "apiAvailability": "Not verified",
+        "authenticationRequirements": null,
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109?res_page=1",
+        "accessRestrictions": "Prior Bloom contract identifies OGL Canada; verify exact dataset licence and attribution before acquisition.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Compact local search index",
+        "sourceVersion": "2026"
       }
     },
     {
@@ -5187,8 +5348,8 @@
       ],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -5196,7 +5357,9 @@
       "planning": {
         "tier": 1
       },
-      "classifications": [],
+      "classifications": [
+        "Authoritative factual database"
+      ],
       "integration": {
         "existingBloomImplementationReferences": [
           "server/products.ts",
@@ -5205,6 +5368,25 @@
         "knownGaps": [
           "Existing v9 API, exact barcode checks and normalization; comprehensive local index remains an eligible gap subject to rights."
         ]
+      },
+      "identity": {
+        "sourceOwner": "NIH Office of Dietary Supplements",
+        "officialUrl": "https://dsld.od.nih.gov/",
+        "documentationUrl": "https://dsld.od.nih.gov/api-guide",
+        "evidenceReference": "https://dsld.od.nih.gov/faq ; https://dsld.od.nih.gov/api-guide"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Full JSON and selected export routes documented",
+        "apiAvailability": "REST API documented; existing Bloom v9 adapter",
+        "authenticationRequirements": null,
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://dsld.od.nih.gov/faq ; https://dsld.od.nih.gov/api-guide",
+        "accessRestrictions": "Review database terms and separately assess submitted label text/images and other third-party material; no rights inferred from download.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Compact local search index"
       }
     },
     {
@@ -5216,8 +5398,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -5225,7 +5407,9 @@
       "planning": {
         "tier": 1
       },
-      "classifications": [],
+      "classifications": [
+        "Authoritative factual database"
+      ],
       "integration": {
         "existingBloomImplementationReferences": [
           "docs/architecture/BLOOM_CANADIAN_NUTRITION_LNHPD_SOURCE_NATIVE_HANDOFF_20261122.md",
@@ -5238,7 +5422,21 @@
       "identity": {
         "documentationUrl": "https://health-products.canada.ca/api/documentation/lnhpd-documentation-en.html",
         "sourceOwner": "Health Canada",
-        "evidenceReference": "docs/architecture/BLOOM_CANADIAN_NUTRITION_LNHPD_SOURCE_NATIVE_HANDOFF_20261122.md"
+        "evidenceReference": "https://open.canada.ca/data/en/dataset/ef546c83-43a8-4404-943e-ab324164eeb3?res_page=1",
+        "officialUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/natural-non-prescription/applications-submissions/product-licensing/licensed-natural-health-products-database.html"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Extracts through API documented",
+        "apiAvailability": "JSON/XML API; licence and ingredient endpoints",
+        "authenticationRequirements": null,
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://open.canada.ca/data/en/dataset/ef546c83-43a8-4404-943e-ab324164eeb3?res_page=1",
+        "accessRestrictions": "Verify exact extract licence, regulatory scope and terms; licence status does not certify efficacy or current bottle formulation.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Compact local search index"
       }
     },
     {
@@ -5250,8 +5448,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -5259,7 +5457,28 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Ontology or terminology"
+      ],
+      "identity": {
+        "sourceOwner": "Health Canada",
+        "officialUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/natural-non-prescription/applications-submissions/online-solution/ingredients-database.html",
+        "documentationUrl": "https://open.canada.ca/data/en/dataset/387aee06-f014-42a8-aa14-61ce415be6c2",
+        "evidenceReference": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/natural-health-products/natural-health-products-ingredients-database-web-application-guide-november-2008-health-canada-2008.html"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Bulk machine-readable download not established",
+        "apiAvailability": "Current public API not established; historical guide describes web application",
+        "authenticationRequirements": null,
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/natural-health-products/natural-health-products-ingredients-database-web-application-guide-november-2008-health-canada-2008.html",
+        "accessRestrictions": "Verify current machine-readable access and rights; no scraping assumption.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Reference only"
+      }
     },
     {
       "id": "ACQ-0083",
@@ -5693,8 +5912,8 @@
       "ownerSuppliedUrls": [],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -5702,7 +5921,28 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Authoritative factual database"
+      ],
+      "identity": {
+        "sourceOwner": "Health Canada",
+        "officialUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html",
+        "documentationUrl": "https://health-products.canada.ca/api/documentation/dpd-documentation-en.html",
+        "evidenceReference": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database/extracts.html"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Data extracts documented",
+        "apiAvailability": "Drug and ingredient API documented",
+        "authenticationRequirements": null,
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database/extracts.html",
+        "accessRestrictions": "Review exact extracts and terms; do not infer personal treatment safety.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Compact local search index"
+      }
     },
     {
       "id": "ACQ-0104",
@@ -5755,8 +5995,8 @@
       ],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -5764,7 +6004,28 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Authoritative factual database"
+      ],
+      "identity": {
+        "sourceOwner": "US National Library of Medicine",
+        "officialUrl": "https://dailymed.nlm.nih.gov/",
+        "documentationUrl": "https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm",
+        "evidenceReference": "https://dailymed.nlm.nih.gov/dailymed/spl-resources.cfm ; https://dailymed.nlm.nih.gov/dailymed/about-dailymed.cfm"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "SPL resources and per-label ZIP/PDF documented",
+        "apiAvailability": "REST SPL API documented",
+        "authenticationRequirements": null,
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://dailymed.nlm.nih.gov/dailymed/spl-resources.cfm ; https://dailymed.nlm.nih.gov/dailymed/about-dailymed.cfm",
+        "accessRestrictions": "Assess applicable label/image and reuse terms; NLM does not review SPL content before publication.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "On-demand API retrieval"
+      }
     },
     {
       "id": "ACQ-0107",
@@ -5777,8 +6038,8 @@
       ],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -5786,7 +6047,28 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Ontology or terminology"
+      ],
+      "identity": {
+        "sourceOwner": "US National Library of Medicine",
+        "officialUrl": "https://www.nlm.nih.gov/research/umls/rxnorm/",
+        "documentationUrl": "https://www.nlm.nih.gov/research/umls/rxnorm/overview.html",
+        "evidenceReference": "https://www.nlm.nih.gov/research/umls/rxnorm/docs/rxnormfiles.html ; https://www.nlm.nih.gov/databases/umls.html ; https://lhncbc.nlm.nih.gov/RxNav/APIs/index.html"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Full releases require UMLS account/licence; NLM describes separate subset without licence requirement",
+        "apiAvailability": "RxNav APIs documented; proprietary source access subject to licence",
+        "authenticationRequirements": "UTS for full release; licensed API functions require key",
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://www.nlm.nih.gov/research/umls/rxnorm/docs/rxnormfiles.html ; https://www.nlm.nih.gov/databases/umls.html ; https://lhncbc.nlm.nih.gov/RxNav/APIs/index.html",
+        "accessRestrictions": "Free UMLS agreement required for full releases; verify subset and source vocabulary-specific redistribution terms. Do not accept agreement without authorization.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Selective local subset"
+      }
     },
     {
       "id": "ACQ-0108",
@@ -5821,8 +6103,8 @@
       ],
       "ownerSuppliedNotes": [],
       "status": {
-        "discovery": "Discovered",
-        "rights": "Not assessed",
+        "discovery": "Triaged",
+        "rights": "Review pending",
         "acquisition": null,
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
@@ -5830,7 +6112,28 @@
       "planning": {
         "tier": 1
       },
-      "classifications": []
+      "classifications": [
+        "Authoritative factual database"
+      ],
+      "identity": {
+        "sourceOwner": "US Food and Drug Administration",
+        "officialUrl": "https://open.fda.gov/",
+        "documentationUrl": "https://open.fda.gov/apis/",
+        "evidenceReference": "https://open.fda.gov/apis/downloads/ ; https://open.fda.gov/terms/"
+      },
+      "accessAndRights": {
+        "downloadAvailability": "Endpoint JSON downloads documented",
+        "apiAvailability": "API documented; terms and endpoint restrictions apply",
+        "authenticationRequirements": null,
+        "licenceIdentifier": null,
+        "licenceEvidence": "https://open.fda.gov/apis/downloads/ ; https://open.fda.gov/terms/",
+        "accessRestrictions": "Review endpoint-level terms and source-specific restrictions; GMDN content has explicit additional commercial/AI-training licensing restrictions. Adverse event reports do not establish causation.",
+        "rightsAssessmentDate": "2026-12-08",
+        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+      },
+      "technical": {
+        "supportedIngestionStrategy": "Selective local subset"
+      }
     },
     {
       "id": "ACQ-0110",
