@@ -1,0 +1,2207 @@
+{
+  "version": "1.0.0",
+  "purpose": "Synthetic developer-visible scenario seeds, not runtime records or independent heldout tests",
+  "clock": {
+    "weekStart": "2026-11-30",
+    "timezone": "America/Regina",
+    "relativeDayConvention": "day 0 is Monday; history ends day -1; no future observations; freeze or advance test clock explicitly"
+  },
+  "catalogueReferences": {
+    "oats": {
+      "fdcId": 173904,
+      "source": "https://fdc.nal.usda.gov/food-details/173904/nutrients",
+      "preparation": "Rolled oats (dry)"
+    },
+    "rice": {
+      "fdcId": 169704,
+      "source": "https://fdc.nal.usda.gov/food-details/169704/nutrients",
+      "preparation": "Brown rice (cooked)"
+    },
+    "quinoa": {
+      "fdcId": 168917,
+      "source": "https://fdc.nal.usda.gov/food-details/168917/nutrients",
+      "preparation": "Quinoa (cooked)"
+    },
+    "potato": {
+      "fdcId": 170440,
+      "source": "https://fdc.nal.usda.gov/food-details/170440/nutrients",
+      "preparation": "Potato (boiled, no salt)"
+    },
+    "chicken": {
+      "fdcId": 171477,
+      "source": "https://fdc.nal.usda.gov/food-details/171477/nutrients",
+      "preparation": "Chicken breast (roasted)"
+    },
+    "salmon": {
+      "fdcId": 175168,
+      "source": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
+      "preparation": "Salmon (cooked)"
+    },
+    "lentils": {
+      "fdcId": 172421,
+      "source": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+      "preparation": "Lentils (cooked, no salt)"
+    }
+  },
+  "profiles": [
+    {
+      "id": "new",
+      "name": "Alex",
+      "age": 30,
+      "historyDays": 0,
+      "goals": [
+        "learn first steps"
+      ],
+      "accountKey": "synthetic-week-new",
+      "preferences": {
+        "allergies": null
+      },
+      "week": [],
+      "historyExamples": {}
+    },
+    {
+      "id": "everyday",
+      "name": "Morgan",
+      "age": 36,
+      "historyDays": 90,
+      "goals": [
+        "regular meals",
+        "sleep routine"
+      ],
+      "accountKey": "synthetic-week-everyday",
+      "preferences": {
+        "allergies": null
+      },
+      "week": [
+        {
+          "day": 0,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 135
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 407,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 1,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 135
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 438,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 2,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 135
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 469,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 3,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 135
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": null,
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 4,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 135
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 431,
+            "endingTime": "06:45"
+          },
+          "supplement": null
+        },
+        {
+          "day": 5,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 135
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 462,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 6,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 50
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 135
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 393,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        }
+      ],
+      "historyExamples": {}
+    },
+    {
+      "id": "strength",
+      "name": "Jordan",
+      "age": 29,
+      "historyDays": 183,
+      "goals": [
+        "strength progression",
+        "recovery"
+      ],
+      "equipment": [
+        "adjustable dumbbells",
+        "flat bench"
+      ],
+      "exerciseSearch": "dumbbell bench press",
+      "accountKey": "synthetic-week-strength",
+      "preferences": {
+        "allergies": null
+      },
+      "week": [
+        {
+          "day": 0,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 55
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 140
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 424,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "training": {
+            "time": "17:00",
+            "exerciseSearch": "dumbbell bench press",
+            "loadKgPerDumbbell": 18,
+            "sets": [
+              {
+                "reps": 10
+              },
+              {
+                "reps": 9
+              },
+              {
+                "reps": 8
+              }
+            ],
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 1,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 55
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 140
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 455,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 2,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 55
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 140
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 486,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "training": {
+            "time": "17:00",
+            "exerciseSearch": "dumbbell bench press",
+            "loadKgPerDumbbell": 18,
+            "sets": [
+              {
+                "reps": 10
+              },
+              {
+                "reps": 9
+              },
+              {
+                "reps": 8
+              }
+            ],
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 3,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 55
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 140
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": null,
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 4,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 55
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 140
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 448,
+            "endingTime": "06:45"
+          },
+          "supplement": null
+        },
+        {
+          "day": 5,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 55
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 140
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 479,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "training": {
+            "time": "17:00",
+            "exerciseSearch": "dumbbell bench press",
+            "loadKgPerDumbbell": 20,
+            "sets": [
+              {
+                "reps": 10
+              },
+              {
+                "reps": 9
+              },
+              {
+                "reps": 8
+              }
+            ],
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 6,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 55
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 140
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 410,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        }
+      ],
+      "historyExamples": {}
+    },
+    {
+      "id": "metabolic",
+      "name": "Casey",
+      "age": 52,
+      "historyDays": 548,
+      "goals": [
+        "understand lab trends",
+        "consistent activity"
+      ],
+      "accountKey": "synthetic-week-metabolic",
+      "preferences": {
+        "allergies": null
+      },
+      "week": [
+        {
+          "day": 0,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 60
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 145
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 441,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 1,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 60
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 145
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 472,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 2,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 60
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 145
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 403,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 3,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 60
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 145
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": null,
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 4,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 60
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 145
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 465,
+            "endingTime": "06:45"
+          },
+          "supplement": null
+        },
+        {
+          "day": 5,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 60
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 145
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 396,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 6,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 60
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 145
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 427,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        }
+      ],
+      "historyExamples": {
+        "labs": [
+          {
+            "day": -360,
+            "marker": "HbA1c",
+            "value": 6.1,
+            "unit": "%",
+            "method": "synthetic same-method A"
+          },
+          {
+            "day": -180,
+            "marker": "HbA1c",
+            "value": 5.9,
+            "unit": "%",
+            "method": "synthetic same-method A"
+          },
+          {
+            "day": -20,
+            "marker": "HbA1c",
+            "value": 5.8,
+            "unit": "%",
+            "method": "synthetic same-method A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gut",
+      "name": "Riley",
+      "age": 39,
+      "historyDays": 365,
+      "goals": [
+        "understand digestive observations"
+      ],
+      "reportKind": "synthetic microbiome relative abundance",
+      "accountKey": "synthetic-week-gut",
+      "preferences": {
+        "reportedIntolerance": "lactose",
+        "dislikedFoods": [],
+        "allergies": null
+      },
+      "week": [
+        {
+          "day": 0,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 65
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 150
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 458,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "20:00",
+            "name": "bloating",
+            "severity": 2
+          }
+        },
+        {
+          "day": 1,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 65
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 150
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 489,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "20:00",
+            "name": "bloating",
+            "severity": 4
+          }
+        },
+        {
+          "day": 2,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 65
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 150
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 420,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "20:00",
+            "name": "bloating",
+            "severity": 3
+          }
+        },
+        {
+          "day": 3,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 65
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 150
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": null,
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "20:00",
+            "name": "bloating",
+            "severity": 5
+          }
+        },
+        {
+          "day": 4,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 65
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 150
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 482,
+            "endingTime": "06:45"
+          },
+          "supplement": null,
+          "symptom": {
+            "time": "20:00",
+            "name": "bloating",
+            "severity": 2
+          }
+        },
+        {
+          "day": 5,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 65
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 150
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 413,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "20:00",
+            "name": "bloating",
+            "severity": 1
+          }
+        },
+        {
+          "day": 6,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 65
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 150
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 444,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "20:00",
+            "name": "bloating",
+            "severity": 3
+          }
+        }
+      ],
+      "historyExamples": {
+        "reports": [
+          {
+            "day": -180,
+            "method": "synthetic relative abundance",
+            "taxon": "Faecalibacterium",
+            "rank": "genus",
+            "value": 5.1,
+            "unit": "%"
+          },
+          {
+            "day": -30,
+            "method": "synthetic relative abundance",
+            "taxon": "Faecalibacterium",
+            "rank": "genus",
+            "value": 4.8,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "perimenopause",
+      "name": "Sam",
+      "age": 48,
+      "historyDays": 548,
+      "goals": [
+        "understand changing cycle and sleep"
+      ],
+      "reportedLifeStage": "perimenopause",
+      "sexForReference": "female",
+      "accountKey": "synthetic-week-perimenopause",
+      "preferences": {
+        "allergies": null
+      },
+      "week": [
+        {
+          "day": 0,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 70
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 155
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 475,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "21:00",
+            "name": "hot flush",
+            "severity": 2
+          }
+        },
+        {
+          "day": 1,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 70
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 155
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 406,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "21:00",
+            "name": "hot flush",
+            "severity": 0
+          }
+        },
+        {
+          "day": 2,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 70
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 155
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 437,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "21:00",
+            "name": "hot flush",
+            "severity": 3
+          }
+        },
+        {
+          "day": 3,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 70
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 155
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": null,
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "21:00",
+            "name": "hot flush",
+            "severity": 4
+          }
+        },
+        {
+          "day": 4,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 70
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 155
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 399,
+            "endingTime": "06:45"
+          },
+          "supplement": null,
+          "symptom": {
+            "time": "21:00",
+            "name": "hot flush",
+            "severity": 1
+          }
+        },
+        {
+          "day": 5,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 70
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 155
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 430,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "21:00",
+            "name": "hot flush",
+            "severity": 2
+          }
+        },
+        {
+          "day": 6,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 70
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 155
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 461,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "symptom": {
+            "time": "21:00",
+            "name": "hot flush",
+            "severity": 3
+          }
+        }
+      ],
+      "historyExamples": {
+        "cycleStartDays": [
+          -169,
+          -137,
+          -100,
+          -58,
+          -23
+        ],
+        "labs": [
+          {
+            "day": -90,
+            "marker": "FSH",
+            "value": 24,
+            "unit": "IU/L",
+            "method": "synthetic assay A",
+            "cycleDay": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "long-term",
+      "name": "Taylor",
+      "age": 45,
+      "historyDays": 1461,
+      "goals": [
+        "longitudinal understanding",
+        "reduce repeated entry"
+      ],
+      "equipment": [
+        "adjustable dumbbells",
+        "flat bench"
+      ],
+      "exerciseSearch": "dumbbell bench press",
+      "accountKey": "synthetic-week-long-term",
+      "preferences": {
+        "allergies": null
+      },
+      "week": [
+        {
+          "day": 0,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 75
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 160
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 392,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "training": {
+            "time": "17:00",
+            "exerciseSearch": "dumbbell bench press",
+            "loadKgPerDumbbell": 18,
+            "sets": [
+              {
+                "reps": 10
+              },
+              {
+                "reps": 9
+              },
+              {
+                "reps": 8
+              }
+            ],
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 1,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 75
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 160
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 423,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 2,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 75
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 160
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 454,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "training": {
+            "time": "17:00",
+            "exerciseSearch": "dumbbell bench press",
+            "loadKgPerDumbbell": 18,
+            "sets": [
+              {
+                "reps": 10
+              },
+              {
+                "reps": 9
+              },
+              {
+                "reps": 8
+              }
+            ],
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 3,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 75
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 160
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": null,
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 4,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 75
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 160
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 416,
+            "endingTime": "06:45"
+          },
+          "supplement": null
+        },
+        {
+          "day": 5,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 75
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "salmon",
+                  "grams": 160
+                },
+                {
+                  "foodId": "rice",
+                  "grams": 160
+                },
+                {
+                  "foodId": "lentils",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 447,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          },
+          "training": {
+            "time": "17:00",
+            "exerciseSearch": "dumbbell bench press",
+            "loadKgPerDumbbell": 20,
+            "sets": [
+              {
+                "reps": 10
+              },
+              {
+                "reps": 9
+              },
+              {
+                "reps": 8
+              }
+            ],
+            "actualConfirmed": true
+          }
+        },
+        {
+          "day": 6,
+          "meals": [
+            {
+              "time": "07:30",
+              "kind": "breakfast",
+              "ingredients": [
+                {
+                  "foodId": "oats",
+                  "grams": 75
+                }
+              ]
+            },
+            {
+              "time": "18:30",
+              "kind": "supper",
+              "ingredients": [
+                {
+                  "foodId": "chicken",
+                  "grams": 160
+                },
+                {
+                  "foodId": "quinoa",
+                  "grams": 160
+                },
+                {
+                  "foodId": "potato",
+                  "grams": 90
+                }
+              ]
+            }
+          ],
+          "sleep": {
+            "minutes": 478,
+            "endingTime": "06:45"
+          },
+          "supplement": {
+            "time": "08:00",
+            "labelKey": "synthetic-d3-label",
+            "servings": 1,
+            "actualConfirmed": true
+          }
+        }
+      ],
+      "historyExamples": {
+        "labs": [
+          {
+            "day": -1400,
+            "marker": "HbA1c",
+            "value": 5.5,
+            "unit": "%",
+            "method": "synthetic same-method A"
+          },
+          {
+            "day": -700,
+            "marker": "HbA1c",
+            "value": 5.6,
+            "unit": "%",
+            "method": "synthetic same-method A"
+          },
+          {
+            "day": -30,
+            "marker": "HbA1c",
+            "value": 5.5,
+            "unit": "%",
+            "method": "synthetic same-method A"
+          }
+        ]
+      }
+    }
+  ],
+  "syntheticLabels": [
+    {
+      "key": "synthetic-d3-label",
+      "name": "Synthetic QA vitamin D3 label",
+      "servingDescription": "1 capsule",
+      "labelVersion": "fixture-v1",
+      "declaredVitaminD3": {
+        "amount": 10,
+        "unit": "ug"
+      },
+      "note": "Fictional exact label for testing only; not a real product, dosage guidance or catalogue contribution."
+    }
+  ],
+  "limits": "Partial recorded meals only; no inferred full-day intake. Null sleep/supplement = no observation, not zero/not taken. All values fictional, not clinical interpretations. Resolve exercise search to exact canonical ID and equipment before seed, do not invent ID. Real product substitution only with existing rights-qualified exact label/version; otherwise synthetic label stays private."
+}

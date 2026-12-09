@@ -54,3 +54,6 @@ Use a frozen authorized actual app SHA/build with disposable synthetic accounts 
 
 ## Design-team recommendation (not independent conclusion)
 Stop speculative standalone redesigns. Existing specifications cover substantial current product scope, including interim Biology. R5.4 refinement discussed but not delivered; no new prototype necessary solely to add known original art or test existing interactions. Continue existing implementation selector, address demonstrated deficiencies, request narrow design clarification only for genuine gap, and conduct single assembled preproduction review. No production changes or release authorization. This is not a full 116-family/152-scenario audit, actual browser review, or independent certification; historical requirements remain discoverable in canonical scope archives. Independent reviewer may disagree, with concrete evidence.
+
+## Ordinary-use acceptance amendment
+Apply [OUP-01](../architecture/BLOOM_ORDINARY_USE_AND_PERFORMANCE_20261209.md) in existing assembled review: actual seven-day ordinary-user journey outcomes, representative synthetic profiles, measured performance and comprehension; no commit-count proxy, no new review gate or mandatory per-feature benchmark.
