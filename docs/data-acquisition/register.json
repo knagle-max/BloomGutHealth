@@ -3532,12 +3532,16 @@
       "status": {
         "discovery": "Triaged",
         "rights": "Review pending",
-        "acquisition": null,
+        "acquisition": "Subset acquired",
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 1
+        "tier": 1,
+        "nextIndependentlyUsefulImplementationSlice": "Download coherent official component archive when selected, hash original and compare member digests in specialist receipt; obtain missing core tables, validate source-native IDs, provenance, LOQ, sampling, units and joins; reuse current catalogue.",
+        "currentBlockers": [
+          "Missing food and food_nutrient tables; exact release and Codex-accessible original bytes unverified."
+        ]
       },
       "classifications": [
         "Authoritative factual database"
@@ -3549,7 +3553,14 @@
           "shared/source-coverage.ts"
         ],
         "knownGaps": [
-          "Reconcile components independently; do not duplicate USDA local sources."
+          "Reconcile components independently; do not duplicate USDA local sources.",
+          "Specialist received 12 distinct CSV tables (80,962 rows, including 90 provenance lookup rows); component/release identity unknown, original package not in Git.",
+          "Missing food.csv and food_nutrient.csv; no food-level FK or composition validation. Do not classify supplied files as Foundation-only or mix releases."
+        ],
+        "testEvidence": [
+          "docs/agent-handoffs/BLOOM_DATABASE_ACQUISITION_20261208.md",
+          "docs/agent-handoffs/BLOOM_FDC_PROVENANCE_ACQUISITION_20261208.md",
+          "docs/agent-handoffs/BLOOM_FDC_PARTIAL_ACQUISITION_20261208.md"
         ]
       },
       "identity": {
@@ -3586,12 +3597,16 @@
       "status": {
         "discovery": "Triaged",
         "rights": "Review pending",
-        "acquisition": null,
+        "acquisition": "Subset acquired",
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 1
+        "tier": 1,
+        "nextIndependentlyUsefulImplementationSlice": "Download coherent official component archive when selected, hash original and compare member digests in specialist receipt; obtain missing core tables, validate source-native IDs, provenance, LOQ, sampling, units and joins; reuse current catalogue.",
+        "currentBlockers": [
+          "Missing food and food_nutrient tables; exact release and Codex-accessible original bytes unverified."
+        ]
       },
       "classifications": [
         "Analytical reference dataset"
@@ -3616,7 +3631,25 @@
         ]
       },
       "technical": {
-        "supportedIngestionStrategy": "Selective local subset"
+        "supportedIngestionStrategy": "Selective local subset",
+        "fileFormats": [
+          "CSV"
+        ],
+        "availableFields": [
+          "Partial acquisition sample, portion, nutrient, conversion-factor, provenance, input-food and lookup tables; see specialist receipt"
+        ],
+        "sourceVersion": null
+      },
+      "integration": {
+        "testEvidence": [
+          "docs/agent-handoffs/BLOOM_DATABASE_ACQUISITION_20261208.md",
+          "docs/agent-handoffs/BLOOM_FDC_PROVENANCE_ACQUISITION_20261208.md",
+          "docs/agent-handoffs/BLOOM_FDC_PARTIAL_ACQUISITION_20261208.md"
+        ],
+        "knownGaps": [
+          "Specialist received 12 distinct CSV tables (80,962 rows, including 90 provenance lookup rows); component/release identity unknown, original package not in Git.",
+          "Missing food.csv and food_nutrient.csv; no food-level FK or composition validation. Do not classify supplied files as Foundation-only or mix releases."
+        ]
       }
     },
     {
@@ -3630,7 +3663,7 @@
       "status": {
         "discovery": "Triaged",
         "rights": "Review pending",
-        "acquisition": null,
+        "acquisition": "Subset acquired",
         "technicalIntegration": null,
         "scientificQualification": "Not assessed"
       },
@@ -3661,6 +3694,17 @@
       },
       "technical": {
         "supportedIngestionStrategy": "Selective local subset"
+      },
+      "integration": {
+        "existingBloomImplementationReferences": [
+          "shared/data/planning-foods.json"
+        ],
+        "testEvidence": [
+          "docs/agent-handoffs/BLOOM_DATABASE_ACQUISITION_20261208.md"
+        ],
+        "knownGaps": [
+          "27 existing unique SR Legacy planning-food rows inspected by specialist, 21 nutrient IDs; not comprehensive source release or independently validated runtime."
+        ]
       }
     },
     {
@@ -3692,7 +3736,10 @@
           "server/products.ts"
         ],
         "knownGaps": [
-          "Existing versioned local catalogue 2021–2023; verify current manifest/rights and remaining coverage only when selected."
+          "Existing manifest reports 5,431 records and 21 nutrient IDs; archive not independently rehashed in specialist review. Preserve working catalogue; verify only scoped gaps."
+        ],
+        "testEvidence": [
+          "docs/agent-handoffs/BLOOM_DATABASE_ACQUISITION_20261208.md"
         ]
       },
       "identity": {
@@ -3828,12 +3875,16 @@
       "status": {
         "discovery": "Triaged",
         "rights": "Review pending",
-        "acquisition": null,
-        "technicalIntegration": null,
+        "acquisition": "Subset acquired",
+        "technicalIntegration": "Not started",
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 1
+        "tier": 1,
+        "nextIndependentlyUsefulImplementationSlice": "When relevant food slice selected, retrieve exact official 2026 archive, verify SHA and included terms, reproduce specialist validation, stage compact canonical source-native mapping and one search→review→confirmed intake path; keep 2015 historical only. No duplicate store.",
+        "currentBlockers": [
+          "Original bytes not committed; retrieve independently or materialize authorized specialist package; verify exact release and rights."
+        ]
       },
       "classifications": [
         "Authoritative factual database"
@@ -3844,7 +3895,14 @@
           "docs/architecture/BLOOM_CANADIAN_NUTRITION_LNHPD_SOURCE_NATIVE_HANDOFF_20261122.md"
         ],
         "knownGaps": [
-          "Existing mapping and 2026 source contract, not proof of acquired CNF dataset. Verify actual current snapshot."
+          "Specialist acquired and validated user-supplied original bytes; archive/package not in Git, Codex byte access and official identity not verified.",
+          "2026: quarantine 82 nonzero assumed-zero contradictions and missing measure description for food 1728/type 6/measure 1116; retain raw source.",
+          "2015 separate version, 146 missing measure references, one missing food source, one missing nutrient definition, 79 nonzero assumed-zero conflicts; no silent repair.",
+          "No runtime integration, semantic mapping verification or row-level version diff established."
+        ],
+        "testEvidence": [
+          "docs/agent-handoffs/BLOOM_CNF_2026_ACQUISITION_20261208.md",
+          "docs/agent-handoffs/BLOOM_CNF_2015_ACQUISITION_20261208.md"
         ]
       },
       "identity": {
@@ -3858,14 +3916,35 @@
         "apiAvailability": "Not verified",
         "authenticationRequirements": null,
         "licenceIdentifier": null,
-        "licenceEvidence": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109?res_page=1",
-        "accessRestrictions": "Prior Bloom contract identifies OGL Canada; verify exact dataset licence and attribution before acquisition.",
+        "licenceEvidence": "docs/agent-handoffs/BLOOM_CNF_2026_ACQUISITION_20261208.md; docs/agent-handoffs/BLOOM_CNF_2015_ACQUISITION_20261208.md",
+        "accessRestrictions": "2026 guide permits commercial/noncommercial dataset use with accuracy, attribution, no endorsement, as-is/reference-only and no nutrient-value modification except serving rescaling. Guide reproduction separately restricted. Verify official bytes and exact terms before admission.",
         "rightsAssessmentDate": "2026-12-08",
-        "rightsAssessmentStatus": "Preliminary official documentation triage only; exact release/purpose approval pending"
+        "rightsAssessmentStatus": "Specialist inspected release-specific included guides; exact official archive identity and purpose-specific admission still pending. Dataset rights distinct from guide reproduction. AI training not cleared.",
+        "attributionRequirements": [
+          "Canadian Nutrient File, Health Canada, 2026",
+          "For historical 2015 source: Canadian Nutrient File, Health Canada, 2015"
+        ]
       },
       "technical": {
         "supportedIngestionStrategy": "Compact local search index",
-        "sourceVersion": "2026"
+        "sourceVersion": "2026 preferred; 2015 separately retained",
+        "datasetChecksum": "2026 user-supplied archive SHA256 f5faad8977ee6bbdd9d69c8649077cacd87d8658ad200509a4047db1e29edcdd; 2015 SHA256 fb77503d88186844cc2c27b39432d755505f97a789c97fc5973a30d0cd4b0367",
+        "recordCount": 603000,
+        "fileFormats": [
+          "ZIP",
+          "CSV (2026 UTF-8 BOM)"
+        ],
+        "sourceNativeIdentifiers": [
+          "2026 Food_Code",
+          "2026 Nutrient_Code",
+          "2026 Measure_Type_Code + Measure_Code",
+          "2015 FoodID and NutrientID distinct from native codes"
+        ],
+        "measurementUnits": [
+          "Native nutrient units per 100 g edible portion",
+          "2026 type 6 household conversion already grams",
+          "2015 conversion factor ×100 g; never apply to 2026"
+        ]
       }
     },
     {
