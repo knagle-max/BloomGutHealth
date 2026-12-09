@@ -1,0 +1,410 @@
+{
+  "manifest": {
+    "id": "BIO-005",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 7,
+      "relationships": 6,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-005",
+    "summary": "Mucin, epithelial metabolism and barrier ecology",
+    "entities": [
+      {
+        "id": "candidate:bio:akk-muct",
+        "label": "Akkermansia muciniphila MucT",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "cultureCollections": [
+            "ATCC BAA-835",
+            "CIP 107961"
+          ],
+          "typeStrain": true
+        }
+      },
+      {
+        "id": "candidate:bio:mucin",
+        "label": "Intestinal mucin",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:pparg",
+        "label": "PPAR-γ",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:colonocyte-betaoxidation",
+        "label": "Colonocyte β-oxidation",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:oxygen",
+        "label": "Oxygen",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:nitrate",
+        "label": "Nitrate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:enterobacteriaceae-study",
+        "label": "Enterobacteriaceae studied group",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "family; study context"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-005:akk-mucin",
+        "from": "candidate:bio:akk-muct",
+        "to": "candidate:bio:mucin",
+        "claim": "Type strain characterized as mucin-degrading.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Human intestinal type strain MucT",
+        "limitation": "Culture phenotype is not a measure of mucus barrier thickness or integrity.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "derrien2004"
+        ]
+      },
+      {
+        "id": "bio-005:pp-beta",
+        "from": "candidate:bio:pparg",
+        "to": "candidate:bio:colonocyte-betaoxidation",
+        "claim": "Epithelial PPAR-γ signalling promoted oxidative colonocyte metabolism.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse colonocytes and Caco-2 cells",
+        "limitation": "Preclinical physiology; cannot infer human permeability or treat dysbiosis.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "byndloss2017"
+        ]
+      },
+      {
+        "id": "bio-005:beta-oxy",
+        "from": "candidate:bio:colonocyte-betaoxidation",
+        "to": "candidate:bio:oxygen",
+        "claim": "Oxidative epithelial metabolism contributed to reduced luminal oxygen availability.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse colonocytes and Caco-2 cells",
+        "limitation": "Preclinical physiology; cannot infer human permeability or treat dysbiosis.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "byndloss2017"
+        ]
+      },
+      {
+        "id": "bio-005:pp-nitrate",
+        "from": "candidate:bio:pparg",
+        "to": "candidate:bio:nitrate",
+        "claim": "PPAR-γ-associated homeostasis limits host-derived nitrate availability.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse colonocytes and Caco-2 cells",
+        "limitation": "Preclinical physiology; cannot infer human permeability or treat dysbiosis.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "byndloss2017"
+        ]
+      },
+      {
+        "id": "bio-005:oxy-ent",
+        "from": "candidate:bio:oxygen",
+        "to": "candidate:bio:enterobacteriaceae-study",
+        "claim": "Respiratory electron acceptor availability contributes to expansion in the studied ecological setting.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse colonocytes and Caco-2 cells",
+        "limitation": "Preclinical physiology; cannot infer human permeability or treat dysbiosis.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "byndloss2017"
+        ]
+      },
+      {
+        "id": "bio-005:nitrate-ent",
+        "from": "candidate:bio:nitrate",
+        "to": "candidate:bio:enterobacteriaceae-study",
+        "claim": "Nitrate can support growth of studied facultative anaerobes.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse colonocytes and Caco-2 cells",
+        "limitation": "Preclinical physiology; cannot infer human permeability or treat dysbiosis.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "byndloss2017"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "derrien2004",
+        "title": "Derrien et al. A. muciniphila type strain",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15388697/",
+        "design": "isolation and phenotypic characterization",
+        "population": "Human intestinal type strain MucT",
+        "limitation": "Culture phenotype is not a measure of mucus barrier thickness or integrity.",
+        "locator": "Abstract; type strain designation",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "byndloss2017",
+        "title": "Byndloss et al. Microbiota-activated PPAR-γ signalling",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642957/",
+        "design": "mouse genetic and intervention experiments; cell models",
+        "population": "mouse colonocytes and Caco-2 cells",
+        "limitation": "Preclinical physiology; cannot infer human permeability or treat dysbiosis.",
+        "locator": "Results and abstract",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-005",
+  "title": "Mucin, epithelial metabolism and barrier ecology",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-005:akk-mucin",
+      "predicate": "utilizes",
+      "experimentSystem": "culture",
+      "endpoint": "mucin utilization",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": "MucT",
+      "tissue": null,
+      "conditions": "Human intestinal type strain MucT",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "derrien2004",
+      "sourceLocator": "Abstract; type strain designation",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Culture phenotype is not a measure of mucus barrier thickness or integrity."
+    },
+    {
+      "relationshipId": "bio-005:pp-beta",
+      "predicate": "promotes",
+      "experimentSystem": "mouse experiments",
+      "endpoint": "colonocyte metabolic state",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": "colon epithelium",
+      "conditions": "mouse colonocytes and Caco-2 cells",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "byndloss2017",
+      "sourceLocator": "Results and abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical physiology; cannot infer human permeability or treat dysbiosis."
+    },
+    {
+      "relationshipId": "bio-005:beta-oxy",
+      "predicate": "limits_luminal_availability",
+      "experimentSystem": "mouse experiments",
+      "endpoint": "oxygen availability",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mouse colonocytes and Caco-2 cells",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "byndloss2017",
+      "sourceLocator": "Results and abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical physiology; cannot infer human permeability or treat dysbiosis."
+    },
+    {
+      "relationshipId": "bio-005:pp-nitrate",
+      "predicate": "limits_luminal_availability",
+      "experimentSystem": "mouse and cell experiments",
+      "endpoint": "nitrate availability",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mouse colonocytes and Caco-2 cells",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "byndloss2017",
+      "sourceLocator": "Results and abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical physiology; cannot infer human permeability or treat dysbiosis."
+    },
+    {
+      "relationshipId": "bio-005:oxy-ent",
+      "predicate": "supports_respiration",
+      "experimentSystem": "mouse experiments",
+      "endpoint": "bacterial expansion",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mouse colonocytes and Caco-2 cells",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "byndloss2017",
+      "sourceLocator": "Results and abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical physiology; cannot infer human permeability or treat dysbiosis."
+    },
+    {
+      "relationshipId": "bio-005:nitrate-ent",
+      "predicate": "supports_respiration",
+      "experimentSystem": "mouse experiments",
+      "endpoint": "bacterial expansion",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mouse colonocytes and Caco-2 cells",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "byndloss2017",
+      "sourceLocator": "Results and abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical physiology; cannot infer human permeability or treat dysbiosis."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Does more mucin degradation imply a damaged barrier?",
+      "alternatives": [
+        "mucin secretion",
+        "turnover",
+        "substrate availability",
+        "inflammation",
+        "community context"
+      ],
+      "requiredMeasurements": [
+        "barrier-specific endpoint",
+        "mucus turnover",
+        "clinical context"
+      ],
+      "boundary": "No mucin-utilizer abundance to permeability score."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:akk-muct",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:mucin",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:pparg",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:colonocyte-betaoxidation",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:oxygen",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:nitrate",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:enterobacteriaceae-study",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "manifest": {
+    "id": "BIO-007",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 7,
+      "relationships": 2,
+      "sources": 1,
+      "reactions": 1,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-007",
+    "summary": "One-carbon metabolism and folate reference",
+    "entities": [
+      {
+        "id": "candidate:bio:5mthf",
+        "label": "5-methyltetrahydrofolate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:folate-metabolism",
+        "label": "Folate and pterine metabolism",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "externalId": "R-HSA-196757"
+        }
+      },
+      {
+        "id": "candidate:bio:5mthf-polyglu",
+        "label": "5-methyl-THF polyglutamate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:glutamate",
+        "label": "L-glutamate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:atp",
+        "label": "ATP",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:phosphate",
+        "label": "Inorganic phosphate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:adp",
+        "label": "ADP",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-007:mthf-fol",
+        "from": "candidate:bio:5mthf",
+        "to": "candidate:bio:folate-metabolism",
+        "claim": "5-methyl-THF participates in folate metabolism.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Reference pathway; source release and individual reaction records pending.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-folate"
+        ]
+      },
+      {
+        "id": "bio-007:polyglutamate",
+        "from": "candidate:bio:5mthf",
+        "to": "candidate:bio:5mthf-polyglu",
+        "claim": "Folate polyglutamylation adds glutamate with ATP consumption.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Reference pathway; source release and individual reaction records pending.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-folate"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "reactome-folate",
+        "title": "Reactome R-HSA-196757 Folate and pterine metabolism",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/pathway/Reactome%3AR-HSA-196757",
+        "design": "curated pathway mirror",
+        "population": "Homo sapiens",
+        "limitation": "Reference pathway; source release and individual reaction records pending.",
+        "locator": "Pathway reaction listing",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-007",
+  "title": "One-carbon metabolism and folate reference",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-007:mthf-fol",
+      "predicate": "participates_in",
+      "experimentSystem": "curated reference",
+      "endpoint": "pathway membership",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-folate",
+      "sourceLocator": "Pathway reaction listing",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference pathway; source release and individual reaction records pending."
+    },
+    {
+      "relationshipId": "bio-007:polyglutamate",
+      "predicate": "converted_to",
+      "experimentSystem": "curated reference",
+      "endpoint": "reaction listing",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-folate",
+      "sourceLocator": "Pathway reaction listing",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference pathway; source release and individual reaction records pending."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [
+    {
+      "id": "bio-007:folate-polyglutamylation",
+      "reactants": [
+        {
+          "id": "candidate:bio:5mthf",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:glutamate",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:atp",
+          "n": 1
+        }
+      ],
+      "products": [
+        {
+          "id": "candidate:bio:5mthf-polyglu",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:phosphate",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:adp",
+          "n": 1
+        }
+      ],
+      "sourceId": "reactome-folate",
+      "balance": "reference equation; exact chain length, atom and charge balance pending",
+      "compartment": null
+    }
+  ],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Does a common MTHFR genotype establish methylation capacity?",
+      "alternatives": [
+        "folate status",
+        "B12 status",
+        "renal function",
+        "other pathway enzymes"
+      ],
+      "requiredMeasurements": [
+        "genotype orientation verified by Genetics Specialist",
+        "relevant biomarkers"
+      ],
+      "boundary": "No genotype-to-enzyme-activity or supplement dosing inference."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:5mthf",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:folate-metabolism",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:5mthf-polyglu",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:glutamate",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:atp",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:phosphate",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:adp",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "C1",
+    "study_ids": [
+      "REDUCE-IT",
+      "STRENGTH"
+    ],
+    "interpretation": "Different formulations and comparators; divergent results do not prove a universal omega-3 class effect.",
+    "resolution": "retain separately",
+    "consumer_eligible": false
+  },
+  {
+    "id": "C2",
+    "study_ids": [
+      "SB-2016",
+      "SB-2006"
+    ],
+    "interpretation": "Differing preventive outcomes; strain, protocol and population comparability unresolved.",
+    "resolution": "retain both; no pooled inference",
+    "consumer_eligible": false
+  },
+  {
+    "id": "C3",
+    "study_ids": [
+      "CREATINE-2025"
+    ],
+    "interpretation": "Benefit differs by measured strength endpoint; no universal performance claim.",
+    "resolution": "preserve outcome-specific null results",
+    "consumer_eligible": false
+  }
+]

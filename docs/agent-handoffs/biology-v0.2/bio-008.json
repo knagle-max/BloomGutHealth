@@ -1,0 +1,342 @@
+{
+  "manifest": {
+    "id": "BIO-008",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 6,
+      "relationships": 5,
+      "sources": 1,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-008",
+    "summary": "Polyphenol metabolism and urolithin intermediates",
+    "entities": [
+      {
+        "id": "candidate:bio:ellagic-acid",
+        "label": "Ellagic acid",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:urolithin-m5",
+        "label": "Urolithin M-5",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:urolithin-m6",
+        "label": "Urolithin M-6",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:urolithin-c",
+        "label": "Urolithin C",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:g-pamelaeae-dsm19378",
+        "label": "Gordonibacter pamelaeae DSM 19378T",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "cultureCollection": "DSM 19378",
+          "typeStrain": true
+        }
+      },
+      {
+        "id": "candidate:bio:g-urolithinfaciens-study",
+        "label": "Gordonibacter urolithinfaciens studied isolate",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolate; accession pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-008:ea-m5",
+        "from": "candidate:bio:ellagic-acid",
+        "to": "candidate:bio:urolithin-m5",
+        "claim": "Intermediate in the reported culture time course.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+        "limitation": "Culture results are not personal urolithin metabotype or clinical effects.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "selma2014"
+        ]
+      },
+      {
+        "id": "bio-008:m5-m6",
+        "from": "candidate:bio:urolithin-m5",
+        "to": "candidate:bio:urolithin-m6",
+        "claim": "Intermediate in the reported culture time course.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+        "limitation": "Culture results are not personal urolithin metabotype or clinical effects.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "selma2014"
+        ]
+      },
+      {
+        "id": "bio-008:m6-c",
+        "from": "candidate:bio:urolithin-m6",
+        "to": "candidate:bio:urolithin-c",
+        "claim": "Intermediate in the reported culture time course.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+        "limitation": "Culture results are not personal urolithin metabotype or clinical effects.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "selma2014"
+        ]
+      },
+      {
+        "id": "bio-008:gp-uc",
+        "from": "candidate:bio:g-pamelaeae-dsm19378",
+        "to": "candidate:bio:urolithin-c",
+        "claim": "Studied isolate converted ellagic acid to urolithin C via intermediate products.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+        "limitation": "Culture results are not personal urolithin metabotype or clinical effects.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "selma2014"
+        ]
+      },
+      {
+        "id": "bio-008:gu-uc",
+        "from": "candidate:bio:g-urolithinfaciens-study",
+        "to": "candidate:bio:urolithin-c",
+        "claim": "Studied isolate converted ellagic acid to urolithin C via intermediate products.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+        "limitation": "Culture results are not personal urolithin metabotype or clinical effects.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "selma2014"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "selma2014",
+        "title": "Selma et al. Ellagic acid conversion by Gordonibacter",
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2014/fo/c4fo00092g",
+        "design": "isolate culture time course",
+        "population": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+        "limitation": "Culture results are not personal urolithin metabotype or clinical effects.",
+        "locator": "Figure 2 description and study summary",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-008",
+  "title": "Polyphenol metabolism and urolithin intermediates",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-008:ea-m5",
+      "predicate": "observed_transformation_sequence",
+      "experimentSystem": "isolate culture",
+      "endpoint": "metabolite time course",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "selma2014",
+      "sourceLocator": "Figure 2 description and study summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Culture results are not personal urolithin metabotype or clinical effects."
+    },
+    {
+      "relationshipId": "bio-008:m5-m6",
+      "predicate": "observed_transformation_sequence",
+      "experimentSystem": "isolate culture",
+      "endpoint": "metabolite time course",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "selma2014",
+      "sourceLocator": "Figure 2 description and study summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Culture results are not personal urolithin metabotype or clinical effects."
+    },
+    {
+      "relationshipId": "bio-008:m6-c",
+      "predicate": "observed_transformation_sequence",
+      "experimentSystem": "isolate culture",
+      "endpoint": "metabolite time course",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "selma2014",
+      "sourceLocator": "Figure 2 description and study summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Culture results are not personal urolithin metabotype or clinical effects."
+    },
+    {
+      "relationshipId": "bio-008:gp-uc",
+      "predicate": "produces_in_culture",
+      "experimentSystem": "isolate culture",
+      "endpoint": "urolithin C",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "selma2014",
+      "sourceLocator": "Figure 2 description and study summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Culture results are not personal urolithin metabotype or clinical effects."
+    },
+    {
+      "relationshipId": "bio-008:gu-uc",
+      "predicate": "produces_in_culture",
+      "experimentSystem": "isolate culture",
+      "endpoint": "urolithin C",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "G. urolithinfaciens studied isolate and G. pamelaeae DSM 19378T",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "selma2014",
+      "sourceLocator": "Figure 2 description and study summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Culture results are not personal urolithin metabotype or clinical effects."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Does walnut intake establish urolithin A exposure?",
+      "alternatives": [
+        "ellagitannin content",
+        "substrate release",
+        "metabotype",
+        "downstream microbial partners",
+        "absorption"
+      ],
+      "requiredMeasurements": [
+        "targeted urolithins and timing"
+      ],
+      "boundary": "No claim that Gordonibacter alone produces urolithin A."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:ellagic-acid",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:urolithin-m5",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:urolithin-m6",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:urolithin-c",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:g-pamelaeae-dsm19378",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:g-urolithinfaciens-study",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

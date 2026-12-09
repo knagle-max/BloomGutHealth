@@ -1,0 +1,911 @@
+[
+  {
+    "id": "candidate:form:vitamin-a:1",
+    "ingredient_id": "candidate:ingredient:vitamin-a",
+    "name": "retinol",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-a:2",
+    "ingredient_id": "candidate:ingredient:vitamin-a",
+    "name": "retinyl palmitate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-a:3",
+    "ingredient_id": "candidate:ingredient:vitamin-a",
+    "name": "beta-carotene",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:thiamin:1",
+    "ingredient_id": "candidate:ingredient:thiamin",
+    "name": "thiamine hydrochloride",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:thiamin:2",
+    "ingredient_id": "candidate:ingredient:thiamin",
+    "name": "thiamine mononitrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:riboflavin:1",
+    "ingredient_id": "candidate:ingredient:riboflavin",
+    "name": "riboflavin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:riboflavin:2",
+    "ingredient_id": "candidate:ingredient:riboflavin",
+    "name": "riboflavin-5-phosphate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:niacin:1",
+    "ingredient_id": "candidate:ingredient:niacin",
+    "name": "nicotinic acid",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:niacin:2",
+    "ingredient_id": "candidate:ingredient:niacin",
+    "name": "nicotinamide",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:pantothenate:1",
+    "ingredient_id": "candidate:ingredient:pantothenate",
+    "name": "calcium pantothenate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:pantothenate:2",
+    "ingredient_id": "candidate:ingredient:pantothenate",
+    "name": "pantethine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-b6:1",
+    "ingredient_id": "candidate:ingredient:vitamin-b6",
+    "name": "pyridoxine hydrochloride",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-b6:2",
+    "ingredient_id": "candidate:ingredient:vitamin-b6",
+    "name": "pyridoxal-5-phosphate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:biotin:1",
+    "ingredient_id": "candidate:ingredient:biotin",
+    "name": "D-biotin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:folate:1",
+    "ingredient_id": "candidate:ingredient:folate",
+    "name": "folic acid",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:folate:2",
+    "ingredient_id": "candidate:ingredient:folate",
+    "name": "5-MTHF",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:folate:3",
+    "ingredient_id": "candidate:ingredient:folate",
+    "name": "food folate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-b12:1",
+    "ingredient_id": "candidate:ingredient:vitamin-b12",
+    "name": "cyanocobalamin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-b12:2",
+    "ingredient_id": "candidate:ingredient:vitamin-b12",
+    "name": "methylcobalamin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-b12:3",
+    "ingredient_id": "candidate:ingredient:vitamin-b12",
+    "name": "hydroxocobalamin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-b12:4",
+    "ingredient_id": "candidate:ingredient:vitamin-b12",
+    "name": "adenosylcobalamin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-c:1",
+    "ingredient_id": "candidate:ingredient:vitamin-c",
+    "name": "ascorbic acid",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-c:2",
+    "ingredient_id": "candidate:ingredient:vitamin-c",
+    "name": "sodium ascorbate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-d:1",
+    "ingredient_id": "candidate:ingredient:vitamin-d",
+    "name": "ergocalciferol",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-d:2",
+    "ingredient_id": "candidate:ingredient:vitamin-d",
+    "name": "cholecalciferol",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-e:1",
+    "ingredient_id": "candidate:ingredient:vitamin-e",
+    "name": "RRR-alpha-tocopherol",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-e:2",
+    "ingredient_id": "candidate:ingredient:vitamin-e",
+    "name": "all-rac-alpha-tocopherol",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-k:1",
+    "ingredient_id": "candidate:ingredient:vitamin-k",
+    "name": "phylloquinone",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-k:2",
+    "ingredient_id": "candidate:ingredient:vitamin-k",
+    "name": "menaquinone-4",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:vitamin-k:3",
+    "ingredient_id": "candidate:ingredient:vitamin-k",
+    "name": "menaquinone-7",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:calcium:1",
+    "ingredient_id": "candidate:ingredient:calcium",
+    "name": "calcium carbonate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:calcium:2",
+    "ingredient_id": "candidate:ingredient:calcium",
+    "name": "calcium citrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:magnesium:1",
+    "ingredient_id": "candidate:ingredient:magnesium",
+    "name": "magnesium citrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:magnesium:2",
+    "ingredient_id": "candidate:ingredient:magnesium",
+    "name": "magnesium oxide",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:magnesium:3",
+    "ingredient_id": "candidate:ingredient:magnesium",
+    "name": "magnesium bisglycinate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:zinc:1",
+    "ingredient_id": "candidate:ingredient:zinc",
+    "name": "zinc gluconate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:zinc:2",
+    "ingredient_id": "candidate:ingredient:zinc",
+    "name": "zinc sulfate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:zinc:3",
+    "ingredient_id": "candidate:ingredient:zinc",
+    "name": "zinc picolinate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:copper:1",
+    "ingredient_id": "candidate:ingredient:copper",
+    "name": "copper gluconate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:copper:2",
+    "ingredient_id": "candidate:ingredient:copper",
+    "name": "copper sulfate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:iron:1",
+    "ingredient_id": "candidate:ingredient:iron",
+    "name": "ferrous sulfate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:iron:2",
+    "ingredient_id": "candidate:ingredient:iron",
+    "name": "ferrous fumarate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:iron:3",
+    "ingredient_id": "candidate:ingredient:iron",
+    "name": "ferrous bisglycinate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:selenium:1",
+    "ingredient_id": "candidate:ingredient:selenium",
+    "name": "selenomethionine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:selenium:2",
+    "ingredient_id": "candidate:ingredient:selenium",
+    "name": "sodium selenite",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:iodine:1",
+    "ingredient_id": "candidate:ingredient:iodine",
+    "name": "potassium iodide",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:iodine:2",
+    "ingredient_id": "candidate:ingredient:iodine",
+    "name": "potassium iodate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:manganese:1",
+    "ingredient_id": "candidate:ingredient:manganese",
+    "name": "manganese sulfate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:manganese:2",
+    "ingredient_id": "candidate:ingredient:manganese",
+    "name": "manganese gluconate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:sodium:1",
+    "ingredient_id": "candidate:ingredient:sodium",
+    "name": "sodium chloride",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:sodium:2",
+    "ingredient_id": "candidate:ingredient:sodium",
+    "name": "sodium citrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:potassium:1",
+    "ingredient_id": "candidate:ingredient:potassium",
+    "name": "potassium chloride",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:potassium:2",
+    "ingredient_id": "candidate:ingredient:potassium",
+    "name": "potassium citrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:choline:1",
+    "ingredient_id": "candidate:ingredient:choline",
+    "name": "choline bitartrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:choline:2",
+    "ingredient_id": "candidate:ingredient:choline",
+    "name": "phosphatidylcholine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:choline:3",
+    "ingredient_id": "candidate:ingredient:choline",
+    "name": "alpha-GPC",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:creatine:1",
+    "ingredient_id": "candidate:ingredient:creatine",
+    "name": "creatine monohydrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:creatine:2",
+    "ingredient_id": "candidate:ingredient:creatine",
+    "name": "creatine hydrochloride",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:whey:1",
+    "ingredient_id": "candidate:ingredient:whey",
+    "name": "concentrate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:whey:2",
+    "ingredient_id": "candidate:ingredient:whey",
+    "name": "isolate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:whey:3",
+    "ingredient_id": "candidate:ingredient:whey",
+    "name": "hydrolysate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:casein:1",
+    "ingredient_id": "candidate:ingredient:casein",
+    "name": "micellar casein",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:casein:2",
+    "ingredient_id": "candidate:ingredient:casein",
+    "name": "caseinate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:leucine:1",
+    "ingredient_id": "candidate:ingredient:leucine",
+    "name": "L-leucine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:glutamine:1",
+    "ingredient_id": "candidate:ingredient:glutamine",
+    "name": "L-glutamine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:glycine:1",
+    "ingredient_id": "candidate:ingredient:glycine",
+    "name": "glycine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:citrulline:1",
+    "ingredient_id": "candidate:ingredient:citrulline",
+    "name": "L-citrulline",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:citrulline:2",
+    "ingredient_id": "candidate:ingredient:citrulline",
+    "name": "citrulline malate",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:beta-alanine:1",
+    "ingredient_id": "candidate:ingredient:beta-alanine",
+    "name": "beta-alanine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:epa:1",
+    "ingredient_id": "candidate:ingredient:epa",
+    "name": "free fatty acid",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:epa:2",
+    "ingredient_id": "candidate:ingredient:epa",
+    "name": "ethyl ester",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:epa:3",
+    "ingredient_id": "candidate:ingredient:epa",
+    "name": "triglyceride-bound",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:dha:1",
+    "ingredient_id": "candidate:ingredient:dha",
+    "name": "free fatty acid",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:dha:2",
+    "ingredient_id": "candidate:ingredient:dha",
+    "name": "ethyl ester",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:dha:3",
+    "ingredient_id": "candidate:ingredient:dha",
+    "name": "triglyceride-bound",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:ala:1",
+    "ingredient_id": "candidate:ingredient:ala",
+    "name": "ALA",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:inulin:1",
+    "ingredient_id": "candidate:ingredient:inulin",
+    "name": "chicory inulin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:phgg:1",
+    "ingredient_id": "candidate:ingredient:phgg",
+    "name": "PHGG",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:resistant-starch:1",
+    "ingredient_id": "candidate:ingredient:resistant-starch",
+    "name": "RS1",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:resistant-starch:2",
+    "ingredient_id": "candidate:ingredient:resistant-starch",
+    "name": "RS2",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:resistant-starch:3",
+    "ingredient_id": "candidate:ingredient:resistant-starch",
+    "name": "RS3",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:resistant-starch:4",
+    "ingredient_id": "candidate:ingredient:resistant-starch",
+    "name": "RS4",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:resistant-starch:5",
+    "ingredient_id": "candidate:ingredient:resistant-starch",
+    "name": "RS5",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:psyllium:1",
+    "ingredient_id": "candidate:ingredient:psyllium",
+    "name": "Plantago ovata husk",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:acacia:1",
+    "ingredient_id": "candidate:ingredient:acacia",
+    "name": "gum arabic",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:s-boulardii:1",
+    "ingredient_id": "candidate:ingredient:s-boulardii",
+    "name": "S. cerevisiae var. boulardii",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:lgg:1",
+    "ingredient_id": "candidate:ingredient:lgg",
+    "name": "Lactobacillus rhamnosus GG",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:lgg:2",
+    "ingredient_id": "candidate:ingredient:lgg",
+    "name": "ATCC 53103",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:bromelain:1",
+    "ingredient_id": "candidate:ingredient:bromelain",
+    "name": "stem bromelain",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:bromelain:2",
+    "ingredient_id": "candidate:ingredient:bromelain",
+    "name": "fruit bromelain",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:nattokinase:1",
+    "ingredient_id": "candidate:ingredient:nattokinase",
+    "name": "subtilisin NAT",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:collagen:1",
+    "ingredient_id": "candidate:ingredient:collagen",
+    "name": "hydrolyzed collagen",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:coq10:1",
+    "ingredient_id": "candidate:ingredient:coq10",
+    "name": "ubiquinone",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:coq10:2",
+    "ingredient_id": "candidate:ingredient:coq10",
+    "name": "ubiquinol",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:curcumin:1",
+    "ingredient_id": "candidate:ingredient:curcumin",
+    "name": "curcumin",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:curcumin:2",
+    "ingredient_id": "candidate:ingredient:curcumin",
+    "name": "curcuminoid extract",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:berberine:1",
+    "ingredient_id": "candidate:ingredient:berberine",
+    "name": "berberine chloride",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:quercetin:1",
+    "ingredient_id": "candidate:ingredient:quercetin",
+    "name": "quercetin aglycone",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:quercetin:2",
+    "ingredient_id": "candidate:ingredient:quercetin",
+    "name": "quercetin glycosides",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:nac:1",
+    "ingredient_id": "candidate:ingredient:nac",
+    "name": "NAC",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:form:nac:2",
+    "ingredient_id": "candidate:ingredient:nac",
+    "name": "acetylcysteine",
+    "measurement_basis": "must_resolve_from_source",
+    "chemical_identifier": null,
+    "therapeutic_equivalence": null,
+    "consumer_eligible": false
+  }
+]

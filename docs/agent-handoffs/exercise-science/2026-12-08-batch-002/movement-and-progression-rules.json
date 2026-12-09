@@ -1,0 +1,149 @@
+[
+  {
+    "id": "R01",
+    "scope": "numeric resistance",
+    "comparability": "same confirmed exercise revision, equipment instance/configuration, load convention, side, working role and comparable ROM",
+    "proposal": "repeat comfortable completed performance; use existing double-progression-v6 thresholds and actual available increment; do not guess",
+    "abstain": "no baseline, large step, new/worsening pain, changed configuration",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R02",
+    "scope": "fixed numerical loads",
+    "comparability": "same fixed implement and load basis",
+    "proposal": "add a rep in appropriate goal range, improve controlled range or repeat; only suggest available next mass",
+    "abstain": "next mass too large or absent; no requirement to increase",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R03",
+    "scope": "adjustable load",
+    "comparability": "same device and known available increments",
+    "proposal": "use exact list, not presumed uniform step; preserve original units",
+    "abstain": "unknown selectable values",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R04",
+    "scope": "elastic band resistance",
+    "comparability": "same named band revision, configuration, anchor, active strands and ROM",
+    "proposal": "increase repetitions or controlled duration with same band; optionally establish separate baseline with a confirmed user-ordered stronger band",
+    "abstain": "no equivalent kg or inferred colour hierarchy; mixed loading not automatically progressed",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R05",
+    "scope": "machine assistance",
+    "comparability": "same device and assistance convention",
+    "proposal": "repeat target before offering smaller confirmed assistance setting; treat less assistance as harder",
+    "abstain": "unknown device calibration; no inferred net bodyweight load",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R06",
+    "scope": "bodyweight exercise",
+    "comparability": "same variant, support, ROM, side and added load if any",
+    "proposal": "increase reps, duration or control; new leverage or variant starts distinct baseline",
+    "abstain": "no fictitious bodyweight load or progression requirement",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R07",
+    "scope": "isometric",
+    "comparability": "same joint position, support and effort context",
+    "proposal": "increase duration modestly within goal or repeat; changed lever new baseline",
+    "abstain": "no duration-to-force conversion",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R08",
+    "scope": "cardio",
+    "comparability": "same modality, device or route conditions and intensity context",
+    "proposal": "increase duration first if comfortable; then adjust pace/power or intervals one variable at a time",
+    "abstain": "no fixed universal weekly percentage; symptoms or excessive fatigue prompt hold",
+    "sourceIds": [
+      "ACSM26",
+      "CDC",
+      "TALK"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R09",
+    "scope": "mobility",
+    "comparability": "same movement, range measurement method and support",
+    "proposal": "repeat comfortable controlled range or time; no need to force range",
+    "abstain": "painful end-range, unstable support",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R10",
+    "scope": "balance",
+    "comparability": "same support and task conditions",
+    "proposal": "reduce support only if stable, preferably near secure support; alter one variable",
+    "abstain": "fall risk, dizziness, unsafe surface",
+    "sourceIds": [
+      "ACSM26",
+      "CDC",
+      "TALK"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R11",
+    "scope": "mixed resistance",
+    "comparability": "identical load components and geometry",
+    "proposal": "compare reps/duration without collapsing mass and band/chain force; manually establish baseline after changes",
+    "abstain": "do not sum incompatible quantities",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R12",
+    "scope": "maintenance/recovery",
+    "comparability": "goal and current tolerability",
+    "proposal": "repeat or reduce planned volume/intensity; no automatic load increase",
+    "abstain": "never equate maintenance with failure",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  },
+  {
+    "id": "R13",
+    "scope": "safety and logging",
+    "comparability": "any task",
+    "proposal": "record actual activity faithfully; new/worsening movement discomfort pauses automatic escalation; severe or alarming symptoms warrant assessment",
+    "abstain": "no injury diagnosis or restriction on truthful logging",
+    "sourceIds": [
+      "ACSM26"
+    ],
+    "status": "proposed extension or clarification; existing engine authoritative until approved"
+  }
+]

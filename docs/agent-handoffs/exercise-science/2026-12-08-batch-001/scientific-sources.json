@@ -1,0 +1,21 @@
+[
+  {
+    "id": "ANAT-OPENSTAX-2E",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-chapter-review",
+    "type": "anatomy textbook",
+    "scope": "joint actions and functional anatomy; qualitative inference, not direct exercise experiments"
+  },
+  {
+    "id": "NSCA-TECHNIQUE",
+    "url": "https://www.nsca.com/education/articles/kinetic-select/anaerobic-and-muscle-endurance-development/",
+    "type": "professional technique guidance",
+    "scope": "general resistance training technique; not validation of each muscle role"
+  },
+  {
+    "id": "ACSM-2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+    "doi": "10.1249/MSS.0000000000003897",
+    "type": "overview of reviews / position stand",
+    "scope": "healthy adult resistance training programming; not evidence of individual muscle activation"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "subject_id": "candidate:ingredient:creatine",
+    "exact_substance": "creatine anhydrous",
+    "namespace": "PubChem CID",
+    "identifier": 586,
+    "formula": "C4H9N3O2",
+    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/586",
+    "mapping_relation": "has_specific_chemical_identity_not_family_equivalence",
+    "consumer_eligible": false
+  },
+  {
+    "subject_id": "candidate:ingredient:vitamin-d",
+    "exact_substance": "cholecalciferol",
+    "namespace": "PubChem CID",
+    "identifier": 5280795,
+    "formula": "C27H44O",
+    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5280795",
+    "mapping_relation": "has_specific_chemical_identity_not_family_equivalence",
+    "consumer_eligible": false
+  },
+  {
+    "subject_id": "candidate:ingredient:vitamin-c",
+    "exact_substance": "L-ascorbic acid",
+    "namespace": "PubChem CID",
+    "identifier": 54670067,
+    "formula": "C6H8O6",
+    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/54670067",
+    "mapping_relation": "has_specific_chemical_identity_not_family_equivalence",
+    "consumer_eligible": false
+  },
+  {
+    "subject_id": "candidate:drug:metformin",
+    "exact_substance": "metformin free base",
+    "namespace": "PubChem CID",
+    "identifier": 4091,
+    "formula": "C4H11N5",
+    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4091",
+    "mapping_relation": "has_specific_chemical_identity_not_family_equivalence",
+    "consumer_eligible": false
+  },
+  {
+    "subject_id": "candidate:drug:metformin",
+    "exact_substance": "metformin hydrochloride",
+    "namespace": "PubChem CID",
+    "identifier": 14219,
+    "formula": "C4H12ClN5",
+    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/14219",
+    "mapping_relation": "has_specific_chemical_identity_not_family_equivalence",
+    "consumer_eligible": false
+  }
+]

@@ -1,0 +1,612 @@
+{
+  "manifest": {
+    "id": "BIO-004",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 11,
+      "relationships": 10,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-004",
+    "summary": "Microbial B-vitamin capability and human absorption",
+    "entities": [
+      {
+        "id": "candidate:bio:gut-genome-panel-256",
+        "label": "Human gut microbial genome panel (256 organisms)",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study cohort, not a taxon"
+        }
+      },
+      {
+        "id": "candidate:bio:b1",
+        "label": "Thiamine",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b2",
+        "label": "Riboflavin",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b3",
+        "label": "Niacin",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b5",
+        "label": "Pantothenate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b6",
+        "label": "Vitamin B6",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b7",
+        "label": "Biotin",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b9",
+        "label": "Folate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b12",
+        "label": "Cobalamin",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:ileum",
+        "label": "Ileum",
+        "kind": "anatomical-site",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:colon",
+        "label": "Colon",
+        "kind": "anatomical-site",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-004:b1",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b1",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Thiamine across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b2",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b2",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Riboflavin across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b3",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b3",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Niacin across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b5",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b5",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Pantothenate across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b6",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b6",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Vitamin B6 across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b7",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b7",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Biotin across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b9",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b9",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Folate across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b12",
+        "from": "candidate:bio:gut-genome-panel-256",
+        "to": "candidate:bio:b12",
+        "claim": "Genome survey identified candidate biosynthetic capabilities for Cobalamin across the panel, not every member.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "magnusdottir2015"
+        ]
+      },
+      {
+        "id": "bio-004:b12-ileum",
+        "from": "candidate:bio:b12",
+        "to": "candidate:bio:ileum",
+        "claim": "Physiological cobalamin absorption occurs in the ileum.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human physiology and microbial studies",
+        "limitation": "Colonic synthesis and ileal absorption are spatially distinct; no estimate of net vitamin delivery.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "micronutrient-review2021"
+        ]
+      },
+      {
+        "id": "bio-004:colon-b12",
+        "from": "candidate:bio:colon",
+        "to": "candidate:bio:b12",
+        "claim": "Colonic bacterial cobalamin production is unlikely to supply substantial absorbable cobalamin through the normal ileal pathway.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human physiology and microbial studies",
+        "limitation": "Colonic synthesis and ileal absorption are spatially distinct; no estimate of net vitamin delivery.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "micronutrient-review2021"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "magnusdottir2015",
+        "title": "Magnúsdóttir et al. B-vitamin biosynthetic capabilities",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403557/",
+        "design": "comparative genome annotation",
+        "population": "256 human gut microorganisms",
+        "limitation": "Predicted capacity is not measured synthesis, release or human absorption.",
+        "locator": "Methods and discussion; 256 genomes",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "micronutrient-review2021",
+        "title": "Intestinal microbiota and micronutrient bioavailability",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7611859/",
+        "design": "review",
+        "population": "human physiology and microbial studies",
+        "limitation": "Colonic synthesis and ileal absorption are spatially distinct; no estimate of net vitamin delivery.",
+        "locator": "Section on microbial vitamin synthesis and absorption",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-004",
+  "title": "Microbial B-vitamin capability and human absorption",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-004:b1",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b2",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b3",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b5",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b6",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b7",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b9",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b12",
+      "predicate": "has_predicted_biosynthetic_capability",
+      "experimentSystem": "in silico annotation",
+      "endpoint": "pathway presence prediction",
+      "measurementClass": "genomic_prediction",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "256 human gut microorganisms",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "magnusdottir2015",
+      "sourceLocator": "Methods and discussion; 256 genomes",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Predicted capacity is not measured synthesis, release or human absorption."
+    },
+    {
+      "relationshipId": "bio-004:b12-ileum",
+      "predicate": "absorbed_at",
+      "experimentSystem": "review",
+      "endpoint": "absorption site",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": "ileum",
+      "conditions": "human physiology and microbial studies",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "micronutrient-review2021",
+      "sourceLocator": "Section on microbial vitamin synthesis and absorption",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Colonic synthesis and ileal absorption are spatially distinct; no estimate of net vitamin delivery."
+    },
+    {
+      "relationshipId": "bio-004:colon-b12",
+      "predicate": "downstream_synthesis_not_equivalent_to_absorption",
+      "experimentSystem": "review",
+      "endpoint": "spatial mismatch",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "human physiology and microbial studies",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "micronutrient-review2021",
+      "sourceLocator": "Section on microbial vitamin synthesis and absorption",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Colonic synthesis and ileal absorption are spatially distinct; no estimate of net vitamin delivery."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Does predicted microbial B12 synthesis explain a serum B12 result?",
+      "alternatives": [
+        "diet",
+        "intrinsic factor",
+        "ileal function",
+        "medication",
+        "assay limitations"
+      ],
+      "requiredMeasurements": [
+        "diet and supplement history",
+        "appropriate clinical biomarkers",
+        "absorption context"
+      ],
+      "boundary": "No microbial vitamin credits in nutrient totals."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:gut-genome-panel-256",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b1",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b2",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b3",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b5",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b6",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b7",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b9",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b12",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:ileum",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:colon",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

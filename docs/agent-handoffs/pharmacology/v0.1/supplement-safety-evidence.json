@@ -1,0 +1,576 @@
+[
+  {
+    "id": "SAFE:candidate:ingredient:vitamin-a",
+    "ingredient_id": "candidate:ingredient:vitamin-a",
+    "signal": "preformed excess and pregnancy risk; beta-carotene smoker risk",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:thiamin",
+    "ingredient_id": "candidate:ingredient:thiamin",
+    "signal": "no established UL is not proof of safety",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:riboflavin",
+    "ingredient_id": "candidate:ingredient:riboflavin",
+    "signal": "limited high-dose safety data",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:niacin",
+    "ingredient_id": "candidate:ingredient:niacin",
+    "signal": "form-specific flushing and liver toxicity",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:pantothenate",
+    "ingredient_id": "candidate:ingredient:pantothenate",
+    "signal": "large amounts may cause diarrhea",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:vitamin-b6",
+    "ingredient_id": "candidate:ingredient:vitamin-b6",
+    "signal": "chronic excess neuropathy",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:biotin",
+    "ingredient_id": "candidate:ingredient:biotin",
+    "signal": "assay interference",
+    "source_ids": [
+      "biotin"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:folate",
+    "ingredient_id": "candidate:ingredient:folate",
+    "signal": "excess folic acid can obscure B12 deficiency",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:vitamin-b12",
+    "ingredient_id": "candidate:ingredient:vitamin-b12",
+    "signal": "form superiority not established universally",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:vitamin-c",
+    "ingredient_id": "candidate:ingredient:vitamin-c",
+    "signal": "GI upset;stone risk in susceptible people",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:vitamin-d",
+    "ingredient_id": "candidate:ingredient:vitamin-d",
+    "signal": "excess hypercalcemia",
+    "source_ids": [
+      "dri"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:vitamin-e",
+    "ingredient_id": "candidate:ingredient:vitamin-e",
+    "signal": "high supplemental intake bleeding concern",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:vitamin-k",
+    "ingredient_id": "candidate:ingredient:vitamin-k",
+    "signal": "warfarin interaction;do not combine K1 and K2 into K1 field",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:calcium",
+    "ingredient_id": "candidate:ingredient:calcium",
+    "signal": "absorption interactions;excess risk",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:magnesium",
+    "ingredient_id": "candidate:ingredient:magnesium",
+    "signal": "diarrhea;renal impairment toxicity risk",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:zinc",
+    "ingredient_id": "candidate:ingredient:zinc",
+    "signal": "chronic excess impairs copper status",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:copper",
+    "ingredient_id": "candidate:ingredient:copper",
+    "signal": "excess liver toxicity",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:iron",
+    "ingredient_id": "candidate:ingredient:iron",
+    "signal": "overload;acute poisoning risk",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:selenium",
+    "ingredient_id": "candidate:ingredient:selenium",
+    "signal": "selenosis from excess",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:iodine",
+    "ingredient_id": "candidate:ingredient:iodine",
+    "signal": "excess can disrupt thyroid function",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:manganese",
+    "ingredient_id": "candidate:ingredient:manganese",
+    "signal": "excess neurotoxicity",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:sodium",
+    "ingredient_id": "candidate:ingredient:sodium",
+    "signal": "excess blood pressure risk",
+    "source_ids": [
+      "dri"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:potassium",
+    "ingredient_id": "candidate:ingredient:potassium",
+    "signal": "hyperkalemia in susceptible patients",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:choline",
+    "ingredient_id": "candidate:ingredient:choline",
+    "signal": "compound mass not choline mass",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:creatine",
+    "ingredient_id": "candidate:ingredient:creatine",
+    "signal": "water mass changes;form equivalence uncertain",
+    "source_ids": [
+      "exercise"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:whey",
+    "ingredient_id": "candidate:ingredient:whey",
+    "signal": "milk allergy;protein vs powder mass",
+    "source_ids": [
+      "exercise"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:casein",
+    "ingredient_id": "candidate:ingredient:casein",
+    "signal": "milk allergy",
+    "source_ids": [
+      "exercise"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:leucine",
+    "ingredient_id": "candidate:ingredient:leucine",
+    "signal": "isolated leucine not complete protein",
+    "source_ids": [
+      "exercise"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:glutamine",
+    "ingredient_id": "candidate:ingredient:glutamine",
+    "signal": "clinical benefit indication-specific",
+    "source_ids": [
+      "exercise"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:glycine",
+    "ingredient_id": "candidate:ingredient:glycine",
+    "signal": "clinical effects insufficiently characterized",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:citrulline",
+    "ingredient_id": "candidate:ingredient:citrulline",
+    "signal": "malate mixture ratio not assumed",
+    "source_ids": [
+      "exercise"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:beta-alanine",
+    "ingredient_id": "candidate:ingredient:beta-alanine",
+    "signal": "paresthesia",
+    "source_ids": [
+      "exercise"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:epa",
+    "ingredient_id": "candidate:ingredient:epa",
+    "signal": "oil mass not EPA mass",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:dha",
+    "ingredient_id": "candidate:ingredient:dha",
+    "signal": "oil mass not DHA mass",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:ala",
+    "ingredient_id": "candidate:ingredient:ala",
+    "signal": "limited conversion to EPA and DHA",
+    "source_ids": [
+      "ods"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:inulin",
+    "ingredient_id": "candidate:ingredient:inulin",
+    "signal": "gas and bloating;individual response varies",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:phgg",
+    "ingredient_id": "candidate:ingredient:phgg",
+    "signal": "not equivalent to unhydrolyzed guar gum",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:resistant-starch",
+    "ingredient_id": "candidate:ingredient:resistant-starch",
+    "signal": "type and preparation affect exposure",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:psyllium",
+    "ingredient_id": "candidate:ingredient:psyllium",
+    "signal": "swallowing and obstruction risk with inadequate fluid",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:acacia",
+    "ingredient_id": "candidate:ingredient:acacia",
+    "signal": "GI tolerance varies",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:s-boulardii",
+    "ingredient_id": "candidate:ingredient:s-boulardii",
+    "signal": "fungemia concern in vulnerable patients;strain required",
+    "source_ids": [
+      "probiotic"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:lgg",
+    "ingredient_id": "candidate:ingredient:lgg",
+    "signal": "do not generalize across strains;vulnerable host risk",
+    "source_ids": [
+      "probiotic"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:bromelain",
+    "ingredient_id": "candidate:ingredient:bromelain",
+    "signal": "activity and mass distinct;allergy concern",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:nattokinase",
+    "ingredient_id": "candidate:ingredient:nattokinase",
+    "signal": "bleeding concern;clinical interaction strength unresolved",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:collagen",
+    "ingredient_id": "candidate:ingredient:collagen",
+    "signal": "not nutritionally equivalent to complete protein",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:coq10",
+    "ingredient_id": "candidate:ingredient:coq10",
+    "signal": "clinical outcome and form evidence variable",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:curcumin",
+    "ingredient_id": "candidate:ingredient:curcumin",
+    "signal": "enhanced-bioavailability preparations linked to liver injury concern",
+    "source_ids": [
+      "turmeric"
+    ],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:berberine",
+    "ingredient_id": "candidate:ingredient:berberine",
+    "signal": "interaction and pregnancy concerns require review",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:quercetin",
+    "ingredient_id": "candidate:ingredient:quercetin",
+    "signal": "form-specific exposure;clinical benefit uncertain",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "SAFE:candidate:ingredient:nac",
+    "ingredient_id": "candidate:ingredient:nac",
+    "signal": "drug and supplement indications must remain separate",
+    "source_ids": [],
+    "threshold": null,
+    "population": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  }
+]

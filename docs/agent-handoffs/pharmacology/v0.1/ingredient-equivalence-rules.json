@@ -1,0 +1,109 @@
+[
+  {
+    "id": "D-IU",
+    "ingredient_id": "candidate:ingredient:vitamin-d",
+    "from": "IU",
+    "to": "ug",
+    "factor": 0.025,
+    "requires": [
+      "explicit D2 or D3 vitamin activity declaration",
+      "same serving"
+    ],
+    "source_ids": [
+      "dri",
+      "units"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "id": "A-retinol",
+    "ingredient_id": "candidate:ingredient:vitamin-a",
+    "from": "IU retinol",
+    "to": "ug RAE",
+    "factor": 0.3,
+    "requires": [
+      "explicit retinol identity"
+    ],
+    "source_ids": [
+      "units"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "id": "folate-food",
+    "ingredient_id": "candidate:ingredient:folate",
+    "from": "ug food folate",
+    "to": "ug DFE",
+    "factor": 1,
+    "requires": [
+      "explicit food folate"
+    ],
+    "source_ids": [
+      "dri"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-0",
+    "condition": "mineral compound unknown hydration",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-1",
+    "condition": "CFU to mass",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-2",
+    "condition": "enzyme activity to mass",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-3",
+    "condition": "fish oil to EPA/DHA",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-4",
+    "condition": "extract ratio to active mass",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-5",
+    "condition": "proprietary blend to constituent amount",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-6",
+    "condition": "unknown vitamin E stereochemistry",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-7",
+    "condition": "5-MTHF to DFE",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  },
+  {
+    "id": "BLOCK-8",
+    "condition": "K2 to K1 nutrient field",
+    "result": null,
+    "action": "abstain",
+    "consumer_eligible": false
+  }
+]

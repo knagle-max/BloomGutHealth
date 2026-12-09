@@ -3540,7 +3540,8 @@
         "tier": 1,
         "nextIndependentlyUsefulImplementationSlice": "Download coherent official component archive when selected, hash original and compare member digests in specialist receipt; obtain missing core tables, validate source-native IDs, provenance, LOQ, sampling, units and joins; reuse current catalogue.",
         "currentBlockers": [
-          "Missing food and food_nutrient tables; exact release and Codex-accessible original bytes unverified."
+          "Owner reports transferred files; inspect Codex staging and verify exact bytes/version/rights. Retrieve only missing coherent members. Actual path not independently inspected.",
+          "Missing core food and food_nutrient tables in specialist receipt; exact release unresolved."
         ]
       },
       "classifications": [
@@ -3554,7 +3555,7 @@
         ],
         "knownGaps": [
           "Reconcile components independently; do not duplicate USDA local sources.",
-          "Specialist received 12 distinct CSV tables (80,962 rows, including 90 provenance lookup rows); component/release identity unknown, original package not in Git.",
+          "Specialist received 12 distinct CSV tables (80,962 rows, including 90 provenance lookup rows); component/release identity unknown, original package not in Git; owner reports transfer to Codex.",
           "Missing food.csv and food_nutrient.csv; no food-level FK or composition validation. Do not classify supplied files as Foundation-only or mix releases."
         ],
         "testEvidence": [
@@ -3605,7 +3606,8 @@
         "tier": 1,
         "nextIndependentlyUsefulImplementationSlice": "Download coherent official component archive when selected, hash original and compare member digests in specialist receipt; obtain missing core tables, validate source-native IDs, provenance, LOQ, sampling, units and joins; reuse current catalogue.",
         "currentBlockers": [
-          "Missing food and food_nutrient tables; exact release and Codex-accessible original bytes unverified."
+          "Owner reports transferred files; inspect Codex staging and verify exact bytes/version/rights. Retrieve only missing coherent members. Actual path not independently inspected.",
+          "Missing core food and food_nutrient tables in specialist receipt; exact release unresolved."
         ]
       },
       "classifications": [
@@ -3647,7 +3649,7 @@
           "docs/agent-handoffs/BLOOM_FDC_PARTIAL_ACQUISITION_20261208.md"
         ],
         "knownGaps": [
-          "Specialist received 12 distinct CSV tables (80,962 rows, including 90 provenance lookup rows); component/release identity unknown, original package not in Git.",
+          "Specialist received 12 distinct CSV tables (80,962 rows, including 90 provenance lookup rows); component/release identity unknown, original package not in Git; owner reports transfer to Codex.",
           "Missing food.csv and food_nutrient.csv; no food-level FK or composition validation. Do not classify supplied files as Foundation-only or mix releases."
         ]
       }
@@ -3668,7 +3670,10 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 1
+        "tier": 1,
+        "currentBlockers": [
+          "Owner reports transferred files; inspect Codex staging and verify exact bytes/version/rights. Retrieve only missing coherent members. Actual path not independently inspected."
+        ]
       },
       "classifications": [
         "Authoritative factual database"
@@ -3723,7 +3728,10 @@
         "scientificQualification": "Not assessed"
       },
       "planning": {
-        "tier": 1
+        "tier": 1,
+        "currentBlockers": [
+          "Owner reports transferred files; inspect Codex staging and verify exact bytes/version/rights. Retrieve only missing coherent members. Actual path not independently inspected."
+        ]
       },
       "classifications": [
         "Authoritative factual database"
@@ -3883,7 +3891,7 @@
         "tier": 1,
         "nextIndependentlyUsefulImplementationSlice": "When relevant food slice selected, retrieve exact official 2026 archive, verify SHA and included terms, reproduce specialist validation, stage compact canonical source-native mapping and one search→review→confirmed intake path; keep 2015 historical only. No duplicate store.",
         "currentBlockers": [
-          "Original bytes not committed; retrieve independently or materialize authorized specialist package; verify exact release and rights."
+          "Owner reports transferred files; inspect Codex staging and verify exact bytes/version/rights. Retrieve only missing coherent members. Actual path not independently inspected."
         ]
       },
       "classifications": [
@@ -3895,7 +3903,7 @@
           "docs/architecture/BLOOM_CANADIAN_NUTRITION_LNHPD_SOURCE_NATIVE_HANDOFF_20261122.md"
         ],
         "knownGaps": [
-          "Specialist acquired and validated user-supplied original bytes; archive/package not in Git, Codex byte access and official identity not verified.",
+          "Specialist acquired and validated user-supplied original bytes; archive/package not in Git; owner reports transferred to Codex, byte identity and path not independently verified.",
           "2026: quarantine 82 nonzero assumed-zero contradictions and missing measure description for food 1728/type 6/measure 1116; retain raw source.",
           "2015 separate version, 146 missing measure references, one missing food source, one missing nutrient definition, 79 nonzero assumed-zero conflicts; no silent repair.",
           "No runtime integration, semantic mapping verification or row-level version diff established."

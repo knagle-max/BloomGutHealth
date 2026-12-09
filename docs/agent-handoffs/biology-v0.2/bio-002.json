@@ -1,0 +1,877 @@
+{
+  "manifest": {
+    "id": "BIO-002",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 17,
+      "relationships": 14,
+      "sources": 4,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-002",
+    "summary": "Bile acid transformations and gut–liver signalling",
+    "entities": [
+      {
+        "id": "candidate:bio:cholic-acid",
+        "label": "Cholic acid",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:dca",
+        "label": "Deoxycholic acid",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:c-scindens-vpi12708",
+        "label": "Clostridium scindens VPI 12708",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "nameAsPublished": true
+        }
+      },
+      {
+        "id": "candidate:bio:bai-pathway",
+        "label": "Bacterial bile acid 7α-dehydroxylation",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:cdca",
+        "label": "Chenodeoxycholic acid",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:lca",
+        "label": "Lithocholic acid",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:baiG",
+        "label": "BaiG bile acid transporter",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:baiB",
+        "label": "BaiB bile acid CoA ligase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:baiJ",
+        "label": "BaiJ oxidoreductase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:low-dehydroxylation",
+        "label": "Low measured 7α-dehydroxylation",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:bile-acid-pool",
+        "label": "Bile acid pool",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:fxr",
+        "label": "FXR (NR1H4)",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:fgf19",
+        "label": "FGF19",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:fgfr4",
+        "label": "FGFR4",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:cyp7a1",
+        "label": "CYP7A1",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:hepatic-ba-synthesis",
+        "label": "Hepatic bile acid synthesis",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:tgr5",
+        "label": "TGR5 (GPBAR1)",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-002:ca-dca",
+        "from": "candidate:bio:cholic-acid",
+        "to": "candidate:bio:dca",
+        "claim": "Cholic acid is converted to deoxycholic acid by the reconstituted pathway.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "purified microbial enzymes and engineered bacterial strains",
+        "limitation": "Reconstituted pathway and mouse observations do not quantify human bile acid flux.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "funabashi2020"
+        ]
+      },
+      {
+        "id": "bio-002:cs-bai",
+        "from": "candidate:bio:c-scindens-vpi12708",
+        "to": "candidate:bio:bai-pathway",
+        "claim": "Native C. scindens strains support bile acid 7α-dehydroxylation.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "purified microbial enzymes and engineered bacterial strains",
+        "limitation": "Reconstituted pathway and mouse observations do not quantify human bile acid flux.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "funabashi2020"
+        ]
+      },
+      {
+        "id": "bio-002:cdca-lca",
+        "from": "candidate:bio:cdca",
+        "to": "candidate:bio:lca",
+        "claim": "CDCA is converted to LCA through bacterial 7α-dehydroxylation.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "baij2024"
+        ]
+      },
+      {
+        "id": "bio-002:bai-g",
+        "from": "candidate:bio:baiG",
+        "to": "candidate:bio:bai-pathway",
+        "claim": "BaiG participates in bile acid entry.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "baij2024"
+        ]
+      },
+      {
+        "id": "bio-002:bai-b",
+        "from": "candidate:bio:baiB",
+        "to": "candidate:bio:bai-pathway",
+        "claim": "BaiB catalyses bile acid CoA conjugation.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "baij2024"
+        ]
+      },
+      {
+        "id": "bio-002:bai-j",
+        "from": "candidate:bio:baiJ",
+        "to": "candidate:bio:bai-pathway",
+        "claim": "BaiJ is implicated in the CDCA conversion pathway.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "baij2024"
+        ]
+      },
+      {
+        "id": "bio-002:bai-low",
+        "from": "candidate:bio:bai-pathway",
+        "to": "candidate:bio:low-dehydroxylation",
+        "claim": "A C. scindens isolate with the canonical operon showed low transformation activity.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human gut bacterial isolates",
+        "limitation": "Low activity in one isolate cannot establish effect of specific sequence differences.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "ba-variation2021"
+        ]
+      },
+      {
+        "id": "bio-002:fx",
+        "from": "candidate:bio:bile-acid-pool",
+        "to": "candidate:bio:fxr",
+        "claim": "Bile acids activate ileal FXR.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human and animal evidence",
+        "limitation": "Review-derived mechanism; no personal response or concentration.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "cyp7a1review"
+        ]
+      },
+      {
+        "id": "bio-002:fg",
+        "from": "candidate:bio:fxr",
+        "to": "candidate:bio:fgf19",
+        "claim": "FXR signalling promotes FGF19 production.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human and animal evidence",
+        "limitation": "Review-derived mechanism; no personal response or concentration.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "cyp7a1review"
+        ]
+      },
+      {
+        "id": "bio-002:fg4",
+        "from": "candidate:bio:fgf19",
+        "to": "candidate:bio:fgfr4",
+        "claim": "Portal FGF19 signals via hepatic FGFR4/β-Klotho.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human and animal evidence",
+        "limitation": "Review-derived mechanism; no personal response or concentration.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "cyp7a1review"
+        ]
+      },
+      {
+        "id": "bio-002:cy",
+        "from": "candidate:bio:fgfr4",
+        "to": "candidate:bio:cyp7a1",
+        "claim": "Downstream signalling suppresses CYP7A1 expression.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human and animal evidence",
+        "limitation": "Review-derived mechanism; no personal response or concentration.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "cyp7a1review"
+        ]
+      },
+      {
+        "id": "bio-002:synth",
+        "from": "candidate:bio:cyp7a1",
+        "to": "candidate:bio:hepatic-ba-synthesis",
+        "claim": "CYP7A1 encodes an enzyme involved in classical bile acid synthesis.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "human and animal evidence",
+        "limitation": "Review-derived mechanism; no personal response or concentration.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "cyp7a1review"
+        ]
+      },
+      {
+        "id": "bio-002:dca-tgr5",
+        "from": "candidate:bio:dca",
+        "to": "candidate:bio:tgr5",
+        "claim": "Secondary bile acid is a reported TGR5 agonist.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "baij2024"
+        ]
+      },
+      {
+        "id": "bio-002:lca-tgr5",
+        "from": "candidate:bio:lca",
+        "to": "candidate:bio:tgr5",
+        "claim": "Secondary bile acid is a reported TGR5 agonist.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "baij2024"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "funabashi2020",
+        "title": "Funabashi et al. Bile acid dehydroxylation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7319900/",
+        "design": "enzyme reconstitution and gnotobiotic mouse experiments",
+        "population": "purified microbial enzymes and engineered bacterial strains",
+        "limitation": "Reconstituted pathway and mouse observations do not quantify human bile acid flux.",
+        "locator": "Abstract; engineered pathway experiment",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "baij2024",
+        "title": "BaiJ and BaiB in C. scindens ATCC 35704",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10936602/",
+        "design": "biochemical enzyme study",
+        "population": "C. scindens ATCC 35704 enzymes",
+        "limitation": "Substrate specificity and strain variation constrain extrapolation.",
+        "locator": "Introduction; pathway description and receptor context",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "ba-variation2021",
+        "title": "Widespread bacterial bile acid transformations",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12338150/",
+        "design": "culture and comparative genomics",
+        "population": "human gut bacterial isolates",
+        "limitation": "Low activity in one isolate cannot establish effect of specific sequence differences.",
+        "locator": "Discussion of low-activity C. scindens isolate",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "cyp7a1review",
+        "title": "Cholesterol 7α-hydroxylase in bile acid synthesis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8291349/",
+        "design": "physiology review",
+        "population": "human and animal evidence",
+        "limitation": "Review-derived mechanism; no personal response or concentration.",
+        "locator": "Ileal FXR–FGF19 feedback section",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-002",
+  "title": "Bile acid transformations and gut–liver signalling",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-002:ca-dca",
+      "predicate": "transformed_to",
+      "experimentSystem": "biochemical reconstitution",
+      "endpoint": "secondary bile acid product",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "purified microbial enzymes and engineered bacterial strains",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "funabashi2020",
+      "sourceLocator": "Abstract; engineered pathway experiment",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reconstituted pathway and mouse observations do not quantify human bile acid flux."
+    },
+    {
+      "relationshipId": "bio-002:cs-bai",
+      "predicate": "has_characterized_pathway",
+      "experimentSystem": "culture and mouse",
+      "endpoint": "secondary bile acid formation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": "VPI 12708 historical reference; experiment strain reconciliation pending",
+      "tissue": null,
+      "conditions": "purified microbial enzymes and engineered bacterial strains",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "funabashi2020",
+      "sourceLocator": "Abstract; engineered pathway experiment",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reconstituted pathway and mouse observations do not quantify human bile acid flux."
+    },
+    {
+      "relationshipId": "bio-002:cdca-lca",
+      "predicate": "transformed_to",
+      "experimentSystem": "biochemical study",
+      "endpoint": "bile acid transformation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. scindens ATCC 35704 enzymes",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "baij2024",
+      "sourceLocator": "Introduction; pathway description",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Substrate specificity and strain variation constrain extrapolation."
+    },
+    {
+      "relationshipId": "bio-002:bai-g",
+      "predicate": "participates_in",
+      "experimentSystem": "biochemical study",
+      "endpoint": "pathway role",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. scindens ATCC 35704 enzymes",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "baij2024",
+      "sourceLocator": "Introduction; pathway description",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Substrate specificity and strain variation constrain extrapolation."
+    },
+    {
+      "relationshipId": "bio-002:bai-b",
+      "predicate": "participates_in",
+      "experimentSystem": "biochemical study",
+      "endpoint": "pathway role",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. scindens ATCC 35704 enzymes",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "baij2024",
+      "sourceLocator": "Introduction; pathway description",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Substrate specificity and strain variation constrain extrapolation."
+    },
+    {
+      "relationshipId": "bio-002:bai-j",
+      "predicate": "participates_in",
+      "experimentSystem": "biochemical study",
+      "endpoint": "pathway role",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. scindens ATCC 35704 enzymes",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "baij2024",
+      "sourceLocator": "Introduction; pathway description",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Substrate specificity and strain variation constrain extrapolation."
+    },
+    {
+      "relationshipId": "bio-002:bai-low",
+      "predicate": "does_not_guarantee_activity",
+      "experimentSystem": "culture and genomics",
+      "endpoint": "low measured transformation",
+      "measurementClass": "observed_negative",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "human gut bacterial isolates",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "ba-variation2021",
+      "sourceLocator": "Discussion of low-activity C. scindens isolate",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Low activity in one isolate cannot establish effect of specific sequence differences."
+    },
+    {
+      "relationshipId": "bio-002:fx",
+      "predicate": "activates",
+      "experimentSystem": "review synthesis",
+      "endpoint": "physiological pathway",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": "ileum",
+      "conditions": "human and animal evidence",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "cyp7a1review",
+      "sourceLocator": "Ileal FXR–FGF19 feedback section",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Review-derived mechanism; no personal response or concentration."
+    },
+    {
+      "relationshipId": "bio-002:fg",
+      "predicate": "induces_expression",
+      "experimentSystem": "review synthesis",
+      "endpoint": "physiological pathway",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": "ileum",
+      "conditions": "human and animal evidence",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "cyp7a1review",
+      "sourceLocator": "Ileal FXR–FGF19 feedback section",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Review-derived mechanism; no personal response or concentration."
+    },
+    {
+      "relationshipId": "bio-002:fg4",
+      "predicate": "signals_via",
+      "experimentSystem": "review synthesis",
+      "endpoint": "physiological pathway",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": "liver",
+      "conditions": "human and animal evidence",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "cyp7a1review",
+      "sourceLocator": "Ileal FXR–FGF19 feedback section",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Review-derived mechanism; no personal response or concentration."
+    },
+    {
+      "relationshipId": "bio-002:cy",
+      "predicate": "represses_expression",
+      "experimentSystem": "review synthesis",
+      "endpoint": "physiological pathway",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": "liver",
+      "conditions": "human and animal evidence",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "cyp7a1review",
+      "sourceLocator": "Ileal FXR–FGF19 feedback section",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Review-derived mechanism; no personal response or concentration."
+    },
+    {
+      "relationshipId": "bio-002:synth",
+      "predicate": "participates_in",
+      "experimentSystem": "review synthesis",
+      "endpoint": "physiological pathway",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": "liver",
+      "conditions": "human and animal evidence",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "cyp7a1review",
+      "sourceLocator": "Ileal FXR–FGF19 feedback section",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Review-derived mechanism; no personal response or concentration."
+    },
+    {
+      "relationshipId": "bio-002:dca-tgr5",
+      "predicate": "reported_agonist",
+      "experimentSystem": "reviewed background in primary paper",
+      "endpoint": "receptor agonism",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. scindens ATCC 35704 enzymes",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "baij2024",
+      "sourceLocator": "Introduction; pathway description and receptor context",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Substrate specificity and strain variation constrain extrapolation."
+    },
+    {
+      "relationshipId": "bio-002:lca-tgr5",
+      "predicate": "reported_agonist",
+      "experimentSystem": "reviewed background in primary paper",
+      "endpoint": "receptor agonism",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. scindens ATCC 35704 enzymes",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "baij2024",
+      "sourceLocator": "Introduction; pathway description and receptor context",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Substrate specificity and strain variation constrain extrapolation."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [
+    {
+      "relationshipId": "bio-002:bai-low",
+      "type": "capability_activity_discordance",
+      "sourceId": "ba-variation2021"
+    }
+  ],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "What explains a change in fecal bile acid composition?",
+      "alternatives": [
+        "hepatic synthesis",
+        "ileal absorption",
+        "microbial transformation",
+        "transit",
+        "medication"
+      ],
+      "requiredMeasurements": [
+        "speciated bile acids",
+        "sample type and timing",
+        "medication and diet context"
+      ],
+      "boundary": "No species abundance to personal bile acid prediction."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:cholic-acid",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:dca",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:c-scindens-vpi12708",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:bai-pathway",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:cdca",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:lca",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:baiG",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:baiB",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:baiJ",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:low-dehydroxylation",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:bile-acid-pool",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:fxr",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:fgf19",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:fgfr4",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:cyp7a1",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:hepatic-ba-synthesis",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:tgr5",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

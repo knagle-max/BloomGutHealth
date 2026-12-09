@@ -1,0 +1,106 @@
+[
+  {
+    "id": "F1",
+    "synthetic": true,
+    "input": {
+      "ingredient": "vitamin-d",
+      "amount": 1000,
+      "unit": "IU",
+      "form": "D3"
+    },
+    "expected": {
+      "amount": 25,
+      "unit": "ug"
+    }
+  },
+  {
+    "id": "F2",
+    "synthetic": true,
+    "input": {
+      "ingredient": "magnesium",
+      "compound_mg": 500,
+      "hydration": null
+    },
+    "expected": {
+      "elemental_mg": null
+    }
+  },
+  {
+    "id": "F3",
+    "synthetic": true,
+    "input": {
+      "oil_mg": 1000,
+      "epa_mg": 180,
+      "dha_mg": 120
+    },
+    "expected": {
+      "epa_dha_mg": 300,
+      "not": 1000
+    }
+  },
+  {
+    "id": "F4",
+    "synthetic": true,
+    "input": {
+      "blend_mg": 800,
+      "components": 3
+    },
+    "expected": {
+      "component_amount": null
+    }
+  },
+  {
+    "id": "F5",
+    "synthetic": true,
+    "input": {
+      "probiotic_mass_mg": 100
+    },
+    "expected": {
+      "CFU": null
+    }
+  },
+  {
+    "id": "F6",
+    "synthetic": true,
+    "input": {
+      "planned_servings": 2,
+      "confirmed_servings": null
+    },
+    "expected": {
+      "recorded_intake": null
+    }
+  },
+  {
+    "id": "F7",
+    "synthetic": true,
+    "input": {
+      "vitamin_e_IU": 400,
+      "form": null
+    },
+    "expected": {
+      "mg": null
+    }
+  },
+  {
+    "id": "F8",
+    "synthetic": true,
+    "input": {
+      "enzyme_mg": 100
+    },
+    "expected": {
+      "activity": null
+    }
+  },
+  {
+    "id": "F9",
+    "synthetic": true,
+    "input": {
+      "nutrient_total": 100,
+      "missing_sources": true
+    },
+    "expected": {
+      "adequacy": null,
+      "safety": null
+    }
+  }
+]

@@ -1,0 +1,541 @@
+{
+  "manifest": {
+    "id": "BIO-009",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 11,
+      "relationships": 8,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-009",
+    "summary": "Microbial drug metabolism",
+    "entities": [
+      {
+        "id": "candidate:bio:e-lenta-study",
+        "label": "Eggerthella lenta studied isolates",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolates"
+        }
+      },
+      {
+        "id": "candidate:bio:digoxin-inactivation",
+        "label": "Digoxin inactivation",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:digoxin",
+        "label": "Digoxin",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:e-lenta-cgr",
+        "label": "Cardiac glycoside reductase operon (cgr)",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:arginine",
+        "label": "L-arginine",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:levodopa",
+        "label": "Levodopa",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:dopamine",
+        "label": "Dopamine",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:m-tyramine",
+        "label": "m-Tyramine",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:e-faecalis-study",
+        "label": "Enterococcus faecalis studied isolates",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolates"
+        }
+      },
+      {
+        "id": "candidate:bio:tyrosine-decarboxylase",
+        "label": "Microbial tyrosine decarboxylase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:dopamine-dehydroxylase",
+        "label": "Microbial dopamine dehydroxylase",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-009:el-dig",
+        "from": "candidate:bio:e-lenta-study",
+        "to": "candidate:bio:digoxin-inactivation",
+        "claim": "Digoxin inactivation was observed in some studied E. lenta strains.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "E. lenta studied strains and mice",
+        "limitation": "No human dose adjustment or dietary intervention authorized.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "haiser2013"
+        ]
+      },
+      {
+        "id": "bio-009:dig-cgr",
+        "from": "candidate:bio:digoxin",
+        "to": "candidate:bio:e-lenta-cgr",
+        "claim": "Digoxin induced expression of the cytochrome-encoding operon.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "E. lenta studied strains and mice",
+        "limitation": "No human dose adjustment or dietary intervention authorized.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "haiser2013"
+        ]
+      },
+      {
+        "id": "bio-009:arg-cgr",
+        "from": "candidate:bio:arginine",
+        "to": "candidate:bio:e-lenta-cgr",
+        "claim": "Arginine inhibited the operon in the studied culture system.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "E. lenta studied strains and mice",
+        "limitation": "No human dose adjustment or dietary intervention authorized.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "haiser2013"
+        ]
+      },
+      {
+        "id": "bio-009:cgr-negative",
+        "from": "candidate:bio:e-lenta-study",
+        "to": "candidate:bio:e-lenta-cgr",
+        "claim": "Nonmetabolizing study strains lacked the operon.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "E. lenta studied strains and mice",
+        "limitation": "No human dose adjustment or dietary intervention authorized.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "haiser2013"
+        ]
+      },
+      {
+        "id": "bio-009:ld-dop",
+        "from": "candidate:bio:levodopa",
+        "to": "candidate:bio:dopamine",
+        "claim": "Levodopa undergoes bacterial decarboxylation.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied E. faecalis and E. lenta isolates",
+        "limitation": "Does not establish individual drug bioavailability or a treatment strategy.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "rekdal2019"
+        ]
+      },
+      {
+        "id": "bio-009:dop-tyr",
+        "from": "candidate:bio:dopamine",
+        "to": "candidate:bio:m-tyramine",
+        "claim": "Dopamine undergoes bacterial dehydroxylation.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied E. faecalis and E. lenta isolates",
+        "limitation": "Does not establish individual drug bioavailability or a treatment strategy.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "rekdal2019"
+        ]
+      },
+      {
+        "id": "bio-009:ef-td",
+        "from": "candidate:bio:e-faecalis-study",
+        "to": "candidate:bio:tyrosine-decarboxylase",
+        "claim": "Studied E. faecalis carries the PLP-dependent decarboxylase.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied E. faecalis and E. lenta isolates",
+        "limitation": "Does not establish individual drug bioavailability or a treatment strategy.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "rekdal2019"
+        ]
+      },
+      {
+        "id": "bio-009:el-dd",
+        "from": "candidate:bio:e-lenta-study",
+        "to": "candidate:bio:dopamine-dehydroxylase",
+        "claim": "Studied E. lenta carries a molybdenum-dependent dehydroxylase.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied E. faecalis and E. lenta isolates",
+        "limitation": "Does not establish individual drug bioavailability or a treatment strategy.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "rekdal2019"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "haiser2013",
+        "title": "Haiser et al. Digoxin inactivation by E. lenta",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23869020/",
+        "design": "transcriptomics, comparative genomics, culture and gnotobiotic mice",
+        "population": "E. lenta studied strains and mice",
+        "limitation": "No human dose adjustment or dietary intervention authorized.",
+        "locator": "Abstract",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "rekdal2019",
+        "title": "Maini Rekdal et al. Interspecies levodopa metabolism",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31196984/",
+        "design": "biochemical and microbial community experiments",
+        "population": "studied E. faecalis and E. lenta isolates",
+        "limitation": "Does not establish individual drug bioavailability or a treatment strategy.",
+        "locator": "Abstract",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-009",
+  "title": "Microbial drug metabolism",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-009:el-dig",
+      "predicate": "performs_in_studied_strains",
+      "experimentSystem": "culture",
+      "endpoint": "drug metabolism",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "E. lenta studied strains and mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "haiser2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No human dose adjustment or dietary intervention authorized."
+    },
+    {
+      "relationshipId": "bio-009:dig-cgr",
+      "predicate": "induces_expression",
+      "experimentSystem": "transcription profiling",
+      "endpoint": "expression",
+      "measurementClass": "measured_expression",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "E. lenta studied strains and mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "haiser2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No human dose adjustment or dietary intervention authorized."
+    },
+    {
+      "relationshipId": "bio-009:arg-cgr",
+      "predicate": "inhibits_expression",
+      "experimentSystem": "culture transcription profiling",
+      "endpoint": "expression",
+      "measurementClass": "measured_expression",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "E. lenta studied strains and mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "haiser2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No human dose adjustment or dietary intervention authorized."
+    },
+    {
+      "relationshipId": "bio-009:cgr-negative",
+      "predicate": "absent_in_nonmetabolizing_strains",
+      "experimentSystem": "comparative genomics",
+      "endpoint": "gene absence in tested isolates",
+      "measurementClass": "observed_negative",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "E. lenta studied strains and mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "haiser2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No human dose adjustment or dietary intervention authorized."
+    },
+    {
+      "relationshipId": "bio-009:ld-dop",
+      "predicate": "converted_to",
+      "experimentSystem": "biochemical and culture experiments",
+      "endpoint": "drug transformation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied E. faecalis and E. lenta isolates",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "rekdal2019",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Does not establish individual drug bioavailability or a treatment strategy."
+    },
+    {
+      "relationshipId": "bio-009:dop-tyr",
+      "predicate": "converted_to",
+      "experimentSystem": "biochemical and culture experiments",
+      "endpoint": "drug transformation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied E. faecalis and E. lenta isolates",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "rekdal2019",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Does not establish individual drug bioavailability or a treatment strategy."
+    },
+    {
+      "relationshipId": "bio-009:ef-td",
+      "predicate": "has_characterized_enzyme",
+      "experimentSystem": "biochemical and culture experiments",
+      "endpoint": "drug transformation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied E. faecalis and E. lenta isolates",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "rekdal2019",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Does not establish individual drug bioavailability or a treatment strategy."
+    },
+    {
+      "relationshipId": "bio-009:el-dd",
+      "predicate": "has_characterized_enzyme",
+      "experimentSystem": "biochemical and culture experiments",
+      "endpoint": "drug transformation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied E. faecalis and E. lenta isolates",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "rekdal2019",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Does not establish individual drug bioavailability or a treatment strategy."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [
+    {
+      "relationshipId": "bio-009:cgr-negative",
+      "sourceId": "haiser2013",
+      "type": "strain_nontransferability"
+    }
+  ],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Can species abundance justify changing a prescription?",
+      "alternatives": [
+        "strain-specific genes",
+        "host pharmacokinetics",
+        "dose timing",
+        "absorption",
+        "drug interactions"
+      ],
+      "requiredMeasurements": [
+        "clinician-directed drug monitoring where applicable"
+      ],
+      "boundary": "Never generate medication adjustments."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:e-lenta-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:digoxin-inactivation",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:digoxin",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:e-lenta-cgr",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:arginine",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:levodopa",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:dopamine",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:m-tyramine",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:e-faecalis-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:tyrosine-decarboxylase",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:dopamine-dehydroxylase",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "manifest": {
+    "id": "BIO-014",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 7,
+      "relationships": 5,
+      "sources": 4,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-014",
+    "summary": "Probiotic strain-specific intervention evidence",
+    "entities": [
+      {
+        "id": "candidate:bio:l-rhamnosus-gg",
+        "label": "Lacticaseibacillus rhamnosus GG (published Lactobacillus rhamnosus GG)",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "strainDesignation": "GG"
+        }
+      },
+      {
+        "id": "candidate:bio:pediatric-ge-severity",
+        "label": "Moderate-to-severe pediatric acute gastroenteritis",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:pediatric-diarrhea-duration",
+        "label": "Pediatric diarrhea duration",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:s-boulardii-cncm-i745",
+        "label": "Saccharomyces boulardii CNCM I-745",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "strain",
+          "cultureCollection": "CNCM I-745"
+        }
+      },
+      {
+        "id": "candidate:bio:aad-incidence",
+        "label": "Antibiotic-associated diarrhea incidence",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:s-boulardii-products",
+        "label": "S. boulardii probiotic products in hospital records",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "product group; exact strain not asserted"
+        }
+      },
+      {
+        "id": "candidate:bio:fungemia",
+        "label": "Saccharomyces fungemia",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-014:lgg-null",
+        "from": "candidate:bio:l-rhamnosus-gg",
+        "to": "candidate:bio:pediatric-ge-severity",
+        "claim": "Five-day LGG course did not improve the primary severity outcome versus placebo.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "971 preschool children with acute gastroenteritis",
+        "limitation": "Specific setting, strain, indication and endpoint; no general probiotic conclusion.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "schnadower2018"
+        ]
+      },
+      {
+        "id": "bio-014:lgg-duration",
+        "from": "candidate:bio:l-rhamnosus-gg",
+        "to": "candidate:bio:pediatric-diarrhea-duration",
+        "claim": "Pooled analysis reported shorter duration compared with placebo or no treatment.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "18 trials, 4208 children",
+        "limitation": "Pooled duration endpoint differs from severity endpoint in large RCT; heterogeneity and applicability require review.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "lgg-meta2019"
+        ]
+      },
+      {
+        "id": "bio-014:sb-aad",
+        "from": "candidate:bio:s-boulardii-cncm-i745",
+        "to": "candidate:bio:aad-incidence",
+        "claim": "Review identified strain-specific evidence for prevention of antibiotic-associated diarrhea.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "antibiotic-associated diarrhea prevention studies",
+        "limitation": "Strain and indication-specific, no uniform product equivalence.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "aad-review2021"
+        ]
+      },
+      {
+        "id": "bio-014:lgg-aad",
+        "from": "candidate:bio:l-rhamnosus-gg",
+        "to": "candidate:bio:aad-incidence",
+        "claim": "Review identified strain-specific evidence for prevention of antibiotic-associated diarrhea.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "antibiotic-associated diarrhea prevention studies",
+        "limitation": "Strain and indication-specific, no uniform product equivalence.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "aad-review2021"
+        ]
+      },
+      {
+        "id": "bio-014:sb-safety",
+        "from": "candidate:bio:s-boulardii-products",
+        "to": "candidate:bio:fungemia",
+        "claim": "Hospital registry identified probiotic exposure among patients with Saccharomyces infections.",
+        "evidence": "association",
+        "confidence": "limited-human",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "five university hospitals in Finland",
+        "limitation": "Association does not establish incidence or risk for every strain or healthy user.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "rannikko2021"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "schnadower2018",
+        "title": "Schnadower et al. LGG versus placebo in acute gastroenteritis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6358014/",
+        "design": "randomized placebo-controlled trial",
+        "population": "971 preschool children with acute gastroenteritis",
+        "limitation": "Specific setting, strain, indication and endpoint; no general probiotic conclusion.",
+        "locator": "Results; modified Vesikari score endpoint",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "lgg-meta2019",
+        "title": "LGG pediatric gastroenteritis meta-analysis update",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31025399/",
+        "design": "systematic review and meta-analysis",
+        "population": "18 trials, 4208 children",
+        "limitation": "Pooled duration endpoint differs from severity endpoint in large RCT; heterogeneity and applicability require review.",
+        "locator": "Abstract results",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "aad-review2021",
+        "title": "Clinical evidence for probiotics preventing AAD",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33844181/",
+        "design": "systematic review",
+        "population": "antibiotic-associated diarrhea prevention studies",
+        "limitation": "Strain and indication-specific, no uniform product equivalence.",
+        "locator": "Abstract conclusions",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "rannikko2021",
+        "title": "Rannikko et al. Saccharomyces fungemia and probiotic use",
+        "url": "https://wwwnc.cdc.gov/eid/article/27/8/21-0018_article",
+        "design": "retrospective hospital registry study",
+        "population": "five university hospitals in Finland",
+        "limitation": "Association does not establish incidence or risk for every strain or healthy user.",
+        "locator": "Methods and results",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-014",
+  "title": "Probiotic strain-specific intervention evidence",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-014:lgg-null",
+      "predicate": "no_demonstrated_benefit",
+      "experimentSystem": "human RCT",
+      "endpoint": "modified Vesikari score ≥9 within 14 days",
+      "measurementClass": "observed_null",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "971 preschool children with acute gastroenteritis",
+      "dose": "twice daily for five days; CFU verification pending",
+      "comparator": "placebo",
+      "resultDirection": "null",
+      "numericObservation": {
+        "intervention": {
+          "events": 55,
+          "n": 468
+        },
+        "control": {
+          "events": 60,
+          "n": 475
+        }
+      },
+      "sourceId": "schnadower2018",
+      "sourceLocator": "Results; modified Vesikari score endpoint",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Specific setting, strain, indication and endpoint; no general probiotic conclusion."
+    },
+    {
+      "relationshipId": "bio-014:lgg-duration",
+      "predicate": "associated_with_shorter_duration_in_pool",
+      "experimentSystem": "human intervention meta-analysis",
+      "endpoint": "diarrhea duration",
+      "measurementClass": "meta_analysis",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "18 trials, 4208 children",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "positive pooled duration endpoint",
+      "numericObservation": {
+        "meanDifference": -0.85,
+        "unit": "day",
+        "confidenceInterval95": [
+          -1.15,
+          -0.56
+        ],
+        "n": 3820,
+        "trials": 15
+      },
+      "sourceId": "lgg-meta2019",
+      "sourceLocator": "Abstract results",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Pooled duration endpoint differs from severity endpoint in large RCT; heterogeneity and applicability require review."
+    },
+    {
+      "relationshipId": "bio-014:sb-aad",
+      "predicate": "review_reports_prevention_evidence",
+      "experimentSystem": "human evidence review",
+      "endpoint": "AAD prevention",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "antibiotic-associated diarrhea prevention studies",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "aad-review2021",
+      "sourceLocator": "Abstract conclusions",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Strain and indication-specific, no uniform product equivalence."
+    },
+    {
+      "relationshipId": "bio-014:lgg-aad",
+      "predicate": "review_reports_prevention_evidence",
+      "experimentSystem": "human evidence review",
+      "endpoint": "AAD prevention",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "antibiotic-associated diarrhea prevention studies",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "aad-review2021",
+      "sourceLocator": "Abstract conclusions",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Strain and indication-specific, no uniform product equivalence."
+    },
+    {
+      "relationshipId": "bio-014:sb-safety",
+      "predicate": "associated_with_adverse_event",
+      "experimentSystem": "human observational",
+      "endpoint": "fungemia and clinical culture findings",
+      "measurementClass": "observed_adverse_association",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "five university hospitals in Finland",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "rannikko2021",
+      "sourceLocator": "Methods and results",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Association does not establish incidence or risk for every strain or healthy user."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [
+    {
+      "relationshipIds": [
+        "bio-014:lgg-null",
+        "bio-014:lgg-duration"
+      ],
+      "type": "mixed_evidence_different_endpoints",
+      "sourceIds": [
+        "schnadower2018",
+        "lgg-meta2019"
+      ],
+      "interpretation": "Do not treat as exact replication or collapse into a universal efficacy claim."
+    }
+  ],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Can one probiotic trial support another strain or indication?",
+      "alternatives": [
+        "strain",
+        "dose",
+        "formulation",
+        "age",
+        "indication",
+        "baseline risk",
+        "endpoint"
+      ],
+      "requiredMeasurements": [
+        "exact label strain",
+        "matching intervention evidence",
+        "safety context"
+      ],
+      "boundary": "No universal probiotic recommendation."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:l-rhamnosus-gg",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:pediatric-ge-severity",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:pediatric-diarrhea-duration",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:s-boulardii-cncm-i745",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:aad-incidence",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:s-boulardii-products",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:fungemia",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "manifest": {
+    "id": "BIO-006",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 12,
+      "relationships": 10,
+      "sources": 3,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-006",
+    "summary": "Mitochondrial energy metabolism",
+    "entities": [
+      {
+        "id": "candidate:scfa:acetyl-coa",
+        "label": "Acetyl-CoA",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "externalId": "CHEBI:57288"
+        }
+      },
+      {
+        "id": "candidate:bio:tca",
+        "label": "Citric acid cycle",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "externalId": "R-HSA-71403"
+        }
+      },
+      {
+        "id": "candidate:bio:nadh",
+        "label": "NADH",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:fadh2",
+        "label": "FADH2",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:co2",
+        "label": "Carbon dioxide",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:gtp",
+        "label": "GTP",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:complex1",
+        "label": "Respiratory complex I",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:complex2",
+        "label": "Respiratory complex II",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:etc",
+        "label": "Respiratory electron transport",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "externalId": "R-HSA-611105"
+        }
+      },
+      {
+        "id": "candidate:bio:proton-gradient",
+        "label": "Mitochondrial proton electrochemical gradient",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:complex5",
+        "label": "Mitochondrial ATP synthase (complex V)",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:atp",
+        "label": "ATP",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-006:acetyl-tca",
+        "from": "candidate:scfa:acetyl-coa",
+        "to": "candidate:bio:tca",
+        "claim": "Acetyl-CoA supplies acetyl groups to the TCA cycle.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Generic pathway reference; tissue flux not measured; release number pending.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-tca"
+        ]
+      },
+      {
+        "id": "bio-006:tca-nadh",
+        "from": "candidate:bio:tca",
+        "to": "candidate:bio:nadh",
+        "claim": "NADH reducing equivalents are generated.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Generic pathway reference; tissue flux not measured; release number pending.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-tca"
+        ]
+      },
+      {
+        "id": "bio-006:tca-fadh",
+        "from": "candidate:bio:tca",
+        "to": "candidate:bio:fadh2",
+        "claim": "FAD-linked reducing equivalents are generated.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Generic pathway reference; tissue flux not measured; release number pending.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-tca"
+        ]
+      },
+      {
+        "id": "bio-006:tca-co2",
+        "from": "candidate:bio:tca",
+        "to": "candidate:bio:co2",
+        "claim": "Net acetyl carbon is oxidized to CO2 over cycle turnover.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Generic pathway reference; tissue flux not measured; release number pending.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-tca"
+        ]
+      },
+      {
+        "id": "bio-006:tca-gtp",
+        "from": "candidate:bio:tca",
+        "to": "candidate:bio:gtp",
+        "claim": "Substrate-level phosphorylation yields GTP or ATP, depending on isoenzyme.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Generic pathway reference; tissue flux not measured; release number pending.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-tca"
+        ]
+      },
+      {
+        "id": "bio-006:nadh-c1",
+        "from": "candidate:bio:nadh",
+        "to": "candidate:bio:complex1",
+        "claim": "NADH is oxidized by complex I.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "No flux or mitochondrial function inferred from nutrient intake.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-etc"
+        ]
+      },
+      {
+        "id": "bio-006:c2-etc",
+        "from": "candidate:bio:complex2",
+        "to": "candidate:bio:etc",
+        "claim": "Succinate dehydrogenase supplies electrons to the respiratory chain.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "No flux or mitochondrial function inferred from nutrient intake.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-etc"
+        ]
+      },
+      {
+        "id": "bio-006:etc-grad",
+        "from": "candidate:bio:etc",
+        "to": "candidate:bio:proton-gradient",
+        "claim": "Electron transport supports the proton electrochemical gradient.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "No flux or mitochondrial function inferred from nutrient intake.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-etc"
+        ]
+      },
+      {
+        "id": "bio-006:grad-c5",
+        "from": "candidate:bio:proton-gradient",
+        "to": "candidate:bio:complex5",
+        "claim": "Proton return through complex V drives ATP synthesis.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Reference mechanism, not measured ATP production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-atp"
+        ]
+      },
+      {
+        "id": "bio-006:c5-atp",
+        "from": "candidate:bio:complex5",
+        "to": "candidate:bio:atp",
+        "claim": "ATP synthase catalyses ATP formation.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "Homo sapiens",
+        "limitation": "Reference mechanism, not measured ATP production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "reactome-atp"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "reactome-tca",
+        "title": "Reactome R-HSA-71403 Citric acid cycle",
+        "url": "https://reactome.org/content/detail/R-HSA-71403",
+        "design": "curated pathway",
+        "population": "Homo sapiens",
+        "limitation": "Generic pathway reference; tissue flux not measured; release number pending.",
+        "locator": "Pathway summary",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "reactome-etc",
+        "title": "Reactome respiratory electron transport",
+        "url": "https://www.reactome.org/content/detail/611105",
+        "design": "curated pathway",
+        "population": "Homo sapiens",
+        "limitation": "No flux or mitochondrial function inferred from nutrient intake.",
+        "locator": "Pathway summary",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "reactome-atp",
+        "title": "Reactome R-HSA-163210 ATP formation",
+        "url": "https://reactome.org/content/detail/R-HSA-163210",
+        "design": "curated pathway",
+        "population": "Homo sapiens",
+        "limitation": "Reference mechanism, not measured ATP production.",
+        "locator": "Pathway summary",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-006",
+  "title": "Mitochondrial energy metabolism",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-006:acetyl-tca",
+      "predicate": "is_substrate",
+      "experimentSystem": "curated reference",
+      "endpoint": "substrate role",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": "mitochondrial matrix",
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-tca",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Generic pathway reference; tissue flux not measured; release number pending."
+    },
+    {
+      "relationshipId": "bio-006:tca-nadh",
+      "predicate": "generates",
+      "experimentSystem": "curated reference",
+      "endpoint": "pathway product",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-tca",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Generic pathway reference; tissue flux not measured; release number pending."
+    },
+    {
+      "relationshipId": "bio-006:tca-fadh",
+      "predicate": "generates",
+      "experimentSystem": "curated reference",
+      "endpoint": "pathway product",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-tca",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Generic pathway reference; tissue flux not measured; release number pending."
+    },
+    {
+      "relationshipId": "bio-006:tca-co2",
+      "predicate": "generates",
+      "experimentSystem": "curated reference",
+      "endpoint": "pathway product",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-tca",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Generic pathway reference; tissue flux not measured; release number pending."
+    },
+    {
+      "relationshipId": "bio-006:tca-gtp",
+      "predicate": "generates",
+      "experimentSystem": "curated reference",
+      "endpoint": "pathway product",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-tca",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Generic pathway reference; tissue flux not measured; release number pending."
+    },
+    {
+      "relationshipId": "bio-006:nadh-c1",
+      "predicate": "donates_electrons_to",
+      "experimentSystem": "curated reference",
+      "endpoint": "electron transfer",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-etc",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No flux or mitochondrial function inferred from nutrient intake."
+    },
+    {
+      "relationshipId": "bio-006:c2-etc",
+      "predicate": "participates_in",
+      "experimentSystem": "curated reference",
+      "endpoint": "electron transfer",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-etc",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No flux or mitochondrial function inferred from nutrient intake."
+    },
+    {
+      "relationshipId": "bio-006:etc-grad",
+      "predicate": "establishes",
+      "experimentSystem": "curated reference",
+      "endpoint": "proton translocation",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-etc",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No flux or mitochondrial function inferred from nutrient intake."
+    },
+    {
+      "relationshipId": "bio-006:grad-c5",
+      "predicate": "drives",
+      "experimentSystem": "curated reference",
+      "endpoint": "chemiosmotic coupling",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-atp",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference mechanism, not measured ATP production."
+    },
+    {
+      "relationshipId": "bio-006:c5-atp",
+      "predicate": "synthesizes",
+      "experimentSystem": "curated reference",
+      "endpoint": "ATP synthesis",
+      "measurementClass": "curated_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "Homo sapiens",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "reactome-atp",
+      "sourceLocator": "Pathway summary",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference mechanism, not measured ATP production."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Does fatigue establish low mitochondrial ATP production?",
+      "alternatives": [
+        "sleep",
+        "anemia",
+        "cardiopulmonary limitation",
+        "medications",
+        "energy intake"
+      ],
+      "requiredMeasurements": [
+        "appropriate clinical evaluation",
+        "validated functional measurement"
+      ],
+      "boundary": "No ATP score from dietary or genetic data."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:scfa:acetyl-coa",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:tca",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:nadh",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:fadh2",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:co2",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:gtp",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:complex1",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:complex2",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:etc",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:proton-gradient",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:complex5",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:atp",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

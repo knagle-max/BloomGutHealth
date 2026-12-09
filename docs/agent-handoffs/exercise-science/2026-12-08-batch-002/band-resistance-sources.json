@@ -1,0 +1,442 @@
+{
+  "observations": [
+    {
+      "product": "TheraBand CLX",
+      "manufacturer": "TheraBand",
+      "color": "Yellow",
+      "nominalLevel": null,
+      "observationType": "manufacturer_stated_approximate_force",
+      "elongationPercent": 100,
+      "value": 3,
+      "unit": "lbf",
+      "restLengthMm": null,
+      "sourceId": "TBCLX",
+      "setup": "Manufacturer chart; twice resting length; active strand arrangement not specified in page"
+    },
+    {
+      "product": "TheraBand CLX",
+      "manufacturer": "TheraBand",
+      "color": "Red",
+      "nominalLevel": null,
+      "observationType": "manufacturer_stated_approximate_force",
+      "elongationPercent": 100,
+      "value": 3.7,
+      "unit": "lbf",
+      "restLengthMm": null,
+      "sourceId": "TBCLX",
+      "setup": "Manufacturer chart; twice resting length; active strand arrangement not specified in page"
+    },
+    {
+      "product": "TheraBand CLX",
+      "manufacturer": "TheraBand",
+      "color": "Green",
+      "nominalLevel": null,
+      "observationType": "manufacturer_stated_approximate_force",
+      "elongationPercent": 100,
+      "value": 4.6,
+      "unit": "lbf",
+      "restLengthMm": null,
+      "sourceId": "TBCLX",
+      "setup": "Manufacturer chart; twice resting length; active strand arrangement not specified in page"
+    },
+    {
+      "product": "TheraBand CLX",
+      "manufacturer": "TheraBand",
+      "color": "Blue",
+      "nominalLevel": null,
+      "observationType": "manufacturer_stated_approximate_force",
+      "elongationPercent": 100,
+      "value": 5.8,
+      "unit": "lbf",
+      "restLengthMm": null,
+      "sourceId": "TBCLX",
+      "setup": "Manufacturer chart; twice resting length; active strand arrangement not specified in page"
+    },
+    {
+      "product": "TheraBand CLX",
+      "manufacturer": "TheraBand",
+      "color": "Black",
+      "nominalLevel": null,
+      "observationType": "manufacturer_stated_approximate_force",
+      "elongationPercent": 100,
+      "value": 7.3,
+      "unit": "lbf",
+      "restLengthMm": null,
+      "sourceId": "TBCLX",
+      "setup": "Manufacturer chart; twice resting length; active strand arrangement not specified in page"
+    },
+    {
+      "product": "TheraBand CLX",
+      "manufacturer": "TheraBand",
+      "color": "Silver",
+      "nominalLevel": null,
+      "observationType": "manufacturer_stated_approximate_force",
+      "elongationPercent": 100,
+      "value": 10.2,
+      "unit": "lbf",
+      "restLengthMm": null,
+      "sourceId": "TBCLX",
+      "setup": "Manufacturer chart; twice resting length; active strand arrangement not specified in page"
+    },
+    {
+      "product": "TheraBand CLX",
+      "manufacturer": "TheraBand",
+      "color": "Gold",
+      "nominalLevel": null,
+      "observationType": "manufacturer_stated_approximate_force",
+      "elongationPercent": 100,
+      "value": 14.2,
+      "unit": "lbf",
+      "restLengthMm": null,
+      "sourceId": "TBCLX",
+      "setup": "Manufacturer chart; twice resting length; active strand arrangement not specified in page"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Tan",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 1.08,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Tan",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 1.58,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Yellow",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 1.17,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Yellow",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 1.69,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Red",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 1.6,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Red",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 2.26,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Green",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 1.82,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Green",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 2.91,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Blue",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 2.51,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Blue",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 3.52,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Black",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 3.28,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Black",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 5.23,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Silver",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 3.89,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Silver",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 5.91,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Gold",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 100,
+      "value": 5.66,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "TheraBand traditional elastic band (study samples, 2016)",
+      "manufacturer": "Hygenic Corp.",
+      "color": "Gold",
+      "observationType": "independent_bench_mean_force",
+      "elongationPercent": 200,
+      "value": 7.55,
+      "unit": "kgf",
+      "restLengthMm": 500,
+      "sourceId": "TBFORCE16",
+      "setup": "Single sample fixed to tensiometer and stretched; Table 4, not a user band calibration"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Orange",
+      "nominalLevel": "#0",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 0.25,
+        "thickness": 0.18
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 9,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Red",
+      "nominalLevel": "#1",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 0.5,
+        "thickness": 0.18
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 18,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Blue",
+      "nominalLevel": "#2",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 0.5,
+        "thickness": 0.25
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 30,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Green",
+      "nominalLevel": "#3",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 1.13,
+        "thickness": 0.18
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 40,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Black",
+      "nominalLevel": "#4",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 1.75,
+        "thickness": 0.18
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 65,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Purple",
+      "nominalLevel": "#5",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 2.5,
+        "thickness": 0.18
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 95,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Red",
+      "nominalLevel": "#6",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 3.25,
+        "thickness": 0.18
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 115,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    },
+    {
+      "product": "Rogue Echo 41-inch",
+      "manufacturer": "Rogue",
+      "color": "Silver",
+      "nominalLevel": "#7",
+      "dimensionsIn": {
+        "length": 41,
+        "width": 4,
+        "thickness": 0.25
+      },
+      "observationType": "manufacturer_estimate",
+      "elongationPercent": null,
+      "conditionVerbatim": "100% stretched length",
+      "value": 225,
+      "unit": "lbf",
+      "sourceId": "ROGUEBAND",
+      "setup": "Manufacturer estimates; exact active strand geometry and test protocol not specified; no normalization to other products"
+    }
+  ],
+  "studyFindings": [
+    {
+      "sourceId": "TBFORCE16",
+      "finding": "Traditional band study found manufacturer overestimation for five colors; 100% and 200% mean values separately retained."
+    },
+    {
+      "sourceId": "CLX23",
+      "finding": "CLX study measured greater force than manufacturer by 2.3–33.1%; abstract only, no equations imported."
+    }
+  ],
+  "conversionPolicy": "kgf and lbf are force, not mass. No automatic application to user bands or exercise forces; preserve source geometry and uncertainty."
+}
