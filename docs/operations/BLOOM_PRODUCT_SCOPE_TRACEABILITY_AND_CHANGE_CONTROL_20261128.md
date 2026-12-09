@@ -75,3 +75,7 @@ The owner now explicitly prioritizes **real consumer-testable interconnected v0.
 
 ## December 8 startup cleanup — no scope change
 Active task selection and operating instructions compacted under UI-first/Core breadth. [Scoped contract index](BLOOM_SCOPED_CONTRACT_INDEX_20261208.md) preserves December amendments and domain routing; exact prior root file blobs retained as linked immutable snapshots. Reviewed all eight family groups, master scenario-group headings, Core/Advanced classification and prior active/retained queue entries; no family/scenario/requirement cancellation or implementation-status promotion. All accepted future, clinical, source, scientific, visual, security and conditional release boundaries remain discoverable. Historical procedural directives do not compete with root AGENTS/NEXT_ACTIONS. This is documentation traceability, not a new engineering audit or test result.
+
+
+## December 8 revenue-funded expansion amendment
+[ RCE-01–06 ](../architecture/BLOOM_REVENUE_GATED_CAPABILITY_EXPANSION_20261208.md) extends all existing domains with funding-independent canonical contracts, provider seams, independent activation gates and cost-aware future source investment. SPECIFIED standing constraint, not proof of generic integration or actual billing. UI-first/Core breadth and all existing holds remain.

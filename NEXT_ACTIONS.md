@@ -18,6 +18,8 @@
 ## Existing progress — do not restart
 Dated local receipts through Dec 5 include equipment profiles/illustrations/load selection and named-band snapshots/reps-only targets; Quick Log food/movement/pain/check-in/supplements; timeline food/activity/training/symptoms/check-ins/supplements; initial Progress Overview/Compare/sleep history; bounded P1 final-scope isolation; EX-MEDIA-01; workout drafts within Athlete, repeat/session corrections/revision guards, set reordering/group schema and rest controls; supplement catalogue-first entry and prior-product shortcuts. Check actual HEAD before extending. These are scoped achievements, not full domain or hosted acceptance. Older Activity draft-navigation next item is retained but not current unless essential to new UI. Band ordering/precision remains deferred by owner.
 
+Revenue-funded dependencies: apply [RCE](docs/architecture/BLOOM_REVENUE_GATED_CAPABILITY_EXPANSION_20261208.md) within selected slices; rank and assess paid unlocks when monetization permits, without blocking Core or starting another queue.
+
 ## Source and status (read selected subsection only)
 [Scoped contract index](docs/operations/BLOOM_SCOPED_CONTRACT_INDEX_20261208.md) · [scope/acceptance preservation](docs/operations/BLOOM_PRODUCT_SCOPE_TRACEABILITY_AND_CHANGE_CONTROL_20261128.md) · [delivery ledger](docs/operations/V06_DELIVERY_STATUS_LEDGER_20261115.md) · [development log](DEVELOPMENT_LOG.md) · [backlog](BACKLOG.md) · [blockers](BLOCKED_USER_INPUT.md). All prior task details, receipts and candidate inventory preserved verbatim in [Dec 8 historical queue](docs/operations/NEXT_ACTIONS_FULL_QUEUE_SNAPSHOT_20261208_PRE_STARTUP_CLEANUP.md), not mandatory reading. Use task-specific search/sections if necessary.
 
