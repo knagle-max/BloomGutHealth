@@ -143,3 +143,64 @@
 /* Native date-picker affordances follow the existing selected app theme. */
 .saved-meals-page :is(input[type="date"],input[type="datetime-local"]) {color-scheme:light;}
 :root.dark .saved-meals-page :is(input[type="date"],input[type="datetime-local"]) {color-scheme:dark;}
+
+/* Approved Nutritional Daybook R1: one masthead, an open journal and ledger.
+   Original source readers, correction actions and detailed comparisons are retained. */
+.app-shell .bloom-food-history .journal-intro {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px;}
+.app-shell .bloom-food-history .journal-intro h1 {font:400 clamp(2rem,4vw,2.875rem)/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.035em;margin:0 0 6px;}
+.journal-intro p {color:hsl(var(--muted-foreground));margin:0;}
+.journal-intro button {min-height:44px;flex-shrink:0;}
+.journal-masthead {position:relative;isolation:isolate;height:184px;overflow:hidden;border-radius:15px;background:#173b2c;color:white;}
+.journal-masthead .bv-media {position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;max-width:none;aspect-ratio:auto;z-index:0;}
+.journal-masthead .bv-media :is(picture,img,.bv-media-placeholder) {width:100%;height:100%;object-fit:cover;object-position:right 52%;}
+.journal-masthead::after {content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,41,30,.92),rgba(16,41,30,.67) 35%,transparent 75%);}
+.journal-masthead-copy {position:relative;z-index:2;max-width:58%;padding:24px 32px;}
+.journal-masthead-copy h2 {font:400 34px/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.03em;margin:5px 0 10px;color:white;}
+.journal-masthead-copy p {margin:0;font-size:13px;color:#e6efe5;}
+.journal-masthead-copy .eyebrow {font-size:11px;letter-spacing:.11em;}
+.app-shell .bloom-food-history .journal-workspace {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 36px;margin:32px 0;}
+.journal-meals-column {grid-column:1;grid-row:1 / span 2;}
+.journal-recorded-summary,.journal-nutrition-details {grid-column:2;border-left:1px solid hsl(var(--border));padding-left:28px;}
+.journal-recorded-summary {grid-row:1;}
+.journal-nutrition-details {grid-row:2;}
+.app-shell .bloom-food-history :is(.journal-recorded-summary,.journal-meals-column,.journal-saved-link) h2 {font:400 27px/1.2 var(--font-serif,Georgia,serif);letter-spacing:-.03em;}
+.journal-recorded-energy {font-size:clamp(2rem,4vw,3rem);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:12px 0 8px;}
+.journal-recorded-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid hsl(var(--border));padding:16px 0;margin:16px 0;}
+.journal-recorded-metrics dt {font-size:13px;color:hsl(var(--muted-foreground));}
+.journal-recorded-metrics dd {font-size:21px;line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums;margin:4px 0 0;overflow-wrap:anywhere;}
+.journal-nutrition-details > summary {min-height:44px;cursor:pointer;padding:14px 0;font-weight:600;color:hsl(var(--primary));}
+.bloom-food-history .journal-nutrition-details .bloom-food-summary {border:0;border-radius:0;box-shadow:none;background:transparent;position:static;}
+.journal-nutrition-details .bloom-food-summary > div {padding:16px 0;}
+.journal-related-sources {border-top:1px solid hsl(var(--border));padding-top:24px;display:grid;gap:24px;margin-bottom:24px;}
+.journal-saved-link p {color:hsl(var(--muted-foreground));}
+.journal-related-sources :is(button,a),.journal-nutrition-details button {min-height:44px;white-space:normal;}
+.journal-intro button:focus-visible,.journal-nutrition-details summary:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:3px;}
+@media(max-width:991px) {
+ .app-shell .bloom-food-history .journal-intro {margin-bottom:16px;}
+ .app-shell .bloom-food-history .journal-intro h1 {font-size:34px;}
+ .journal-intro p {font-size:14px;}
+ .journal-masthead {height:106px;}
+ .journal-masthead-copy {max-width:65%;padding:12px 16px;}
+ .journal-masthead-copy h2 {font-size:22px;margin:5px 0;}
+ .journal-masthead-copy p {font-size:11px;}
+ .app-shell .bloom-food-history .journal-workspace {display:flex;flex-direction:column;gap:24px;margin-top:24px;}
+ .journal-workspace > :is(.journal-recorded-summary,.journal-meals-column,.journal-nutrition-details) {width:100%;border-left:0;padding-left:0;}
+ .journal-recorded-summary {order:0;}
+ .journal-meals-column {order:1;}
+ .journal-nutrition-details {order:2;}
+ .journal-recorded-energy {font-size:38px;line-height:1.15;margin:8px 0;}
+ .journal-recorded-metrics {padding:10px 0;margin:12px 0;}
+}
+@media(max-width:360px) {
+ .app-shell .bloom-food-history .journal-intro {align-items:flex-start;flex-direction:column;}
+ .journal-masthead {height:100px;}
+ .journal-masthead-copy {max-width:85%;padding:10px 14px;}
+ .journal-masthead-copy h2 {font-size:21px;}
+}
+@media(forced-colors:active) {
+ .journal-masthead {background:Canvas;color:CanvasText;border:1px solid CanvasText;}
+ .journal-masthead::after,.journal-masthead .bv-media {display:none;}
+ .journal-masthead-copy :is(h2,p) {color:CanvasText;}
+}
+
+.journal-recorded-metrics dd.journal-value-unavailable {font-size:14px;font-weight:500;letter-spacing:normal;}

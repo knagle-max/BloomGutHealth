@@ -178,15 +178,28 @@
         "existingRegistry": "client/src/content/editorial-media.ts",
         "existingSlot": "food",
         "existingPath": "/images/editorial/heroes/bloom-food-oatmeal-linen.webp",
-        "existingArtifactByteVerified": true
+        "existingArtifactByteVerified": true,
+        "r1SourceArchiveSha256": "c1f98bd272f05a66b1ff3c33d3f020d63f23988775fc60ea74b8c9d253e28739",
+        "r1SourceFiles": [
+          {
+            "path": "assets/BVA-0002-food-desktop-1200.webp",
+            "sha256": "87325e9284be5a6f0a644e6551cd513a6b650b2cb6a846a27257ff1c441eff1b"
+          },
+          {
+            "path": "assets/BVA-0002-food-desktop-1672.webp",
+            "sha256": "0b0c9dac2b8993ef7152588c59f446730b5c2fe0918a9c7a5d07757f9bf4a0ae"
+          }
+        ]
       },
       "lifecycle": "Approved",
-      "productionStatus": "Owner approved BVA-0002 Food still-life replacement, delivered original PNG + responsive desktop/mobile WebP in shared Library. Runtime mapping NOT changed and not visually verified.",
+      "productionStatus": "Owner-approved Food Journal R1 landscape delivery bound locally; hosted and independent assembled acceptance remain separate.",
       "filePaths": [
-        "/images/editorial/heroes/bloom-food-oatmeal-linen.webp"
+        "/images/editorial/heroes/bloom-food-oatmeal-linen.webp",
+        "/images/editorial/heroes/bva-0002/BVA-0002-food-desktop-1200.webp",
+        "/images/editorial/heroes/bva-0002/BVA-0002-food-desktop-1672.webp"
       ],
       "integration": {
-        "state": "Existing original editorial delivery bound to permanent ID; loaded/fallback/recovery tested locally. Target redesign, scientific/design/rights review and exact publication verification are separate.",
+        "state": "Exact owner-approved Food Journal R1 landscape WebPs used for compact desktop/mobile masthead; existing fallback retained. Local engineering QA does not constitute independent rights/scientific/design acceptance.",
         "verified": false,
         "componentAssetIdReferenced": true
       },
