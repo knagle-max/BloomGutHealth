@@ -393,15 +393,28 @@
         "existingRegistry": "client/src/content/editorial-media.ts",
         "existingSlot": "explore",
         "existingPath": "/images/editorial/heroes/bloom-explore-blueberry-macro.webp",
-        "existingArtifactByteVerified": true
+        "existingArtifactByteVerified": true,
+        "r6SourceArchiveSha256": "a4211777202da402c49943a794b4f6cddbcb918edbaa3725f63b9c51132efb17",
+        "r6SourceFiles": [
+          {
+            "path": "assets/BVA-0004-explore-desktop-1200.webp",
+            "sha256": "a2a727b583d00bc950c95203739f2503d5f7b9d697b46dc596cfb2d52a7482e5"
+          },
+          {
+            "path": "assets/BVA-0004-explore-desktop-1671.webp",
+            "sha256": "2829ab30588b3eb314ec3c0d6c9a2ad47e081172f39a6d0cff86a14343a1de2c"
+          }
+        ]
       },
       "lifecycle": "Approved",
-      "productionStatus": "Owner-approved Explore natural-history still-life replacement delivered to Shared Library with original PNG, desktop/mobile WebP and checksum manifest; NOT INTEGRATED OR VISUALLY VERIFIED.",
+      "productionStatus": "Exact owner-approved R6 landscape artwork bound locally; old blueberry and separate BVA0019 retained. Hosted and independent assembled acceptance remain separate.",
       "filePaths": [
-        "/images/editorial/heroes/bloom-explore-blueberry-macro.webp"
+        "/images/editorial/heroes/bloom-explore-blueberry-macro.webp",
+        "/images/editorial/heroes/bva-0004/BVA-0004-explore-desktop-1200.webp",
+        "/images/editorial/heroes/bva-0004/BVA-0004-explore-desktop-1671.webp"
       ],
       "integration": {
-        "state": "Existing original editorial delivery bound to permanent ID; loaded/fallback/recovery tested locally. Target redesign, scientific/design/rights review and exact publication verification are separate.",
+        "state": "R6 Option C decorative hero with live copy. Existing science registry, food composition, assessments and evidence remain canonical; no independent scientific/rights/release review promotion.",
         "verified": false,
         "componentAssetIdReferenced": true
       },

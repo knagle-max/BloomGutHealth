@@ -1,5 +1,6 @@
+import "@/styles/explore-editorial.css";
+import {Dna,Microscope,Network,Leaf} from "lucide-react";
 import EditorialMedia from "@/components/EditorialMedia";
-import { bloomCopy } from "@/content/bloomCopy";
 import { FoodCompositionExplorer } from "@/components/FoodCompositionExplorer";
 import MolecularIllustration from "@/components/MolecularIllustration";
 import { useState } from "react";
@@ -62,7 +63,7 @@ export default function Explore() {
   const checkingAssessment=assessment.isPending||assessment.fetchStatus!=="idle"||assessment.isStale;
   const canRetryAssessment=assessment.isError||assessment.fetchStatus==="paused"||assessment.isStale&&assessment.fetchStatus==="idle";
   const currentAssessment = !checkingAssessment && !assessment.isError ? assessment.data : undefined;
-  const r = registry.data,
+  const r = registry.fetchStatus==="idle"&&!registry.isError&&!registry.isPending?registry.data:undefined,
     node = r?.entities.find((n) => n.id === selected),
     connected =
       r?.relationships.filter(
@@ -80,7 +81,7 @@ export default function Explore() {
             ? `${n.label} ${kindName(n.kind)}`
                 .toLowerCase()
                 .includes(search.toLowerCase())
-            : category === "all" || (category==="molecular"?["molecule","nutrient","substrate","microbial-pathway","host-pathway","biological-process"].includes(n.kind):n.kind===category),
+            : category === "all" || (category==="molecular"?["molecule","nutrient","substrate","microbial-pathway","host-pathway","biological-process"].includes(n.kind):category==="food-nutrients"?["food","nutrient"].includes(n.kind):n.kind===category),
         )
         .slice(0, 35) || [];
   const select = (id: string) => {
@@ -178,18 +179,23 @@ export default function Explore() {
   };
   return (
     <main className="science-page biology-explorer space-y-5">
-      <div className="science-heading">
-        <EditorialMedia slot="explore-atlas" sizes="(max-width:767px) 100vw, 1000px" showCaption={false} />
-        <p className="eyebrow">{bloomCopy.explore.eyebrow}</p>
-        <h1>{bloomCopy.explore.h1}</h1>
-        <p>
-          {bloomCopy.explore.takeaway}
-        </p>
+      <header className="explore-r6-hero">
+        <EditorialMedia slot="explore" sizes="(max-width:991px) 100vw, 1100px" priority showCaption={false}/>
+        <div className="explore-r6-copy"><p className="eyebrow">THE LIVING ENCYCLOPEDIA</p><h1>Explore biology.</h1><p>Discover how living systems connect.</p></div>
+      </header>
+      <div className="explore-discovery">
+        <label className="sr-only" htmlFor="explore-search">Search scientific subjects</label>
+        <input id="explore-search" type="search" className="bloom-input" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search oats, butyrate, MTHFR…" maxLength={100}/>
+        <h2>Browse subjects</h2>
+        <div className="explore-subjects" role="group" aria-label="Science subjects">{[
+          {id:'organism',label:'Organisms',note:'Microbial life',Icon:Microscope},
+          {id:'host-variant',label:'Genes & enzymes',note:'Biological machinery',Icon:Dna},
+          {id:'molecular',label:'Molecules & pathways',note:'Living chemistry',Icon:Network},
+          {id:'food-nutrients',label:'Foods & nutrients',note:'Biological inputs',Icon:Leaf},
+        ].map(({id,label,note,Icon})=><button type="button" key={id} aria-pressed={!search&&category===id} onClick={()=>browseSubject(id)}><Icon size={24} strokeWidth={1.5} aria-hidden="true"/><strong>{label}</strong><small>{note}</small></button>)}</div>
       </div>
-      {registry.isLoading && (
-        <p role="status">Loading the reviewed relationship model…</p>
-      )}
-      {registry.error && <p role="alert">{registry.error.message}</p>}
+      {!registry.isError&&(registry.isPending||registry.fetchStatus!=="idle")&&<p role="status">Checking research topics…</p>}
+      {(registry.isError||registry.fetchStatus==='paused')&&<div role="alert" className="explore-registry-error"><p>Research topics could not load. Your journal and planning tools remain available.</p><Button type="button" variant="outline" disabled={registry.isFetching} onClick={()=>registry.refetch()}>Retry topics</Button></div>}
       {r && (
         <>
           {foodId && (
@@ -280,19 +286,9 @@ export default function Explore() {
               )}
             </section>
           )}
-          <div className="explore-reflow"><div className="explore-layout">
+          <div className="explore-reflow"><div className="explore-layout" data-topic-selected={!!selected}>
             <section className="bloom-panel explore-browser">
-              <h2>Find a science topic</h2><div className="flex flex-wrap gap-2" role="group" aria-label="Science subjects">{([["organism","Organisms"],["host-variant","Genes"],["molecular","Molecules & pathways"]]as const).map(([id,label])=><Button key={id} className="min-h-11 h-auto max-w-full whitespace-normal" variant={category===id?"default":"outline"} aria-pressed={category===id} onClick={()=>browseSubject(id)}>{label}</Button>)}</div>
-              <label>
-                Search across science subjects
-                <input
-                  className="bloom-input w-full"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Oats, butyrate, MTHFR…"
-                  maxLength={100}
-                />
-              </label>
+              <h2>Topics</h2>
               <details><summary className="min-h-11 py-2 cursor-pointer focus-visible:outline focus-visible:outline-2">Other subjects</summary>              <label>
                 More subjects
                 <select
@@ -303,6 +299,7 @@ export default function Explore() {
                 >
                   {[
                     ["food", "Foods"],
+                    ["food-nutrients", "Foods & nutrients"],
                     ["all", "All subjects"],
                     ["molecular", "Molecules & pathways"],
                     ["nutrient", "Nutrients"],
@@ -332,14 +329,13 @@ export default function Explore() {
               </div>
               {!results.length && (
                 <p>
-                  No reviewed relationship matches this search. This means
-                  unreviewed, not ineffective. You can still log the food
-                  normally. <Link className="text-link" href={`/log-meal?productQuery=${encodeURIComponent(search.trim().slice(0,120))}`}>Search package labels or enter nutrition</Link>
+                  <span>No topics match this search.</span>{" "}
+                  Try another term. <Link className="text-link" href={`/log-meal?productQuery=${encodeURIComponent(search.trim().slice(0,120))}`}>Search labels or enter nutrition</Link>
                 </p>
               )}
 
             </section>
-            <div className="space-y-5">
+            <div className="space-y-5" hidden={!selected}>
               {node ? (
                 <>
                   <section className="bloom-panel space-y-3">
@@ -448,9 +444,7 @@ export default function Explore() {
               )}
             </div>
           </div>
-          </div><p className="panel-note">
-            {r.summary} Registry {r.version}.
-          </p>
+          </div><details className="explore-catalogue-context"><summary>About this catalogue</summary><p className="panel-note">{r.summary} Registry {r.version}.</p></details>
         </>
       )}
       <details className="workspace-disclosure"><summary className="min-h-11 py-2 cursor-pointer focus-visible:outline focus-visible:outline-2">Food composition &amp; portion lookup</summary>{r&&<p className="panel-note">Food explanations cover {r.entities.filter(n=>n.kind==="food").length} reviewed food families. Generic nutrition and package-label coverage are separate.</p>}<FoodCompositionExplorer onSelect={()=>{setFoodId("");setSelected("");window.history.replaceState(null,"","/explore");}} /></details>

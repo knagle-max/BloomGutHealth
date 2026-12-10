@@ -71,12 +71,12 @@ export const editorialMedia = {
     "placement": "explore-banner",
     "mode": "banner",
     "raster": {
-      "src": "/images/editorial/heroes/bloom-explore-blueberry-macro.webp",
-      "src2x": "/images/editorial/heroes/bloom-explore-blueberry-macro@2x.webp",
+      "src": "/images/editorial/heroes/bva-0004/BVA-0004-explore-desktop-1200.webp",
+      "src2x": "/images/editorial/heroes/bva-0004/BVA-0004-explore-desktop-1671.webp",
       "width": 1200,
-      "height": 500,
-      "width2x": 2400,
-      "height2x": 1000,
+      "height": 676,
+      "width2x": 1671,
+      "height2x": 941,
       "conceptual": false
     },
     "svg": {
