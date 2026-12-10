@@ -1,3 +1,4 @@
+import "@/styles/progress-ledger.css";
 import CheckinOverview from '@/components/CheckinOverview';
 import TrainingProgress from '@/components/TrainingProgress';
 import SleepObservations from '@/components/SleepObservations';
@@ -5,8 +6,6 @@ import ProgressCompare from '@/components/ProgressCompare';
 import ProgressTimeline from '@/components/ProgressTimeline';
 import MuscleHistoryPanel from '@/components/MuscleHistoryPanel';
 import RecordedIntakeSources from '@/components/RecordedIntakeSources';
-import EditorialMedia from "@/components/EditorialMedia";
-import { bloomCopy } from "@/content/bloomCopy";
 import CheckinEntrySource from "@/components/CheckinEntrySource";
 import {activityAmountText} from "@shared/activity-capture";
 import ActivityWeekSummary from "@/components/ActivityWeekSummary";
@@ -32,6 +31,9 @@ export default function Progress() {
   const[sleepShown,setSleepShown]=useState(false);
   const compareShown=params.get('compare')==='1';
   const timelineOpen=params.get('timeline')==='1';
+  const reviewHref=(tool:'timeline'|'compare')=>{const next=new URLSearchParams(params);next.set(tool,'1');return '/progress?'+next.toString();};
+  const focusReview=(tool:'timeline'|'compare')=>requestAnimationFrame(()=>{const summary=document.getElementById(`progress-${tool}-summary`);summary?.focus();summary?.scrollIntoView({block:'start'});});
+  useEffect(()=>{if(!compareShown||params.get('compareReturn'))return;const frame=focusReview('compare');return()=>cancelAnimationFrame(frame);},[compareShown,params.get('compareReturn')]);
   useEffect(()=>{if(!timelineOpen||params.get('timelineRow'))return;const frame=requestAnimationFrame(()=>{const summary=document.getElementById('progress-timeline-summary');summary?.focus();summary?.scrollIntoView({block:'start'});});return()=>cancelAnimationFrame(frame);},[timelineOpen]);
   const legacyLabLink=requestedGroup||requestedMarker;
   useEffect(()=>{if(!legacyLabLink)return;const next=new URLSearchParams();next.set('tab','labs');for(const name of ['group','marker','point','firstResult','secondResult']){const value=params.get(name);if(value)next.set(name,value);}navigate('/precision?'+next.toString(),{replace:true});},[legacyLabLink,params.toString(),navigate]);
@@ -56,11 +58,11 @@ export default function Progress() {
   useEffect(()=>{if(activeView!=='overview'||!user)return;const refresh=()=>void routines.refetch({cancelRefetch:false});refresh();window.addEventListener('focus',refresh);return()=>window.removeEventListener('focus',refresh);},[activeView,user?.id,routines.refetch]);
   return (
     <main className="science-page progress-workspace space-y-5">
-      <div className="science-heading">
-        {activeView!=='overview'&&<p className="eyebrow">{bloomCopy.progress.eyebrow}</p>}
-        <h1>Progress</h1>
-        {activeView!=='overview'&&<p>{bloomCopy.progress.takeaway}</p>}
-      </div>
+      <header className="progress-ledger-heading">
+        <div><h1>Progress</h1><p>Your records over time.</p></div>
+        <Link className="text-link" href="/biology/reports">Manage reports</Link>
+      </header>
+      <nav className="progress-review-tools" aria-label="Progress tools"><Link href={reviewHref('timeline')} onClick={()=>focusReview('timeline')}>Timeline</Link><Link href={reviewHref('compare')} onClick={()=>focusReview('compare')}>Compare</Link></nav>
       <Tabs value={activeView} onValueChange={view => {const next=new URLSearchParams(params);next.set('view',view);navigate('/progress?'+next.toString());}} className="space-y-5">
         <TabsList aria-label="Progress view" className="progress-domain-tabs">
           <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -68,7 +70,7 @@ export default function Progress() {
           <TabsTrigger value="activity">{mode === "athlete" ? "Training" : "Activity"}</TabsTrigger>
           <TabsTrigger value="biology">Biology</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" forceMount className="space-y-5 data-[state=inactive]:hidden"><FoodProgress overview/><TrainingProgress key={user?.id??'signed-out'} records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/><CheckinOverview records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/><Link className="text-link inline-flex min-h-11 items-center" href="/progress?view=overview&timeline=1">View timeline</Link></TabsContent>
+        <TabsContent value="overview" forceMount className="progress-ledger-overview data-[state=inactive]:hidden"><FoodProgress overview/><TrainingProgress key={user?.id??'signed-out'} records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/><CheckinOverview records={currentRoutines} checking={checkingRoutines} error={routines.isError} onRetry={()=>void routines.refetch()}/></TabsContent>
         <TabsContent value="nutrition" forceMount className="space-y-5 data-[state=inactive]:hidden">
 
           <FoodProgress />
@@ -162,9 +164,8 @@ export default function Progress() {
         </TabsContent>
       </Tabs>
       <details className="bloom-panel" onToggle={event=>{if(event.target===event.currentTarget&&event.currentTarget.open)setSleepShown(true);}}><summary id="progress-sleep-summary" className="min-h-11 cursor-pointer">Sleep observations</summary>{sleepShown&&<SleepObservations/>}</details>
-      <details className="bloom-panel" open={compareShown} onToggle={event=>{if(event.target!==event.currentTarget||event.currentTarget.open===compareShown)return;const next=new URLSearchParams(params);if(event.currentTarget.open)next.set('compare','1');else next.delete('compare');navigate('/progress?'+next.toString(),{replace:true});}}><summary id="progress-compare-summary" className="min-h-11 cursor-pointer">Compare recorded days</summary>{compareShown&&<ProgressCompare/>}</details>
-      <details className="bloom-panel workspace-disclosure" open={timelineOpen} onToggle={e=>{if(e.target!==e.currentTarget||e.currentTarget.open===timelineOpen)return;const next=new URLSearchParams(params);if(e.currentTarget.open)next.set('timeline','1');else next.delete('timeline');navigate('/progress?'+next.toString());}}><summary id="progress-timeline-summary" className="min-h-11" tabIndex={0}>Timeline</summary>{timelineOpen&&<ProgressTimeline key={user?.id}/>}</details>
-        <div className="progress-context-scene"><EditorialMedia slot="progress-scene" sizes="(max-width:767px) 100vw, 1000px" showCaption={false}/></div>
+      <details className="bloom-panel progress-ledger-review" open={compareShown} onToggle={event=>{if(event.target!==event.currentTarget||event.currentTarget.open===compareShown)return;const next=new URLSearchParams(params);if(event.currentTarget.open)next.set('compare','1');else next.delete('compare');navigate('/progress?'+next.toString(),{replace:true});}}><summary id="progress-compare-summary" className="min-h-11 cursor-pointer">Compare recorded days</summary>{compareShown&&<ProgressCompare/>}</details>
+      <details className="bloom-panel workspace-disclosure progress-ledger-review" open={timelineOpen} onToggle={e=>{if(e.target!==e.currentTarget||e.currentTarget.open===timelineOpen)return;const next=new URLSearchParams(params);if(e.currentTarget.open)next.set('timeline','1');else next.delete('timeline');navigate('/progress?'+next.toString());}}><summary id="progress-timeline-summary" className="min-h-11" tabIndex={0}>Timeline</summary>{timelineOpen&&<ProgressTimeline key={user?.id}/>}</details>
       <details className="bloom-panel workspace-disclosure">
         <summary>Weekly responses, goals & experiments</summary>
         <WeeklyReviewPanel mode={mode} />
