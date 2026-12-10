@@ -81,11 +81,10 @@ export default function Dashboard() {
       <div className="dashboard-heading">
         <div>
           <div className="today-heading-meta">
-            <p className="eyebrow">{bloomCopy.today.eyebrow}</p>
             <time className="today-local-date" dateTime={localDate(now)}><CalendarDays size={16} aria-hidden="true"/>{date}</time>
           </div>
-          <h1>{bloomCopy.today.h1}</h1>
-          <p className="panel-note">{bloomCopy.today.takeaway}</p>
+          <h1>{now.getHours()<12?"Good morning.":now.getHours()<18?"Good afternoon.":"Good evening."}</h1>
+          <p className="panel-note">A little care, every day.</p>
         </div>
       </div>
 
@@ -94,16 +93,13 @@ export default function Dashboard() {
         <section className="today-day-column" aria-labelledby="today-day-heading">
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="today-day-heading">Your day so far</h2><QuickLog/></div>
           <TodayStatus mealCount={summary.meals.length} partial={summary.nutritionUnavailable} loading={checkingMeals} unavailable={mealError} />
+          <TodayFoodSummary summary={summary} loading={checkingMeals} error={mealError} energyUnit={settings.displayUnits.energy} onRetry={()=>{void meals.refetch();}}/>
         </section>
       </div>
-      <details className="workspace-disclosure today-food-details" open={mealError || undefined}>
-        <summary>Food details</summary>
-        <TodayFoodSummary summary={summary} loading={checkingMeals} error={mealError} energyUnit={settings.displayUnits.energy}/>
-      </details>
       <ActivityRoutines/>
       {(checkingMeals || mealError || summary.meals.length > 0) && <>
-      <details className="bloom-panel workspace-disclosure today-nutrition" open={mealError || undefined}>
-      <summary>Nutrition so far</summary>
+      <details className="bloom-panel workspace-disclosure today-nutrition">
+      <summary>Nutrition details</summary>
       <div className="section-heading">
         <div>
           <p className="eyebrow">FROM YOUR FOOD JOURNAL</p>

@@ -17,12 +17,12 @@ export const editorialMedia = {
     "placement": "today-hero",
     "mode": "banner",
     "raster": {
-      "src": "/images/editorial/heroes/bloom-today-meadow.webp",
-      "src2x": "/images/editorial/heroes/bloom-today-meadow@2x.webp",
+      "src": "/images/editorial/heroes/bva-0001/BVA-0001-today-desktop-1200.webp",
+      "src2x": "/images/editorial/heroes/bva-0001/BVA-0001-today-desktop-1672.webp",
       "width": 1200,
-      "height": 500,
-      "width2x": 2400,
-      "height2x": 1000,
+      "height": 676,
+      "width2x": 1672,
+      "height2x": 941,
       "conceptual": false
     },
     "svg": {

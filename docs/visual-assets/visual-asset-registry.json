@@ -25,7 +25,7 @@
       "id": "BVA-0001",
       "name": "Today editorial hero",
       "route": "/",
-      "component": "Dashboard/EverydayStart",
+      "component": "Dashboard/TodayFocus/CompanionHero",
       "purpose": "editorial category atmosphere",
       "category": "hero",
       "subject": "natural botanical wellness environment with intentional left text negative space",
@@ -59,12 +59,15 @@
         "existingRegistry": "client/src/content/editorial-media.ts",
         "existingSlot": "today",
         "existingPath": "/images/editorial/heroes/bloom-today-meadow.webp",
-        "existingArtifactByteVerified": true
+        "existingArtifactByteVerified": true,
+        "currentSource": "design/bloom/wave1/r3-20261207/ASSET-MANIFEST.json"
       },
       "lifecycle": "Approved",
-      "productionStatus": "Owner approved replacement Today botanical hero; final dark-left text-safe source PNG and desktop/mobile WebP exports delivered to Shared Library 2026-11-21. NOT committed to app, not visually verified, no rights/science/rendered acceptance claimed.",
+      "productionStatus": "Exact owner-approved November21 landscape bytes delivered in Wave1 R3 integrated locally; no independent assembled visual/release acceptance.",
       "filePaths": [
-        "/images/editorial/heroes/bloom-today-meadow.webp"
+        "/images/editorial/heroes/bloom-today-meadow.webp",
+        "/images/editorial/heroes/bva-0001/BVA-0001-today-desktop-1200.webp",
+        "/images/editorial/heroes/bva-0001/BVA-0001-today-desktop-1672.webp"
       ],
       "integration": {
         "state": "Existing original editorial delivery bound to permanent ID; loaded/fallback/recovery tested locally. Target redesign, scientific/design/rights review and exact publication verification are separate.",
@@ -97,6 +100,23 @@
           "production": "DELIVERED",
           "runtimeIntegration": "NOT_INTEGRATED",
           "notes": "Keep previous hero and editorialMedia.ts binding intact until Codex imports/tests replacement. User accepted text-free Today botanical image and dark-left final refinement."
+        },
+        "r3Delivery": {
+          "date": "2026-12-10",
+          "files": [
+            {
+              "path": "/images/editorial/heroes/bva-0001/BVA-0001-today-desktop-1200.webp",
+              "sha256": "46e73fdb03d9bef8bddec5828607239f9bdefb5eec82ac1f6600bb5867d3f3f0",
+              "sourcePath": "design/bloom/wave1/r3-20261207/everyday/assets/BVA-0001-today-desktop-1200.webp"
+            },
+            {
+              "path": "/images/editorial/heroes/bva-0001/BVA-0001-today-desktop-1672.webp",
+              "sha256": "35870ca515f18943b805ca18a30cf6d0744d1b0dc3fa890c67121423dce2c4d9",
+              "sourcePath": "design/bloom/wave1/r3-20261207/everyday/assets/BVA-0001-today-desktop-1672.webp"
+            }
+          ],
+          "reference": "docs/agent-handoffs/BLOOM_WAVE1_R3_CODEX_HANDOFF_20261207.md",
+          "legacyFallbackPreserved": true
         }
       },
       "productionBriefV2": {
