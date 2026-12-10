@@ -1,4 +1,5 @@
 import "@/styles/biology-panorama.css";
+import EditorialMedia from "@/components/EditorialMedia";
 import ConditionSelector from '@/components/ConditionSelector';
 import GiCheckinSource from '@/components/GiCheckinSource';
 import GiCheckinFields,{readGiCheckinFields} from '@/components/GiCheckinFields';
@@ -441,6 +442,7 @@ export default function PrecisionNutrition() {
       </AlertDialog>
       {tab==="labs" ? <BloodworkAtlas report={currentResult?r:undefined}/> : (
       <div className={`flex flex-wrap gap-3 justify-between items-start ${tab==="overview"?"biology-panorama-intro":""}`}>
+        {tab==="overview"&&<div className="biology-mobile-hero-art" aria-hidden="true"><EditorialMedia slot="biology" sizes="(max-width:991px) 100vw, 380px" priority showCaption={false}/></div>}
         <div className="science-heading">
           {tab!=="overview"&&<p className="eyebrow">Your evidence, connected</p>}
           <h1>{tab==="overview"?"My Biology":bloomCopy.biology.h1}</h1>

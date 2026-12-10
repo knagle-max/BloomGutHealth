@@ -294,16 +294,21 @@
         "r3Source": {
           "path": "design/bloom/wave1/r3-20261207/everyday/assets/BVA-0003-biology-mobile-768x1024.webp",
           "sha256": "150be5f72f8ea144fbb33210758f8f4cff4f4dd9368804a4d88c3fa724cd4926"
+        },
+        "r3MobileLandscape": {
+          "path": "design/bloom/wave1/r3-20261207/everyday/assets/BVA-0003-biology-desktop-1200.webp",
+          "sha256": "46720e4aeb8501756a170026b26419c32b00a56c48d494e22a202105a4dc0d63"
         }
       },
       "lifecycle": "Approved",
       "productionStatus": "Owner-approved R3 Biology portrait bound in local panorama; hosted and independent assembled acceptance remain separate.",
       "filePaths": [
         "/images/editorial/heroes/bloom-biology-abstract-cells.webp",
-        "/images/editorial/heroes/bva-0003/BVA-0003-biology-mobile-768x1024.webp"
+        "/images/editorial/heroes/bva-0003/BVA-0003-biology-mobile-768x1024.webp",
+        "/images/editorial/heroes/bva-0003/BVA-0003-biology-desktop-1200.webp"
       ],
       "integration": {
-        "state": "Exact original R3 portrait used in existing Biology slot; prior files/SVG fallback retained. Current-source summaries and four-domain navigation are separate from decorative artwork. No independent review promotion.",
+        "state": "Original R3 portrait retained for desktop; exact R3 landscape used for integrated mobile header after owner feedback. Source rows reuse their original approved banners, with live source text/actions. No independent review promotion.",
         "verified": false,
         "componentAssetIdReferenced": true
       },

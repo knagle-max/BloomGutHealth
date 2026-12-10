@@ -4,7 +4,7 @@ export type EditorialMediaMode = "banner" | "cutout" | "conceptual" | "state";
 export interface EditorialMediaAsset {
   mode: EditorialMediaMode;
   placement: string;
-  raster?: { src: string; src2x?: string; width: number; height: number; width2x?: number; height2x?: number; conceptual: boolean; mobile?:{src:string;width:number;height:number} };
+  raster?: { src: string; src2x?: string; width: number; height: number; width2x?: number; height2x?: number; conceptual: boolean; mobile?:{src:string;width:number;height:number;maxWidth?:767|991} };
   svg?: { src: string; width: number; height: number; conceptual: boolean };
   reserved?: { width: number; height: number; conceptual: boolean };
 }
@@ -58,6 +58,7 @@ export const editorialMedia = {
       "src": "/images/editorial/heroes/bva-0003/BVA-0003-biology-mobile-768x1024.webp",
       "width": 768,
       "height": 1024,
+      "mobile": {"src":"/images/editorial/heroes/bva-0003/BVA-0003-biology-desktop-1200.webp","width":1200,"height":675,"maxWidth":991},
       "conceptual": true
     },
     "svg": {

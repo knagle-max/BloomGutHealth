@@ -61,3 +61,53 @@
 .biology-panorama-intro .science-intro {max-width:none;margin-bottom:0;}
 .biology-panorama-intro>a {font-size:14px;text-align:right;}
 @media(max-width:599px) {.biology-panorama-intro>a {max-width:96px;}.app-shell .biology-panorama-intro .science-heading h1 {font-size:32px;}}
+
+/* Owner correction Dec10: mobile images are part of the composition, rather
+   than inset thumbnails. Keep the reviewed wide-screen panorama intact. */
+.biology-mobile-hero-art {display:none;}
+@media(max-width:991px) {
+ .app-shell .biology-panorama-intro {position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;min-height:220px;overflow:hidden;border-radius:18px;background:#17382b;padding:24px 20px;color:white;}
+ .biology-mobile-hero-art {display:block;position:absolute;inset:0;z-index:0;}
+ .biology-mobile-hero-art>.bv-media {position:absolute;inset:0;width:100%;height:100%;block-size:100%;max-block-size:none;margin:0;border:0;border-radius:0;aspect-ratio:auto;}
+ .biology-mobile-hero-art .bv-media :is(picture,img,.bv-media-placeholder) {position:absolute;inset:0;width:100%;height:100%;block-size:100%;object-fit:cover;object-position:right center;aspect-ratio:auto;}
+ .biology-panorama-intro::after {content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(13,38,28,.82),rgba(13,38,28,.50) 40%,transparent 72%);}
+ .biology-panorama-intro>.science-heading,.biology-panorama-intro>a {position:relative;z-index:2;}
+ .biology-panorama-intro>.science-heading {width:62%;margin:0;}
+ .app-shell .biology-panorama-intro .science-heading h1 {font-size:34px;color:white;}
+ .biology-panorama-intro .science-intro {font-size:14px;line-height:1.5;color:#eff5ee;}
+ .biology-panorama-intro>a {max-width:none;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.6);border-radius:10px;color:white;text-align:left;background:rgba(13,38,28,.45);}
+ .biology-panorama-intro>a:focus-visible {outline:3px solid white;outline-offset:3px;}
+ .biology-panorama-lead {display:none;}
+ .biology-record-ledger>h2 {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+ .biology-record-ledger {display:grid;gap:14px;}
+ .biology-domain-row {position:relative;isolation:isolate;display:flex;align-items:center;min-height:128px;margin:0;padding:20px 62px 20px 18px;overflow:hidden;border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card));}
+ .biology-domain-row::before {content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,hsl(var(--card)) 0%,hsl(var(--card)) 38%,color-mix(in srgb,hsl(var(--card)) 88%,transparent) 50%,transparent 68%);}
+ .biology-domain-copy {position:relative;z-index:2;max-width:68%;}
+ .app-shell .biology-domain-copy h3 {font-size:22px;}
+ .biology-domain-copy p {font-size:14px;line-height:1.45;color:hsl(var(--muted-foreground));}
+ .biology-domain-row>.bv-media {position:absolute;inset:0;z-index:0;margin:0;width:100%;height:100%;block-size:100%;max-block-size:none;aspect-ratio:auto;border-radius:inherit;}
+ .biology-domain-row>.bv-media :is(picture,img,.bv-media-placeholder) {width:100%;height:100%;block-size:100%;aspect-ratio:auto;object-fit:cover;object-position:right center;}
+ .biology-domain-open {position:absolute;inset:0;z-index:3;width:100%;height:100%;border-radius:inherit;justify-content:flex-end;padding-right:10px;}
+ .biology-domain-open:hover {background:transparent;}
+ .biology-domain-open>svg {height:44px;width:44px;padding:10px;border-radius:50%;background:hsl(var(--card));color:hsl(var(--primary));}
+ .biology-domain-open:focus-visible {outline-offset:-4px;}
+}
+@media(max-width:350px) {
+ .app-shell .biology-panorama-intro {min-height:232px;padding:20px 18px;}
+ .app-shell .biology-panorama-intro .science-heading h1 {font-size:30px;}
+ .biology-panorama-intro>.science-heading {width:64%;}
+ .biology-domain-row {padding-left:14px;}
+ .app-shell .biology-domain-copy h3 {font-size:20px;}
+ .biology-domain-copy {max-width:76%;}
+}
+@media(forced-colors:active) and (max-width:991px) {
+ .app-shell .biology-panorama-intro {background:Canvas;color:CanvasText;border:1px solid CanvasText;}
+ .biology-mobile-hero-art,.biology-panorama-intro::after,.biology-domain-row::before,.biology-domain-row>.bv-media {display:none;}
+ .app-shell .biology-panorama-intro .science-heading h1,.biology-panorama-intro .science-intro {color:CanvasText;}
+ .biology-panorama-intro>a {color:LinkText;border-color:LinkText;background:Canvas;}
+ .biology-domain-open>svg {background:Canvas;color:LinkText;}
+}
+@media(min-width:600px) and (max-width:991px) {
+ .app-shell .biology-panorama-intro {min-height:320px;}
+ .biology-mobile-hero-art .bv-media :is(picture,img) {object-position:right top;}
+}

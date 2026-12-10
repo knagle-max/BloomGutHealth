@@ -25,9 +25,9 @@ export default function BiologyHome({report,gutReports,state=report?'current':'c
         <div className="biology-panorama-copy"><h2>A closer look at you.</h2><p>Explore your results and the science behind them.</p></div>
       </div>
       <div className="biology-record-ledger"><h2>Your biological records</h2>{rows.map(row=><article key={row.key} id={`biology-domain-${row.key}`} tabIndex={-1} aria-labelledby={`biology-domain-title-${row.key}`} className="biology-domain-row">
-        <div className="biology-domain-copy"><h3 id={`biology-domain-title-${row.key}`}>{row.label}</h3>{row.note&&<p>{row.note}</p>}</div>
+        <div className="biology-domain-copy"><h3 id={`biology-domain-title-${row.key}`}>{row.label}</h3>{row.note&&<p id={`biology-domain-note-${row.key}`}>{row.note}</p>}</div>
         <EditorialMedia slot={row.art} sizes="(max-width:350px) 82px, (max-width:599px) 110px, 200px" showCaption={false}/>
-        {row.href?<Link className="biology-domain-open" href={row.href} aria-label={`Open ${row.label}`}><ChevronRight size={22} aria-hidden="true"/></Link>:<button type="button" className="biology-domain-open" aria-label={`Open ${row.label}`} onClick={()=>onOpen(row.tab!)}><ChevronRight size={22} aria-hidden="true"/></button>}
+        {row.href?<Link className="biology-domain-open" href={row.href} aria-label={`Open ${row.label}`} aria-describedby={row.note?`biology-domain-note-${row.key}`:undefined}><ChevronRight size={22} aria-hidden="true"/></Link>:<button type="button" className="biology-domain-open" aria-label={`Open ${row.label}`} aria-describedby={row.note?`biology-domain-note-${row.key}`:undefined} onClick={()=>onOpen(row.tab!)}><ChevronRight size={22} aria-hidden="true"/></button>}
       </article>)}</div>
     </div>
     <nav className="biology-body-tools" aria-label="Muscle and symptom tools"><h2>Explore your body</h2><Link className="text-link" href="/body-map-preview">Muscle map</Link><Link className="text-link" href="/pain-preview">Pain &amp; discomfort</Link></nav>
