@@ -510,15 +510,27 @@
         "existingRegistry": "client/src/content/editorial-media.ts",
         "existingSlot": "athlete",
         "existingPath": "/images/editorial/heroes/bloom-athlete-mountains.webp",
-        "existingArtifactByteVerified": true
+        "existingArtifactByteVerified": true,
+        "r3SourceFiles": [
+          {
+            "path": "design/bloom/wave1/r3-20261207/athlete/assets/BVA-0005-athlete-desktop-1200.webp",
+            "sha256": "ce7aa15735509b30f6859ba880ba82bad982ab4255c08cdc03759cf79f2836cc"
+          },
+          {
+            "path": "design/bloom/wave1/r3-20261207/athlete/assets/BVA-0005-athlete-desktop-1672.webp",
+            "sha256": "375c3dd917f2a3bb21c8f3f8f7fa59d4ee93086adb7c4506f6b74ddcd5911e7b"
+          }
+        ]
       },
       "lifecycle": "Approved",
-      "productionStatus": "Owner-approved Athlete trail-running mountain hero delivered as source PNG and desktop/mobile WebP in Shared Library; NOT integrated, rights/rendered review pending.",
+      "productionStatus": "Exact owner-approved R3 runner landscape bound locally; previous mountains and fallback retained. Hosted and independent assembled acceptance remain separate.",
       "filePaths": [
-        "/images/editorial/heroes/bloom-athlete-mountains.webp"
+        "/images/editorial/heroes/bloom-athlete-mountains.webp",
+        "/images/editorial/heroes/bva-0005/BVA-0005-athlete-desktop-1200.webp",
+        "/images/editorial/heroes/bva-0005/BVA-0005-athlete-desktop-1672.webp"
       ],
       "integration": {
-        "state": "Existing original editorial delivery bound to permanent ID; loaded/fallback/recovery tested locally. Target redesign, scientific/design/rights review and exact publication verification are separate.",
+        "state": "Session-first R3 editorial hero with actual calendar action and original source ledger. Static art independent of private source availability; no activity/performance/recovery claim or independent review promotion.",
         "verified": false,
         "componentAssetIdReferenced": true
       },
