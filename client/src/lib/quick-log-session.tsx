@@ -6,9 +6,10 @@ const CaptureActive=createContext(true),CaptureMode=createContext(false),Capture
 export const useQuickLogCaptureMode=()=>useContext(CaptureMode);
 export const useQuickLogCaptureActive=()=>useContext(CaptureActive);
 export const useQuickLogCaptureReturn=()=>useContext(CaptureReturn);
-const Context=createContext<{begin:()=>void;takeReturnFocus:()=>boolean}>({begin:()=>{},takeReturnFocus:()=>false});
-/** UI lifetime only: no event store, browser storage, personal payload copy or writer. */
-function Session({children}:{children:ReactNode}){const focus=useRef(false);return <Context.Provider value={{begin:()=>{focus.current=true;},takeReturnFocus:()=>{const value=focus.current;focus.current=false;return value;}}}>{children}</Context.Provider>;}
+const Context=createContext<{begin:()=>void;takeReturnFocus:()=>boolean;isFocusPaused:(key:string)=>boolean;setFocusPaused:(key:string,paused:boolean)=>void}>({begin:()=>{},takeReturnFocus:()=>false,isFocusPaused:()=>false,setFocusPaused:()=>{}});
+/** Account/tab presentation lifetime: focus and opaque source-reference pause keys.
+ * No canonical record copies, event store, browser storage or writer. */
+function Session({children}:{children:ReactNode}){const focus=useRef(false),[pausedFocus,setPausedFocus]=useState(()=>new Set<string>());return <Context.Provider value={{isFocusPaused:key=>pausedFocus.has(key),setFocusPaused:(key,paused)=>setPausedFocus(previous=>{const next=new Set(previous);if(paused)next.add(key);else next.delete(key);return next;}),begin:()=>{focus.current=true;},takeReturnFocus:()=>{const value=focus.current;focus.current=false;return value;}}}>{children}</Context.Provider>;}
 export function QuickLogSessionProvider({children}:{children:ReactNode}){const{user}=useAuth();return <Session key={user?.id??'anonymous'}>{children}</Session>;}
 export const useQuickLogSession=()=>useContext(Context);
 /** Retain at most the five ORIGINAL editor instances in this account/tab. The

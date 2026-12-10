@@ -42,10 +42,10 @@ export function buildWellnessActionView({context,settings,day,sessions,activitie
   const previous=records.find(r=>r.payload.date===day.date&&r.payload.actionId===action.id&&r.payload.actionVersion===action.version&&r.payload.decisionRevision===decisionRevision);
   return {action,eligible,reason,decisionRevision,requestRevision:lifecycleId?wellnessDigest(["wellness-command-v1",decisionRevision,lifecycleId]):null,choice:previous?{id:previous.id,choice:previous.payload.choice,chosenAt:previous.payload.chosenAt}:null};
  });
- const digestive=context.goals.some(g=>g.id==="digestive");
- const order=digestive?["record-usual-meal","balanced-meal-pattern","familiar-movement"]:["balanced-meal-pattern","familiar-movement","record-usual-meal"];
- const selected=records.find(r=>actions.some(a=>a.eligible&&a.choice?.id===r.id&&(a.choice.choice==="try"||a.choice.choice==="later")));
- const primary=selected?actions.find(a=>a.choice?.id===selected.id):order.map(id=>actions.find(a=>a.action.id===id)).find(a=>a?.eligible&&a.choice?.choice!=="not-relevant");
+ // Logging remains a manual tool, not a sparse-context recommendation.
+ const order=["balanced-meal-pattern","familiar-movement"];
+ const selected=records.find(r=>actions.some(a=>a.eligible&&a.choice?.id===r.id&&a.choice.choice==="try"));
+ const primary=selected?actions.find(a=>a.choice?.id===selected.id):order.map(id=>actions.find(a=>a.action.id===id)).find(a=>a?.eligible&&a.choice?.choice!=="not-relevant"&&a.choice?.choice!=="later");
  return{version:"wellness-actions-v1",accountScope:context.accountScope,day,contextRevision:context.revision,evidenceVersion:context.evidenceVersion,lifecycleId,asOf:now.toISOString(),dateCurrent,actions,primaryActionId:primary?.action.id??null,sources:goalSources.filter(s=>actions.some(a=>a.action.sourceIds.includes(s.id))),history,choiceHistoryComplete,
   checkinSources,
   foodSources:{version:"wellness-food-sources-v1",status:food?"available":"unavailable",purpose:"own-account-app",limited:food?.limited??false,observations:food?foodSourceObservations(context.accountScope,food.records,now):[]},
