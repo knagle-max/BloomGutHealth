@@ -200,7 +200,7 @@ function AppContent() {
           </Route>
           <Route component={NotFound} />
         </Switch>
-        <QuickLogCaptureRoute path="/activity"><ProtectedRoute component={ActivityLog}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/activity" retainOnVisit><ProtectedRoute component={ActivityLog}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/log-meal"><ProtectedRoute component={LogMeal}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/pain-preview"><ProtectedRoute component={PainMapPreview}/></QuickLogCaptureRoute>
         <QuickLogCaptureRoute path="/log-supplement"><ProtectedRoute component={LogSupplement}/></QuickLogCaptureRoute>

@@ -13,13 +13,14 @@ export function QuickLogSessionProvider({children}:{children:ReactNode}){const{u
 export const useQuickLogSession=()=>useContext(Context);
 /** Retain at most the five ORIGINAL editor instances in this account/tab. The
  * hidden page is not an active route; reload/logout destroys its private draft.
- * Direct visits stay ordinary unmounted routes until explicitly launched here. */
-export function QuickLogCaptureRoute({path,children}:{path:QuickLogPath;children:ReactNode}){
+ * Activity may opt in for direct visits too, preserving the same original editor. */
+export function QuickLogCaptureRoute({path,children,retainOnVisit=false}:{path:QuickLogPath;children:ReactNode;retainOnVisit?:boolean}){
  const [location,navigate]=useLocation(),search=useSearch(),requested=location===path?quickLogReturn(path,search):null;
- const [retainedReturn,setRetainedReturn]=useState<QuickLogReturn|null>(null),active=location===path;
+ const [retainedReturn,setRetainedReturn]=useState<QuickLogReturn|null>(null),[visited,setVisited]=useState(false),active=location===path;
+ useEffect(()=>{if(active&&retainOnVisit)setVisited(true);},[active,retainOnVisit]);
  useEffect(()=>{if(active&&requested)setRetainedReturn(requested);},[active,requested]);
  const returnTo=requested??retainedReturn;
- if(!active&&!retainedReturn)return null;
+ if(!active&&!retainedReturn&&!(retainOnVisit&&visited))return null;
  return <CaptureActive.Provider value={active}><CaptureMode.Provider value={!!returnTo}><CaptureReturn.Provider value={returnTo}><div hidden={!active} data-quick-log-capture={path} data-quick-log-retained={returnTo?'true':undefined}>
   {returnTo&&<nav className="quick-log-return" aria-label="Quick Log return"><button type="button" className="text-link min-h-11" onClick={()=>navigate(returnTo)}>Return to Today</button><p className="panel-note">Your draft stays here until you reload or sign out.</p></nav>}
   {children}
