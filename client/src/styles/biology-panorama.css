@@ -1,0 +1,63 @@
+/* BLD-0003 R3 Personal Record Panorama. Existing source actions and theme roles. */
+.app-shell .biology-home {margin-top:24px;min-width:0;}
+.biology-domain-index {display:none;}
+.biology-panorama {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:start;}
+.biology-panorama-lead {min-width:0;}
+.biology-panorama-art {width:100%;max-width:380px;}
+.biology-panorama-art>.bv-media {width:100%;margin:0;border:0;background:transparent;border-radius:14px;aspect-ratio:3/4;}
+.biology-panorama-art .bv-media :is(img,.bv-media-placeholder) {width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:3/4;}
+.biology-panorama-copy {margin-top:16px;}
+.app-shell .biology-home h2 {font:400 clamp(1.5rem,2.4vw,1.875rem)/1.2 var(--font-serif,Georgia,serif);letter-spacing:-.03em;margin:0 0 8px;}
+.biology-panorama-copy p {color:hsl(var(--muted-foreground));font-size:16px;line-height:1.5;}
+.biology-record-ledger {min-width:0;}
+.biology-record-ledger>h2 {padding-bottom:8px;}
+.biology-domain-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,38%) 44px;gap:12px;align-items:center;min-width:0;min-height:128px;padding:16px 0;border-top:1px solid hsl(var(--border));}
+.biology-domain-row:last-child {border-bottom:1px solid hsl(var(--border));}
+.app-shell .biology-domain-copy h3 {font:500 21px/1.25 var(--font-serif,Georgia,serif);margin:0 0 6px;letter-spacing:-.025em;overflow-wrap:anywhere;}
+.biology-domain-copy p {color:hsl(var(--muted-foreground));font-size:14px;line-height:1.5;margin:0;overflow-wrap:anywhere;}
+.biology-domain-row>.bv-media {min-width:0;width:100%;margin:0;border:0;border-radius:10px;background:transparent;aspect-ratio:3/1;}
+.biology-domain-row>.bv-media :is(img,.bv-media-placeholder) {width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;}
+.biology-domain-open {display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:hsl(var(--primary));background:transparent;}
+.biology-domain-open:hover {background:hsl(var(--muted));}
+.biology-body-tools {display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:32px;padding-top:24px;border-top:1px solid hsl(var(--border));}
+.biology-body-tools h2 {flex-basis:100%;}
+.biology-body-tools a,.biology-muscle-history>summary {display:inline-flex;align-items:center;min-height:44px;}
+.biology-muscle-history {border-bottom:1px solid hsl(var(--border));margin-top:16px;}
+.biology-muscle-history>summary {display:list-item;align-content:center;cursor:pointer;color:hsl(var(--primary));font-weight:600;}
+.biology-domain-row:focus,.biology-domain-index a:focus-visible,.biology-domain-open:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:3px;}
+@media(max-width:991px) {
+ .biology-domain-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;border-block:1px solid hsl(var(--border));margin:0 0 16px;}
+ .biology-domain-index a {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14px;color:hsl(var(--primary));font-weight:600;}
+ .biology-panorama {display:block;}
+ .biology-panorama-lead {display:grid;grid-template-columns:minmax(0,1fr) 94px;gap:16px;align-items:center;margin-bottom:20px;}
+ .biology-panorama-art {grid-column:2;grid-row:1;}
+ .biology-panorama-copy {grid-column:1;grid-row:1;margin-top:0;}
+ .biology-panorama-copy p {font-size:14px;}
+ .biology-domain-row {grid-template-columns:minmax(0,1fr) 110px 44px;gap:8px;min-height:112px;padding:12px 0;}
+ .app-shell .biology-domain-copy h3 {font-size:19px;}
+ .biology-domain-copy p {font-size:13px;}
+}
+@media(min-width:600px) and (max-width:991px) {
+ .biology-panorama-lead {grid-template-columns:minmax(0,1fr) 130px;}
+ .biology-domain-row {grid-template-columns:minmax(0,1fr) 200px 44px;}
+}
+@media(max-width:350px) {
+ .biology-panorama-lead {grid-template-columns:minmax(0,1fr) 80px;}
+ .biology-domain-row {grid-template-columns:minmax(0,1fr) 82px 44px;}
+ .biology-domain-index a {font-size:13px;}
+}
+@media(forced-colors:active) {
+ .biology-panorama-art,.biology-domain-row>.bv-media {display:none;}
+ .biology-panorama-lead {grid-template-columns:minmax(0,1fr);}
+ .biology-panorama-copy {grid-column:1;}
+ .biology-domain-row {grid-template-columns:minmax(0,1fr) 44px;}
+ .biology-domain-open {color:LinkText;border:1px solid LinkText;}
+}
+
+.app-shell .biology-panorama-page>.flex .science-heading h1 {font:400 clamp(2rem,4vw,2.875rem)/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.035em;}
+
+.app-shell .biology-panorama-intro {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;}
+.biology-panorama-intro .science-heading {margin-bottom:0;}
+.biology-panorama-intro .science-intro {max-width:none;margin-bottom:0;}
+.biology-panorama-intro>a {font-size:14px;text-align:right;}
+@media(max-width:599px) {.biology-panorama-intro>a {max-width:96px;}.app-shell .biology-panorama-intro .science-heading h1 {font-size:32px;}}

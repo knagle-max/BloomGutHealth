@@ -290,15 +290,20 @@
         "existingRegistry": "client/src/content/editorial-media.ts",
         "existingSlot": "biology",
         "existingPath": "/images/editorial/heroes/bloom-biology-abstract-cells.webp",
-        "existingArtifactByteVerified": true
+        "existingArtifactByteVerified": true,
+        "r3Source": {
+          "path": "design/bloom/wave1/r3-20261207/everyday/assets/BVA-0003-biology-mobile-768x1024.webp",
+          "sha256": "150be5f72f8ea144fbb33210758f8f4cff4f4dd9368804a4d88c3fa724cd4926"
+        }
       },
       "lifecycle": "Approved",
-      "productionStatus": "Owner-approved refined Biology natural-history anatomical studio hero delivered to Shared Library with PNG desktop/mobile WebPs and SHA manifest. Illustrative anatomy and rights QA, app import and real-screen QA PENDING.",
+      "productionStatus": "Owner-approved R3 Biology portrait bound in local panorama; hosted and independent assembled acceptance remain separate.",
       "filePaths": [
-        "/images/editorial/heroes/bloom-biology-abstract-cells.webp"
+        "/images/editorial/heroes/bloom-biology-abstract-cells.webp",
+        "/images/editorial/heroes/bva-0003/BVA-0003-biology-mobile-768x1024.webp"
       ],
       "integration": {
-        "state": "Existing original editorial delivery bound to permanent ID; loaded/fallback/recovery tested locally. Target redesign, scientific/design/rights review and exact publication verification are separate.",
+        "state": "Exact original R3 portrait used in existing Biology slot; prior files/SVG fallback retained. Current-source summaries and four-domain navigation are separate from decorative artwork. No independent review promotion.",
         "verified": false,
         "componentAssetIdReferenced": true
       },

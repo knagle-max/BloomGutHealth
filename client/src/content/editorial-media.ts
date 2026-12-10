@@ -55,12 +55,9 @@ export const editorialMedia = {
     "placement": "biology-banner",
     "mode": "conceptual",
     "raster": {
-      "src": "/images/editorial/heroes/bloom-biology-abstract-cells.webp",
-      "src2x": "/images/editorial/heroes/bloom-biology-abstract-cells@2x.webp",
-      "width": 1200,
-      "height": 500,
-      "width2x": 2400,
-      "height2x": 1000,
+      "src": "/images/editorial/heroes/bva-0003/BVA-0003-biology-mobile-768x1024.webp",
+      "width": 768,
+      "height": 1024,
       "conceptual": true
     },
     "svg": {

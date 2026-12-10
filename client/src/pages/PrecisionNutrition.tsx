@@ -1,10 +1,10 @@
+import "@/styles/biology-panorama.css";
 import ConditionSelector from '@/components/ConditionSelector';
 import GiCheckinSource from '@/components/GiCheckinSource';
 import GiCheckinFields,{readGiCheckinFields} from '@/components/GiCheckinFields';
 import type {InvestigationSharing} from '@shared/gi-source-context';
 import BloodworkAtlas from "@/components/BloodworkAtlas";
 import LabSourceReviewDialog from '@/components/LabSourceReviewDialog';
-import EditorialMedia from "@/components/EditorialMedia";
 import { bloomCopy } from "@/content/bloomCopy";
 import{MicrobiomeFoodReason}from'@/components/MicrobiomeFoodPreferences';
 import type{MicrobiomeFoodTrace}from'@shared/microbiome-food-influence';
@@ -423,7 +423,7 @@ export default function PrecisionNutrition() {
       </div>
   );
   return (
-    <main className="science-page precision-page">
+    <main className={`science-page precision-page ${tab==="overview"?"biology-panorama-page":""}`}>
       {labToReview&&labToReview.actor===user?.id&&<LabSourceReviewDialog key={labToReview.actor+":"+labToReview.source.id} source={labToReview.source} onClose={()=>setLabToReview(null)}/>}
       {labToCorrect&&labToCorrect.actor===user?.id&&<LabDateCorrectionDialog key={labToCorrect.actor+":"+labToCorrect.source.id} source={labToCorrect.source} onClose={()=>setLabToCorrect(null)}/>}
       <AlertDialog open={labToDelete !== null} onOpenChange={open => { if (!open && !deleteLab.isPending) setLabToDelete(null); }}>
@@ -440,19 +440,19 @@ export default function PrecisionNutrition() {
         </AlertDialogContent>
       </AlertDialog>
       {tab==="labs" ? <BloodworkAtlas report={currentResult?r:undefined}/> : (
-      <div className="flex flex-wrap gap-3 justify-between items-start">
+      <div className={`flex flex-wrap gap-3 justify-between items-start ${tab==="overview"?"biology-panorama-intro":""}`}>
         <div className="science-heading">
           {tab!=="overview"&&<p className="eyebrow">Your evidence, connected</p>}
           <h1>{tab==="overview"?"My Biology":bloomCopy.biology.h1}</h1>
           <p className="science-intro">
-            {tab==="overview"?bloomCopy.biology.takeaway:"Genetics, laboratory results, microbiome reports and everyday meals, with sources you can inspect."}
+            {tab==="overview"?"Your health records, in perspective.":"Genetics, laboratory results, microbiome reports and everyday meals, with sources you can inspect."}
           </p>
         </div>
-        {(tab!=="overview"||!currentResult)&&<Link className="text-link inline-flex min-h-11 items-center" href="/biology/reports">Manage reports</Link>}
+        <Link className="text-link inline-flex min-h-11 items-center" href="/biology/reports">Manage reports</Link>
         {tab!=="overview"&&<Link className="text-link" href="/meal-planner">Food preferences & meal planner</Link>}
       </div>
       )}
-      {tab==="overview"&&<div className="biology-overview-scene"><EditorialMedia slot="biology" sizes="(max-width:767px) 100vw, 1000px" showCaption={false}/></div>}
+
       {tab!=="overview"&&tabNavigation}
       <div aria-live="polite">
         {status && (
@@ -476,6 +476,7 @@ export default function PrecisionNutrition() {
           {sampleId&&<Button onClick={()=>setSampleId("")}>Use latest report</Button>}
         </section>
       )}
+      {tab==="overview"&&<BiologyHome report={currentResult?r:undefined} gutReports={currentResult?r?.gutReportInventory:undefined} state={currentResult?'current':result.isError||result.fetchStatus==='paused'?'unavailable':'checking'} onOpen={openSource}/>}
       {tab==="labs"&&<LabSourceManagement key={`lab-sources:${user?.id}`}/>}
       {tab==="genetics"&&<GeneticSourceManagement key={`sources:${user?.id}`} hasDraft={geneticManualDirty||!!geneticPreview} onChanged={message=>{geneticSourceFocus.current=user!.id;setStatus(message);setGeneticPreview(null);setGeneticManualDirty(false);}}/>}
       {r&&(
@@ -483,9 +484,7 @@ export default function PrecisionNutrition() {
           <fieldset disabled={!currentResult} className="min-w-0 border-0 p-0 m-0" aria-label="Current biology inputs">
             {tab === "overview" && (
               <>
-                <BiologyHome report={r} gutReports={r.gutReportInventory} onOpen={openSource}/>
                 <div className="space-y-2 mt-4">
-                  <Link className="text-link inline-flex min-h-11 items-center" href="/biology/reports">Manage reports</Link>
                   <details className="biology-more-tools"><summary>Explore biology tools</summary>{tabNavigation}</details>
                 </div>
                 <details ref={goalsDisclosure} className="workspace-disclosure biology-context">
