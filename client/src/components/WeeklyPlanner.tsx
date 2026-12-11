@@ -2,7 +2,7 @@ import PlanningShoppingList from "./PlanningShoppingList";
 import type {ShoppingCollected,ManualShoppingItem} from "@shared/planning-shopping";
 import {accountContextGuard} from "@/lib/request-actor";
 import "@/styles/weekly-planner-editorial.css";
-import {plannedMealReviewHref,planningDayDate} from "@shared/weekly-planner";
+import {plannedMealReviewHref,planningDayDate,plannedPreparationServings} from "@shared/weekly-planner";
 import{MicrobiomeFoodReason,useMicrobiomeFoodSetting}from'./MicrobiomeFoodPreferences';
 import {quantityFromCanonical,quantityToCanonical} from "@shared/display-units";
 import { recipeDisplayName } from "@/lib/recipe-display";
@@ -124,7 +124,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
   });
   useEffect(()=>{setFormOwner(foodSetting.user?.id);setCollected({});setManualShopping([]);setShoppingOpen(false);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
   const busy = build.isPending || save.isPending || ideas.isPending;
-  function swap(day: number, slot: string, recipeId: string, portion: number) {
+  function swap(day: number, slot: string, recipeId: string, portion: number, yieldChoice?:string) {
     if (!display) return;
     const locked: WeeklyRequest["locked"] = {};
     for (const d of display.days)
@@ -134,7 +134,9 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
           portion: m.portion,
         };
     locked[`d${day - 1}-${slot}`] = { recipeId, portion };
-    build.mutate({ ...display.request, locked });
+    let preparationServings=display.request.preparationServings;
+    if(yieldChoice!==undefined){preparationServings={...preparationServings};const key=`d${day-1}-${slot}`;if(yieldChoice==='')delete preparationServings[key];else preparationServings[key]=Number(yieldChoice);}
+    build.mutate({ ...display.request, ...(preparationServings?{preparationServings}:{}),locked });
   }
   if(formOwner!==foodSetting.user?.id)return <section role="status">Checking the current account…</section>;
   return (
@@ -154,7 +156,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
           onSubmit={(e) => {
             e.preventDefault();
             setMessage("");
-            build.mutate({ ...request, locked: {} });
+            build.mutate({ ...request,...(request.preparationServings?{preparationServings:Object.fromEntries(Object.entries(request.preparationServings).filter(([key])=>Number(key[1])<request.days))}:{}), locked: {} });
           }}
         ><fieldset disabled={busy} className="space-y-4 min-w-0">
           <legend className="sr-only">Plan configuration</legend>
@@ -415,13 +417,13 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
                   </p>
                   {plannedMealReviewHref(m)?<Link className="hero-button inline-flex min-h-11 items-center" href={plannedMealReviewHref(m)!}>Review actual portion</Link>:<p role="status">Review unavailable. Check the planned ingredient amounts.</p>}
                   <details className="weekly-meal-details"><summary>Meal details</summary><div className="space-y-3">
+                  <p>{plannedPreparationServings(display.request,d.day,m)} planned standard portions · your intended portion {m.portion} ×</p>
                   <details>
-                    <summary>Ingredients, recipe & evidence</summary>
+                    <summary>Preparation, recipe & evidence</summary>
                     <ul className="list-disc pl-5">
-                      {recipePreparation(m.recipe).shopping.map((i) => (
+                      {m.recipe.ingredients.map((i) => (
                         <li key={i.name}>
-                          {i.estimated ? "Approximately " : ""}
-                          {foodMass(i.grams * m.portion, units.foodWeight)} {i.name}
+                          {foodMass(i.grams==null?null:i.grams * plannedPreparationServings(display.request,d.day,m), units.foodWeight)} {i.name}
                         </li>
                       ))}
                     </ul>
@@ -434,7 +436,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
                       ))}
                     </ol>
                     <p className="panel-note">
-                      {recipePreparation(m.recipe).note}
+                      Planned amounts match each food’s named preparation. Raw and cooked weights are not interchangeable. Confirm the actual batch and portion when logging; cooking times and yields can vary.
                     </p>
                     <a
                       className="text-link"
@@ -474,7 +476,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
                     </dl>
                   </details>
                   </div></details>
-                  <details className="weekly-meal-adjust"><summary>Adjust meal</summary><div className="space-y-3">
+                  <details className="weekly-meal-adjust"><summary>Adjust meal</summary><div className="space-y-3"><fieldset disabled={busy||settingsChanged} className="space-y-3 min-w-0"><legend className="sr-only">Adjust planned meal</legend>
                   <label className="block">
                     Swap meal
                     <select
@@ -498,8 +500,17 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
                         ))}
                     </select>
                   </label>
+                  <div className="weekly-yield-control" role="group" aria-label={`Day ${d.day} ${m.slot} recipe yield`}>
+                    <div><span>Recipe yield</span><small>Standard portions</small></div><div className="weekly-yield-stepper">
+                      <Button type="button" variant="outline" aria-label={`Decrease day ${d.day} ${m.slot} recipe yield`} disabled={busy||Math.ceil(plannedPreparationServings(display.request,d.day,m))-1<Math.ceil(m.portion)} onClick={()=>swap(d.day,m.slot,m.recipeId,m.portion,String(Math.ceil(plannedPreparationServings(display.request,d.day,m))-1))}>−</Button>
+                      <output aria-label={`Day ${d.day} ${m.slot} yield count`}>{plannedPreparationServings(display.request,d.day,m)}</output>
+                      <Button type="button" variant="outline" aria-label={`Increase day ${d.day} ${m.slot} recipe yield`} disabled={busy||plannedPreparationServings(display.request,d.day,m)>=16} onClick={()=>swap(d.day,m.slot,m.recipeId,m.portion,String(Math.floor(plannedPreparationServings(display.request,d.day,m))+1))}>+</Button>
+                    </div>
+                  </div>
+                  {display.request.preparationServings?.[`d${d.day-1}-${m.slot}`]!==undefined&&<Button type="button" variant="ghost" disabled={busy} onClick={()=>swap(d.day,m.slot,m.recipeId,m.portion,'')}>Use household plan</Button>}
+                  <p className="panel-note">Recipe yield changes shopping, not your personal target. One standard portion uses the listed recipe amounts.</p>
                   <label className="block">
-                    Portion
+                    Your intended portion
                     <select
                       className="bloom-input"
                       aria-label={`Day ${d.day} ${m.slot} portion`}
@@ -510,14 +521,14 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
                       }
                     >
                       {[0.5, 0.75, 1, 1.25, 1.5, 2].map((p) => (
-                        <option key={p} value={p}>
+                        <option key={p} value={p} disabled={display.request.preparationServings?.[`d${d.day-1}-${m.slot}`]!==undefined&&p>plannedPreparationServings(display.request,d.day,m)}>
                           {p} ×
                         </option>
                       ))}
                     </select>
                   </label>
 
-                  </div></details>
+                  </fieldset></div></details>
                 </article>
               ))}
               <details className="weekly-daily-checks" open={d.checks.some(c=>!c.passed)}><summary>Daily checks</summary><p>{energyAmount(d.nutrients.calories,units.energy)} {units.energy} · {rounded(d.nutrients.protein_g)} g protein</p>
