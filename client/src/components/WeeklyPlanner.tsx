@@ -1,3 +1,6 @@
+import {useQuickLogSession} from '@/lib/quick-log-session';
+import RecipePortionEntry from './RecipePortionEntry';
+import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from './ui/dialog';
 import PlanningShoppingList from "./PlanningShoppingList";
 import type {ShoppingCollected,ManualShoppingItem} from "@shared/planning-shopping";
 import {accountContextGuard} from "@/lib/request-actor";
@@ -11,11 +14,12 @@ import { energyAmount, foodMass, nutrientDisplay } from "@shared/nutrition-displ
 import { recipePreparation } from "@shared/recipe-preparation";
 import MetaboliteResearch from "./MetaboliteResearch";
 import { useEffect,useState,useRef } from "react";
-import { Link } from "wouter";
+import { Link,useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import type {
+  PlannedMeal,
   WeeklyPlan,
   WeeklyRequest,
   PlanningRecipe,
@@ -49,6 +53,8 @@ const rounded = (v: number | null | undefined) =>
   v == null ? "Unavailable" : Math.round(v * 10) / 10;
 export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()=>void}) {
   const { settings } = useExperience();
+  const session=useQuickLogSession(),[,navigate]=useLocation();
+  const [batchEntry,setBatchEntry]=useState<{owner:string;meal:PlannedMeal;yield:number}|null>(null),[batchError,setBatchError]=useState('');
   const foodSetting=useMicrobiomeFoodSetting();
   const actor=useRef(foodSetting.user?.id);actor.current=foodSetting.user?.id;
   const live=useRef(true);useEffect(()=>{live.current=true;return()=>{live.current=false;};},[]);
@@ -122,7 +128,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
       setMessage(r.note + " Generate a new weekly plan to include them.");
     },
   });
-  useEffect(()=>{setFormOwner(foodSetting.user?.id);setCollected({});setManualShopping([]);setShoppingOpen(false);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
+  useEffect(()=>{setFormOwner(foodSetting.user?.id);setBatchEntry(null);setBatchError('');setCollected({});setManualShopping([]);setShoppingOpen(false);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
   const busy = build.isPending || save.isPending || ideas.isPending;
   function swap(day: number, slot: string, recipeId: string, portion: number, yieldChoice?:string) {
     if (!display) return;
@@ -416,6 +422,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
                     base portion
                   </p>
                   {plannedMealReviewHref(m)?<Link className="hero-button inline-flex min-h-11 items-center" href={plannedMealReviewHref(m)!}>Review actual portion</Link>:<p role="status">Review unavailable. Check the planned ingredient amounts.</p>}
+                  <Button type="button" variant="ghost" disabled={busy||settingsChanged||!foodSetting.user} onClick={()=>{if(foodSetting.user){setBatchError('');setBatchEntry({owner:foodSetting.user.id,meal:m,yield:plannedPreparationServings(display.request,d.day,m)});}}}>From a batch</Button>
                   <details className="weekly-meal-details"><summary>Meal details</summary><div className="space-y-3">
                   <p>{plannedPreparationServings(display.request,d.day,m)} planned standard portions · your intended portion {m.portion} ×</p>
                   <details>
@@ -623,6 +630,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
           </section></details>
         </>
       )}
+      <Dialog open={!!batchEntry&&batchEntry.owner===foodSetting.user?.id} onOpenChange={open=>{if(!open)setBatchEntry(null);}}><DialogContent className="weekly-batch-dialog" onInteractOutside={event=>event.preventDefault()}><DialogHeader><DialogTitle>Your portion</DialogTitle><DialogDescription>Confirm the batch you made and the portion you ate.</DialogDescription></DialogHeader>{batchEntry&&<><p className="panel-note">Plan: {batchEntry.yield} standard portions. Confirm your actual batch below.</p><RecipePortionEntry recipe={batchEntry.meal.recipe} batchScale={batchEntry.yield} sourceKind="copied-planning-template" disabled={false} onManual={()=>{if(actor.current!==batchEntry.owner||!live.current)return;const slot=batchEntry.meal.slot;setBatchEntry(null);navigate('/log-meal?type='+slot+'&method=describe');}} onApply={(source,ingredients)=>{if(actor.current!==batchEntry.owner||!live.current)return;const key=session.stageRecipe(source,ingredients);if(!key){setBatchError('Finish your current Food entry, then try this batch again.');return;}const slot=batchEntry.meal.slot;setBatchEntry(null);navigate('/log-meal?type='+slot,{state:{kind:'bloom-recipe-portion-v1',key}});}}/>{batchError&&<p role="alert">{batchError}</p>}</>}</DialogContent></Dialog>
       {!shoppingOpen&&<section className="bloom-panel space-y-3">
         <h2>Saved weekly plans</h2>
         {saved.isLoading && <p role="status">Loading saved plans…</p>}

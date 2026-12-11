@@ -112,3 +112,8 @@
 .weekly-yield-stepper {display:flex;align-items:center;gap:12px;}
 .weekly-yield-stepper button {min-width:44px;min-height:44px;}
 .weekly-yield-stepper output {min-width:32px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;}
+.weekly-batch-dialog {width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 48px);overflow-y:auto;border-radius:20px;}
+.weekly-batch-dialog .recipe-portion-entry {margin:0;border:0;}
+.weekly-batch-dialog .recipe-batch-confirm {gap:12px;}
+.weekly-batch-dialog>div:first-child {text-align:left;}
+.weekly-batch-dialog>div:first-child h2 {font:400 30px/1.15 var(--font-serif,Georgia,serif);}

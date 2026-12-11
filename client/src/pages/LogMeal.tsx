@@ -1,3 +1,6 @@
+import {useQuickLogSession,useQuickLogCaptureActive} from '@/lib/quick-log-session';
+import {readRecipePortionTransfer} from '@shared/recipe-portion-handoff';
+import {validRecipeAllocation} from '@shared/recipe-portion';
 import MealNutritionSummary from "@/components/MealNutritionSummary";
 import {AlertDialog,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter,AlertDialogCancel,AlertDialogAction} from "@/components/ui/alert-dialog";
 import RecipePortionEntry from "@/components/RecipePortionEntry";
@@ -46,6 +49,8 @@ import type { Meal } from "@shared/schema";
 export default function LogMeal() {
   const { settings, ready: settingsReady } = useExperience();
   const {user}=useAuth();const incomingMassState=useHistoryState();
+  const captureActive=useQuickLogCaptureActive(),portionSession=useQuickLogSession(),portionKey=useRef<string|null>(null),seenPortionKey=useRef<string|null>(null);
+  if(readRecipePortionTransfer(incomingMassState,portionSession.recipeTransfer,user?.id))portionKey.current=incomingMassState.key;
   useEffect(()=>{if(incomingMassState?.kind==="bloom-catalogue-mass-v1"&&incomingMassState.owner!==user?.id)window.history.replaceState(null,"",window.location.href);},[incomingMassState,user?.id]);
   const search=useSearch();
   const params = new URLSearchParams(search);
@@ -201,6 +206,19 @@ export default function LogMeal() {
     setDescription(text);setSavedIngredients({owner:user.id,description:text,ingredients});setRecipeAllocation({owner:user.id,source,description:text});setProducts([]);setCatalogueEnabled(false);setReview(null);setReviewDirty(false);setReviewRejected(false);setAIConsent(false);setRecipeNotice('');return true;
   }
   useEffect(()=>{setRecipeReplacement(null);setRecipeNotice('');},[user?.id]);
+  useEffect(()=>{
+    const proposal=readRecipePortionTransfer({kind:'bloom-recipe-portion-v1',key:portionKey.current},portionSession.recipeTransfer,user?.id);
+    if(!captureActive||!proposal||proposal.key===seenPortionKey.current||inputFrozen||savedMeal||editId)return;
+    let cancelled=false;const expectedBasis=basis;
+    void(async()=>{if(!await validRecipeAllocation(proposal.source,proposal.ingredients)){if(!cancelled)setRecipeNotice('The batch source is unavailable. Review the actual foods directly.');return;}
+      if(cancelled||!mounted.current||actor.current!==proposal.owner||basisRef.current!==expectedBasis||frozenDraft.current)return;
+      const pristine=!description.trim()&&!products.length&&!savedIngredients&&!review&&!catalogueEnabled;
+      if(pristine){if(!applyRecipePortion(proposal.source,proposal.ingredients,proposal.owner,expectedBasis))return;}
+      else setRecipeReplacement({owner:proposal.owner,basis:expectedBasis,source:proposal.source,ingredients:proposal.ingredients});
+      seenPortionKey.current=proposal.key;portionSession.consumeRecipe(proposal.key);
+    })();return()=>{cancelled=true;};
+  },[captureActive,incomingMassState,portionSession.recipeTransfer,user?.id,basis,inputFrozen,savedMeal,editId]);
+
   const recipeAwaitingPortion=!!recipe&&!editId&&!recipeManual&&!(recipeAllocation&&recipeAllocation.owner===user?.id)&&description===recipeDescription&&!products.length&&!catalogueEnabled;
   useEffect(()=>{
     const intent=recipeReviewIntent.current;if(!intent)return;recipeReviewIntent.current=null;
@@ -251,6 +269,8 @@ export default function LogMeal() {
     <main className={`meal-page bloom-food-editorial bloom-food-composer ${reviewSurface?'is-review':''} ${recipe&&!recipeManual&&!reviewSurface?'is-portion':''}`}>
 
       {incomingDraftNotice&&<p role="status" className="panel-note">{incomingDraftNotice}</p>}
+      {incomingMassState?.kind==='bloom-recipe-portion-v1'&&seenPortionKey.current!==incomingMassState.key&&!readRecipePortionTransfer(incomingMassState,portionSession.recipeTransfer,user?.id)&&<p role="status">This batch proposal is no longer available. Return to the plan to review it again.</p>}
+      {portionSession.recipeTransfer&&portionSession.recipeTransfer.owner===user?.id&&(inputFrozen||savedMeal||editId)&&<p role="status">Your batch portion is ready. Your existing Food entry is retained.</p>}
       {!reviewSurface&&<Link href="/nutrition" className="text-link food-workspace-back"><ArrowLeft size={16} /> Food workspace</Link>}
       {!reviewSurface&&<div className="meal-page-heading bloom-food-page-heading">
         <span className="panel-icon">
@@ -286,7 +306,7 @@ export default function LogMeal() {
         applyRecipePortion(source,ingredients,user.id,basis);
       }} onManual={()=>{if(!user||!mounted.current||actor.current!==user.id||frozenDraft.current)return;if(recipeAllocation&&recipeAllocation.owner===user.id)setRecipeAllocation({...recipeAllocation,source:{...recipeAllocation.source,allocationStatus:"edited-portion"}});if(description===recipeDescription&&!products.length&&!review)setDescription('');setRecipeManual(true);requestAnimationFrame(()=>document.getElementById('food-input')?.focus());}}/>}
       {recipeNotice&&!savedMeal&&<p role="status">{recipeNotice}</p>}
-      <AlertDialog open={!!recipeReplacement&&recipeReplacement.owner===user?.id} onOpenChange={open=>{if(!open)setRecipeReplacement(null);}}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Replace this draft?</AlertDialogTitle><AlertDialogDescription>Your current foods will be replaced with this recipe portion. Nothing is saved until you confirm the meal.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep draft</AlertDialogCancel><AlertDialogAction disabled={inputFrozen} onClick={()=>{const proposal=recipeReplacement;if(proposal&&!applyRecipePortion(proposal.source,proposal.ingredients,proposal.owner,proposal.basis))setRecipeNotice('Your draft changed. Review the portion again.');setRecipeReplacement(null);}}>Replace &amp; review</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
+      <AlertDialog open={captureActive&&!!recipeReplacement&&recipeReplacement.owner===user?.id} onOpenChange={open=>{if(!open)setRecipeReplacement(null);}}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Replace this draft?</AlertDialogTitle><AlertDialogDescription>Your current foods will be replaced with this recipe portion. Nothing is saved until you confirm the meal.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep draft</AlertDialogCancel><AlertDialogAction disabled={inputFrozen} onClick={()=>{const proposal=recipeReplacement;if(proposal&&!applyRecipePortion(proposal.source,proposal.ingredients,proposal.owner,proposal.basis))setRecipeNotice('Your draft changed. Review the portion again.');setRecipeReplacement(null);}}>Replace &amp; review</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
       {!savedMeal&&!reviewSurface&&!recipeAwaitingPortion&&!hasFoodDraft&&methodChooser}
       {!savedMeal&&!reviewSurface&&!recipeAwaitingPortion&&<form
         className="bloom-panel space-y-6 bloom-food-form"
