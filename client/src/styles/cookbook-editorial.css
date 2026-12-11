@@ -1,23 +1,40 @@
+/* R5.3 Cookbook: search and recipe entries lead; the existing planning
+   workspaces and scientific context remain secondary, not a second shell. */
 .cookbook-view {min-width:0;}
-.cookbook-search {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.4fr);gap:16px;margin:24px 0;}
-.cookbook-search label {display:grid;gap:8px;font-weight:600;min-width:0;}
-.cookbook-search :is(input,select) {min-height:44px;width:100%;min-width:0;}
-.cookbook-count {color:hsl(var(--muted-foreground));font-variant-numeric:tabular-nums;margin:20px 0;}
-.cookbook-recipe {border-top:1px solid hsl(var(--border));padding:24px 0;background:transparent;min-width:0;}
-.app-shell .cookbook-recipe>h2 {font:400 28px/1.2 var(--font-serif,Georgia,serif);letter-spacing:-.025em;overflow-wrap:anywhere;}
-.cookbook-recipe summary,.cookbook-context>summary {display:list-item;min-height:44px;align-content:center;cursor:pointer;}
-.cookbook-recipe :is(button,a) {min-height:44px;display:inline-flex;align-items:center;}
-.cookbook-recipe :is(summary,a):focus-visible,.cookbook-search :is(input,select):focus-visible {outline:3px solid hsl(var(--ring));outline-offset:3px;}
-.cookbook-empty {padding:24px 0;}
-@media(max-width:560px){.cookbook-search {grid-template-columns:minmax(0,1fr);gap:12px;}.app-shell .cookbook-recipe>h2 {font-size:25px;}}
-
-.app-shell .cookbook-workspace>.science-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:0;}
-.cookbook-workspace>.science-heading>h1 {grid-column:1;grid-row:1;}
+.app-shell .cookbook-workspace>.science-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0;}
+.app-shell .cookbook-workspace>.science-heading h1 {font:400 clamp(28px,3vw,40px)/1.16 var(--font-serif,Georgia,serif);letter-spacing:-.025em;grid-column:1;grid-row:1;}
 .cookbook-workspace .cookbook-preferences {grid-column:2;grid-row:1;min-height:44px;}
-.cookbook-workspace>.science-heading>p,.cookbook-workspace .planning-related-workspaces {grid-column:1/-1;margin:0;}
-.cookbook-sort>summary {min-height:44px;cursor:pointer;align-content:center;}
-@media(max-width:560px){.cookbook-search label:last-child {display:flex;align-items:center;justify-content:space-between;gap:12px;}.cookbook-search label:last-child select {width:auto;min-width:0;max-width:75%;}}
-
-/* Athlete has one shared Cookbook view, not a redundant one-item switcher. */
-.workspace-tabs[data-cookbook-mode=athlete]>[role=tablist] {display:none;}
-.app-shell .cookbook-workspace>.science-heading h1 {font-weight:400;}
+.cookbook-workspace>.science-heading>p {grid-column:1/-1;margin:0;}
+.cookbook-back {display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;}
+.cookbook-planning-tabs {display:none;}
+.cookbook-workspace>.workspace-tabs {margin-top:16px;}
+.cookbook-search {margin:0 0 12px;}
+.cookbook-search label {display:grid;gap:6px;font-size:14px;color:hsl(var(--muted-foreground));}
+.cookbook-search input {width:100%;min-height:44px;min-width:0;}
+.cookbook-filter-tabs {display:flex;gap:8px;border-bottom:1px solid hsl(var(--border));margin-bottom:20px;}
+.cookbook-filter-tabs button {min-height:44px;padding:10px 12px;border-bottom:3px solid transparent;color:hsl(var(--primary));font-weight:600;}
+.cookbook-filter-tabs button[aria-pressed=true] {border-bottom-color:currentColor;}
+.cookbook-safety {color:hsl(var(--muted-foreground));font-size:13px;line-height:1.5;margin:12px 0;}
+.cookbook-library-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:20px;font-weight:600;margin:20px 0 12px;}
+.cookbook-library-heading>span {font-size:13px;font-weight:400;color:hsl(var(--muted-foreground));}
+.cookbook-recipes-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;}
+.cookbook-recipe {border-top:1px solid hsl(var(--border));padding:18px 0;background:transparent;min-width:0;}
+.cookbook-recipe:has(.cookbook-recipe-detail[open]) {grid-column:1/-1;}
+.cookbook-recipe-meta {font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:hsl(var(--muted-foreground));}
+.app-shell .cookbook-recipe>h2 {font:400 25px/1.2 var(--font-serif,Georgia,serif);letter-spacing:-.02em;overflow-wrap:anywhere;margin:12px 0;}
+.cookbook-recipe-warning {font-size:13px;line-height:1.5;color:hsl(var(--muted-foreground));}
+.cookbook-recipe-detail>summary {list-style:none;font-weight:600;color:hsl(var(--primary));}
+.cookbook-recipe-detail>summary::-webkit-details-marker {display:none;}
+.cookbook-recipe-content {padding:12px 0;}
+.cookbook-recipe-content>details {margin:12px 0;}
+.cookbook-recipe summary,.cookbook-secondary summary {min-height:44px;align-content:center;cursor:pointer;}
+.cookbook-recipe :is(button,a),.cookbook-secondary a {min-height:44px;display:inline-flex;align-items:center;}
+.cookbook-secondary {margin-top:24px;border-top:1px solid hsl(var(--border));}
+.cookbook-secondary>nav {display:flex;flex-wrap:wrap;gap:8px 24px;}
+.cookbook-empty {padding:20px 0;}
+.cookbook-view :is(summary,button,a,input):focus-visible {outline:3px solid hsl(var(--ring));outline-offset:3px;}
+@media(max-width:560px){.cookbook-filter-tabs {gap:0;}.cookbook-filter-tabs button {padding-inline:9px;font-size:14px;}.cookbook-recipes-grid {grid-template-columns:minmax(0,1fr);}.cookbook-workspace>.science-heading>.cookbook-preferences {padding-inline:4px;font-size:13px;}}
+@media(forced-colors:active){.cookbook-filter-tabs button[aria-pressed=true] {border-color:Highlight;}}
+.cookbook-view-recipe {padding:10px 0;color:hsl(var(--primary));font-weight:600;}
+.cookbook-recipes-grid.is-recipe-detail {grid-template-columns:minmax(0,1fr);}
+.cookbook-recipes-grid.is-recipe-detail>.cookbook-recipe {border:0;padding-top:0;}

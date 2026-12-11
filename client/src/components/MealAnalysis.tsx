@@ -1,3 +1,5 @@
+import {Dialog,DialogTrigger,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+import {X,Info} from 'lucide-react';
 import DietaryReferenceDisclosure from './DietaryReferenceDisclosure';
 import type {RecordedFoodRecord} from "@shared/nutrient-observations";
 import {captureIngredientMassEntry} from "@shared/ingredient-mass-capture";
@@ -21,10 +23,20 @@ export default function MealAnalysis({
   disabled = false,
   onDraftChange,
   nutritionSummary,
+  contextFields,
+  confirmation,
+  confirmationShortcut,
+  contextValid=true,
+  sourceContext,
   recordedMeal,
 }: {
   analysis: MealIntelligence;
   nutritionSummary?: ReactNode;
+  contextFields?:ReactNode;
+  confirmation?:ReactNode;
+  confirmationShortcut?:ReactNode;
+  contextValid?:boolean;
+  sourceContext?:ReactNode;
   recordedMeal?:RecordedFoodRecord;
   onRecalculate?: (ingredients: Ingredient[], options?:{keepItemFocus?:boolean}) => void;
   pending?: boolean;
@@ -37,7 +49,7 @@ export default function MealAnalysis({
   const units = settings.displayUnits;
   const nutrientSource = nutrientDefinitionSource(analysis);
   const [rows,setRows]=useState(()=>analysis.ingredients.map(ingredient=>({key:crypto.randomUUID(),ingredient})));
-  const [expandedRows,setExpandedRows]=useState(()=>new Set(rows.filter(row=>row.ingredient.grams===null||unmatchedFoods(analysis).some(item=>item.name===row.ingredient.name)).map(row=>row.key)));
+  const [detailRow,setDetailRow]=useState<string|null>(null);
   const [hasEdits,setHasEdits]=useState(false);
   const ingredients=rows.map(row=>row.ingredient);
   // Confirmed corrections preserve request order. Keep row views/search drafts while adopting canonical source values.
@@ -46,53 +58,66 @@ export default function MealAnalysis({
   const addIngredient=()=>{
     const key=crypto.randomUUID();
     setRows(previous=>previous.length>=MAX_MEAL_INGREDIENTS?previous:[...previous,{key,ingredient:{name:"",grams:null,preparation:"As described",assumption:"User-added food; review the source and amount."}}]);
-    setExpandedRows(previous=>{const next=new Set(previous);next.add(key);return next;});
+    setDetailRow(key);
     setHasEdits(true);onDraftChange?.(true,[...ingredients,{name:"",grams:null,preparation:"As described",assumption:"User-added food; review the source and amount."}]);
-    requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(`[data-draft-row="${key}"] input[aria-label^="Food "]`)?.focus());
+    requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(`[data-editor-row="${key}"] input[aria-label^="Food "]`)?.focus());
   };
+  const removeFood=(index:number)=>{const key=rows[index].key;setRows(previous=>previous.filter(row=>row.key!==key));if(detailRow===key)setDetailRow(null);setHasEdits(true);onDraftChange?.(true,ingredients.filter((_,position)=>position!==index));};
   const missing = unmatchedFoods(analysis);
   const firstMissingIndex = ingredients.findIndex((i) => missing.some((m) => m.name === i.name && m.grams === i.grams));
   const DetailContainer=preview?"details":"div";
   const PortionGuidance=preview?"details":"div";
-  const FoodRow=preview?"details":"div";
-  return (
-    <section className={preview?"space-y-4":"bloom-panel space-y-4"}>
-      {!preview&&<h2>Nutrition & gut pathways</h2>}
-      {hasEdits&&current&&<p role="status">Unsaved ingredient changes. Nutrition and food explanations shown here still describe your last confirmed {preview?"review":"saved meal"}.</p>}
-      {current&&!preview&&<FoodRelationshipLinks names={analysis.ingredients.map(i=>i.name)}/>}
-      {!current&&<p role="status">{preview?"This review needs updating. Your ingredient draft is retained; update the review before saving.":"Current nutrition analysis is not confirmed. Your portion draft is retained; retry the correction to confirm saved nutrition."}</p>}
-      {!preview&&<p className="panel-note">
-        {!current&&(preview?"Previous review: ":"Previous saved analysis: ")}{analysis.provider} ·{" "}
-        {analysis.parser === "ai"
-          ? "AI ingredient interpretation"
-          : "Description-based interpretation"}
-      </p>}
-      {analysis.parserNotice && (
-        <p className="bloom-panel text-sm" role="status">
-          {analysis.parserNotice}
-        </p>
-      )}
-      {missing.length > 0 && (
-        <div className="border rounded-xl p-3 space-y-2" role="status">
-          <h3>Choose a product to complete the nutrition</h3>
-          <p>Recalculation could not match {missing.map((i) => i.name).join("; ")}. Review the search results below, choose the exact formula and confirm the amount you ate. {preview?"Choosing a product updates this review; save the meal only when ready.":"Confirming a product saves its nutrition immediately."}</p>
-          <p className="panel-note">Powders, gummies, capsules and sugared or sugar-free versions can have different labels. A heaping spoon is an estimate; check your package serving.</p>
-        </div>
-      )}
-      <div className={preview?"meal-review-layout":"space-y-4"}>
-      {preview&&nutritionSummary&&<aside className="meal-review-nutrition" aria-label="Reviewed nutrition">{nutritionSummary}</aside>}
-      <fieldset disabled={pending||disabled} className="min-w-0">
-      <details open>
-        <summary>Review foods & estimated portions</summary>
-        <PortionGuidance>{preview&&<summary>Portion guidance & limits</summary>}<p className="panel-note">
-          Choose a household portion when available, or enter grams. Portion sizes are source estimates; saved label servings retain their printed basis.
-          Working estimates, not measured intake. Check the amount you ate, meat
-          cut, dressing and cooking fat. Unknown brand, salt and marinade can
-          change nutrients substantially.
-        </p></PortionGuidance>
-        {ingredients.map((item, index) => (
-          <FoodRow className={`border-t py-3 space-y-2${preview?' review-food-row':''}`} key={rows[index].key} data-draft-row={rows[index].key} role="group" aria-label={`Ingredient ${index+1}`} open={preview?expandedRows.has(rows[index].key):undefined} onToggle={event=>{if(!preview||event.target!==event.currentTarget)return;const open=(event.currentTarget as HTMLDetailsElement).open,key=rows[index].key;setExpandedRows(previous=>{if(previous.has(key)===open)return previous;const next=new Set(previous);if(open)next.add(key);else next.delete(key);return next;});}}>
-            {preview&&<summary className="review-food-heading"><span className="review-food-identity"><strong>{item.name||'New ingredient'}</strong><small>{item.product?`${item.product.servings} labelled servings${item.grams===null?'':` · ${foodMass(item.grams,units.foodWeight)}`}`:item.household?.selected?`${item.household.quantity??"?"} × ${item.household.selected.replace(/^1 /,"")}`:item.grams===null?'Amount unknown':foodMass(item.grams,units.foodWeight)}</small></span><span className="review-food-status">{hasEdits?'Draft':missing.some(m=>m.name===item.name)?'Needs review':item.product?.source==='manual'?'Your label':item.product||item.catalogue?'Selected source':'Estimated match'}</span><span className="review-food-edit">Change amount</span></summary>}
+  const IngredientContainer=preview?"div":"details";
+  const updateProductAmount=(index:number,raw:string)=>{const servings=Number(raw);setEdits(ingredients.map((v,i)=>i===index?{...v,grams:v.grams!==null&&v.product!.servings>0&&Number.isFinite(servings)&&servings>0?v.grams*servings/v.product!.servings:null,massEntry:undefined,product:{...v.product!,servings}}:v));};
+  const updateHouseholdAmount=(index:number,raw:string)=>{const quantity=Number(raw),item=ingredients[index],measure=item.household?.measures.find(m=>m.label===item.household!.selected);setEdits(ingredients.map((v,i)=>i===index?{...v,massEntry:undefined,grams:measure&&quantity>0?Math.round(quantity*measure.grams*100)/100:null,household:{...v.household!,quantity:quantity>0?quantity:null},assumption:measure?`Estimated household portion: ${raw||'unknown'} × ${measure.label} (${measure.grams} g each); source size may differ from your food.`:'Household portion unavailable; review the source.'}:v));};
+  const updateGramAmount=(index:number,raw:string)=>setEdits(ingredients.map((v,i)=>i===index?{...v,massEntry:captureIngredientMassEntry(raw,'g',raw?Number(raw):null),grams:raw?Number(raw):null,assumption:'User-edited portion; generic composition record may differ from product'}:v));
+  const compactAmountEditor=(item:Ingredient,index:number)=>{const product=!!item.product,household=!!item.household?.selected;return <label className="review-food-amount">{product?'Servings':household?item.household!.selected!.replace(/^1\s+/,''):'Grams'}<input className="bloom-input w-full" type="number" min={product||household?'0.01':'0'} max={product?'100':household?undefined:'3000'} step="any" aria-label={product?'Label servings eaten':household?`Portion quantity ${index+1}`:`Grams ${index+1}`} value={product?item.product!.servings:household?item.household!.quantity??'':item.grams??''} onChange={e=>product?updateProductAmount(index,e.target.value):household?updateHouseholdAmount(index,e.target.value):updateGramAmount(index,e.target.value)}/></label>;};
+  const amountEditor=(item:Ingredient,index:number)=>(item.product ? (
+                  <label className="block review-food-amount">
+                    Servings
+                    <input
+                      className="bloom-input w-full"
+                      type="number"
+                      aria-label="Label servings eaten"
+                      min="0.01"
+                      max="100"
+                      step="any"
+                      value={item.product.servings}
+                      onChange={e=>updateProductAmount(index,e.target.value)}
+                    />
+                  </label>
+                ) : (
+                  <div className={`review-food-amount space-y-2${item.household?.measures.length?" review-food-household":""}`}>
+                    {!!item.household?.measures.length&&<>
+                      <label className="block">Portion unit
+                        <select className="bloom-input w-full" aria-label={`Portion unit ${index+1}`} value={item.household.selected??"grams"} onChange={e=>{
+                          const measure=item.household!.measures.find(m=>m.label===e.target.value);
+                          const quantity=item.household!.quantity??1;
+                          setEdits(ingredients.map((v,i)=>i===index?{...v,massEntry:undefined,grams:measure?Math.round(measure.grams*quantity*100)/100:v.grams,household:{...v.household!,selected:measure?.label??null,quantity:measure?quantity:null},assumption:measure?`Estimated household portion: ${quantity} × ${measure.label} (${measure.grams} g each); source size may differ from your food.`:v.assumption}:v));
+                        }}><option value="grams">Grams</option>{item.household.measures.map(m=><option key={m.label} value={m.label}>{m.label}</option>)}</select>
+                      </label>
+                      {item.household.selected&&<>
+                        <label className="block">Amount eaten<input className="bloom-input w-full" type="number" min="0.01" step="any" aria-label={`Portion quantity ${index+1}`} value={item.household.quantity??""} onChange={e=>updateHouseholdAmount(index,e.target.value)}/></label>
+                        {item.household.quantity===null&&<p role="alert">Enter a positive number of portions.</p>}
+                        <p className="panel-note">{item.household.measures.find(m=>m.label===item.household!.selected)?.grams} g per source portion · estimated total {item.grams===null?"unknown":foodMass(item.grams,units.foodWeight)}. Choose the size closest to yours.</p>
+                      </>}
+                    </>}
+                  <label className={item.household?.selected?"hidden":"block"}>
+                    Amount (g)
+                    <input
+                      className="bloom-input w-full"
+                      type="number"
+                      min="0"
+                      max="3000"
+                      step="any"
+                      aria-label={`Grams ${index + 1}`}
+                      value={item.grams ?? ""}
+                      onChange={e=>updateGramAmount(index,e.target.value)}
+                    />
+                  </label>
+                  </div>
+                ));
+  const advancedEditor=(item:Ingredient,index:number)=>(<>
             <IngredientMassEntry source={item.massEntry}/>
             {onRecalculate ? (
               <>
@@ -121,77 +146,7 @@ export default function MealAnalysis({
                     }
                   />
                 </label>
-                {item.product ? (
-                  <label className="block review-food-amount">
-                    Servings
-                    <input
-                      className="bloom-input w-full"
-                      type="number"
-                      aria-label="Label servings eaten"
-                      min="0.01"
-                      max="100"
-                      step="any"
-                      value={item.product.servings}
-                      onChange={(e) => {
-                        const servings=Number(e.target.value);
-                        setEdits(ingredients.map((v,i)=>i===index?{...v,
-                          grams:v.grams!==null&&v.product!.servings>0&&Number.isFinite(servings)&&servings>0?v.grams*servings/v.product!.servings:null,
-                          massEntry:undefined,
-                          product:{...v.product!,servings},
-                        }:v));
-                      }}
-                    />
-                  </label>
-                ) : (
-                  <div className={`review-food-amount space-y-2${item.household?.measures.length?" review-food-household":""}`}>
-                    {!!item.household?.measures.length&&<>
-                      <label className="block">Portion unit
-                        <select className="bloom-input w-full" aria-label={`Portion unit ${index+1}`} value={item.household.selected??"grams"} onChange={e=>{
-                          const measure=item.household!.measures.find(m=>m.label===e.target.value);
-                          const quantity=item.household!.quantity??1;
-                          setEdits(ingredients.map((v,i)=>i===index?{...v,massEntry:undefined,grams:measure?Math.round(measure.grams*quantity*100)/100:v.grams,household:{...v.household!,selected:measure?.label??null,quantity:measure?quantity:null},assumption:measure?`Estimated household portion: ${quantity} × ${measure.label} (${measure.grams} g each); source size may differ from your food.`:v.assumption}:v));
-                        }}><option value="grams">Grams</option>{item.household.measures.map(m=><option key={m.label} value={m.label}>{m.label}</option>)}</select>
-                      </label>
-                      {item.household.selected&&<>
-                        <label className="block">Amount eaten<input className="bloom-input w-full" type="number" min="0.01" step="any" aria-label={`Portion quantity ${index+1}`} value={item.household.quantity??""} onChange={e=>{
-                          const quantity=Number(e.target.value),measure=item.household!.measures.find(m=>m.label===item.household!.selected)!;
-                          setEdits(ingredients.map((v,i)=>i===index?{...v,massEntry:undefined,grams:quantity>0?Math.round(quantity*measure.grams*100)/100:null,household:{...v.household!,quantity:quantity>0?quantity:null},assumption:`Estimated household portion: ${e.target.value||"unknown"} × ${measure.label} (${measure.grams} g each); source size may differ from your food.`}:v));
-                        }}/></label>
-                        {item.household.quantity===null&&<p role="alert">Enter a positive number of portions.</p>}
-                        <p className="panel-note">{item.household.measures.find(m=>m.label===item.household!.selected)?.grams} g per source portion · estimated total {item.grams===null?"unknown":foodMass(item.grams,units.foodWeight)}. Choose the size closest to yours.</p>
-                      </>}
-                    </>}
-                  <label className={item.household?.selected?"hidden":"block"}>
-                    Amount (g)
-                    <input
-                      className="bloom-input w-full"
-                      type="number"
-                      min="0"
-                      max="3000"
-                      step="any"
-                      aria-label={`Grams ${index + 1}`}
-                      value={item.grams ?? ""}
-                      onChange={(e) =>
-                        setEdits(
-                          ingredients.map((v, i) =>
-                            i === index
-                              ? {
-                                  ...v,
-                                  massEntry:captureIngredientMassEntry(e.target.value,"g",e.target.value?Number(e.target.value):null),
-                                  grams: e.target.value
-                                    ? Number(e.target.value)
-                                    : null,
-                                  assumption:
-                                    "User-edited portion; generic composition record may differ from product",
-                                }
-                              : v,
-                          ),
-                        )
-                      }
-                    />
-                  </label>
-                  </div>
-                )}
+                {amountEditor(item,index)}
                 <details className="review-food-change"
                   open={
                     !analysis.foodMatches.some(
@@ -213,21 +168,20 @@ export default function MealAnalysis({
                     onPick={(product) => {
                       const updated = ingredients.map((v, i) => (i === index ? product : v));
                       setEdits(updated);
-                      const details=document.querySelector<HTMLDetailsElement>(`[data-draft-row="${rows[index].key}"] > details`);
-                      if(details){details.open=false;details.querySelector("summary")?.focus();}
+                      if(preview)setDetailRow(null);
                       onRecalculate(updated,{keepItemFocus:true});
                     }}
                   />
                 </details>
-                <button
+                {!preview&&<button
                   type="button"
                   className="text-link"
                   aria-label={`Remove ${item.name}`}
                   disabled={pending}
-                  onClick={() => {const key=rows[index].key;setRows(previous=>previous.filter(row=>row.key!==key));setExpandedRows(previous=>{const next=new Set(previous);next.delete(key);return next;});setHasEdits(true);onDraftChange?.(true,ingredients.filter((_,position)=>position!==index));}}
+                  onClick={()=>removeFood(index)}
                 >
                   Remove
-                </button>
+                </button>}
               </>
             ) : (
               <p>
@@ -236,16 +190,13 @@ export default function MealAnalysis({
               </p>
             )}
             {preview&&!missing.some(m=>m.name===item.name)?<details className="review-food-notes"><summary>Source & portion notes</summary><p className="panel-note">{item.assumption}</p></details>:<p className="panel-note">{item.assumption}</p>}
-          </FoodRow>
-        ))}
-        {onRecalculate&&<div className="flex flex-wrap items-center gap-x-3 gap-y-1"><button type="button" className="text-link min-h-[44px]" disabled={pending||ingredients.length>=MAX_MEAL_INGREDIENTS} onClick={addIngredient}>Add missing ingredient</button><p className="panel-note">{ingredients.length} {ingredients.length===1?"item":"items"} · limit {MAX_MEAL_INGREDIENTS}</p>{!ingredients.length&&<p role="status">No ingredients in this draft. Add any foods that were missed, or delete the whole entry from your journal.</p>}</div>}
-        {onRecalculate && !preview && <p className="panel-note">Reviewed corrections are remembered privately for this exact meal description. Manage or forget them in Saved meals.</p>}
-        {onRecalculate && (
+  </>);
+  const updateControl=(onRecalculate && (!preview||hasEdits||!current||pending) && (
           <button
             type="button"
             className={preview&&current&&!hasEdits?"text-link min-h-11":"hero-button"}
             disabled={
-              pending ||
+              pending || !contextValid ||
               !ingredients.length || ingredients.length>MAX_MEAL_INGREDIENTS ||
               ingredients.some(
                 (i) =>
@@ -261,13 +212,15 @@ export default function MealAnalysis({
               ? (preview?"Updating review…":"Recalculating…")
               : (preview?"Update meal review":"Save corrected portions & recalculate")}
           </button>
-        )}
-      </details>
-      </fieldset>
-      {!preview&&nutritionSummary}
-      </div>
-      <DetailContainer hidden={!current} className="space-y-4">
-      {preview&&<><summary>Nutrition sources & science</summary><FoodRelationshipLinks names={analysis.ingredients.map(i=>i.name)}/><p className="panel-note">{analysis.provider} · {analysis.parser==="ai"?"AI ingredient interpretation":"Description-based interpretation"}</p></>}
+        ));
+  const portionGuidance=(<PortionGuidance>{preview&&<summary>Portion guidance & limits</summary>}<p className="panel-note">
+          Choose a household portion when available, or enter grams. Portion sizes are source estimates; saved label servings retain their printed basis.
+          Working estimates, not measured intake. Check the amount you ate, meat
+          cut, dressing and cooking fat. Unknown brand, salt and marinade can
+          change nutrients substantially.
+        </p></PortionGuidance>);
+  const scienceDetails=(<DetailContainer hidden={!current} className="space-y-4">
+      {preview&&<><summary>Nutrition coverage &amp; sources</summary>{sourceContext}{portionGuidance}<FoodRelationshipLinks names={analysis.ingredients.map(i=>i.name)}/><p className="panel-note">{analysis.provider} · {analysis.parser==="ai"?"AI ingredient interpretation":"Description-based interpretation"}</p></>}
       {analysis.clarificationQuestions.length > 0 && (
         <div>
           <h3>Improve this estimate</h3>
@@ -406,7 +359,58 @@ export default function MealAnalysis({
           </p>
         ))}
       </details>
-      </DetailContainer>
+      </DetailContainer>);
+  return (
+    <section className={preview?"space-y-4":"bloom-panel space-y-4"}>
+      {!preview&&<h2>Nutrition & gut pathways</h2>}
+      {hasEdits&&current&&<p role="status">Unsaved ingredient changes. Nutrition and food explanations shown here still describe your last confirmed {preview?"review":"saved meal"}.</p>}
+      {current&&!preview&&<FoodRelationshipLinks names={analysis.ingredients.map(i=>i.name)}/>}
+      {!current&&<p role="status">{preview?"This review needs updating. Your ingredient draft is retained; update the review before saving.":"Current nutrition analysis is not confirmed. Your portion draft is retained; retry the correction to confirm saved nutrition."}</p>}
+      {!preview&&<p className="panel-note">
+        {!current&&(preview?"Previous review: ":"Previous saved analysis: ")}{analysis.provider} ·{" "}
+        {analysis.parser === "ai"
+          ? "AI ingredient interpretation"
+          : "Description-based interpretation"}
+      </p>}
+      {analysis.parserNotice && (
+        <p className="bloom-panel text-sm" role="status">
+          {analysis.parserNotice}
+        </p>
+      )}
+      {missing.length > 0 && (
+        <div className="border rounded-xl p-3 space-y-2" role="status">
+          <h3>Choose a product to complete the nutrition</h3>
+          <p>Recalculation could not match {missing.map((i) => i.name).join("; ")}. Review the search results below, choose the exact formula and confirm the amount you ate. {preview?"Choosing a product updates this review; save the meal only when ready.":"Confirming a product saves its nutrition immediately."}</p>
+          <p className="panel-note">Powders, gummies, capsules and sugared or sugar-free versions can have different labels. A heaping spoon is an estimate; check your package serving.</p>
+        </div>
+      )}
+      <div className={preview?"meal-review-layout":"space-y-4"}>
+      {preview&&nutritionSummary&&<aside className="meal-review-nutrition" aria-label="Reviewed nutrition">{nutritionSummary}{scienceDetails}{confirmationShortcut}</aside>}
+      <fieldset disabled={pending||disabled} className="min-w-0">
+      {preview&&contextFields}
+      <IngredientContainer open={preview?undefined:true}>
+        {preview?<h2 className="review-foods-title">Foods &amp; portions</h2>:<summary>Review foods &amp; estimated portions</summary>}
+        {!preview&&portionGuidance}
+        {ingredients.map((item, index) => (
+          <div className={`border-t py-3 space-y-2${preview?' review-food-row':''}`} key={rows[index].key} data-draft-row={rows[index].key} role="group" aria-label={`Ingredient ${index+1}`}>
+            {preview&&<div className="review-food-heading">
+             <Dialog open={detailRow===rows[index].key} onOpenChange={open=>setDetailRow(open?rows[index].key:null)}><DialogTrigger asChild><button type="button" className="review-food-identity" disabled={pending||disabled} aria-label={`Details for ${item.name||'new ingredient'}`}><strong>{(item.name||'New ingredient').split(',')[0]}</strong>{item.name.includes(',')&&<small>{item.name.slice(item.name.indexOf(',')+1).trim().replace(/NS as to cooking method/gi,'Preparation not specified')}</small>}{missing.some(m=>m.name===item.name)&&<small>Needs source review</small>}<Info size={14} aria-hidden="true"/></button></DialogTrigger><DialogContent className="review-food-dialog" data-editor-row={rows[index].key}><DialogHeader><DialogTitle>Food details</DialogTitle><DialogDescription>Review the food identity, source and preparation.</DialogDescription></DialogHeader><fieldset disabled={pending||disabled}>{advancedEditor(item,index)}</fieldset></DialogContent></Dialog>
+             {onRecalculate?compactAmountEditor(item,index):<span>{item.grams===null?'Amount unknown':foodMass(item.grams,units.foodWeight)}</span>}
+             {onRecalculate&&<button type="button" className="review-food-remove" aria-label={`Remove ${item.name}`} disabled={pending||disabled} onClick={()=>removeFood(index)}><X size={18} aria-hidden="true"/></button>}
+            </div>}
+            {!preview&&advancedEditor(item,index)}
+
+          </div>
+        ))}
+        {onRecalculate&&<div className="flex flex-wrap items-center gap-x-3 gap-y-1"><button type="button" className="text-link min-h-[44px]" disabled={pending||ingredients.length>=MAX_MEAL_INGREDIENTS} onClick={addIngredient} aria-label="Add missing ingredient">+ Add food</button>{ingredients.length>=MAX_MEAL_INGREDIENTS&&<p role="status" className="panel-note">Ingredient limit reached ({MAX_MEAL_INGREDIENTS}).</p>}{!ingredients.length&&<p role="status">No ingredients in this draft. Add any foods that were missed, or delete the whole entry from your journal.</p>}</div>}
+        {onRecalculate && !preview && <p className="panel-note">Reviewed corrections are remembered privately for this exact meal description. Manage or forget them in Saved meals.</p>}
+        {!preview&&updateControl}
+      </IngredientContainer>
+      </fieldset>
+      {preview&&<section className="meal-review-confirmation" aria-label="Confirm meal">{updateControl}{confirmation}</section>}
+      {!preview&&nutritionSummary}
+      </div>
+      {!preview&&scienceDetails}
     </section>
   );
 }
