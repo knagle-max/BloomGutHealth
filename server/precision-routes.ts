@@ -1,3 +1,4 @@
+import {supplementCurrentListSchema} from '../shared/supplement-current-list';
 import {conditionContextCommandSchema} from '../shared/condition-context';
 import {GiSourceError,giSourceContextSchema,investigationSharingCommandSchema} from '../shared/gi-source-context';
 import {labReferenceCorrectionCommandSchema} from '../shared/lab-reference-correction';
@@ -87,6 +88,10 @@ export function registerPrecisionRoutes(
     next();
   };
   app.use("/api/precision", auth, noCache);
+  app.get('/api/precision/supplement-context',async(req,res)=>{
+    if(Object.keys(req.query).length)return res.status(400).json({error:'Open the supplement list in the current account.'});
+    try{if(!store.getPrecisionContextSource)return res.status(503).json({error:'Saved supplement context is unavailable.'});const source=await store.getPrecisionContextSource(req.session.userId!);res.json(supplementCurrentListSchema.parse({userId:req.session.userId!,revision:source.revision,source:'self-reported-current-list',entries:contextSchema.parse(source.context).currentSupplements}));}catch(error){unavailable(res,error);}
+  });
   app.get("/api/precision/wellness-context",async(req,res)=>{
     try{
       const account=req.session.userId!;
