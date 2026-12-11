@@ -24,7 +24,7 @@ import {foodEntryMethods,availableFoodEntryMethods,resolveFoodEntryRoute,parseFo
 import { SaveMealButton } from "@/components/SavedMeals";
 import ProductPicker from "@/components/ProductPicker";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "wouter";
+import { Link,useSearch } from "wouter";
 import { ArrowLeft, Utensils, CheckCircle2 } from "lucide-react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import MealTypeSelector, { type MealType } from "@/components/MealTypeSelector";
@@ -47,7 +47,8 @@ export default function LogMeal() {
   const { settings, ready: settingsReady } = useExperience();
   const {user}=useAuth();const incomingMassState=useHistoryState();
   useEffect(()=>{if(incomingMassState?.kind==="bloom-catalogue-mass-v1"&&incomingMassState.owner!==user?.id)window.history.replaceState(null,"",window.location.href);},[incomingMassState,user?.id]);
-  const params = new URLSearchParams(window.location.search);
+  const search=useSearch();
+  const params = new URLSearchParams(search);
   const editId=params.get("edit");
   const [editState,setEditState]=useState<{owner:string;id:string;revision:string;meal:Meal;localTime:string;displayType:MealType}|null>(null);
   const editSource=useQuery<{meal:Meal;revision:string}>({queryKey:["/api/meals",editId,"composer",user?.id],enabled:!!editId&&!!user,queryFn:async()=>(await apiRequest("GET",`/api/meals/${encodeURIComponent(editId!)}/composer`)).json()});
@@ -71,6 +72,9 @@ export default function LogMeal() {
   );
   const recipeDescription=recipe?recipe.ingredients.map(i=>`${i.grams} g ${i.name.replaceAll(","," ")}`).join(", "):"";
   const [description,setDescription]=useState(recipe?recipeDescription:(params.get("description")||"").slice(0,2000));
+  const seenDescription=useRef(params.get('description')),[incomingDraftNotice,setIncomingDraftNotice]=useState('');
+  const requestedDescription=params.get('description');
+  useEffect(()=>{if(seenDescription.current===requestedDescription)return;seenDescription.current=requestedDescription;setIncomingDraftNotice(requestedDescription?'Your existing Food entry is retained. The newly selected portion was not applied.':'');},[requestedDescription]);
   const reviewConfirmationFocus=useRef(false);
   const recipeReviewIntent=useRef<{owner:string;description:string;sourceRevision:string}|null>(null);
   const [recipeReplacement,setRecipeReplacement]=useState<{owner:string;basis:string;source:RecipePortion;ingredients:Ingredient[]}|null>(null),[recipeNotice,setRecipeNotice]=useState('');
@@ -246,6 +250,7 @@ export default function LogMeal() {
   return (
     <main className={`meal-page bloom-food-editorial bloom-food-composer ${reviewSurface?'is-review':''} ${recipe&&!recipeManual&&!reviewSurface?'is-portion':''}`}>
 
+      {incomingDraftNotice&&<p role="status" className="panel-note">{incomingDraftNotice}</p>}
       {!reviewSurface&&<Link href="/nutrition" className="text-link food-workspace-back"><ArrowLeft size={16} /> Food workspace</Link>}
       {!reviewSurface&&<div className="meal-page-heading bloom-food-page-heading">
         <span className="panel-icon">

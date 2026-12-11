@@ -349,6 +349,19 @@ export type PlannedMeal = {
   reasons: string[];
   pathways: typeof pathways;
 };
+/** Editable handoff only. Relative plan days and household quantities never
+ * establish when or how much the owner actually consumed. */
+export function plannedMealReviewHref(meal:Pick<PlannedMeal,'recipe'|'portion'|'slot'>):string|null {
+ if(!['breakfast','lunch','dinner','snack'].includes(meal.slot)||!Number.isFinite(meal.portion)||meal.portion<=0||meal.portion>2||!meal.recipe.ingredients.length)return null;
+ const parts:string[]=[];
+ for(const ingredient of meal.recipe.ingredients){
+  const grams=ingredient.grams*meal.portion;
+  if(!ingredient.name.trim()||ingredient.grams===null||!Number.isFinite(grams)||grams<=0||grams>3000)return null;
+  parts.push(`${grams} g ${ingredient.name.replaceAll(',',' ')}`);
+ }
+ const description=parts.join(', ');if(description.length>2000)return null;
+ return '/log-meal?'+new URLSearchParams({description,type:meal.slot}).toString();
+}
 function totals(meals: PlannedMeal[]) {
   return Object.fromEntries(
     nutrientDefinitions.map(([key]) => [

@@ -1,3 +1,5 @@
+import "@/styles/weekly-planner-editorial.css";
+import {plannedMealReviewHref} from "@shared/weekly-planner";
 import{MicrobiomeFoodReason,useMicrobiomeFoodSetting}from'./MicrobiomeFoodPreferences';
 import {quantityFromCanonical,quantityToCanonical} from "@shared/display-units";
 import { recipeDisplayName } from "@/lib/recipe-display";
@@ -14,7 +16,6 @@ import type {
   WeeklyPlan,
   WeeklyRequest,
   PlanningRecipe,
-  PlannedMeal,
 } from "@shared/weekly-planner";
 import type { PrecisionRecord } from "@shared/precision-nutrition";
 const defaults: WeeklyRequest = {
@@ -119,26 +120,6 @@ export default function WeeklyPlanner() {
     },
   });
   const busy = build.isPending || save.isPending || ideas.isPending;
-  const log = useMutation({
-    mutationFn: async (m: PlannedMeal) =>
-      (
-        await apiRequest("POST", "/api/meals", {
-          mealText: m.recipe.ingredients
-            .map(
-              (i) =>
-                `${i.grams * m.portion} g ${i.name.replaceAll(",", " ")}`,
-            )
-            .join(", "),
-          mealType: m.slot,
-          aiConsent: false,
-        })
-      ).json(),
-    onSuccess: () => {
-      setMessage("Meal logged with source-backed nutrient estimates.");
-      queryClient.invalidateQueries({ queryKey: ["/api/meals"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/precision"] });
-    },
-  });
   function swap(day: number, slot: string, recipeId: string, portion: number) {
     if (!display) return;
     const locked: WeeklyRequest["locked"] = {};
@@ -152,7 +133,7 @@ export default function WeeklyPlanner() {
     build.mutate({ ...display.request, locked });
   }
   return (
-    <section className="space-y-5 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:h-auto" aria-labelledby="weekly-title">
+    <section className="weekly-planner space-y-5 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:h-auto" aria-labelledby="weekly-title">
       <div className="bloom-panel space-y-4">
         <p className="eyebrow">BIOLOGY-INFORMED PLANNING</p>
         <h2 id="weekly-title">Build a balanced week</h2>
@@ -373,13 +354,13 @@ export default function WeeklyPlanner() {
         {(build.isError || save.isError) && (
           <p role="alert">{build.error?.message || save.error?.message}</p>
         )}
-        {log.isError && <p role="alert">{log.error.message}</p>}
       </div>
 
       {display && (
         <>
           <section className="bloom-panel space-y-3">
             <h2>{display.name}</h2>
+            <p className="panel-note">Planning does not record intake. Review your actual portion in Food.</p>
             {historicalSavedAt && <div role="note" className="panel-note">
               <p>Saved snapshot · {new Date(historicalSavedAt).toLocaleDateString()}</p>
               <p>{historicalOutput?.withheld ? `${historicalOutput.recordedMeals} historical meal suggestions are withheld. Original targets and recorded context remain available; rebuild to review current choices.` : "Recorded estimates and checks only. Current health, preferences and sources have not been rechecked. Rebuild before using this as a current plan."}</p>
@@ -485,6 +466,7 @@ export default function WeeklyPlanner() {
                   : "review targets"}
               </summary>
               {d.microbiomeFood&&<MicrobiomeFoodReason trace={d.microbiomeFood}/>}
+              <details className="weekly-daily-checks" open={d.checks.some(c=>!c.passed)}><summary>Daily checks</summary>
               <ul className="list-disc pl-5">
                 {d.checks.map((c) => {
                   const unit = c.key === "calories" ? "kcal" : "";
@@ -500,10 +482,10 @@ export default function WeeklyPlanner() {
                   </li>
                   );
                 })}
-              </ul>
+              </ul></details>
               {d.meals.map((m) => (
                 <article
-                  className="rounded-xl border p-4 space-y-3 min-w-0"
+                  className="weekly-plan-meal rounded-xl border p-4 space-y-3 min-w-0"
                   key={m.slot}
                 >
                   <p className="eyebrow">{m.slot}</p>
@@ -513,6 +495,8 @@ export default function WeeklyPlanner() {
                     {rounded(m.nutrients.protein_g)} g protein · {m.portion} ×
                     base portion
                   </p>
+                  {plannedMealReviewHref(m)?<Link className="hero-button inline-flex min-h-11 items-center" href={plannedMealReviewHref(m)!}>Review actual portion</Link>:<p role="status">Review unavailable. Check the planned ingredient amounts.</p>}
+                  <details className="weekly-meal-details"><summary>Meal details</summary><div className="space-y-3">
                   <details>
                     <summary>Ingredients, recipe & evidence</summary>
                     <ul className="list-disc pl-5">
@@ -571,6 +555,8 @@ export default function WeeklyPlanner() {
                 })}
                     </dl>
                   </details>
+                  </div></details>
+                  <details className="weekly-meal-adjust"><summary>Adjust meal</summary><div className="space-y-3">
                   <label className="block">
                     Swap meal
                     <select
@@ -612,13 +598,8 @@ export default function WeeklyPlanner() {
                       ))}
                     </select>
                   </label>
-                  <Button
-                    variant="outline"
-                    disabled={log.isPending}
-                    onClick={() => log.mutate(m)}
-                  >
-                    Log this meal as eaten now
-                  </Button>
+
+                  </div></details>
                 </article>
               ))}
             </details>
