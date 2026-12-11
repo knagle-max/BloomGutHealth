@@ -47,10 +47,18 @@ export const recipeProposalSchema = z
   .strict();
 export type RecipeProposal = z.infer<typeof recipeProposalSchema>;
 export const plannedMealChoiceSchema=z.object({recipeId:z.string().max(100),portion:z.number().min(0.5).max(2)}).strict();
+const planningStartDateSchema=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value=>{const date=new Date(value+'T00:00:00Z');return Number.isFinite(+date)&&date.toISOString().slice(0,10)===value;},'Choose a valid calendar date.');
+/** A date-only plan label, never a recorded consumption instant or inferred zone. */
+export function planningDayDate(startDate:string|undefined,day:number):string|null {
+ if(!startDate||!planningStartDateSchema.safeParse(startDate).success||!Number.isInteger(day)||day<1||day>7)return null;
+ const value=new Date(Date.parse(startDate+'T00:00:00Z')+(day-1)*86400000).toISOString().slice(0,10);
+ return planningStartDateSchema.safeParse(value).success?value:null;
+}
 export const weeklyRequestSchema = z
   .object({
     name: z.string().trim().min(1).max(100).default("My weekly plan"),
     days: z.number().int().min(1).max(7).default(7),
+    startDate:planningStartDateSchema.optional(),
     householdServings: z.number().int().min(1).max(8).default(1),
     targets: z
       .object({
@@ -87,7 +95,7 @@ export const weeklyRequestSchema = z
     (r) =>
       new Set(r.customRecipes.map((x) => x.id)).size === r.customRecipes.length,
     "Custom recipe IDs must be distinct.",
-  );
+  ).refine(r=>!r.startDate||planningDayDate(r.startDate,r.days)!==null,'The plan extends beyond the supported calendar.');
 export type WeeklyRequest = z.infer<typeof weeklyRequestSchema>;
 export const planningFoods = snapshotFoods;
 export type PlanningRecipe = Recipe & {

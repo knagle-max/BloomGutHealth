@@ -1,3 +1,4 @@
+import EditorialMedia from "@/components/EditorialMedia";
 import "@/styles/cookbook-editorial.css";
 import MicrobiomeFoodPreferences,{MicrobiomeFoodReason}from"@/components/MicrobiomeFoodPreferences";
 import type{MicrobiomeFoodTrace}from"@shared/microbiome-food-influence";
@@ -331,16 +332,7 @@ export default function MealPlanner() {
       rankedPlan.current=queryClient.setQueryData<Plan>(["/api/meal-planner"], {...source.basis,suggestions:result.suggestions}) ?? null;
     },
   });
-  return (
-    <main className={`science-page meal-planner-workspace space-y-5 ${view==='recipes'?'cookbook-workspace':''}`}>
-      {view==="recipes"&&<Link className="cookbook-back text-link" href={selectedRecipeId?'/meal-planner?view=recipes':'/nutrition'}>{selectedRecipeId?'‹ Cookbook':'‹ Food workspace'}</Link>}
-      <div className="science-heading">
-        {view!=="recipes"&&<p className="eyebrow">{editingPreferences?"YOUR SHARED PREFERENCES":"PERSONALIZED MEAL PLANNING"}</p>}
-        <h1>{editingPreferences?"Food preferences":view==="recipes"?(activeRecipe?recipeDisplayName(activeRecipe.name):selectedRecipeId?"Recipe unavailable":"The Bloom Cookbook"):"Meal plans"}</h1>{view==="recipes"&&!selectedRecipeId&&<Button className="cookbook-preferences" variant="ghost" onClick={()=>setEditing(!editingPreferences)}>{editingPreferences?"Close preferences":"Preferences"}</Button>}
-        <p>
-          {editingPreferences?"Set what to leave out, what you enjoy and what you want help planning around.":view==="recipes"?(activeRecipe?`${recipePreparation(activeRecipe).minutes} minutes · Recipe and preparation`:selectedRecipeId?"Return to the current Cookbook to choose a recipe.":"Find something to cook, then log what you eat."):"Find your next meal, plan your week, or explore recipes that fit your preferences."}
-        </p>
-        {view!=="recipes"&&<details className="planning-related-workspaces"><summary>Related workspaces</summary>        <div className="flex flex-wrap gap-3">
+  const relatedWorkspaces=<details className="planning-related-workspaces"><summary>Related workspaces</summary>        <div className="flex flex-wrap gap-3">
           <Link className="text-link" href="/insights">
             Evidence coach
           </Link>
@@ -350,16 +342,27 @@ export default function MealPlanner() {
           <Link className="text-link" href="/profile">
             Profile
           </Link>
-        </div></details>}
+        </div></details>;
+  return (
+    <main className={`science-page meal-planner-workspace space-y-5 ${view==='recipes'?'cookbook-workspace':view==='week'?'weekly-planner-workspace':''}`}>
+      {view==="recipes"&&<Link className="cookbook-back text-link" href={selectedRecipeId?'/meal-planner?view=recipes':'/nutrition'}>{selectedRecipeId?'‹ Cookbook':'‹ Food workspace'}</Link>}
+      <div className={`science-heading${view==='week'&&!editingPreferences?' meal-planning-masthead':''}`}>
+        {view==='week'&&!editingPreferences&&<EditorialMedia slot="food" sizes="(max-width:991px) 100vw,1100px" priority showCaption={false}/>}
+        {view!=="recipes"&&<p className="eyebrow">{editingPreferences?"YOUR SHARED PREFERENCES":view==='week'?"MEAL PLANNING":"PERSONALIZED MEAL PLANNING"}</p>}
+        <h1>{editingPreferences?"Food preferences":view==="recipes"?(activeRecipe?recipeDisplayName(activeRecipe.name):selectedRecipeId?"Recipe unavailable":"The Bloom Cookbook"):"Meal plans"}</h1>{view==="recipes"&&!selectedRecipeId&&<Button className="cookbook-preferences" variant="ghost" onClick={()=>setEditing(!editingPreferences)}>{editingPreferences?"Close preferences":"Preferences"}</Button>}
+        <p>
+          {editingPreferences?"Set what to leave out, what you enjoy and what you want help planning around.":view==="recipes"?(activeRecipe?`${recipePreparation(activeRecipe).minutes} minutes · Recipe and preparation`:selectedRecipeId?"Return to the current Cookbook to choose a recipe.":"Find something to cook, then log what you eat."):view==='week'?"Good food, thoughtfully planned.":"Find your next meal, plan your week, or explore recipes that fit your preferences."}
+        </p>
+        {view!=="recipes"&&view!=="week"&&relatedWorkspaces}
       </div>
-      {view!=="recipes"&&<Button variant="outline" onClick={() => setEditing(!editingPreferences)}>
+      {view!=="recipes"&&(view!=="week"||editingPreferences)&&<Button variant="outline" onClick={() => setEditing(!editingPreferences)}>
         {editingPreferences ? "Close preferences" : "Edit saved preferences"}
       </Button>}
       {editingPreferences && <><DietaryPreferenceEditor /><MicrobiomeFoodPreferences key={`microfood:${user?.id}`}/></>}
       <Tabs value={view} onValueChange={next=>{setView(next);const url=new URL(window.location.href);if(next==='today')url.searchParams.delete('view');else url.searchParams.set('view',next);navigate(url.pathname+url.search,{replace:true});}} className="workspace-tabs" data-cookbook-mode={mode}>
         <TabsList className={view==='recipes'?'cookbook-planning-tabs':undefined} aria-label="Meal planning views">{mode!=="athlete"&&<><TabsTrigger value="today">Rest of today</TabsTrigger><TabsTrigger value="week">Weekly plan</TabsTrigger></>}<TabsTrigger value="recipes">Cookbook</TabsTrigger></TabsList>
         {mode!=="athlete"&&<><TabsContent value="today" forceMount><TodayPlanner onEditPreferences={() => setEditing(true)} /></TabsContent>
-        <TabsContent value="week" forceMount><WeeklyPlanner /></TabsContent></>}
+        <TabsContent value="week" forceMount><WeeklyPlanner onEditPreferences={()=>setEditing(true)}/>{relatedWorkspaces}</TabsContent></>}
         <TabsContent value="recipes" forceMount className="cookbook-view">
       {!selectedRecipeId&&<><div className="cookbook-search"><label>Search recipes<input className="bloom-input w-full" type="search" placeholder="Recipes or ingredients" value={recipeQuery} onChange={e=>setRecipeQuery(e.target.value)}/></label></div>
       <div className="cookbook-filter-tabs" role="group" aria-label="Preparation time">{[['any','All'],['30','30 min or less'],['60','60 min or less']].map(([value,label])=><button key={value} type="button" aria-pressed={timeLimit===value} onClick={()=>setTimeLimit(value)}>{label}</button>)}</div></>}
