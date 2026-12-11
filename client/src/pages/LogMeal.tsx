@@ -1,5 +1,4 @@
 import "@/styles/food-editorial.css";
-import { bloomCopy } from "@/content/bloomCopy";
 import {useHistoryState} from "wouter/use-browser-location";
 import {readCatalogueMassHandoff} from "@shared/catalogue-mass-handoff";
 import IngredientMassEntry from "@/components/IngredientMassEntry";
@@ -195,6 +194,8 @@ export default function LogMeal() {
   const nutritionOverview=(summary:ReturnType<typeof mealNutritionSummary>)=><div className="saved-nutrients">{(['calories','protein','carbs','fat'] as const).map(key=><span key={key}><strong>{summary.totals[key]===null?'—':key==='calories'?energyAmount(summary.totals[key],settings.displayUnits.energy):formatNutrientAmount(summary.totals[key])}{key!=='calories'&&'g'}</strong> {key==='calories'?settings.displayUnits.energy:key}{summary.totals[key]===null?<small>Unavailable</small>:summary.coverage[key].partial&&<small>Partial</small>}</span>)}</div>;
   function confirmReview(){if(!review||!reviewCurrent||save.isPending)return;const payload=confirmation(review),serialized=JSON.stringify(payload);if(saveAttempt.current?.payload!==serialized||saveAttempt.current.revision!==review.revision)saveAttempt.current={payload:serialized,revision:review.revision,key:crypto.randomUUID(),basis:review.basis};save.mutate({snapshot:review,payload,key:saveAttempt.current.key});}
   if(editId&&(!editState||editState.owner!==user?.id||editState.id!==editId))return <main className="meal-page"><h1>Edit meal</h1>{editSource.isError?<><p role="alert">The saved meal could not load. Your journal entry has not changed.</p><Button onClick={()=>editSource.refetch()}>Retry meal details</Button></>:<p role="status">Loading the saved foods and portions…</p>}<Link href="/nutrition" className="text-link">Back to food journal</Link></main>;
+  const hasFoodDraft=!!(description.trim()||products.length||catalogueEnabled||savedIngredients||editState||review);
+  const methodChooser=<FoodEntryChooser compact methods={availableMethods} selected={method} disabled={inputFrozen||sourceDraftIncomplete} onSelect={next=>{setSavedMeal(null);changeMethod(next);}}/>;
   return (
     <main className="meal-page bloom-food-editorial bloom-food-composer">
       <Link href="/" className="text-link">
@@ -204,9 +205,9 @@ export default function LogMeal() {
         <span className="panel-icon">
           <Utensils size={24} />
         </span>
-        <h1>{editState?"Edit meal":bloomCopy.food.h1}</h1>
+        <h1>{editState?"Edit meal":"Add food"}</h1>
         <p className="muted">
-          {bloomCopy.food.takeaway}
+          Add foods, then review your portions.
         </p>
       </div>
       {savedMeal && (
@@ -226,6 +227,7 @@ export default function LogMeal() {
           </Link>
         </section>
       )}
+      {!savedMeal&&!hasFoodDraft&&methodChooser}
       {!savedMeal&&<form
         className="bloom-panel space-y-6 bloom-food-form"
         onSubmit={(e) => {
@@ -236,7 +238,7 @@ export default function LogMeal() {
       >
         <fieldset disabled={inputFrozen} className="space-y-6">
           <legend className="sr-only">Meal details</legend>
-          <h2>Meal details</h2>
+          <h2 className="sr-only">Meal details</h2>
           {savedIngredients&&<p className="panel-note">{savedIngredients.description===description?"Saved ingredient identities and portions are loaded. Use Review meal to adjust individual amounts before saving.":"The description changed. Review it again to identify the new foods; the saved ingredients will not be reused."}</p>}
           {(restaurant||restaurantVisited)&&<p className="panel-note">Restaurant context (entered by you): {restaurant||"restaurant not specified"} · {market||"market not specified"}. This context does not verify the nutrition source.</p>}
           <MealTypeSelector selected={mealType} onChange={setMealType} />
@@ -246,15 +248,14 @@ export default function LogMeal() {
               id="food-input"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="For example: 150g grilled chicken, 1 cup brown rice, and broccoli"
+              placeholder="For example: 2 slices of pepperoni pizza"
               className="min-h-32 text-base"
               maxLength={2000}
               required={!products.length&&!catalogueEnabled}
               data-testid="input-food-description"
             />
             <p className="text-xs text-muted-foreground">
-              Include quantities for a more useful nutrition estimate. Review and
-              correct the breakdown before saving.
+              Use amounts you know, such as slices, cups or grams. Review before saving.
             </p></>}
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -364,6 +365,7 @@ export default function LogMeal() {
           <Button className="w-full h-12" disabled={saveDeleted||(!description.trim()&&!products.length&&!(catalogueEnabled&&catalogueSelection.data))||(catalogueEnabled&&!catalogueSelection.data)||inputFrozen||!user} data-testid="button-review-meal">{reviewMeal.isPaused?"Waiting to review…":reviewMeal.isPending?"Reviewing meal…":"Review meal"}</Button>
         </fieldset>
       </form>}
+      {!savedMeal&&hasFoodDraft&&methodChooser}
       {!savedMeal&&<details className="bloom-panel bloom-food-tools" open={toolsOpen} onToggle={event=>setToolsOpen(event.currentTarget.open)}><summary>Add food another way</summary>{sourceDraftIncomplete&&<p role="status">Finish the food name and amount fields before adding another source. Your ingredient draft is retained below.</p>}      <fieldset hidden={!!savedMeal} disabled={inputFrozen||sourceDraftIncomplete} className="space-y-3">
       <legend className="sr-only">Choose foods to log</legend>
       {params.get("template")&&<SavedMealSource id={params.get("template")!} servings={Number(params.get("servings")??1)} onLoad={(text,ingredients)=>{if(!user||inputFrozen)return;setDescription(text);setProducts([]);setCatalogueEnabled(false);setSavedIngredients({owner:user.id,description:text,ingredients});setReview(null);setReviewDirty(false);setReviewRejected(false);setSavedMeal(null);changeMethod("describe");requestAnimationFrame(()=>document.getElementById("food-input")?.focus());}}/>}
@@ -371,7 +373,7 @@ export default function LogMeal() {
         <h2 ref={chooserHeading} tabIndex={-1} className={!method?"sr-only":undefined}>{method?foodEntryMethods.find(m=>m.id===method)?.label:"How would you like to add food?"}</h2>
         {method&&<Button type="button" className="max-w-full whitespace-normal h-auto min-h-11" variant="outline" onClick={()=>changeMethod(null)}>Change method / add another item</Button>}
         {<RecentMealSource disabled={inputFrozen||!!description.trim()||products.length>0||catalogueEnabled||!!savedIngredients} onLoad={(text,ingredients,context)=>{if(!user||inputFrozen||description.trim()||products.length||catalogueEnabled||savedIngredients)return;setDescription(text);setSavedIngredients({owner:user.id,description:text,ingredients});setReview(null);setReviewDirty(false);setReviewRejected(false);setSavedMeal(null);setRestaurant(context?.restaurant||"");setMarket(context?.market||"Canada");setRestaurantVisited(!!context);changeMethod("describe");requestAnimationFrame(()=>document.getElementById("food-input")?.focus());}}/>}
-        {<FoodEntryChooser showMedia={!method&&!description.trim()&&products.length===0&&!catalogueEnabled&&!savedIngredients&&!editState&&!review} methods={availableMethods} photoLabel={photoPreview?.label} onSelect={next=>{setSavedMeal(null);changeMethod(next);}}/>}
+
         <p className="panel-note">Selected items and your description stay in this draft. Save only when ready.</p>
         {methodNotice&&<p role="status">{methodNotice}</p>}
         {photoVisited&&photoPreview&&<div hidden={method!=='photo'}><DevelopmentPhotoPreview feature={photoPreview}/></div>}
