@@ -31,10 +31,10 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {portalContainer?:HTMLElement|null}
->(({ className, children, portalContainer, ...props }, ref) => (
-  <DialogPortal container={portalContainer}>
-    <DialogOverlay />
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {portalContainer?:HTMLElement|null;inline?:boolean}
+>(({ className, children, portalContainer, inline=false, ...props }, ref) => {
+ const content=<>
+    {!inline&&<DialogOverlay />}
     <DialogPrimitive.Content
       data-slot="dialog-content"
       ref={ref}
@@ -50,8 +50,9 @@ const DialogContent = React.forwardRef<
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
-  </DialogPortal>
-))
+  </>;
+ return inline?content:<DialogPortal container={portalContainer}>{content}</DialogPortal>;
+})
 DialogContent.displayName = DialogPrimitive.Content.displayName
 
 const DialogHeader = ({
