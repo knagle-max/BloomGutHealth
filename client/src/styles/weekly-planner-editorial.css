@@ -56,3 +56,44 @@
 .weekly-day-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
 .weekly-day-heading>span {font:400 24px/1.25 var(--font-serif,Georgia,serif);}
 .weekly-day-heading>small {font-size:12px;color:hsl(var(--muted-foreground));}
+
+/* R6 shopping: quiet ledger, source detail on demand; no biological data in print. */
+.weekly-shopping {border-top:1px solid hsl(var(--border));padding-top:24px;}
+.weekly-shopping-heading {display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.weekly-shopping-heading h2 {font:400 26px/1.2 var(--font-serif,Georgia,serif);margin:0;}
+.weekly-shopping-heading p {font-size:13px;color:hsl(var(--muted-foreground));margin:8px 0 0;}
+.weekly-shopping-body {padding-top:20px;}
+.weekly-shopping-basis {font-size:14px;margin:0 0 8px;}
+.weekly-shopping-session {font-size:13px;max-width:65ch;}
+.weekly-shopping-hide {display:flex;gap:12px;align-items:center;min-height:44px;margin:12px 0;}
+.weekly-shopping input[type="checkbox"] {width:22px;height:22px;flex:none;accent-color:hsl(var(--primary));}
+.weekly-shopping-items {padding:0;margin:0;list-style:none;}
+.weekly-shopping-items>li {border-top:1px solid hsl(var(--border));padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:start;}
+.weekly-shopping-items label {display:flex;gap:14px;align-items:center;min-height:44px;cursor:pointer;}
+.weekly-shopping-items strong {display:block;font-weight:500;}
+.weekly-shopping-items small {display:block;color:hsl(var(--muted-foreground));font-size:13px;margin-top:5px;}
+.weekly-shopping-items details {max-width:40ch;font-size:13px;}
+.weekly-shopping-items summary {min-height:44px;align-content:center;cursor:pointer;color:hsl(var(--primary));}
+.weekly-shopping-items [data-covered="true"] strong {text-decoration:line-through;color:hsl(var(--muted-foreground));}
+.weekly-shopping-actions {display:flex;flex-wrap:wrap;gap:12px;padding-top:20px;}
+@media(max-width:600px){.weekly-shopping-items>li {grid-template-columns:minmax(0,1fr);gap:0;}.weekly-shopping-items details {margin-left:36px;}}
+@media print {
+ body[data-bloom-print="shopping"] *:not(.weekly-shopping):not(.weekly-shopping *):not(:has(.weekly-shopping)) {display:none!important;}
+ body[data-bloom-print="shopping"] :has(.weekly-shopping) {display:block!important;position:static!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;}
+ body[data-bloom-print="shopping"] * {visibility:hidden!important;}
+ body[data-bloom-print="shopping"] .weekly-shopping,body[data-bloom-print="shopping"] .weekly-shopping * {visibility:visible!important;}
+ body[data-bloom-print="shopping"] .weekly-shopping {position:absolute;inset:0 auto auto 0;width:100%;border:0;color:#000;background:#fff;}
+ body[data-bloom-print="shopping"] .weekly-shopping :is(button,details,.weekly-shopping-hide,.weekly-shopping-session,[role="status"]) {display:none!important;}
+ body[data-bloom-print="shopping"] .weekly-shopping-body {display:block!important;}
+}
+/* Shopping is a focused task within the same plan, not another stacked workspace. */
+.weekly-planner-workspace:has(.weekly-shopping)>.science-heading,
+.weekly-planner-workspace:has(.weekly-shopping) .workspace-tabs>[role="tablist"],
+.weekly-planner:has(.weekly-shopping)>.weekly-plan-toolbar,
+.weekly-planner-workspace:has(.weekly-shopping) .planning-related-workspaces {display:none;}
+.weekly-planner:has(.weekly-shopping) {margin-top:0;}
+.weekly-shopping {padding-top:0;border-top:0;}
+.weekly-shopping>button:first-child {padding-left:0;margin-bottom:20px;}
+.weekly-shopping-heading h2 {font-size:34px;}
+.weekly-shopping-group>h3 {font:400 23px/1.25 var(--font-serif,Georgia,serif);margin:24px 0 12px;}
+@media print {body[data-bloom-print="shopping"] .weekly-shopping * {color:#000!important;background:transparent!important;}}

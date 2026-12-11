@@ -1,3 +1,5 @@
+import PlanningShoppingList from "./PlanningShoppingList";
+import type {ShoppingCollected} from "@shared/planning-shopping";
 import {accountContextGuard} from "@/lib/request-actor";
 import "@/styles/weekly-planner-editorial.css";
 import {plannedMealReviewHref,planningDayDate} from "@shared/weekly-planner";
@@ -57,6 +59,8 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
   const [request, setRequest] = useState<WeeklyRequest>(defaults);
   const [display, setDisplay] = useState<WeeklyPlan | null>(null);
   const [message, setMessage] = useState("");
+  const [collected,setCollected]=useState<ShoppingCollected>({});
+  const [shoppingOpen,setShoppingOpen]=useState(false);
   const [settingsOpen,setSettingsOpen]=useState(true),[selectedDay,setSelectedDay]=useState(1);
   const settingsChanged=!!display&&JSON.stringify(request)!==JSON.stringify(display.request);
   const activeDay=display?.days.find(d=>d.day===selectedDay)??display?.days[0];
@@ -84,6 +88,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
       if(!live.current||actor.current!==owner)return;const p=value as WeeklyPlan;
       setHistoricalSavedAt(null);
       setSettingsOpen(false);
+      setShoppingOpen(false);
       setDisplay(p);
       setRequest(p.request);
       setMessage(
@@ -116,7 +121,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
       setMessage(r.note + " Generate a new weekly plan to include them.");
     },
   });
-  useEffect(()=>{setFormOwner(foodSetting.user?.id);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
+  useEffect(()=>{setFormOwner(foodSetting.user?.id);setCollected({});setShoppingOpen(false);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
   const busy = build.isPending || save.isPending || ideas.isPending;
   function swap(day: number, slot: string, recipeId: string, portion: number) {
     if (!display) return;
@@ -358,7 +363,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
       {settingsChanged&&<p role="status">Settings changed. Rebuild the plan before saving.</p>}
 
       {display && (
-        <>
+        shoppingOpen?<PlanningShoppingList key={foodSetting.user?.id} items={display.shoppingList} collected={collected} onCollected={setCollected} onBack={()=>{setShoppingOpen(false);requestAnimationFrame(()=>document.getElementById('weekly-shop-open')?.focus());}}/>:<>
           <section className="weekly-plan-status space-y-3">
             <h3 className="sr-only">Plan status</h3>
             <p className="panel-note">Record actual portions in Food.</p>
@@ -384,6 +389,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
               {save.isPending ? "Saving…" : "Save plan"}
             </Button>
           </section>
+          {display.shoppingList.length>0&&<Button id="weekly-shop-open" variant="outline" onClick={()=>{setSettingsOpen(false);setShoppingOpen(true);}}>Shopping list · {display.shoppingList.length} ingredients</Button>}
           {display.days.length>0&&<nav className="weekly-day-picker" aria-label="Planned days">{Array.from({length:display.request.days},(_,i)=>i+1).map(day=>{const available=display.days.some(d=>d.day===day);return <button type="button" key={day} disabled={!available} aria-label={`${dayLabel(day)} · ${available?'Planned':'Unavailable'}`} aria-pressed={activeDay?.day===day} onClick={()=>setSelectedDay(day)}><span>{dayLabel(day,true)}</span><small>{available?'Planned':'Unavailable'}</small></button>;})}</nav>}
           {display.days.filter(d=>d.day===activeDay?.day).map((d) => (
             <details
@@ -532,34 +538,6 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
               </ul></details>
             </details>
           ))}
-          {display.shoppingList.length > 0 && (
-            <section className="bloom-panel space-y-3">
-              <h2>Shopping & preparation list</h2>
-              <p>
-                For {display.request.householdServings} equal servings per meal.
-                Amounts are edible cooked/prepared weights where stated; raw
-                purchase weights and prices are not inferred.
-              </p>
-              <ul className="list-disc pl-5">
-                {display.shoppingList.map((i) => (
-                  <li key={i.foodId}>
-                    {foodMass(i.grams, units.foodWeight)} {i.name} ·{" "}
-                    <a
-                      className="underline"
-                      href={i.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      composition source
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <Button variant="outline" onClick={() => window.print()}>
-                Print plan & shopping list
-              </Button>
-            </section>
-          )}
             <details className="weekly-plan-coverage"><summary>Plan coverage & limits</summary>
             <p className="panel-note">
               {display.catalogue.eligibleRecipes} eligible recipes from{" "}
@@ -633,7 +611,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
           </section></details>
         </>
       )}
-      <section className="bloom-panel space-y-3">
+      {!shoppingOpen&&<section className="bloom-panel space-y-3">
         <h2>Saved weekly plans</h2>
         {saved.isLoading && <p role="status">Loading saved plans…</p>}
         {saved.isError && <p role="alert">Saved plans could not load.</p>}
@@ -648,6 +626,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
               variant="outline"
               onClick={() => {
                 setSettingsOpen(false);
+                setShoppingOpen(false);
                 setHistoricalSavedAt(new Date(p.createdAt).toISOString());
                 setDisplay(p.payload as WeeklyPlan);
                 setRequest((p.payload as WeeklyPlan).request);
@@ -663,7 +642,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
         <Link href="/precision" className="text-link">
           Track adherence, symptoms and repeat measurements →
         </Link>
-      </section>
+      </section>}
     </section>
   );
 }
