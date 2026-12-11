@@ -327,3 +327,9 @@
 .meal-nutrition-card small {display:block;font-size:12px;font-weight:400;color:hsl(var(--muted-foreground));}
 .meal-estimate-note {font-size:12px;line-height:1.4;color:hsl(var(--muted-foreground));margin:8px 0 0;}
 .meal-review-nutrition>button {min-height:44px;margin-top:8px;}
+
+.recipe-batch-editor>label {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid hsl(var(--border));font-size:14px;}
+.recipe-batch-editor>label>span:first-child {min-width:0;overflow-wrap:anywhere;}
+.recipe-batch-editor>label>span:last-child {flex:none;display:flex;align-items:center;gap:6px;}
+.recipe-batch-editor input {width:96px;min-height:44px;font-size:16px;}
+.recipe-batch-editor summary {min-height:44px;align-content:center;cursor:pointer;}

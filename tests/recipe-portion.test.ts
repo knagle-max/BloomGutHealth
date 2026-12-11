@@ -24,3 +24,18 @@ test('unaware corrections retain frozen recipe provenance without claiming exact
  assert.deepEqual(kept.recipePortion,{...portion,allocationStatus:'edited-portion'});
  assert.equal(preserveRecipePortionContext({recipePortion:portion},{recipePortion:portion}).recipePortion,portion);
 });
+
+
+test('actual batch quantities and explicit omissions allocate from the adjusted batch while preserving the original template',async()=>{
+ const original=structuredClone(recipes[0]);
+ const adjustments=[{ingredientIndex:0,grams:160},{ingredientIndex:1,grams:0}];
+ const {portion,ingredients}=await createRecipePortion(original,4,1.5,adjustments);
+ assert.deepEqual(portion.recipe.ingredients,original.ingredients);
+ assert.deepEqual(portion.batchAdjustments,adjustments);
+ assert.equal(ingredients.length,original.ingredients.length-1);
+ assert.equal(ingredients[0].grams,60);
+ assert.equal(ingredients.some(i=>i.name===original.ingredients[1].name),false);
+ assert.equal(await validRecipeAllocation(portion,ingredients),true);
+ assert.equal(await validRecipeAllocation(portion,(await createRecipePortion(original,4,1.5)).ingredients),false);
+ for(const invalid of [[{ingredientIndex:99,grams:2}],[{ingredientIndex:0,grams:-1}],[{ingredientIndex:0,grams:1},{ingredientIndex:0,grams:2}],original.ingredients.map((_,ingredientIndex)=>({ingredientIndex,grams:0}))])await assert.rejects(()=>createRecipePortion(original,4,1.5,invalid));
+});
