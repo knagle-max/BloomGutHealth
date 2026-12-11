@@ -42,3 +42,22 @@
  .app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-copy :is(h2,p,.eyebrow,summary,.panel-note,.text-link) {color:CanvasText;}
  .app-shell[data-bloom-visual="premium"] .athlete-home-hero[data-editorial-media=true] .hero-button {color:ButtonText;background:ButtonFace;border:1px solid ButtonText;}
 }
+
+/* Same protected artwork and hit geometry; only the desktop canvas is sized. */
+.athlete-anatomy-preparation {display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;margin-top:32px;align-items:start;}
+.athlete-anatomy-preparation h2 {font:400 28px/1.2 var(--font-serif,Georgia,serif);margin:0 0 12px;}
+.athlete-home-anatomy {min-width:0;}
+.athlete-home-anatomy .anatomy-selector-layout {grid-template-columns:minmax(0,1fr);gap:16px;}
+.athlete-home-anatomy .anatomy-selector-figure {height:448px;max-width:none;background:#121518;border-radius:12px;overflow:hidden;}
+.athlete-home-anatomy .anatomy-selector-svg {height:448px;width:100%;}
+.athlete-home-anatomy .anatomy-region-selector>fieldset legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.athlete-home-anatomy .anatomy-region-selector>fieldset {margin-top:16px;}
+.athlete-home-anatomy .anatomy-region-details p {font-size:14px;}
+.athlete-session-preparation {border-top:1px solid hsl(var(--border));padding-top:24px;min-width:0;}
+.athlete-session-preparation h3 {font-size:18px;font-weight:600;margin:20px 0 12px;overflow-wrap:anywhere;}
+.athlete-session-preparation dl {margin:0 0 20px;}
+.athlete-session-preparation dl>div {display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid hsl(var(--border));padding:12px 0;}
+.athlete-session-preparation dt {color:hsl(var(--muted-foreground));}
+.athlete-session-preparation dd {margin:0;text-align:right;}
+.athlete-anatomy-preparation .text-link {display:inline-flex;align-items:center;min-height:44px;}
+@media(max-width:991px) {.athlete-anatomy-preparation {display:block;margin-top:24px;}.athlete-home-anatomy {display:none;}}

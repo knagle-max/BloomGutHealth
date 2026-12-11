@@ -12,6 +12,7 @@ import { CalendarDays, Utensils, Moon, Activity, ChevronRight } from 'lucide-rea
 import type { ExperienceRecord } from '@shared/experience';
 import type { buildAthleteDay } from '@shared/athlete';
 import { athleteCalendarSummary } from '@shared/athlete-calendar';
+import AnatomyRegionSelector from './AnatomyRegionSelector';
 import CompanionHero from './CompanionHero';
 function openSource(id: string, selector?: string) {
     const element = document.getElementById(id);
@@ -73,6 +74,17 @@ export default function AthleteHome({ date, records, checking, unavailable, day,
             return href ? <Link className="workspace-shortcut" key={title} href={href}>{content}</Link> : <button type="button" className="workspace-shortcut" key={title} onClick={onClick}>{content}</button>;
         })}</nav></section>
   </div>
+  <section className="athlete-anatomy-preparation" aria-label="Anatomy and session preparation">
+   <div className="athlete-home-anatomy"><h2>Explore your muscles</h2><p className="panel-note">Select a region to explore its anatomy.</p><AnatomyRegionSelector compact lockedLayer="muscles" mode="athlete"/><Link className="text-link" href="/body-map-preview">Open muscle view</Link></div>
+   {session&&<section className="athlete-session-preparation" aria-labelledby="athlete-preparation-heading">
+    <p className="eyebrow">{session.payload.status==='completed'?'SAVED PERFORMANCE':'WITHIN YOUR SAVED SESSION'}</p>
+    <h2 id="athlete-preparation-heading">{session.payload.status==='completed'?'Session review':'Session preparation'}</h2>
+    <h3>{session.payload.title}</h3>
+    <dl><div><dt>Discipline</dt><dd>{({'strength-power':'Strength & power',endurance:'Endurance',team:'Team',mixed:'Mixed',skill:'Skill'} as const)[session.payload.discipline]}</dd></div><div><dt>Duration</dt><dd>{session.payload.minutes} min</dd></div><div><dt>Conditions</dt><dd>{session.payload.climate}</dd></div></dl>
+    <p>Review exercises, equipment and comparable sets in your saved session.</p>
+    <button type="button" className="text-link" onClick={()=>openSource('athlete-session-'+session.id)}>{session.payload.status==='completed'?'Review recorded sets':'Review session setup'}</button>
+   </section>}
+  </section>
   <nav className="athlete-record-tools" aria-label="Exercise and muscle tools">
     <Link className="text-link" href="/activity">Add activity</Link>
     <Link className="text-link" href="/body-map-preview">Muscle map</Link>
