@@ -1,5 +1,5 @@
 import PlanningShoppingList from "./PlanningShoppingList";
-import type {ShoppingCollected} from "@shared/planning-shopping";
+import type {ShoppingCollected,ManualShoppingItem} from "@shared/planning-shopping";
 import {accountContextGuard} from "@/lib/request-actor";
 import "@/styles/weekly-planner-editorial.css";
 import {plannedMealReviewHref,planningDayDate} from "@shared/weekly-planner";
@@ -61,6 +61,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
   const [message, setMessage] = useState("");
   const [collected,setCollected]=useState<ShoppingCollected>({});
   const [shoppingOpen,setShoppingOpen]=useState(false);
+  const [manualShopping,setManualShopping]=useState<ManualShoppingItem[]>([]);
   const [settingsOpen,setSettingsOpen]=useState(true),[selectedDay,setSelectedDay]=useState(1);
   const settingsChanged=!!display&&JSON.stringify(request)!==JSON.stringify(display.request);
   const activeDay=display?.days.find(d=>d.day===selectedDay)??display?.days[0];
@@ -121,7 +122,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
       setMessage(r.note + " Generate a new weekly plan to include them.");
     },
   });
-  useEffect(()=>{setFormOwner(foodSetting.user?.id);setCollected({});setShoppingOpen(false);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
+  useEffect(()=>{setFormOwner(foodSetting.user?.id);setCollected({});setManualShopping([]);setShoppingOpen(false);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
   const busy = build.isPending || save.isPending || ideas.isPending;
   function swap(day: number, slot: string, recipeId: string, portion: number) {
     if (!display) return;
@@ -363,7 +364,7 @@ export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()
       {settingsChanged&&<p role="status">Settings changed. Rebuild the plan before saving.</p>}
 
       {display && (
-        shoppingOpen?<PlanningShoppingList key={foodSetting.user?.id} items={display.shoppingList} collected={collected} onCollected={setCollected} onBack={()=>{setShoppingOpen(false);requestAnimationFrame(()=>document.getElementById('weekly-shop-open')?.focus());}}/>:<>
+        shoppingOpen?<PlanningShoppingList key={foodSetting.user?.id} items={display.shoppingList} collected={collected} onCollected={setCollected} manual={manualShopping} onManual={setManualShopping} onBack={()=>{setShoppingOpen(false);requestAnimationFrame(()=>document.getElementById('weekly-shop-open')?.focus());}}/>:<>
           <section className="weekly-plan-status space-y-3">
             <h3 className="sr-only">Plan status</h3>
             <p className="panel-note">Record actual portions in Food.</p>

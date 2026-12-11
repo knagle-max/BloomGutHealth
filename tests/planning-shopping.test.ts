@@ -14,3 +14,12 @@ test('source starch group is never mislabelled Produce and unknown foods are not
  for(const food of ['rice','quinoa','potato','sweetpotato','white-rice','millet','buckwheat','barley'])assert.equal(shoppingCategory(food),'Grains & potatoes');
  assert.equal(shoppingCategory('unsupported-food'),'Other ingredients');
 });
+
+test('manual grocery items retain explicit labels and unknown amounts without becoming recipe quantities',async()=>{
+ const {manualShoppingItemSchema}=await import('../shared/planning-shopping');
+ const extra=manualShoppingItemSchema.parse({id:'00000000-0000-4000-8000-000000000001',name:'  Kitchen towels  ',amount:'  2 rolls  ',collected:false});
+ assert.equal(extra.name,'Kitchen towels');assert.equal(extra.amount,'2 rolls');assert.match(shoppingText([item],{},g=>`${g} g`,[extra]),/2 rolls Kitchen towels/);
+ const unknown=manualShoppingItemSchema.parse({...extra,amount:''});assert.match(shoppingText([],{},g=>`${g} g`,[unknown]),/Amount unspecified Kitchen towels/);
+ for(const value of [{...extra,name:' '},{...extra,amount:'2\nrolls'},{...extra,grams:100},{...extra,id:'display-name'}])assert.equal(manualShoppingItemSchema.safeParse(value).success,false);
+ assert.equal(item.grams,300);
+});

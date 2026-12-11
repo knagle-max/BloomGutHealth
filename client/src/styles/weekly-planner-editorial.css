@@ -97,3 +97,13 @@
 .weekly-shopping-heading h2 {font-size:34px;}
 .weekly-shopping-group>h3 {font:400 23px/1.25 var(--font-serif,Georgia,serif);margin:24px 0 12px;}
 @media print {body[data-bloom-print="shopping"] .weekly-shopping * {color:#000!important;background:transparent!important;}}
+.weekly-shopping-add {margin-top:20px;}
+.weekly-shopping-add>summary {min-height:44px;align-content:center;cursor:pointer;color:hsl(var(--primary));}
+.weekly-shopping-add form {display:flex;flex-wrap:wrap;gap:16px;align-items:end;padding:12px 0;}
+.weekly-shopping-add label {flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px;font-size:14px;}
+.weekly-shopping-add input {width:100%;min-height:44px;}
+.weekly-shopping-extras button {min-height:44px;align-self:center;}
+@media(max-width:600px){.weekly-shopping-extras li {grid-template-columns:minmax(0,1fr) auto;}}
+@media print {body[data-bloom-print="shopping"] .weekly-shopping-add {display:none!important;}}
+.weekly-shopping-items label>span {min-width:0;overflow-wrap:anywhere;}
+.weekly-planner-workspace:has(.weekly-shopping)>.workspace-disclosure {display:none;}
