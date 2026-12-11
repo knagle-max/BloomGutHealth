@@ -216,3 +216,23 @@
 .bloom-food-composer .bloom-food-page-heading {padding-bottom:16px;margin-bottom:16px;}
 @media(max-width:560px){.food-capture-methods {gap:6px;}.food-capture-methods button {padding:10px 8px;font-size:14px;flex:1;min-width:0;}}
 @media(forced-colors:active){.food-capture-methods button[aria-pressed=true] {border:2px solid Highlight;}}
+
+/* Review order follows source truth: current nutrition, then editable foods. */
+.meal-review-layout {display:grid;gap:24px;min-width:0;}
+.meal-review-layout>fieldset {min-width:0;}
+.meal-review-nutrition {min-width:0;border-block:1px solid hsl(var(--border));padding:16px 0;}
+.meal-review-nutrition .saved-nutrients {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:transparent;border:0;padding:0;}
+.meal-review-nutrition .saved-nutrients>span {min-width:0;overflow-wrap:anywhere;}
+.bloom-food-composer .bloom-food-review {background:transparent;border:0;border-top:1px solid hsl(var(--border));border-radius:0;box-shadow:none;padding:24px 0;}
+@media(min-width:1100px){
+ .bloom-food-composer:has(.meal-review) {max-width:1160px;}
+ .meal-review-layout {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;}
+ .meal-review-layout>fieldset {grid-column:1;grid-row:1;}
+ .meal-review-nutrition {grid-column:2;grid-row:1;}
+}
+@media(max-width:560px){
+ .meal-review .review-food-row>summary.review-food-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;}
+ .meal-review .review-food-heading .review-food-identity {grid-column:1;grid-row:1;}
+ .meal-review .review-food-heading .review-food-status {grid-column:1;grid-row:2;max-width:none;text-align:left;background:none;padding:0;}
+ .meal-review .review-food-heading .review-food-edit {grid-column:2;grid-row:1/span 2;max-width:7rem;white-space:normal;}
+}

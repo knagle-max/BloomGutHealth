@@ -79,6 +79,8 @@ export default function MealAnalysis({
           <p className="panel-note">Powders, gummies, capsules and sugared or sugar-free versions can have different labels. A heaping spoon is an estimate; check your package serving.</p>
         </div>
       )}
+      <div className={preview?"meal-review-layout":"space-y-4"}>
+      {preview&&nutritionSummary&&<aside className="meal-review-nutrition" aria-label="Reviewed nutrition">{nutritionSummary}</aside>}
       <fieldset disabled={pending||disabled} className="min-w-0">
       <details open>
         <summary>Review foods & estimated portions</summary>
@@ -262,7 +264,8 @@ export default function MealAnalysis({
         )}
       </details>
       </fieldset>
-      {nutritionSummary}
+      {!preview&&nutritionSummary}
+      </div>
       <DetailContainer hidden={!current} className="space-y-4">
       {preview&&<><summary>Nutrition sources & science</summary><FoodRelationshipLinks names={analysis.ingredients.map(i=>i.name)}/><p className="panel-note">{analysis.provider} · {analysis.parser==="ai"?"AI ingredient interpretation":"Description-based interpretation"}</p></>}
       {analysis.clarificationQuestions.length > 0 && (
