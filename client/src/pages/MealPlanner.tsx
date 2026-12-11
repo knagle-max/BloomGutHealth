@@ -1,3 +1,4 @@
+import "@/styles/cookbook-editorial.css";
 import MicrobiomeFoodPreferences,{MicrobiomeFoodReason}from"@/components/MicrobiomeFoodPreferences";
 import type{MicrobiomeFoodTrace}from"@shared/microbiome-food-influence";
 import {useAuth} from "@/lib/auth";
@@ -289,11 +290,17 @@ interface Plan {
 export default function MealPlanner() {
   const {user}=useAuth(),actor=useRef(user?.id),active=useRef(true),rankedPlan=useRef<Plan|null>(null);actor.current=user?.id;
   useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
-  const { settings } = useExperience();
+  const { settings,mode } = useExperience();
   const plan = useQuery<Plan>({ queryKey: ["/api/meal-planner"] });
   const currentPlan = plan.fetchStatus === "idle" && !plan.isError&&!plan.isStale ? plan.data : undefined;
   const progress = useQuery<any>({ queryKey: ["/api/meal-planner/progress"] });
   const [selected, setSelected] = useState<string | null>(null);
+  const [view,setView]=useState(new URLSearchParams(window.location.search).get("view")==="recipes"?"recipes":"today");
+  const [recipeQuery,setRecipeQuery]=useState(""),[timeLimit,setTimeLimit]=useState("any");
+  useEffect(()=>{if(mode==="athlete")setView("recipes");},[mode]);
+  const terms=recipeQuery.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const visibleRecipes=(currentPlan?.suggestions??[]).filter(recipe=>{const searchable=[recipeDisplayName(recipe.name),recipe.name,...recipe.ingredients.map(item=>item.name)].join(' ').normalize('NFKC').toLocaleLowerCase();return terms.every(term=>searchable.includes(term))&&(timeLimit==='any'||recipePreparation(recipe).minutes<=Number(timeLimit));});
+
   const [aiConsent, setConsent] = useState(false);
   const aiStatus=useQuery<{ai:{features?:{ingredientParsing:boolean;recipeRanking:boolean}}}>({queryKey:["/api/analysis/status"]});
   const analyze = useMutation({
@@ -321,12 +328,12 @@ export default function MealPlanner() {
     },
   });
   return (
-    <main className="science-page meal-planner-workspace space-y-5">
+    <main className={`science-page meal-planner-workspace space-y-5 ${view==='recipes'?'cookbook-workspace':''}`}>
       <div className="science-heading">
-        <p className="eyebrow">{editingPreferences?"YOUR SHARED PREFERENCES":"PERSONALIZED MEAL PLANNING"}</p>
-        <h1>{editingPreferences?"Food preferences":"Meal plans"}</h1>
+        {view!=="recipes"&&<p className="eyebrow">{editingPreferences?"YOUR SHARED PREFERENCES":"PERSONALIZED MEAL PLANNING"}</p>}
+        <h1>{editingPreferences?"Food preferences":view==="recipes"?"Cookbook":"Meal plans"}</h1>{view==="recipes"&&<Button className="cookbook-preferences" variant="ghost" onClick={()=>setEditing(!editingPreferences)}>{editingPreferences?"Close preferences":"Preferences"}</Button>}
         <p>
-          {editingPreferences?"Set what to leave out, what you enjoy and what you want help planning around.":"Find your next meal, plan your week, or explore recipes that fit your preferences."}
+          {editingPreferences?"Set what to leave out, what you enjoy and what you want help planning around.":view==="recipes"?"Find a recipe for your next meal.":"Find your next meal, plan your week, or explore recipes that fit your preferences."}
         </p>
         <details className="planning-related-workspaces"><summary>Related workspaces</summary>        <div className="flex flex-wrap gap-3">
           <Link className="text-link" href="/insights">
@@ -340,15 +347,17 @@ export default function MealPlanner() {
           </Link>
         </div></details>
       </div>
-      <Button variant="outline" onClick={() => setEditing(!editingPreferences)}>
+      {view!=="recipes"&&<Button variant="outline" onClick={() => setEditing(!editingPreferences)}>
         {editingPreferences ? "Close preferences" : "Edit saved preferences"}
-      </Button>
+      </Button>}
       {editingPreferences && <><DietaryPreferenceEditor /><MicrobiomeFoodPreferences key={`microfood:${user?.id}`}/></>}
-      <Tabs defaultValue={new URLSearchParams(window.location.search).get("view")==="recipes"?"recipes":"today"} className="workspace-tabs">
-        <TabsList aria-label="Meal planning views"><TabsTrigger value="today">Rest of today</TabsTrigger><TabsTrigger value="week">Weekly plan</TabsTrigger><TabsTrigger value="recipes">Recipe library</TabsTrigger></TabsList>
-        <TabsContent value="today" forceMount><TodayPlanner onEditPreferences={() => setEditing(true)} /></TabsContent>
-        <TabsContent value="week" forceMount><WeeklyPlanner /></TabsContent>
-        <TabsContent value="recipes" forceMount>
+      <Tabs value={view} onValueChange={setView} className="workspace-tabs" data-cookbook-mode={mode}>
+        <TabsList aria-label="Meal planning views">{mode!=="athlete"&&<><TabsTrigger value="today">Rest of today</TabsTrigger><TabsTrigger value="week">Weekly plan</TabsTrigger></>}<TabsTrigger value="recipes">Cookbook</TabsTrigger></TabsList>{mode==="athlete"&&<Link className="text-link min-h-11 inline-flex items-center" href="/athlete/fueling">Athlete fueling</Link>}
+        {mode!=="athlete"&&<><TabsContent value="today" forceMount><TodayPlanner onEditPreferences={() => setEditing(true)} /></TabsContent>
+        <TabsContent value="week" forceMount><WeeklyPlanner /></TabsContent></>}
+        <TabsContent value="recipes" forceMount className="cookbook-view">
+      <div className="cookbook-search"><label>Find a recipe<input className="bloom-input w-full" type="search" placeholder="Recipe or ingredient" value={recipeQuery} onChange={e=>setRecipeQuery(e.target.value)}/></label><label>Time<select aria-label="Preparation time" className="bloom-input w-full" value={timeLimit} onChange={e=>setTimeLimit(e.target.value)}><option value="any">Any time</option><option value="30">Up to 30 minutes</option><option value="60">Up to 60 minutes</option></select></label></div>
+
       {(plan.isPending || plan.fetchStatus !== "idle") && <p role="status">Checking recipes against your current preferences…</p>}
       {plan.isError && (
         <p role="alert">
@@ -362,6 +371,7 @@ export default function MealPlanner() {
             {currentPlan.note} Based on {currentPlan.recentMeals} meals in the last
             14 days.
           </p>
+          <details className="cookbook-sort"><summary>Sort & options</summary>
           {aiStatus.data?.ai?.features?.recipeRanking && <>
           <label className="block text-sm">
             <input
@@ -392,32 +402,28 @@ export default function MealPlanner() {
               <p role="alert">{prioritize.error.message}</p>
             )}
           </div>
+          </details>
           {!currentPlan.suggestions.length && (
             <section className="bloom-panel">
               <h2>No supported recipes fit these choices yet.</h2>
               <p>
-                Adjust your preferences or select a supported food-intervention
-                goal. Liver health, muscle and healthy-aging goals have
-                dietary-pattern mappings; specialized medical diets may require
-                review.
+                Try changing your saved preferences. Your exclusions still apply.
               </p>
             </section>
           )}
-          {currentPlan.suggestions.map((r) => (
-            <article key={r.id} className="bloom-panel space-y-3">
+          {!!currentPlan.suggestions.length&&<p role="status" className="cookbook-count">{visibleRecipes.length} {visibleRecipes.length===1?'recipe':'recipes'} from your current choices</p>}
+          {!!currentPlan.suggestions.length&&!visibleRecipes.length&&<section className="cookbook-empty"><h2>No matching recipes</h2><p>Try another ingredient or preparation time.</p><Button type="button" variant="outline" onClick={()=>{setRecipeQuery('');setTimeLimit('any');}}>Clear filters</Button></section>}
+          {visibleRecipes.map((r) => (
+            <article key={r.id} data-recipe-id={r.id} className="cookbook-recipe space-y-3">
               <h2>{recipeDisplayName(r.name)}</h2>
               <p className="panel-note">
                 {recipePreparation(r).minutes} minutes ·{" "}
-                {r.matchedGoals.join(", ")} ·{" "}
-                {r.alreadyMentioned
-                  ? "Familiar ingredients in journal"
-                  : "An option to explore"}
+                {r.alreadyMentioned ? "Familiar ingredients" : "Recipe idea"}
               </p>
-              <p>{r.rationale}</p>
-              {r.microbiomeFood&&<MicrobiomeFoodReason trace={r.microbiomeFood}/>}
+              <details><summary>Why this recipe</summary><p>{r.rationale}</p><p className="panel-note">{r.matchedGoals.join(", ")}</p>{r.microbiomeFood&&<MicrobiomeFoodReason trace={r.microbiomeFood}/>}</details>
               {r.warnings?.map(warning => <p key={warning} className="report-context">{warning}</p>)}
               <details>
-                <summary>Ingredients, recipe & evidence</summary>
+                <summary>Ingredients & method</summary>
                 <ul className="list-disc pl-5">
                   {recipePreparation(r).shopping.map((i) => (
                     <li key={i.name}>
@@ -478,10 +484,10 @@ export default function MealPlanner() {
                     analyze.mutate(r);
                   }}
                 >
-                  Estimate macros & micronutrients
+                  Estimate nutrition
                 </Button>
                 <Link className="text-link" href={`/log-meal?recipe=${r.id}`}>
-                  Use this meal in my journal
+                  Review consumed portion
                 </Link>
               </div>
               {selected === r.id && analyze.isPending && (

@@ -2,7 +2,7 @@ import {QuickLogSessionProvider,QuickLogCaptureRoute} from '@/lib/quick-log-sess
 import {LabReportOverlayProvider} from "@/lib/lab-report-overlays";
 import { ExperienceProvider, useExperience } from "@/lib/experience";
 import { useState, useEffect, lazy, Suspense } from "react";
-import { Switch, Route, useLocation, Redirect } from "wouter";
+import { Switch, Route, useLocation, useSearch, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -71,7 +71,7 @@ function ProfileWrapper({
 }
 
 function HomeExperience() { const {mode,loading,hasSettings}=useExperience(); if(loading&&!hasSettings)return <main className="science-page" role="status">Loading your workspace…</main>;return mode==="athlete"?<Redirect to="/athlete"/>:<Dashboard/>; }
-function PlannerExperience(){const {mode}=useExperience();return mode==="athlete"?<Redirect to="/athlete/fueling"/>:<MealPlanner/>;}
+function PlannerExperience(){const {mode}=useExperience(),search=useSearch();return mode==="athlete"&&new URLSearchParams(search).get("view")!=="recipes"?<Redirect to="/athlete/fueling"/>:<MealPlanner/>;}
 function AppContent() {
   const [location] = useLocation();
   const {mode}=useExperience();
