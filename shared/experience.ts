@@ -1,3 +1,4 @@
+import {supplementStackSchema} from './supplement-stack';
 import {equipmentAccessSchema} from './equipment-access';
 import {exerciseCatalogueReferenceSchema} from './exercise-catalogue-reference';
 import {setLoadContextSchema,setWorkoutGroupSchema,invalidWorkoutGroups} from './training-set-context';
@@ -72,6 +73,7 @@ export type DisplayUnits = z.infer<typeof displayUnitsSchema>;
 export const exerciseCataloguePreferencesSchema=z.object({favourites:z.array(z.string().min(1).max(100)).max(1000).default([]),custom:z.array(z.object({id:z.string().uuid(),name:z.string().trim().min(1).max(120),aliases:z.array(z.string().trim().min(1).max(120)).max(20).default([]),category:z.string().trim().min(1).max(100),equipment:z.array(z.string().trim().min(1).max(100)).max(20).default([])}).strict()).max(500).default([])}).strict();
 export {exerciseCatalogueReferenceSchema} from './exercise-catalogue-reference';
 export const experienceSettingsSchema = z.object({
+  supplementStack:supplementStackSchema.optional(),
   equipmentAccess:equipmentAccessSchema.nullable().optional(),
   exerciseCatalogue:exerciseCataloguePreferencesSchema.prefault({}),
   lifecycleId:z.string().uuid().optional(), // Server-owned generation; never an entitlement.
@@ -82,6 +84,7 @@ export const experienceSettingsSchema = z.object({
 }).strict();
 export type ExperienceSettings = z.infer<typeof experienceSettingsSchema>;
 export const settingsPatchSchema = z.object({
+  supplementStack:supplementStackSchema.optional(),
   equipmentAccess:equipmentAccessSchema.nullable().optional(),
   exerciseCatalogue:exerciseCataloguePreferencesSchema.optional(),
   athleteReviewFor:z.object({base:z.string().max(1024).optional(),targets:z.string().max(1024).optional(),health:z.string().max(1024).optional()}).strict().optional(),

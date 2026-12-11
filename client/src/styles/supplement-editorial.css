@@ -42,3 +42,5 @@
 .supplement-stack-view>.supplement-capture-heading h2 {font:400 30px/1.2 var(--font-serif,Georgia,serif);}
 #supplement-intakes.supplement-stack-view {border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;}
 .supplement-stack-view .supplement-current-list {padding-top:4px;}
+
+.supplement-stack-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.supplement-stack-toolbar h3{font-family:var(--font-display);font-size:1.35rem}.supplement-saved-products{padding-block:1rem 1.5rem;margin-bottom:1.5rem}.supplement-saved-products summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:.875rem}.supplement-stack-picker{width:calc(100% - 1.5rem)}

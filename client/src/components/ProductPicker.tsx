@@ -28,6 +28,7 @@ export default function ProductPicker({
   initialGrams,
   lockKind = false,
   onDescribeIngredients,
+  onSelectLabel,
 }: {
   onPick: (i: Ingredient,source?:Product) => void;
   initialQuery?: string;
@@ -42,6 +43,8 @@ export default function ProductPicker({
   initialGrams?:number|null;
   lockKind?:boolean;
   onDescribeIngredients?:()=>void;
+  /** Identity only: selecting a label does not propose or consume any amount. */
+  onSelectLabel?:(product:Product)=>void;
 }) {
   const [query, setQuery] = useState(productSearchText(initialQuery)),
     [kind, setKind] = useState<"all" | "food" | "supplement">(initialKind),
@@ -191,6 +194,7 @@ export default function ProductPicker({
     },
   });
   if(previousOwner.current!==user?.id)return <p role="status">Checking label sources for the current account…</p>;
+  if(onSelectLabel&&choice&&choiceOwner.current===user?.id)return <section className="space-y-4" aria-label="Selected supplement label"><div><h3>{choice.name}</h3>{choice.brand&&<p className="panel-note">{choice.brand}</p>}<p>Label serving · {choice.servingDescription||'Not supplied'}</p></div><p className="panel-note">Check the product and formulation against your package.</p><details><summary className="min-h-11">Label & source</summary><dl>{nutrientDefinitions.filter(([key])=>choice.perServing[key]!==undefined).map(([key,name,unit])=><div className="flex justify-between gap-3" key={key}><dt>{name}</dt><dd>{choice.perServing[key]} {unit}</dd></div>)}</dl>{choice.notes.map((note,index)=><p className="panel-note" key={index}>{note}</p>)}{choice.sourceNote&&<p>{choice.sourceNote}</p>}{choice.labelDeclarations?.map((row,index)=><p key={index}>{row.name}: {row.operator} {row.amount} {row.unit}</p>)}{choice.url&&<a className="text-link" href={choice.url} target="_blank" rel="noreferrer">View source label</a>}</details><div className="flex flex-wrap gap-3"><Button type="button" variant="outline" className="min-h-11" disabled={pending} onClick={()=>chooseProduct(null)}>Change label</Button><Button type="button" className="min-h-11" disabled={pending} onClick={()=>onSelectLabel(structuredClone(choice))}>{pending?'Saving…':confirmLabel}</Button></div></section>;
   return (
     <div className="space-y-3 border rounded-xl p-3 min-w-0 break-words [overflow-wrap:anywhere]">
       <h3>{initialKind==='supplement'?'Find your supplement':'Find a food or supplement'}</h3>
