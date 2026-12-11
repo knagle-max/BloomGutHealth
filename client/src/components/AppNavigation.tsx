@@ -11,7 +11,7 @@ export function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const {canReadFeatureAdmin}=useCapabilities();
   const groups=mode==='athlete'?athleteNavigationGroups:navigationGroups;
   return <nav aria-label="All pages" className="workspace-links">{groups.map(group => {
-    const links=group.items.map(item=><Link key={item.path} href={item.path} onClick={onNavigate} aria-current={navigationCurrent(item.path,location,mode)}><PremiumIcon route={item.path} size={18} fallback={<item.icon size={18} aria-hidden="true" />} /><span>{item.label}</span>{navigationCurrent(item.path,location,mode)&&<span className="active-nav-dot"/>}</Link>);
+    const links=group.items.map(item=><Link key={item.path} href={item.path} onClick={onNavigate} aria-current={navigationCurrent(item.path,location,mode)}><PremiumIcon navigation route={item.path} size={18} fallback={<item.icon size={18} aria-hidden="true" />} /><span>{item.label}</span>{navigationCurrent(item.path,location,mode)&&<span className="active-nav-dot"/>}</Link>);
     return group.label==="More tools"?<details className="navigation-group navigation-tools" key={group.label} open={group.items.some(i=>i.path===location)||undefined}><summary>More tools</summary>{links}</details>:<div key={group.label} className="navigation-group"><p>{group.label}</p>{links}</div>;
   })}{canReadFeatureAdmin&&<div className="navigation-group"><p>Administration</p><Link href="/admin/features" onClick={onNavigate} aria-current={location==='/admin/features'?'page':undefined}><span>Feature management</span></Link></div>}</nav>;
 }

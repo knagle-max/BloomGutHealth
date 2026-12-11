@@ -15,7 +15,7 @@ export default function BottomNav() {
           aria-current={navigationCurrent(item.path,location,mode)}
           data-testid={`nav-${item.id}`}
         >
-          <PremiumIcon route={item.path} size={21} fallback={<item.icon size={21} aria-hidden="true" />} />
+          <PremiumIcon navigation route={item.path} size={24} fallback={<item.icon size={21} aria-hidden="true" />} />
           <span>{item.label}</span>
         </Link>
       ))}
