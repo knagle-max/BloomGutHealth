@@ -1,0 +1,347 @@
+{
+  "manifest": {
+    "id": "BIO-012",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 6,
+      "relationships": 5,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-012",
+    "summary": "Immune signalling and microbial SCFAs",
+    "entities": [
+      {
+        "id": "candidate:bio:scfa-class",
+        "label": "Short-chain fatty acids (class)",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:colonic-treg-pool",
+        "label": "Colonic regulatory T-cell pool",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:scfa:ffar2",
+        "label": "Human FFAR2 (GPR43)",
+        "kind": "protein",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "molecule:butyrate",
+        "label": "Butyrate",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "candidate:bio:foxp3-h3-acetylation",
+        "label": "Histone H3 acetylation at Foxp3 locus",
+        "kind": "research-endpoint",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:mouse-foxp3",
+        "label": "Mouse Foxp3 locus",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-012:scfa-treg",
+        "from": "candidate:bio:scfa-class",
+        "to": "candidate:bio:colonic-treg-pool",
+        "claim": "SCFAs altered the size and function of the colonic Treg pool in mice.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mice",
+        "limitation": "No direct human clinical efficacy established.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "smith2013"
+        ]
+      },
+      {
+        "id": "bio-012:ff2-treg",
+        "from": "candidate:scfa:ffar2",
+        "to": "candidate:bio:colonic-treg-pool",
+        "claim": "Reported protection and Treg homeostasis depended on Ffar2 in mice.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mice",
+        "limitation": "Human FFAR2 identity from SCFA package is not interchangeable with mouse receptor; remap to mouse-specific entity before ingestion.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "smith2013"
+        ]
+      },
+      {
+        "id": "bio-012:bu-hist",
+        "from": "molecule:butyrate",
+        "to": "candidate:bio:foxp3-h3-acetylation",
+        "claim": "Butyrate increased histone H3 acetylation at Foxp3 regulatory regions under Treg-polarizing conditions.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse T cells and colitis model",
+        "limitation": "Preclinical model; no validated personal immune improvement.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "furusawa2013"
+        ]
+      },
+      {
+        "id": "bio-012:hist-fox",
+        "from": "candidate:bio:foxp3-h3-acetylation",
+        "to": "candidate:bio:mouse-foxp3",
+        "claim": "Acetylation was observed at promoter and conserved noncoding regions of Foxp3.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse T cells and colitis model",
+        "limitation": "Preclinical model; no validated personal immune improvement.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "furusawa2013"
+        ]
+      },
+      {
+        "id": "bio-012:bu-treg",
+        "from": "molecule:butyrate",
+        "to": "candidate:bio:colonic-treg-pool",
+        "claim": "Butyrate induced Treg differentiation in experimental systems.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "mouse T cells and colitis model",
+        "limitation": "Preclinical model; no validated personal immune improvement.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "furusawa2013"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "smith2013",
+        "title": "Smith et al. SCFAs regulate colonic Treg homeostasis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23828891/",
+        "design": "mouse mechanistic intervention",
+        "population": "mice",
+        "limitation": "No direct human clinical efficacy established.",
+        "locator": "Abstract",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "furusawa2013",
+        "title": "Furusawa et al. Butyrate and colonic Treg differentiation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24226770/",
+        "design": "mouse intervention and cell culture",
+        "population": "mouse T cells and colitis model",
+        "limitation": "Preclinical model; no validated personal immune improvement.",
+        "locator": "Abstract",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-012",
+  "title": "Immune signalling and microbial SCFAs",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-012:scfa-treg",
+      "predicate": "regulates_in_model",
+      "experimentSystem": "mouse intervention",
+      "endpoint": "Treg size and function",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "smith2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "No direct human clinical efficacy established."
+    },
+    {
+      "relationshipId": "bio-012:ff2-treg",
+      "predicate": "required_for_reported_response",
+      "experimentSystem": "mouse genetic model",
+      "endpoint": "Ffar2-dependent response",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": "mouse Ffar2; human ortholog mapping is context only",
+      "tissue": null,
+      "conditions": "mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "smith2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Human FFAR2 identity from SCFA package is not interchangeable with mouse receptor; remap to mouse-specific entity before ingestion."
+    },
+    {
+      "relationshipId": "bio-012:bu-hist",
+      "predicate": "increases_in_assay",
+      "experimentSystem": "cell culture",
+      "endpoint": "histone acetylation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mouse T cells and colitis model",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "furusawa2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical model; no validated personal immune improvement."
+    },
+    {
+      "relationshipId": "bio-012:hist-fox",
+      "predicate": "occurs_at",
+      "experimentSystem": "cell culture",
+      "endpoint": "locus-specific acetylation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mouse T cells and colitis model",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "furusawa2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical model; no validated personal immune improvement."
+    },
+    {
+      "relationshipId": "bio-012:bu-treg",
+      "predicate": "promotes_differentiation_in_model",
+      "experimentSystem": "mouse and cell culture",
+      "endpoint": "Treg differentiation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "mouse T cells and colitis model",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "furusawa2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Preclinical model; no validated personal immune improvement."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Does a butyrate-associated taxon indicate immune regulation?",
+      "alternatives": [
+        "actual metabolite exposure",
+        "cell type",
+        "inflammation",
+        "host signalling"
+      ],
+      "requiredMeasurements": [
+        "appropriate immune endpoint",
+        "metabolite exposure"
+      ],
+      "boundary": "No immune score or treatment claim."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:scfa-class",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:colonic-treg-pool",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:scfa:ffar2",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "molecule:butyrate",
+      "target": "molecule:butyrate",
+      "status": "reuse-existing"
+    },
+    {
+      "id": "candidate:bio:foxp3-h3-acetylation",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:mouse-foxp3",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {recipePortionSchema} from "./recipe-portion";
 import {ingredientMassEntrySchema,ingredientMassEntryMatches} from "./ingredient-mass-entry";
 import {recognizedMealTimeZone} from "./meal-time";
 import { roundNutrientEstimate } from "./nutrition-precision";
@@ -51,6 +52,7 @@ export const mealContextSchema = z
     eatenAt: z.string().datetime({ offset: true }).optional(),
     timeZone: z.string().refine(recognizedMealTimeZone,"Choose a recognized time zone").nullable().optional(),
     portion: z.enum(["small", "medium", "large", "specified"]).optional(),
+    recipePortion:recipePortionSchema.optional(),
     restaurantContext:z.object({restaurant:z.string().trim().max(150),market:z.string().trim().max(100),source:z.literal("user-entered-context")}).strict().optional(),
     symptoms: z
       .object({
@@ -117,6 +119,7 @@ export interface MealIntelligence {
     provenance?: import("./products").Product["provenance"];
     /** Source label at this explicit analysis, before portion scaling; absent in older meals. */
     labelSnapshot?: import("./products").Product;
+    labelPortion?: import('./label-portion').LabelPortion;
     otherNutrients: { name: string; amount: number; unit: string }[];
   }>;
   provider: string;

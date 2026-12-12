@@ -1,0 +1,48 @@
+import {useEffect,useRef,useState} from 'react';
+import {useQuery} from '@tanstack/react-query';
+import {Link} from 'wouter';
+import {checkinSleepViewSchema,sleepCorrectionSchema,sleepCorrectionReceiptSchema,sleepCorrectionKey,projectSleepHistory,type SleepCorrection,type CheckinSleepView} from '@shared/checkin-sleep';
+import {useAuth} from '@/lib/auth';
+import {useExperienceRecords,refreshExperience,localDate} from '@/lib/experience';
+import {apiRequest,ApiRequestError} from '@/lib/queryClient';
+import {accountContextGuard} from '@/lib/request-actor';
+import {useLocalClock} from '@/lib/use-local-clock';
+import {Dialog,DialogContent,DialogTitle,DialogDescription} from './ui/dialog';
+import {Button} from './ui/button';
+export default function SleepObservations(){
+ const pendingFocus=useRef<string|null>(null),{user}=useAuth(),records=useExperienceRecords('checkin'),now=useLocalClock();
+ const[period,setPeriod]=useState<7|28|'all'>(28),[selected,setSelected]=useState<string|null>(null),[open,setOpen]=useState(false),[held,setHeld]=useState(false),[limit,setLimit]=useState(10);
+ const ready=records.isSuccess&&!records.isError&&!records.isStale&&records.fetchStatus==='idle';
+ const history=projectSleepHistory(user?.id??'',user?.id??'',ready?records.data??[]:[],localDate(now));
+ const from=period==='all'?'0000-01-01':localDate(new Date(now.getFullYear(),now.getMonth(),now.getDate()-(period-1))),rows=history.rows.filter(r=>r.date>=from);
+ useEffect(()=>{pendingFocus.current=null;setSelected(null);setOpen(false);setHeld(false);setLimit(10);},[user?.id]);
+ useEffect(()=>{if(open||!pendingFocus.current||!ready)return;const id=pendingFocus.current,frame=requestAnimationFrame(()=>{const target=document.getElementById('sleep-edit-'+encodeURIComponent(id))??document.getElementById('progress-sleep-summary');target?.focus();pendingFocus.current=null;});return()=>cancelAnimationFrame(frame);},[open,ready,selected,rows.map(r=>r.id).join('|')]);
+ useEffect(()=>{const refresh=()=>void records.refetch({cancelRefetch:false});window.addEventListener('focus',refresh);return()=>window.removeEventListener('focus',refresh);},[records.refetch]);
+ return <section aria-label="Sleep observations" className="space-y-4">
+ <h3>Sleep & reported energy</h3><p className="panel-note">Self-reported check-in dates, not overnight sleep intervals. Ratings do not measure recovery.</p>
+ <label className="block">Period<select aria-label="Sleep history period" className="bloom-input min-h-11 w-full" value={period} onChange={e=>{setPeriod(e.target.value==='all'?'all':Number(e.target.value)as 7|28);setLimit(10);}}><option value="7">7 days</option><option value="28">28 days</option><option value="all">All recorded dates</option></select></label>
+ {!ready?<p role={records.isError?'alert':'status'}>{records.isError?'Sleep history unavailable.':'Checking saved check-ins…'} <Button variant="outline" className="min-h-11" onClick={()=>void records.refetch()}>Retry sleep history</Button></p>:!history.ready?<p role="alert">This history could not be confirmed for the current account.</p>:!rows.length?<p>No eligible check-ins in the loaded history for this period. Missing days are not zero sleep.</p>:<ol className="space-y-4">{rows.slice(0,limit).map(row=><li key={row.id} className="border-t pt-3 space-y-2"><h4><time dateTime={row.date}>{row.date}</time> · {row.mode==='athlete'?'Athlete':'Everyday'} check-in</h4><dl className="grid grid-cols-2 gap-2"><div><dt>Reported sleep</dt><dd>{row.sleepHours} hours</dd></div><div><dt>Reported energy</dt><dd>{row.energy} / 10</dd></div>{row.soreness!==null&&<div><dt>Reported soreness</dt><dd>{row.soreness} / 10</dd></div>}</dl><div className="flex flex-wrap gap-3"><Button id={'sleep-edit-'+encodeURIComponent(row.id)} className="min-h-11" variant="outline" disabled={held&&selected!==row.id} onClick={()=>{setSelected(row.id);setOpen(true);}}>Edit sleep</Button><Link className="text-link min-h-11 inline-flex items-center" href={'/weekly-review?checkin='+encodeURIComponent(row.id)}>View check-in source</Link></div></li>)}</ol>}
+ {held&&!open&&<Button className="min-h-11" onClick={()=>setOpen(true)}>Continue sleep correction</Button>}
+ {rows.length>limit&&<Button variant="outline" className="min-h-11" onClick={()=>setLimit(n=>n+10)}>Show more check-ins</Button>}
+ <Link className="text-link min-h-11 inline-flex items-center" href="/weekly-review">Record a check-in</Link>
+ <details><summary className="min-h-11 cursor-pointer">Coverage & source limits</summary><p className="panel-note">Both modes use the same saved records. Review dates do not identify which night was reported; no timestamp, timezone, sleep quality, fatigue, readiness or physiological recovery is inferred. Energy:0 poor,10 good; soreness:0 low,10 high. Missing soreness is not zero. Corrections update the original check-in only.</p>{(history.limited||history.unsupported>0||history.future>0||history.conflicting>0)&&<p className="panel-note">{history.limited?'Loaded history is limited to 2000 records. ':''}{history.unsupported+history.future+history.conflicting} invalid, future or conflicting records withheld.</p>}</details>
+ {selected&&user&&<SleepCorrectionDialog returnFocus={()=>{pendingFocus.current=selected;const target=document.getElementById('sleep-edit-'+encodeURIComponent(selected));if(target){target.focus();pendingFocus.current=null;}}} key={user.id+':'+selected} id={selected} actor={user.id} open={open} onOpenChange={setOpen} onHeld={setHeld}/>}
+ </section>;
+}
+function SleepCorrectionDialog({id,actor,open,onOpenChange,onHeld,returnFocus}:{id:string;actor:string;open:boolean;onOpenChange:(open:boolean)=>void;onHeld:(held:boolean)=>void;returnFocus:()=>void}){
+ const source=useQuery({queryKey:['/api/experience/checkins/sleep',actor,id],enabled:open,staleTime:Infinity,refetchOnMount:'always',queryFn:async()=>{
+  const value=checkinSleepViewSchema.parse(await(await apiRequest('GET','/api/experience/checkins/'+encodeURIComponent(id)+'/sleep')).json());if(value.id!==id||value.accountScope!==actor)throw Error('Sleep source could not be confirmed.');return value;
+ }}),[hours,setHours]=useState(''),[basis,setBasis]=useState<CheckinSleepView|null>(null),[attempt,setAttempt]=useState<{command:SleepCorrection;key:string}|null>(null),[saving,setSaving]=useState(false),[error,setError]=useState(''),[verified,setVerified]=useState(false),lock=useRef(false);
+ const current=!source.isError&&source.fetchStatus==='idle'&&!source.isStale?source.data:undefined;
+ useEffect(()=>{if(current&&!basis&&!attempt){setBasis(current);setHours(String(current.sleepHours));}},[current?.revision,basis,attempt]);
+ async function save(event:React.FormEvent){event.preventDefault();if(lock.current)return;lock.current=true;setSaving(true);setError('');setVerified(false);
+ try{const assertActor=accountContextGuard(actor);let pending=attempt;if(!pending){if(!basis||!hours.trim())throw Error('Review the current source and enter sleep hours.');const command=sleepCorrectionSchema.parse({sleepHours:Number(hours),sourceRevision:basis.revision});pending={command,key:await sleepCorrectionKey(id,command)};assertActor();setAttempt(pending);onHeld(true);}
+  const receipt=sleepCorrectionReceiptSchema.parse(await(await apiRequest('PUT','/api/experience/checkins/'+encodeURIComponent(id)+'/sleep',pending.command,{'Idempotency-Key':pending.key})).json());assertActor();
+  if(receipt.accountScope!==actor||receipt.id!==id||receipt.requestKey!==pending.key||receipt.requestedRevision!==pending.command.sourceRevision||receipt.sleepHours!==pending.command.sleepHours)throw Error('Saved value could not be verified.');
+  setAttempt(null);onHeld(false);setBasis(receipt);setVerified(true);setHours(String(receipt.sleepHours));refreshExperience();void source.refetch();
+ }catch(e){setError(e instanceof ApiRequestError&&e.status===409?'This check-in changed. Review the current sleep source before correcting it.':e instanceof ApiRequestError&&e.status===404?'This check-in is no longer available. Review the current source.':'The correction could not be verified. Retry the unchanged value, or review the current source.');}finally{lock.current=false;setSaving(false);}}
+ return <Dialog open={open} onOpenChange={value=>{if(!saving)onOpenChange(value);}}><DialogContent onCloseAutoFocus={event=>{event.preventDefault();returnFocus();}}><DialogTitle>Correct recorded sleep</DialogTitle><DialogDescription>This changes sleep hours on one existing check-in. Other answers stay unchanged.</DialogDescription>
+ {current&&<p>{current.date} · {current.mode==='athlete'?'Athlete':'Everyday'} check-in</p>}
+ {!basis&&!attempt?<p role="status">{source.isError?'Sleep source unavailable.':'Checking current source…'}<Button variant="outline" onClick={()=>void source.refetch()}>Retry sleep source</Button></p>:<form className="space-y-4" onSubmit={save}><label className="block">Sleep hours<input aria-label="Corrected sleep hours" className="bloom-input min-h-11 w-full" type="number" min="0" max="24" step="any" required value={hours} disabled={saving||!!attempt} onChange={e=>{setHours(e.target.value);setVerified(false);}}/></label><Button type="submit" className="min-h-11" disabled={saving}>{saving?'Checking saved value…':attempt?'Retry sleep correction':'Save sleep correction'}</Button>{error&&<p role="alert">{error}</p>}{verified&&<p role="status">Saved sleep value verified.</p>}{attempt&&!saving&&<Button type="button" variant="outline" className="min-h-11" onClick={async()=>{setAttempt(null);onHeld(false);setBasis(null);setHours('');setError('');setVerified(false);await source.refetch();}}>Review current sleep source</Button>}</form>}
+ </DialogContent></Dialog>;
+}

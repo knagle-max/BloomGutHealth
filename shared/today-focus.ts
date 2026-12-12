@@ -29,28 +29,27 @@ export function todayJournalAction({ mealCount, missingNutritionCount = 0, loadi
   };
 }
 
-/** Schedule routing only: no inferred workload, intake deficit or clinical advice. */
+/** Existing owned schedule navigation, not a nutrition/recovery recommendation.
+ * Food completeness cannot suppress an independently current planned source. */
 export function todayContextAction(input: Parameters<typeof todayJournalAction>[0] & {
   goal?: { mapping: string; sourceIds: string[] };
-  sessions?: { title: string; startsAt: string; status: string }[];
+  sessions?: { id?:string; sourceRevision?:string; title:string; startsAt:string; status:string }[];
   now?: Date;
 }) {
-  const base = todayJournalAction(input);
-  if (input.loading || input.unavailable || !input.mealCount || (input.missingNutritionCount || 0) > 0) return base;
-  const now = input.now || new Date();
-  const session = input.sessions?.filter(s => {
-    const start = new Date(s.startsAt);
-    return s.status === "planned" && Number.isFinite(+start) && +start >= +now &&
-      start.getFullYear() === now.getFullYear() && start.getMonth() === now.getMonth() && start.getDate() === now.getDate();
-  }).sort((a,b) => +new Date(a.startsAt) - +new Date(b.startsAt))[0];
-  if (session) return {
-    href: "/athlete/fueling",
-    label: "Review session fuel",
-    reason: `“${session.title}” is planned today. Review familiar foods and your saved plan; a planned session does not establish an energy requirement.`,
+  const now=input.now||new Date();
+  const plans=input.sessions?.filter(s=>{
+    const start=new Date(s.startsAt);
+    return typeof s.id==='string'&&s.id.trim()===s.id&&s.id.length>0&&s.id.length<=200&&s.status==='planned'&&Number.isFinite(+start)&&
+      start.getFullYear()===now.getFullYear()&&start.getMonth()===now.getMonth()&&start.getDate()===now.getDate();
+  })??[];
+  const upcoming=plans.filter(s=>+new Date(s.startsAt)>=+now).sort((a,b)=>+new Date(a.startsAt)-+new Date(b.startsAt));
+  const elapsed=plans.filter(s=>+new Date(s.startsAt)<+now).sort((a,b)=>+new Date(b.startsAt)-+new Date(a.startsAt));
+  const session=upcoming[0]??elapsed[0];
+  if(session)return {
+    kind:'session' as const,title:'Your planned session',href:'/athlete?session='+encodeURIComponent(session.id!),label:'Review session',
+    sourceKey:JSON.stringify([session.id,session.sourceRevision??session.startsAt]),
+    reason:`“${session.title}” is planned today. Review its saved details; completion has not been confirmed.`,
   };
-  if (input.goal?.sourceIds.length) return {
-    ...base,
-    reason: `Your saved focus: ${input.goal.mapping}. Use logged meals and targets; missing nutrients are not evidence of deficiency.`,
-  };
-  return base;
+  return {kind:'neutral' as const,title:'Your day, your pace',href:null,label:null,sourceKey:'neutral',
+    reason:'There is no suggested next step right now. Your tools are here whenever you need them.'};
 }

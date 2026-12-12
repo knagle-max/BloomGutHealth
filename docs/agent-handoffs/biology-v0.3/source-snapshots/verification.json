@@ -1,0 +1,43 @@
+{
+  "atCommit": "cfe0e73fe086573cd0f107bb8909557f1c2349ca",
+  "method": "Read each published binary chunk in order as base64; compare the chunk exactly to the corresponding byte-aligned source base64 segment; verify original and individual Git blob IDs and total length.",
+  "files": [
+    {
+      "file": "Human-GEM.yml",
+      "parts": 11,
+      "bytes": 7514158,
+      "allPartsMatch": true,
+      "complete": true
+    },
+    {
+      "file": "reactions.tsv",
+      "parts": 2,
+      "bytes": 953268,
+      "allPartsMatch": true,
+      "complete": true
+    },
+    {
+      "file": "metabolites.tsv",
+      "parts": 4,
+      "bytes": 2499013,
+      "allPartsMatch": true,
+      "complete": true
+    },
+    {
+      "file": "genes.tsv",
+      "parts": 2,
+      "bytes": 1092372,
+      "allPartsMatch": true,
+      "complete": true
+    },
+    {
+      "file": "condensed_species_NCBI.csv",
+      "parts": 9,
+      "bytes": 6077416,
+      "allPartsMatch": true,
+      "complete": true
+    }
+  ],
+  "totalBytes": 18136227,
+  "allOriginalBlobIdsMatched": true
+}

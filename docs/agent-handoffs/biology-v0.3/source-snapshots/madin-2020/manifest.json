@@ -1,0 +1,61 @@
+{
+  "source": "bacteria-archaea-traits/bacteria-archaea-traits",
+  "revision": "86dbbbcea2cfd7a3be7003fc556a3ec21b969186",
+  "release": "v1.0.0",
+  "sourcePath": "output/condensed_species_NCBI.csv",
+  "originalGitBlob": "0818aaa279b6d662f3acd7e00290dd1721774b64",
+  "bytes": 6077416,
+  "parts": [
+    {
+      "file": "condensed_species_NCBI.csv.part-01",
+      "gitBlob": "c99018a2a218dfbd409815458b8956d7df6e0dd6",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-02",
+      "gitBlob": "ddf408559249a1fbe5a9f9f3346cd1e44af4fd02",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-03",
+      "gitBlob": "f88dfa48f722480527243ef92701e7040eed43bd",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-04",
+      "gitBlob": "85e1c3b5695b4b67c93f4ce7e7636fc81a2eccdb",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-05",
+      "gitBlob": "b2f8d5562c7b902c8d63cabfd9344c6c090fe9c3",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-06",
+      "gitBlob": "2fb9a26f023620885f27b790a947f427ca9095c0",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-07",
+      "gitBlob": "4440f66dd652dd41cef98b0cd31b8844b9cec535",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-08",
+      "gitBlob": "8306f95af53dc6a2fa876c55bb01a8fcb63b2b1a",
+      "bytes": 750000
+    },
+    {
+      "file": "condensed_species_NCBI.csv.part-09",
+      "gitBlob": "b98ff52d33adc26bd986b45db27d76335c401d7d",
+      "bytes": 77416
+    }
+  ],
+  "license": "CC BY (dataset author metadata); preserve original source references and review component-specific terms for downstream reuse",
+  "licenseEvidence": "https://jmadinlab.github.io/datasets/madin-2020",
+  "citation": "Madin et al. 2020, A synthesis of bacterial and archaeal phenotypic trait data, Scientific Data 7:170, https://doi.org/10.1038/s41597-020-0497-4",
+  "dataset": "https://doi.org/10.6084/m9.figshare.c.4843290.v1",
+  "reconstruction": "cat condensed_species_NCBI.csv.part-* > condensed_species_NCBI.csv; git hash-object condensed_species_NCBI.csv",
+  "status": "raw source acquired; reconstructed hash verification pending"
+}

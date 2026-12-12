@@ -1,0 +1,535 @@
+{
+  "manifest": {
+    "id": "BIO-013",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 11,
+      "relationships": 6,
+      "sources": 1,
+      "reactions": 3,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-013",
+    "summary": "Hydrogen, methane, sulfur and ecological competition",
+    "entities": [
+      {
+        "id": "candidate:bio:m-smithii-study",
+        "label": "Methanobrevibacter smithii studied isolate",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolate",
+          "domain": "Archaea"
+        }
+      },
+      {
+        "id": "candidate:bio:h2",
+        "label": "Hydrogen",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:methane",
+        "label": "Methane",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:d-piger-study",
+        "label": "Desulfovibrio piger studied isolate",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolate"
+        }
+      },
+      {
+        "id": "candidate:bio:h2s",
+        "label": "Hydrogen sulfide",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:b-hydrogenotrophica-study",
+        "label": "Blautia hydrogenotrophica studied isolate",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolate"
+        }
+      },
+      {
+        "id": "candidate:bio:acetic-acid",
+        "label": "Acetic acid",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:co2",
+        "label": "Carbon dioxide",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:water",
+        "label": "Water",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:sulfate",
+        "label": "Sulfate",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:proton",
+        "label": "Proton",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-013:ms-h2",
+        "from": "candidate:bio:m-smithii-study",
+        "to": "candidate:bio:h2",
+        "claim": "Study functional group uses hydrogen as electron donor.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied B. hydrogenotrophica, D. piger and M. smithii",
+        "limitation": "Reference reactions and culture interactions do not measure personal gas production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hydrogen2023"
+        ]
+      },
+      {
+        "id": "bio-013:ms-prod",
+        "from": "candidate:bio:m-smithii-study",
+        "to": "candidate:bio:methane",
+        "claim": "Hydrogenotrophic methanogenesis produces methane.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied B. hydrogenotrophica, D. piger and M. smithii",
+        "limitation": "Reference reactions and culture interactions do not measure personal gas production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hydrogen2023"
+        ]
+      },
+      {
+        "id": "bio-013:dp-h2",
+        "from": "candidate:bio:d-piger-study",
+        "to": "candidate:bio:h2",
+        "claim": "Study functional group uses hydrogen as electron donor.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied B. hydrogenotrophica, D. piger and M. smithii",
+        "limitation": "Reference reactions and culture interactions do not measure personal gas production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hydrogen2023"
+        ]
+      },
+      {
+        "id": "bio-013:dp-prod",
+        "from": "candidate:bio:d-piger-study",
+        "to": "candidate:bio:h2s",
+        "claim": "Sulfate reduction can produce hydrogen sulfide.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied B. hydrogenotrophica, D. piger and M. smithii",
+        "limitation": "Reference reactions and culture interactions do not measure personal gas production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hydrogen2023"
+        ]
+      },
+      {
+        "id": "bio-013:bh-h2",
+        "from": "candidate:bio:b-hydrogenotrophica-study",
+        "to": "candidate:bio:h2",
+        "claim": "Study functional group uses hydrogen as electron donor.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied B. hydrogenotrophica, D. piger and M. smithii",
+        "limitation": "Reference reactions and culture interactions do not measure personal gas production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hydrogen2023"
+        ]
+      },
+      {
+        "id": "bio-013:bh-prod",
+        "from": "candidate:bio:b-hydrogenotrophica-study",
+        "to": "candidate:bio:acetic-acid",
+        "claim": "Reductive acetogenesis can form acetic acid.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "studied B. hydrogenotrophica, D. piger and M. smithii",
+        "limitation": "Reference reactions and culture interactions do not measure personal gas production.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hydrogen2023"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "hydrogen2023",
+        "title": "Hydrogenotrophic microbial interactions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10538451/",
+        "design": "in vitro coculture study with reaction background",
+        "population": "studied B. hydrogenotrophica, D. piger and M. smithii",
+        "limitation": "Reference reactions and culture interactions do not measure personal gas production.",
+        "locator": "Introduction; hydrogenotrophic reaction equations",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-013",
+  "title": "Hydrogen, methane, sulfur and ecological competition",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-013:ms-h2",
+      "predicate": "uses_as_electron_donor",
+      "experimentSystem": "study background and coculture",
+      "endpoint": "hydrogenotrophic metabolism",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied B. hydrogenotrophica, D. piger and M. smithii",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "hydrogen2023",
+      "sourceLocator": "Introduction; hydrogenotrophic reaction equations",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference reactions and culture interactions do not measure personal gas production."
+    },
+    {
+      "relationshipId": "bio-013:ms-prod",
+      "predicate": "reported_metabolic_product",
+      "experimentSystem": "study background and coculture",
+      "endpoint": "metabolic product",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied B. hydrogenotrophica, D. piger and M. smithii",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "hydrogen2023",
+      "sourceLocator": "Introduction; hydrogenotrophic reaction equations",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference reactions and culture interactions do not measure personal gas production."
+    },
+    {
+      "relationshipId": "bio-013:dp-h2",
+      "predicate": "uses_as_electron_donor",
+      "experimentSystem": "study background and coculture",
+      "endpoint": "hydrogenotrophic metabolism",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied B. hydrogenotrophica, D. piger and M. smithii",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "hydrogen2023",
+      "sourceLocator": "Introduction; hydrogenotrophic reaction equations",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference reactions and culture interactions do not measure personal gas production."
+    },
+    {
+      "relationshipId": "bio-013:dp-prod",
+      "predicate": "reported_metabolic_product",
+      "experimentSystem": "study background and coculture",
+      "endpoint": "metabolic product",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied B. hydrogenotrophica, D. piger and M. smithii",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "hydrogen2023",
+      "sourceLocator": "Introduction; hydrogenotrophic reaction equations",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference reactions and culture interactions do not measure personal gas production."
+    },
+    {
+      "relationshipId": "bio-013:bh-h2",
+      "predicate": "uses_as_electron_donor",
+      "experimentSystem": "study background and coculture",
+      "endpoint": "hydrogenotrophic metabolism",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied B. hydrogenotrophica, D. piger and M. smithii",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "hydrogen2023",
+      "sourceLocator": "Introduction; hydrogenotrophic reaction equations",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference reactions and culture interactions do not measure personal gas production."
+    },
+    {
+      "relationshipId": "bio-013:bh-prod",
+      "predicate": "reported_metabolic_product",
+      "experimentSystem": "study background and coculture",
+      "endpoint": "metabolic product",
+      "measurementClass": "review_reference",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "studied B. hydrogenotrophica, D. piger and M. smithii",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "hydrogen2023",
+      "sourceLocator": "Introduction; hydrogenotrophic reaction equations",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Reference reactions and culture interactions do not measure personal gas production."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [
+    {
+      "id": "bio-013:methanogenesis",
+      "reactants": [
+        {
+          "id": "candidate:bio:h2",
+          "n": 4
+        },
+        {
+          "id": "candidate:bio:co2",
+          "n": 1
+        }
+      ],
+      "products": [
+        {
+          "id": "candidate:bio:methane",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:water",
+          "n": 2
+        }
+      ],
+      "sourceId": "hydrogen2023",
+      "balance": "element and charge balance checked by authored equation inspection; no external reaction ID mapped",
+      "compartment": "microbial; exact compartment mapping pending"
+    },
+    {
+      "id": "bio-013:acetogenesis",
+      "reactants": [
+        {
+          "id": "candidate:bio:h2",
+          "n": 4
+        },
+        {
+          "id": "candidate:bio:co2",
+          "n": 2
+        }
+      ],
+      "products": [
+        {
+          "id": "candidate:bio:acetic-acid",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:water",
+          "n": 2
+        }
+      ],
+      "sourceId": "hydrogen2023",
+      "balance": "element and charge balance checked by authored equation inspection; no external reaction ID mapped",
+      "compartment": "microbial; exact compartment mapping pending"
+    },
+    {
+      "id": "bio-013:sulfate-reduction",
+      "reactants": [
+        {
+          "id": "candidate:bio:h2",
+          "n": 4
+        },
+        {
+          "id": "candidate:bio:sulfate",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:proton",
+          "n": 2
+        }
+      ],
+      "products": [
+        {
+          "id": "candidate:bio:h2s",
+          "n": 1
+        },
+        {
+          "id": "candidate:bio:water",
+          "n": 4
+        }
+      ],
+      "sourceId": "hydrogen2023",
+      "balance": "element and charge balance checked by authored equation inspection; no external reaction ID mapped",
+      "compartment": "microbial; exact compartment mapping pending"
+    }
+  ],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Does methane detection quantify sulfate reduction?",
+      "alternatives": [
+        "hydrogen availability",
+        "sulfate availability",
+        "different microbial consumers",
+        "transit",
+        "gas exchange"
+      ],
+      "requiredMeasurements": [
+        "gas assay",
+        "substrates",
+        "community and sample context"
+      ],
+      "boundary": "No inferred H2S toxicity or personal gas flux."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:m-smithii-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:h2",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:methane",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:d-piger-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:h2s",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:b-hydrogenotrophica-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:acetic-acid",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:co2",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:water",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:sulfate",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:proton",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

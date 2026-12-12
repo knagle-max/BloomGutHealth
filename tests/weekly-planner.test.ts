@@ -307,11 +307,12 @@ test("weekly API recomputes saved plans, enforces auth and isolates saved snapsh
     const saved = await fetch(base + "/api/precision/weekly-plans/save", {
       method: "POST",
       headers: { "content-type": "application/json", "x-test-user": "a" },
-      body: JSON.stringify(input()),
+      body: JSON.stringify(input({startDate:"2026-12-07"})),
     });
     assert.equal(saved.status, 201);
     const row = await saved.json();
     assert.equal(row.payload.checksPassed, true);
+    assert.equal(row.payload.request.startDate,"2026-12-07");
     const own = await (
       await fetch(base + "/api/precision/weekly-plans", {
         headers: { "x-test-user": "a" },

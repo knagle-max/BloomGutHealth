@@ -1,0 +1,1241 @@
+{
+  "frames": [
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": 545,
+      "navHeight": null,
+      "stageHeight": 448,
+      "headerTargets": [
+        {
+          "label": "Add food",
+          "width": 102,
+          "height": 44
+        },
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1617,
+      "dialogOverflow": false,
+      "frame": "athlete-light-1440-planned.png",
+      "theme": "light",
+      "width": 1440,
+      "state": "planned",
+      "actionTitle": "Upper body strength",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": 545,
+      "navHeight": null,
+      "stageHeight": 448,
+      "headerTargets": [
+        {
+          "label": "Add food",
+          "width": 102,
+          "height": 44
+        },
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1594,
+      "dialogOverflow": false,
+      "frame": "athlete-light-1440-completed.png",
+      "theme": "light",
+      "width": 1440,
+      "state": "completed",
+      "actionTitle": "Review session",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": 545,
+      "navHeight": null,
+      "stageHeight": 448,
+      "headerTargets": [
+        {
+          "label": "Add food",
+          "width": 102,
+          "height": 44
+        },
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1559,
+      "dialogOverflow": false,
+      "frame": "athlete-light-1440-empty.png",
+      "theme": "light",
+      "width": 1440,
+      "state": "empty",
+      "actionTitle": "Plan a session",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": 545,
+      "navHeight": null,
+      "stageHeight": 448,
+      "headerTargets": [
+        {
+          "label": "Add food",
+          "width": 102,
+          "height": 44
+        },
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1694,
+      "dialogOverflow": false,
+      "frame": "athlete-light-1440-partial.png",
+      "theme": "light",
+      "width": 1440,
+      "state": "partial",
+      "actionTitle": "Upper body strength",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": 545,
+      "navHeight": null,
+      "stageHeight": 448,
+      "headerTargets": [
+        {
+          "label": "Add food",
+          "width": 102,
+          "height": 44
+        },
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1671,
+      "dialogOverflow": false,
+      "frame": "athlete-light-1440-unavailable.png",
+      "theme": "light",
+      "width": 1440,
+      "state": "unavailable",
+      "actionTitle": "Training calendar",
+      "actionFocusRestored": true
+    },
+    {
+      "horizontalOverflow": false,
+      "missingImages": 0,
+      "primaryActionVisible": true,
+      "primaryActionHeight": 44,
+      "atlasHeight": 545,
+      "navHeight": null,
+      "stageHeight": 448,
+      "headerTargets": [
+        {
+          "label": "Add food",
+          "width": 102,
+          "height": 44
+        },
+        {
+          "label": "Theme preview",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "documentHeight": 1652,
+      "dialogOverflow": false,
+      "frame": "athlete-light-1440-unconfirmed.png",
+      "theme": "light",
+      "width": 1440,
+      "state": "unconfirmed",
+      "actionTitle": "Training calendar",
+      "actionFocusRestored": true
+    }
+  ],
+  "interactions": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "olympicTotal": "80 kg",
+      "appearanceUnchanged": true,
+      "standardTotal": "67 kg",
+      "standardHistoryNotMatched": true,
+      "fixedDumbbell": "30 lb",
+      "loadablePlateMass": "15 lb",
+      "stackFixture": "160 lb",
+      "bodyweightNoImage": true,
+      "barbellAssociationPresent": true,
+      "associationChanges": true,
+      "reportedLocationCorrect": true,
+      "focusRestored": true,
+      "quickLogCount": 5,
+      "quickLogFocusRestored": true,
+      "views": [
+        {
+          "context": "equipment-olympic",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-standard",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-fixed-dumbbell",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-loadable-olympic",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-loadable-standard",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-stack",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "equipment-bodyweight",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1594,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-muscle",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-dumbbell-associations",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-pain-front",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-pain-back",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "anatomy-pain-history",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "history",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-calendar",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-plan",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-setup",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-activity",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-fueling",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-recovery",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-quick",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        },
+        {
+          "context": "source-completed",
+          "horizontalOverflow": false,
+          "missingImages": 0,
+          "primaryActionVisible": true,
+          "primaryActionHeight": 44,
+          "atlasHeight": 545,
+          "navHeight": null,
+          "stageHeight": 448,
+          "headerTargets": [
+            {
+              "label": "Add food",
+              "width": 102,
+              "height": 44
+            },
+            {
+              "label": "Theme preview",
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "documentHeight": 1617,
+          "dialogOverflow": false
+        }
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "context": "home",
+      "normalSafeArea": {
+        "applicable": false
+      },
+      "expandedSafeArea": {
+        "applicable": false
+      },
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": false,
+        "primaryActionHeight": 62,
+        "atlasHeight": 1091,
+        "navHeight": null,
+        "stageHeight": 878,
+        "headerTargets": [
+          {
+            "label": "Add food",
+            "width": 165,
+            "height": 44
+          },
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 2897,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "context": "session",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": 545,
+        "navHeight": null,
+        "stageHeight": 448,
+        "headerTargets": [
+          {
+            "label": "Add food",
+            "width": 102,
+            "height": 44
+          },
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 1617,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "context": "muscles",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": 545,
+        "navHeight": null,
+        "stageHeight": 448,
+        "headerTargets": [
+          {
+            "label": "Add food",
+            "width": 102,
+            "height": 44
+          },
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 1617,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "context": "pain",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": 545,
+        "navHeight": null,
+        "stageHeight": 448,
+        "headerTargets": [
+          {
+            "label": "Add food",
+            "width": 102,
+            "height": 44
+          },
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 1617,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "context": "plan",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": 545,
+        "navHeight": null,
+        "stageHeight": 448,
+        "headerTargets": [
+          {
+            "label": "Add food",
+            "width": 102,
+            "height": 44
+          },
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 1617,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "context": "calendar",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": 545,
+        "navHeight": null,
+        "stageHeight": 448,
+        "headerTargets": [
+          {
+            "label": "Add food",
+            "width": 102,
+            "height": 44
+          },
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 1617,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "context": "history",
+      "expanded": {
+        "horizontalOverflow": false,
+        "missingImages": 0,
+        "primaryActionVisible": true,
+        "primaryActionHeight": 44,
+        "atlasHeight": 545,
+        "navHeight": null,
+        "stageHeight": 448,
+        "headerTargets": [
+          {
+            "label": "Add food",
+            "width": 102,
+            "height": 44
+          },
+          {
+            "label": "Theme preview",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "documentHeight": 1617,
+        "dialogOverflow": false
+      }
+    }
+  ],
+  "pageErrors": [],
+  "manifest": [
+    {
+      "file": "frames/athlete-light-1440-planned.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-light-1440-planned-full.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "home full scroll",
+      "context": "",
+      "fullScroll": true
+    },
+    {
+      "file": "frames/athlete-light-1440-completed.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "completed",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-light-1440-completed-full.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "completed",
+      "kind": "home full scroll",
+      "context": "",
+      "fullScroll": true
+    },
+    {
+      "file": "frames/athlete-light-1440-empty.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "empty",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-light-1440-empty-full.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "empty",
+      "kind": "home full scroll",
+      "context": "",
+      "fullScroll": true
+    },
+    {
+      "file": "frames/athlete-light-1440-partial.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "partial",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-light-1440-partial-full.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "partial",
+      "kind": "home full scroll",
+      "context": "",
+      "fullScroll": true
+    },
+    {
+      "file": "frames/athlete-light-1440-unavailable.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "unavailable",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-light-1440-unavailable-full.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "unavailable",
+      "kind": "home full scroll",
+      "context": "",
+      "fullScroll": true
+    },
+    {
+      "file": "frames/athlete-light-1440-unconfirmed.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "unconfirmed",
+      "kind": "home",
+      "context": "",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/athlete-light-1440-unconfirmed-full.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "unconfirmed",
+      "kind": "home full scroll",
+      "context": "",
+      "fullScroll": true
+    },
+    {
+      "file": "frames/equipment-olympic-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-olympic",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-standard-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-standard",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-fixed-dumbbell-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-fixed-dumbbell",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-loadable-olympic-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-loadable-olympic",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-loadable-standard-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-loadable-standard",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-stack-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-stack",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/equipment-bodyweight-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "equipment-bodyweight",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-muscle-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-muscle",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-dumbbell-associations-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-dumbbell-associations",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-pain-front-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-pain-front",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-pain-back-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-pain-back",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/anatomy-pain-history-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "anatomy-pain-history",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/history-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "history",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-calendar-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-calendar",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-plan-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-plan",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-setup-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-setup",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-activity-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-activity",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-fueling-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-fueling",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-recovery-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-recovery",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-quick-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-quick",
+      "fullScroll": false
+    },
+    {
+      "file": "frames/source-completed-light-1440.png",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "state": "planned",
+      "kind": "connected view",
+      "context": "source-completed",
+      "fullScroll": false
+    }
+  ]
+}

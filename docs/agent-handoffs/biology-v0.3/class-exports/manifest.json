@@ -1,0 +1,271 @@
+{
+  "release": "v0.3",
+  "sourceRevision": "9413bc9eeba6cf6146772069a3b997a60a0cea4f",
+  "packageCount": 14,
+  "packages": [
+    {
+      "package": "BIO-001",
+      "counts": {
+        "entities": 29,
+        "relationships": 33,
+        "sources": 9,
+        "claimDetails": 33,
+        "contradictoryEvidence": 2,
+        "biochemicalReactions": 1,
+        "modelCandidates": 2,
+        "canonicalMappings": 29,
+        "investigatorCases": 3
+      },
+      "files": 9,
+      "manifest": "BIO-001/manifest.json"
+    },
+    {
+      "package": "BIO-002",
+      "counts": {
+        "entities": 17,
+        "relationships": 14,
+        "sources": 4,
+        "claimDetails": 14,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 1,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 17,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-002/manifest.json"
+    },
+    {
+      "package": "BIO-003",
+      "counts": {
+        "entities": 12,
+        "relationships": 9,
+        "sources": 2,
+        "claimDetails": 9,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 1,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 12,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-003/manifest.json"
+    },
+    {
+      "package": "BIO-004",
+      "counts": {
+        "entities": 11,
+        "relationships": 10,
+        "sources": 2,
+        "claimDetails": 10,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 11,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-004/manifest.json"
+    },
+    {
+      "package": "BIO-005",
+      "counts": {
+        "entities": 7,
+        "relationships": 6,
+        "sources": 2,
+        "claimDetails": 6,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 7,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-005/manifest.json"
+    },
+    {
+      "package": "BIO-006",
+      "counts": {
+        "entities": 12,
+        "relationships": 10,
+        "sources": 3,
+        "claimDetails": 10,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 12,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-006/manifest.json"
+    },
+    {
+      "package": "BIO-007",
+      "counts": {
+        "entities": 7,
+        "relationships": 2,
+        "sources": 1,
+        "claimDetails": 2,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 1,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 7,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-007/manifest.json"
+    },
+    {
+      "package": "BIO-008",
+      "counts": {
+        "entities": 6,
+        "relationships": 5,
+        "sources": 1,
+        "claimDetails": 5,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 6,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-008/manifest.json"
+    },
+    {
+      "package": "BIO-009",
+      "counts": {
+        "entities": 11,
+        "relationships": 8,
+        "sources": 2,
+        "claimDetails": 8,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 1,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 11,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-009/manifest.json"
+    },
+    {
+      "package": "BIO-010",
+      "counts": {
+        "entities": 19,
+        "relationships": 0,
+        "sources": 4,
+        "claimDetails": 0,
+        "scientificEvidence": 3,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 19,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 1
+      },
+      "files": 12,
+      "manifest": "BIO-010/manifest.json"
+    },
+    {
+      "package": "BIO-011",
+      "counts": {
+        "entities": 0,
+        "relationships": 0,
+        "sources": 4,
+        "claimDetails": 0,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 0,
+        "modelCandidates": 4,
+        "benchmarkSpecifications": 5,
+        "canonicalMappings": 0,
+        "investigationPrompts": 0,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-011/manifest.json"
+    },
+    {
+      "package": "BIO-012",
+      "counts": {
+        "entities": 6,
+        "relationships": 5,
+        "sources": 2,
+        "claimDetails": 5,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 6,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-012/manifest.json"
+    },
+    {
+      "package": "BIO-013",
+      "counts": {
+        "entities": 11,
+        "relationships": 6,
+        "sources": 1,
+        "claimDetails": 6,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 0,
+        "biochemicalReactions": 3,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 11,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-013/manifest.json"
+    },
+    {
+      "package": "BIO-014",
+      "counts": {
+        "entities": 7,
+        "relationships": 5,
+        "sources": 4,
+        "claimDetails": 5,
+        "scientificEvidence": 0,
+        "contradictoryEvidence": 1,
+        "biochemicalReactions": 0,
+        "modelCandidates": 0,
+        "benchmarkSpecifications": 0,
+        "canonicalMappings": 7,
+        "investigationPrompts": 1,
+        "acquisitionCandidates": 0
+      },
+      "files": 12,
+      "manifest": "BIO-014/manifest.json"
+    }
+  ],
+  "rule": "Preserve IDs and original claim details. Never count exported duplicates as new knowledge. Expanded BIO-007/BIO-010/BIO-011 live in sibling directories. Review and integration statuses unchanged."
+}

@@ -1,0 +1,335 @@
+/* Bloom Food editorial enhancement, scoped to two existing pages.
+   Theme colors inherit brand-tokens.css. No speculative scientific status colors.
+   All hooks, source provenance, forms and data values remain owned by existing TSX. */
+.bloom-food-editorial {
+  --bloom-food-rounding: var(--surface-radius, 16px);
+  --bloom-food-rule: hsl(var(--border) / .72);
+  --bloom-food-soft: hsl(var(--muted) / .34);
+  --bloom-food-text: hsl(var(--foreground));
+  --bloom-food-secondary: hsl(var(--muted-foreground));
+  width: 100%;
+  min-width: 0;
+}
+.bloom-food-page-heading {
+  max-width: 64rem;
+  border-bottom: 1px solid var(--bloom-food-rule);
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.bloom-food-page-heading h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -.035em;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.bloom-food-page-heading > p:not(.eyebrow),
+.bloom-food-page-heading .muted { color: var(--bloom-food-secondary); line-height: 1.65; }
+
+/* Warm editorial treatment without imposing dark text on dark surfaces. */
+.bloom-food-editorial .bloom-food-form,
+.bloom-food-editorial .bloom-food-tools,
+.bloom-food-editorial .bloom-food-review,
+.bloom-food-editorial .bloom-food-confirmation,
+.bloom-food-editorial .bloom-food-summary,
+.bloom-food-editorial .bloom-food-history-panel,
+.bloom-food-editorial .bloom-food-trends {
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid var(--bloom-food-rule);
+  border-radius: var(--bloom-food-rounding);
+  box-shadow: 0 6px 22px hsl(var(--foreground) / .035);
+}
+.bloom-food-editorial .bloom-food-confirmation {
+  border-color: hsl(var(--primary) / .3);
+  box-shadow: inset 3px 0 0 hsl(var(--primary) / .45), 0 6px 22px hsl(var(--foreground) / .035);
+}
+.bloom-food-editorial .bloom-food-review {
+  border-color: hsl(var(--primary) / .24);
+}
+.bloom-food-editorial .bloom-food-form :is(textarea, input[type="datetime-local"], select),
+.bloom-food-editorial .bloom-food-tools :is(input, select) {
+  max-width: 100%;
+}
+.bloom-food-editorial .bloom-food-form :is(textarea, input[type="datetime-local"], select):focus-visible,
+.bloom-food-editorial .bloom-food-tools :is(input, select):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Meal entries resemble journal rows rather than repeated dashboards. */
+.bloom-food-journal .bloom-food-meal-row {
+  border: 0;
+  border-bottom: 1px solid var(--bloom-food-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color var(--brand-motion-normal, 200ms) ease;
+}
+.bloom-food-journal .bloom-food-meal-row:hover,
+.bloom-food-journal .bloom-food-meal-row:focus-within {
+  background: var(--bloom-food-soft);
+}
+/* The supplied trial inherited 36px icon buttons. Keep journal actions usable
+   on touch screens without changing their labels, handlers or source records. */
+.bloom-food-journal .bloom-food-meal-row button {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bloom-food-journal .bloom-food-meal-heading {
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.bloom-food-journal .bloom-food-meal-actions {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.bloom-food-journal .bloom-food-meal-actions button {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+.bloom-food-journal .bloom-food-meal-actions svg {
+  width: 20px;
+  height: 20px;
+}
+.bloom-food-journal .bloom-food-meal-row :is(button, a):focus-visible,
+.bloom-food-editorial summary:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.bloom-food-editorial .bloom-food-trends > summary,
+.bloom-food-editorial .bloom-food-tools > summary {
+  min-height: var(--control-size, 44px);
+  display: list-item;
+  align-content: center;
+  cursor: pointer;
+}
+.bloom-food-editorial .bloom-food-summary,
+.bloom-food-editorial .bloom-food-history-panel { overflow-wrap: anywhere; }
+.bloom-food-editorial .saved-nutrients { font-variant-numeric: tabular-nums; }
+.saved-meals-page {
+  overflow-wrap: anywhere;
+}
+.saved-meals-page fieldset {
+  min-inline-size: 0;
+}
+.saved-meals-page :is(button, .text-link, .hero-button) {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .bloom-food-editorial .bloom-food-form,
+  .bloom-food-editorial .bloom-food-confirmation,
+  .bloom-food-editorial .bloom-food-review { padding: 1rem; }
+  .bloom-food-editorial .bloom-food-tools { padding: 1rem; }
+  .bloom-food-page-heading h1 { font-size: clamp(1.8rem, 9vw, 2.35rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloom-food-journal .bloom-food-meal-row { transition: none; }
+}
+
+/* Journal summaries share the grid with later source panels; keep them in flow
+   so scrolling cannot paint the summary over supplement controls. */
+.bloom-food-history .journal-workspace > .bloom-food-summary {position:static;}
+
+/* Native date-picker affordances follow the existing selected app theme. */
+.saved-meals-page :is(input[type="date"],input[type="datetime-local"]) {color-scheme:light;}
+:root.dark .saved-meals-page :is(input[type="date"],input[type="datetime-local"]) {color-scheme:dark;}
+
+/* Approved Nutritional Daybook R1: one masthead, an open journal and ledger.
+   Original source readers, correction actions and detailed comparisons are retained. */
+.app-shell .bloom-food-history .journal-intro {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px;}
+.app-shell .bloom-food-history .journal-intro h1 {font:400 clamp(2rem,4vw,2.875rem)/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.035em;margin:0 0 6px;}
+.journal-intro p {color:hsl(var(--muted-foreground));margin:0;}
+.journal-intro button {min-height:44px;flex-shrink:0;}
+.journal-masthead {position:relative;isolation:isolate;height:184px;overflow:hidden;border-radius:15px;background:#173b2c;color:white;}
+.journal-masthead .bv-media {position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;max-width:none;aspect-ratio:auto;z-index:0;}
+.journal-masthead .bv-media :is(picture,img,.bv-media-placeholder) {width:100%;height:100%;object-fit:cover;object-position:right 52%;}
+.journal-masthead::after {content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,41,30,.92),rgba(16,41,30,.67) 35%,transparent 75%);}
+.journal-masthead-copy {position:relative;z-index:2;max-width:58%;padding:24px 32px;}
+.journal-masthead-copy h2 {font:400 34px/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.03em;margin:5px 0 10px;color:white;}
+.journal-masthead-copy p {margin:0;font-size:13px;color:#e6efe5;}
+.journal-masthead-copy .eyebrow {font-size:11px;letter-spacing:.11em;}
+.app-shell .bloom-food-history .journal-workspace {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 36px;margin:32px 0;}
+.journal-meals-column {grid-column:1;grid-row:1 / span 2;}
+.journal-recorded-summary,.journal-nutrition-details {grid-column:2;border-left:1px solid hsl(var(--border));padding-left:28px;}
+.journal-recorded-summary {grid-row:1;}
+.journal-nutrition-details {grid-row:2;}
+.app-shell .bloom-food-history :is(.journal-recorded-summary,.journal-meals-column,.journal-saved-link) h2 {font:400 27px/1.2 var(--font-serif,Georgia,serif);letter-spacing:-.03em;}
+.journal-recorded-energy {font-size:clamp(2rem,4vw,3rem);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:12px 0 8px;}
+.journal-recorded-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid hsl(var(--border));padding:16px 0;margin:16px 0;}
+.journal-recorded-metrics dt {font-size:13px;color:hsl(var(--muted-foreground));}
+.journal-recorded-metrics dd {font-size:21px;line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums;margin:4px 0 0;overflow-wrap:anywhere;}
+.journal-nutrition-details > summary {min-height:44px;cursor:pointer;padding:14px 0;font-weight:600;color:hsl(var(--primary));}
+.bloom-food-history .journal-nutrition-details .bloom-food-summary {border:0;border-radius:0;box-shadow:none;background:transparent;position:static;}
+.journal-nutrition-details .bloom-food-summary > div {padding:16px 0;}
+.journal-related-sources {border-top:1px solid hsl(var(--border));padding-top:24px;display:grid;gap:24px;margin-bottom:24px;}
+.journal-saved-link p {color:hsl(var(--muted-foreground));}
+.journal-related-sources :is(button,a),.journal-nutrition-details button {min-height:44px;white-space:normal;}
+.journal-intro button:focus-visible,.journal-nutrition-details summary:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:3px;}
+@media(max-width:991px) {
+ .app-shell .bloom-food-history .journal-intro {margin-bottom:16px;}
+ .app-shell .bloom-food-history .journal-intro h1 {font-size:34px;}
+ .journal-intro p {font-size:14px;}
+ .journal-masthead {height:106px;}
+ .journal-masthead-copy {max-width:65%;padding:12px 16px;}
+ .journal-masthead-copy h2 {font-size:22px;margin:5px 0;}
+ .journal-masthead-copy p {font-size:11px;}
+ .app-shell .bloom-food-history .journal-workspace {display:flex;flex-direction:column;gap:24px;margin-top:24px;}
+ .journal-workspace > :is(.journal-recorded-summary,.journal-meals-column,.journal-nutrition-details) {width:100%;border-left:0;padding-left:0;}
+ .journal-recorded-summary {order:0;}
+ .journal-meals-column {order:1;}
+ .journal-nutrition-details {order:2;}
+ .journal-recorded-energy {font-size:38px;line-height:1.15;margin:8px 0;}
+ .journal-recorded-metrics {padding:10px 0;margin:12px 0;}
+}
+@media(max-width:360px) {
+ .app-shell .bloom-food-history .journal-intro {align-items:flex-start;flex-direction:column;}
+ .journal-masthead {height:100px;}
+ .journal-masthead-copy {max-width:85%;padding:10px 14px;}
+ .journal-masthead-copy h2 {font-size:21px;}
+}
+@media(forced-colors:active) {
+ .journal-masthead {background:Canvas;color:CanvasText;border:1px solid CanvasText;}
+ .journal-masthead::after,.journal-masthead .bv-media {display:none;}
+ .journal-masthead-copy :is(h2,p) {color:CanvasText;}
+}
+
+.journal-recorded-metrics dd.journal-value-unavailable {font-size:14px;font-weight:500;letter-spacing:normal;}
+
+/* Shared canonical methods, not a second draft or search surface. */
+.food-capture-methods {display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;}
+.food-capture-methods button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid hsl(var(--border));border-radius:999px;background:transparent;color:hsl(var(--foreground));font-weight:600;}
+.food-capture-methods button[aria-pressed=true] {background:hsl(var(--accent));color:hsl(var(--accent-foreground));border-color:hsl(var(--primary));box-shadow:inset 0 0 0 1px hsl(var(--primary));}
+.food-capture-methods button:focus-visible {outline:3px solid hsl(var(--ring));outline-offset:3px;}
+.food-capture-methods button:disabled {opacity:.65;cursor:default;}
+.bloom-food-composer .bloom-food-form {background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;}
+.bloom-food-composer .bloom-food-tools {background:transparent;border:0;border-top:1px solid hsl(var(--border));border-radius:0;box-shadow:none;padding:16px 0;}
+.bloom-food-composer .bloom-food-page-heading {padding-bottom:16px;margin-bottom:16px;}
+@media(max-width:560px){.food-capture-methods {gap:6px;}.food-capture-methods button {padding:10px 8px;font-size:14px;flex:1;min-width:0;}}
+@media(forced-colors:active){.food-capture-methods button[aria-pressed=true] {border:2px solid Highlight;}}
+
+/* Review order follows source truth: current nutrition, then editable foods. */
+.meal-review-layout {display:grid;gap:24px;min-width:0;}
+.meal-review-layout>fieldset {min-width:0;}
+.meal-review-nutrition {min-width:0;border-block:1px solid hsl(var(--border));padding:16px 0;}
+.meal-review-nutrition .saved-nutrients {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:transparent;border:0;padding:0;}
+.meal-review-nutrition .saved-nutrients>span {min-width:0;overflow-wrap:anywhere;}
+.bloom-food-composer .bloom-food-review {background:transparent;border:0;border-top:1px solid hsl(var(--border));border-radius:0;box-shadow:none;padding:24px 0;}
+@media(min-width:1100px){
+ .bloom-food-composer:has(.meal-review) {max-width:1160px;}
+ .meal-review-layout {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;}
+ .meal-review-layout>fieldset {grid-column:1;grid-row:1;}
+ .meal-review-nutrition {grid-column:2;grid-row:1;}
+}
+@media(max-width:560px){
+ .meal-review .review-food-row>summary.review-food-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;}
+ .meal-review .review-food-heading .review-food-identity {grid-column:1;grid-row:1;}
+ .meal-review .review-food-heading .review-food-status {grid-column:1;grid-row:2;max-width:none;text-align:left;background:none;padding:0;}
+ .meal-review .review-food-heading .review-food-edit {grid-column:2;grid-row:1/span 2;max-width:7rem;white-space:normal;}
+}
+
+.recipe-portion-entry {border-block:1px solid hsl(var(--border));padding:20px 0;margin:24px 0;}
+.recipe-portion-entry h2 {font:400 27px/1.2 var(--font-serif,Georgia,serif);margin-bottom:8px;}
+.recipe-portion-inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0;}
+.recipe-portion-inputs label {display:grid;gap:8px;min-width:0;}
+.recipe-portion-inputs input {min-height:44px;min-width:0;}
+.recipe-portion-entry summary {min-height:44px;align-content:center;cursor:pointer;}
+.recipe-batch-confirm {display:flex;align-items:start;gap:10px;min-height:44px;margin:16px 0;}
+.recipe-batch-confirm input {margin-top:5px;flex:none;}
+.recipe-portion-entry button {min-height:44px;margin:8px 8px 0 0;}
+@media(max-width:360px){.recipe-portion-inputs {grid-template-columns:minmax(0,1fr);}}
+
+.recipe-portion-disclosure>summary[hidden] {display:none;}
+.recipe-portion-disclosure>.recipe-portion-entry {margin:0;padding-top:12px;border-top:0;}
+.recipe-portion-disclosure>summary {min-height:44px;cursor:pointer;align-content:center;}
+/* R5.3 blueprint correction: concrete portion preview and direct review inputs. */
+.food-workspace-back {display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;}
+.is-portion .bloom-food-page-heading {border:0;padding:0;margin:8px 0 20px;}
+.is-portion .recipe-portion-entry {border:0;padding:0;}
+.recipe-portion-name {font-size:15px;color:hsl(var(--muted-foreground));margin:0 0 20px;}
+.recipe-portion-inputs {gap:12px;}
+.recipe-portion-inputs label {font-size:14px;color:hsl(var(--muted-foreground));gap:6px;}
+.recipe-allocation-preview h2 {font:600 24px/1.25 var(--font-sans,Inter,sans-serif);margin:20px 0 12px;}
+.recipe-allocation-preview h2 span {font-weight:400;font-size:18px;}
+.recipe-share-track {height:8px;border-radius:8px;overflow:hidden;background:hsl(var(--border));margin-bottom:8px;}
+.recipe-share-track>span {display:block;height:100%;background:hsl(var(--primary));}
+.recipe-allocation-preview ul {margin:0;padding:0;list-style:none;}
+.recipe-allocation-preview li {display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:44px;padding:10px 0;border-bottom:1px solid hsl(var(--border));}
+.recipe-allocation-preview li>span {min-width:0;overflow-wrap:anywhere;}
+.recipe-allocation-preview li>strong {flex:none;font-variant-numeric:tabular-nums;}
+.recipe-portion-hint {font-size:14px;color:hsl(var(--muted-foreground));margin:16px 0;}
+.is-review .meal-review {margin:8px 0 0;padding:0;border:0;}
+.meal-review>h1 {font:400 clamp(30px,3vw,40px)/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.025em;margin:0;scroll-margin-top:96px;}
+.review-subtitle {color:hsl(var(--muted-foreground));margin:8px 0 20px;}
+.meal-review-layout {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'summary' 'foods' 'confirm';gap:20px;align-items:start;}
+.meal-review-layout>fieldset {grid-area:foods;min-width:0;}
+.meal-review-nutrition {grid-area:summary;min-width:0;border:0;padding:0;}
+.meal-review-nutrition>.eyebrow {font-size:12px;letter-spacing:.08em;margin:0;padding:16px 20px 0;background:hsl(var(--muted));border-radius:12px 12px 0 0;}
+.meal-review-nutrition .saved-nutrients {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:hsl(var(--muted));padding:8px 20px 16px;border:0;border-radius:0 0 12px 12px;margin:0;}
+.meal-review-nutrition .saved-nutrients>span {display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-width:0;}
+.meal-review-nutrition .saved-nutrients>span:first-child {display:block;}
+.meal-review-nutrition .saved-nutrients>span:first-child strong {font-size:32px;font-weight:600;letter-spacing:-.025em;}
+.meal-review-nutrition .saved-nutrients>span strong {font-size:18px;}
+.review-estimate-note {font-size:13px;line-height:1.4;color:hsl(var(--muted-foreground));margin:12px 0;}
+.meal-review-nutrition>details {border-top:1px solid hsl(var(--border));margin-top:12px;}
+.meal-review-nutrition>details>summary {min-height:44px;cursor:pointer;align-content:center;}
+.meal-context-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;min-width:0;margin:0 0 20px;}
+.meal-context-fields :is(label,select,input) {min-width:0;max-width:100%;}
+.meal-context-fields :is(select,input) {min-height:44px;width:100%;}
+.review-meal-type,.review-meal-time>label {display:grid;gap:6px;font-size:14px;color:hsl(var(--muted-foreground));}
+.meal-time-provenance>summary {min-height:44px;font-size:13px;cursor:pointer;align-content:center;}
+.meal-time-provenance>span {line-height:1.45;}
+.review-foods-title {font:600 20px/1.3 var(--font-sans,Inter,sans-serif);margin:0 0 16px;}
+.meal-review .review-food-heading {display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:16px;}
+.meal-review .review-food-heading .review-food-identity {grid-column:auto;grid-row:auto;}
+.meal-review .review-food-heading .review-food-identity strong {font-size:16px;line-height:1.4;}
+.meal-review .review-food-heading .review-food-identity small {font-size:13px;line-height:1.4;color:hsl(var(--muted-foreground));margin-top:4px;}
+.meal-review .review-food-heading .review-food-amount {padding:0;background:none;border:0;font-size:12px;color:hsl(var(--muted-foreground));}
+.review-food-heading .review-food-amount :is(input,select) {width:100%;min-width:0;min-height:44px;max-width:100%;font-size:16px;color:hsl(var(--foreground));}
+.meal-review .review-food-advanced>summary {min-height:44px;font-size:13px;color:hsl(var(--primary));cursor:pointer;align-content:center;}
+.meal-review-confirmation {grid-area:confirm;display:flex;flex-direction:column;gap:12px;min-width:0;padding-bottom:32px;}
+.meal-review-confirmation>.review-state {font-size:14px;color:hsl(var(--muted-foreground));margin:0;}
+.meal-review-confirmation>button {min-height:48px;width:100%;}
+.meal-review-confirmation [data-testid=button-save-meal] {font-weight:600;}
+@media(min-width:1100px){.meal-review-layout {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:'foods summary' 'foods confirm';gap:16px 28px;}.meal-review-layout>fieldset {grid-row:1/3;}.meal-review-nutrition {grid-column:2;grid-row:1;}.meal-review-confirmation {grid-column:2;grid-row:2;}}
+@media(max-width:560px){.meal-review .review-food-heading {display:grid;grid-template-columns:minmax(0,1fr) 112px;}.meal-review .review-food-heading .review-food-identity {grid-row:auto;grid-column:auto;}.meal-review .review-food-heading .review-food-amount {grid-row:auto;grid-column:auto;}.is-review .meal-context-fields {grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);}.is-portion .recipe-portion-inputs {grid-template-columns:repeat(2,minmax(0,1fr));}}
+.meal-review .review-food-heading {grid-template-columns:minmax(0,1fr) 100px 44px;gap:10px;}
+.meal-review .review-food-heading button.review-food-identity {position:relative;display:block;min-height:44px;padding:0 18px 0 0;border:0;background:transparent;color:hsl(var(--foreground));text-align:left;}
+.review-food-identity>svg {position:absolute;right:0;top:4px;color:hsl(var(--muted-foreground));}
+.meal-review .review-food-heading .review-food-identity strong {font-weight:600;}
+.review-food-remove {display:grid;place-items:center;min-width:44px;min-height:44px;color:hsl(var(--muted-foreground));background:transparent;}
+.review-food-dialog {max-width:640px;max-height:85dvh;overflow-y:auto;}
+.review-food-dialog fieldset {display:grid;gap:16px;min-width:0;}
+.review-food-dialog :is(input,select,button,summary) {min-height:44px;}
+@media(max-width:360px){.meal-review .review-food-heading {grid-template-columns:minmax(0,1fr) 86px 44px;gap:6px;}}
+.meal-review-nutrition .saved-nutrients>span:not(:first-child)>strong {order:2;}
+.meal-context-fields {align-items:start;}
+.is-review .meal-context-fields input {font-size:14px;padding-inline:10px;}
+@media(max-width:360px){.is-review .meal-context-fields {grid-template-columns:minmax(0,1fr);}}
+.meal-nutrition-card {border:0;border-radius:12px;background:hsl(var(--muted));padding:16px 20px;}
+.meal-nutrition-card>.eyebrow {font-size:12px;letter-spacing:.08em;margin:0 0 8px;}
+.meal-energy {display:flex;align-items:baseline;gap:6px;margin:0 0 8px;font-variant-numeric:tabular-nums;}
+.meal-energy>strong {font-size:32px;font-weight:600;letter-spacing:-.025em;line-height:1.1;}
+.meal-energy>span {font-size:13px;color:hsl(var(--muted-foreground));}
+.meal-nutrition-card dl {margin:0;}
+.meal-nutrition-card dl>div {display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:26px;}
+.meal-nutrition-card dt {font-size:14px;}
+.meal-nutrition-card dd {margin:0;text-align:right;font-variant-numeric:tabular-nums;}
+.meal-nutrition-card small {display:block;font-size:12px;font-weight:400;color:hsl(var(--muted-foreground));}
+.meal-estimate-note {font-size:12px;line-height:1.4;color:hsl(var(--muted-foreground));margin:8px 0 0;}
+.meal-review-nutrition>button {min-height:44px;margin-top:8px;}
+
+.recipe-batch-editor>label {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid hsl(var(--border));font-size:14px;}
+.recipe-batch-editor>label>span:first-child {min-width:0;overflow-wrap:anywhere;}
+.recipe-batch-editor>label>span:last-child {flex:none;display:flex;align-items:center;gap:6px;}
+.recipe-batch-editor input {width:96px;min-height:44px;font-size:16px;}
+.recipe-batch-editor summary {min-height:44px;align-content:center;cursor:pointer;}

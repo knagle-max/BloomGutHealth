@@ -1,0 +1,72 @@
+{
+  "sourceRepository": "SysBioChalmers/Human-GEM",
+  "sourceCommit": "6812be2a5c1504a89ea9e84d770786a84f5f3ce2",
+  "sourcePath": "model/Human-GEM.yml",
+  "sourceBlob": "5c109d4f298bc853d050c5a760de4c44c0efe4b2",
+  "version": "2.1.1",
+  "modelDate": "2026-10-07",
+  "license": "CC-BY-4.0",
+  "licenseFile": "LICENSE.md",
+  "attribution": "Robinson et al., An atlas of human metabolism, Science Signaling 2020, doi:10.1126/scisignal.aaz1482; SysBioChalmers/Human-GEM contributors",
+  "sourceUrl": "https://github.com/SysBioChalmers/Human-GEM/blob/6812be2a5c1504a89ea9e84d770786a84f5f3ce2/model/Human-GEM.yml",
+  "parts": [
+    {
+      "name": "Human-GEM.yml.part-01",
+      "blob": "feb7140708faac75b4899e7cdb602f5097f4532a",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-02",
+      "blob": "5cb74df542a2a77465a1abe2a3f151f57296ecdb",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-03",
+      "blob": "61c2e9bbc98cc274a9e493afe1a58f208fbeca64",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-04",
+      "blob": "4e9b13cdd3e7702f3b1a3d5d58684a2c5cfa7efe",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-05",
+      "blob": "57fea91a60218b0dd463500c20778b01e6b78398",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-06",
+      "blob": "0ffefe6c6da651ad4184a370322180be68fab572",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-07",
+      "blob": "504ea35ecbf1b39268b5f53da014bfc8206948f0",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-08",
+      "blob": "ec4aa3f7d64dab848c462ddfb1acfee3f396c17b",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-09",
+      "blob": "75e00a3944438f23713ef3315932d3c0d040b386",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-10",
+      "blob": "a099c30afb48e159a4f1e63170fcd693ef67575a",
+      "bytes": 750000
+    },
+    {
+      "name": "Human-GEM.yml.part-11",
+      "blob": "ebbe17a57c3c630d85636e172e4a8e7f85c3bb1a",
+      "bytes": 14158
+    }
+  ],
+  "bytes": 7514158,
+  "reconstruction": "Concatenate parts in listed order as binary, then git hash-object reconstructed file; must equal sourceBlob.",
+  "status": "Acquired source-native YAML; chunked byte transfer. No full-model simulation performed."
+}

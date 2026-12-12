@@ -1,3 +1,4 @@
+import BotanicalNavigationIcon,{hasBotanicalNavigationGlyph} from "@/components/BotanicalNavigationIcon";
 import type { ReactNode } from "react";
 
 const paths: Record<string, string> = {
@@ -21,7 +22,8 @@ const paths: Record<string, string> = {
 
 /** Original passive SVG geometry as a theme-colored decorative mask.
  * The control's existing visible text supplies its accessible name. */
-export default function PremiumIcon({ route, fallback, size = 20 }: { route: string; fallback: ReactNode; size?: number }) {
+export default function PremiumIcon({ route, fallback, size = 20, navigation = false }: { route: string; fallback: ReactNode; size?: number; navigation?:boolean }) {
+  if(navigation&&hasBotanicalNavigationGlyph(route))return <BotanicalNavigationIcon route={route} size={size}/>;
   const asset = paths[route];
   if (!asset) return fallback;
   const image = `url("/brand/visual-v2/${asset}")`;

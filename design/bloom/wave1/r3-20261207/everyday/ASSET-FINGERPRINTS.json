@@ -1,0 +1,146 @@
+[
+  {
+    "file": "BVA-0001-today-desktop-1200.webp",
+    "sha256": "46e73fdb03d9bef8bddec5828607239f9bdefb5eec82ac1f6600bb5867d3f3f0",
+    "git_blob_sha1": "cd95f3cf58a31389a8464b0925293d2d95812de6",
+    "bytes": 119178
+  },
+  {
+    "file": "BVA-0001-today-desktop-1672.webp",
+    "sha256": "35870ca515f18943b805ca18a30cf6d0744d1b0dc3fa890c67121423dce2c4d9",
+    "git_blob_sha1": "0aa7a3f4ebc7cf528da2d4962bc1c8bb5a9ed0fd",
+    "bytes": 187568
+  },
+  {
+    "file": "BVA-0001-today-mobile-576x1024.webp",
+    "sha256": "d2c800e32b9b7be234809654e6cae74911cb224375914dd856a020b3cb290dfb",
+    "git_blob_sha1": "5004656c1c22e337a1ef85c6697c0171ca12a34c",
+    "bytes": 62068
+  },
+  {
+    "file": "BVA-0001-today-mobile-768x1024.webp",
+    "sha256": "92cf5446f8086e0d68b74004e55ee6a2cad048bb6f7c07f374796d12c2ed101f",
+    "git_blob_sha1": "9523477f9cf754c7d06fdcf5b3aaf918ce2e37c2",
+    "bytes": 101900
+  },
+  {
+    "file": "BVA-0003-biology-desktop-1200.webp",
+    "sha256": "46720e4aeb8501756a170026b26419c32b00a56c48d494e22a202105a4dc0d63",
+    "git_blob_sha1": "7b84b81fed59413d234fe6e0eaeb7b0206169fde",
+    "bytes": 127186
+  },
+  {
+    "file": "BVA-0003-biology-desktop-1672.webp",
+    "sha256": "69d78ccd5ab01ff8935bb66b5c71e51dec1c210357b413ac42d3de9d6cbe3fef",
+    "git_blob_sha1": "ad7d234387c957b406a2f524d50602d17e3dc72b",
+    "bytes": 194962
+  },
+  {
+    "file": "BVA-0003-biology-desktop-800.webp",
+    "sha256": "7f90011cf388489c3b36db8252905da18c419e323428a3373c1c1536252cda97",
+    "git_blob_sha1": "19a8cc68619c0eeec78dad98de9466d67059a7ca",
+    "bytes": 70146
+  },
+  {
+    "file": "BVA-0003-biology-mobile-576x1024.webp",
+    "sha256": "7cef77c45d2acdd4204d70a639063770cc100c6c0a5b3c49df668b35ed00965e",
+    "git_blob_sha1": "0e35c10623a7dbe6689a9977354bbc197abbf902",
+    "bytes": 123122
+  },
+  {
+    "file": "BVA-0003-biology-mobile-768x1024.webp",
+    "sha256": "150be5f72f8ea144fbb33210758f8f4cff4f4dd9368804a4d88c3fa724cd4926",
+    "git_blob_sha1": "80dc2d6f1df6802ef9d102f7db8cbfbdb0cd5731",
+    "bytes": 152704
+  },
+  {
+    "file": "BVA-0032-biology-bloodwork-vial-text-safe.webp",
+    "sha256": "c0845e423257961d1da5d2eaffc8ae68031b2f7704789f8b56973e7af2ea0633",
+    "git_blob_sha1": "b7046b280ae8fce1d62eb1d23013997dc3033a9b",
+    "bytes": 43352
+  },
+  {
+    "file": "BVA-0032-biology-bloodwork-vial-text-safe@2x.webp",
+    "sha256": "297a42a20a15ad19b94406d50649c851babd0748724b43135d90559b5ae87677",
+    "git_blob_sha1": "6d7b6a57a6d2d0e69483973d88d1d8dd01fcfc05",
+    "bytes": 117104
+  },
+  {
+    "file": "BVA-0033-biology-gut-reports-text-safe.webp",
+    "sha256": "dc88f5242930b7d5b39660b97efdd04133ceb203ea2a3327679b2ab3843b59b7",
+    "git_blob_sha1": "5d33f971e91fc8eb4b13728ce817ed024a800a2f",
+    "bytes": 43918
+  },
+  {
+    "file": "BVA-0033-biology-gut-reports-text-safe@2x.webp",
+    "sha256": "a2c31c6b01ff47533b70bd510b107f623b9c45eba6ef6ba40ee0221ec6b40fbf",
+    "git_blob_sha1": "a50d9589191c6f6e58870c7b2bac0e120de3662e",
+    "bytes": 112652
+  },
+  {
+    "file": "BVA-0034-biology-genetics-text-safe.webp",
+    "sha256": "607aa4505c5f1f1552a7d5896d378c65f67d2ff0b8076681b94419429bd29f3c",
+    "git_blob_sha1": "48c417447f1199dc1c0eb3c96c07d6f3714a6ce8",
+    "bytes": 45624
+  },
+  {
+    "file": "BVA-0034-biology-genetics-text-safe@2x.webp",
+    "sha256": "5fa95c7d5f4c9edb33e1b2bfd87c82850cadc6e9742f85269844d310ac0e027c",
+    "git_blob_sha1": "d94fb00da384dbde8840f1b0bfdfb92f6e1cf3da",
+    "bytes": 115866
+  },
+  {
+    "file": "BVA-0035-biology-measurements-text-safe.webp",
+    "sha256": "7443c821c8f25848b1f18a686597e3f93d502dc545e48399968225eaa58a0f0e",
+    "git_blob_sha1": "d7f9552f35a5c66dee40285292f863323dd36d5d",
+    "bytes": 38120
+  },
+  {
+    "file": "BVA-0035-biology-measurements-text-safe@2x.webp",
+    "sha256": "c4464546e5a816de326395b86f828b341a2af472335d1847ac61247a99450e39",
+    "git_blob_sha1": "943d767812a3c61cb589ba1f65ab93f57fd95dd4",
+    "bytes": 94154
+  },
+  {
+    "file": "BVA-0051_desktop_1200x600.webp",
+    "sha256": "d2c185ff2e15ea2ce0bbf51a5ce9a084953179e713060828f086605a2cea78a5",
+    "git_blob_sha1": "9f2a89e9d4ed2e9047e06a7c1ea0484c5dc60855",
+    "bytes": 50112
+  },
+  {
+    "file": "BVA-0051_desktop_1600x800.webp",
+    "sha256": "d06ad52b30dce819b11c492ff054dfed7601ed54a199413b54ab09bed7fd9d6f",
+    "git_blob_sha1": "5b213c26111019df229112767908ed9a508aa4d7",
+    "bytes": 75078
+  },
+  {
+    "file": "BVA-0051_desktop_800x400.webp",
+    "sha256": "a29c38e794796e8453c87f0f8a6e97f1a70b7692d434541f57a9e2f60676c884",
+    "git_blob_sha1": "b303d330989d6e709a0509f5a4099f5556ae8ae5",
+    "bytes": 27444
+  },
+  {
+    "file": "BVA-0051_mobile_right_576x1024.webp",
+    "sha256": "975e2f33932b90d7b1cf329d1e1fa452e34da4a22476f05c0cb245fa219b6b69",
+    "git_blob_sha1": "2d127681f60dbdc86579ee419ac05db133ea23f7",
+    "bytes": 50356
+  },
+  {
+    "file": "BVA-0051_mobile_right_768x1024.webp",
+    "sha256": "00f8e2194e0f19cedb9bc8fa08e1b4accc05efaed9cf8838b3348bc8ec86ce44",
+    "git_blob_sha1": "cab9d4da69df99e06f0a4b46dafa46126fbcef24",
+    "bytes": 66566
+  },
+  {
+    "file": "bloom-wordmark-dark.svg",
+    "sha256": "59c966667ddd4b8da66829844c9a7618c36a07433d01621cab024d0238184869",
+    "git_blob_sha1": "0fc88afdc7ba4af6b86554a3a987a3f5545822ff",
+    "bytes": 630
+  },
+  {
+    "file": "bloom-wordmark-light.svg",
+    "sha256": "fc0d280c01626bc93fb78e2f9c7912969fd95910c3c79ab13ebc7022381b41fa",
+    "git_blob_sha1": "29ed82dcd48fc37cbc569582b50cddbbcfec64a9",
+    "bytes": 630
+  }
+]

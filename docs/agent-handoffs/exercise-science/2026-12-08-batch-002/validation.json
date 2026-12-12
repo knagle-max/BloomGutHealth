@@ -1,0 +1,15 @@
+{
+  "equipmentRecords": 22,
+  "bandObservations": 31,
+  "scientificSources": 24,
+  "progressionRules": 13,
+  "queueRows": 151,
+  "queueMapped": 151,
+  "sourceIdsResolve": true,
+  "queueUniqueIndices": true,
+  "notRun": [
+    "application tests",
+    "independent scientific approval",
+    "equipment laboratory calibration"
+  ]
+}

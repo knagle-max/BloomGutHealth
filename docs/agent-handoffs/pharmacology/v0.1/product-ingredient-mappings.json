@@ -1,0 +1,48 @@
+[
+  {
+    "provider": "dsld",
+    "source_id": "241142",
+    "name": "Magnesium Citrate",
+    "declarations": [
+      {
+        "ingredient_id": "candidate:ingredient:magnesium",
+        "native_text": "Magnesium (Form: as Magnesium Citrate)",
+        "amount": 420,
+        "unit": "mg",
+        "basis": "declared nutrient mass"
+      }
+    ],
+    "serving": null,
+    "market": null,
+    "version": null,
+    "source_ids": [
+      "dsld"
+    ],
+    "status": "partial_source_excerpt_not_importable",
+    "independent_testing": null,
+    "consumer_eligible": false
+  },
+  {
+    "provider": "dsld",
+    "source_id": "73053",
+    "name": "Magnesium Citrate",
+    "declarations": [
+      {
+        "ingredient_id": "candidate:ingredient:magnesium",
+        "native_text": "Magnesium (Form: from Magnesium Citrate, Magnesium Glycinate, and Magnesium Malate)",
+        "amount": 400,
+        "unit": "mg",
+        "basis": "declared nutrient mass"
+      }
+    ],
+    "serving": null,
+    "market": null,
+    "version": null,
+    "source_ids": [
+      "dsld2"
+    ],
+    "status": "partial_source_excerpt_not_importable",
+    "independent_testing": null,
+    "consumer_eligible": false
+  }
+]

@@ -1,0 +1,290 @@
+{
+  "manifest": {
+    "id": "BIO-011",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 0,
+      "relationships": 0,
+      "sources": 4,
+      "reactions": 0,
+      "models": 4,
+      "benchmarks": 5
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-011",
+    "summary": "Metabolic modelling and benchmark specifications",
+    "entities": [],
+    "relationships": [],
+    "sources": [
+      {
+        "id": "agora2-2023",
+        "title": "Heinken et al. AGORA2",
+        "url": "https://www.nature.com/articles/s41587-022-01628-0",
+        "design": "genome-scale reconstruction",
+        "population": "7302 human-associated microbial reconstructions",
+        "limitation": "Reconstruction potential is not personal flux.",
+        "locator": "Abstract and reconstruction evaluation",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "micom-2020",
+        "title": "Diener et al. MICOM",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6977071/",
+        "design": "computational research",
+        "population": "human gut community models",
+        "limitation": "Objective-dependent flux estimates are not concentrations.",
+        "locator": "Abstract and methods",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "human1-2020",
+        "title": "Robinson et al. Atlas of human metabolism",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7331181/",
+        "design": "consensus reconstruction",
+        "population": "Generic human metabolic network",
+        "limitation": "Generic network needs tissue context and experimental constraints.",
+        "locator": "Human1 version-controlled model section",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "cobrapy-2013",
+        "title": "Ebrahim et al. COBRApy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751080/",
+        "design": "software methods",
+        "population": "constraint-based models",
+        "limitation": "Software is not biological validation.",
+        "locator": "Abstract",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-011",
+  "title": "Metabolic modelling and benchmark specifications",
+  "claimDetails": [],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [],
+  "biochemicalReactions": [],
+  "modelCandidates": [
+    {
+      "id": "agora2",
+      "name": "AGORA2",
+      "originalVersion": "2023 publication; 7302 reconstructions",
+      "artifactRelease": null,
+      "sourceId": "agora2-2023",
+      "method": "Stoichiometric constraint-based reconstruction",
+      "inputs": [
+        "strain identity",
+        "model",
+        "medium exchange limits"
+      ],
+      "assumptions": [
+        "steady state",
+        "reconstruction completeness"
+      ],
+      "sensitivity": [
+        "gap filling",
+        "strain coverage",
+        "medium"
+      ],
+      "validation": "Published reconstruction comparison; Bloom validation absent",
+      "abstain": "Missing strain match or medium",
+      "rights": "artifact-specific review pending",
+      "status": "candidate; not executed"
+    },
+    {
+      "id": "micom",
+      "name": "MICOM",
+      "originalVersion": "2020 paper",
+      "artifactRelease": null,
+      "sourceId": "micom-2020",
+      "method": "Community FBA with cooperative tradeoff",
+      "inputs": [
+        "abundances",
+        "mapped GEMs",
+        "medium",
+        "solver",
+        "tradeoff"
+      ],
+      "assumptions": [
+        "steady state",
+        "objective dependence"
+      ],
+      "sensitivity": [
+        "tradeoff",
+        "mapping",
+        "diet bounds"
+      ],
+      "validation": "Published community modelling; Bloom calibration absent",
+      "abstain": "Unmapped taxa or unknown medium",
+      "rights": "artifact-specific review pending",
+      "status": "candidate; not executed"
+    },
+    {
+      "id": "human1",
+      "name": "Human-GEM / Human1",
+      "originalVersion": "v1.3.0 at paper writing",
+      "artifactRelease": null,
+      "sourceId": "human1-2020",
+      "method": "Human stoichiometric GEM",
+      "inputs": [
+        "tissue model",
+        "exchange bounds",
+        "reaction identifiers"
+      ],
+      "assumptions": [
+        "steady state",
+        "tissue specificity"
+      ],
+      "sensitivity": [
+        "expression constraints",
+        "compartments"
+      ],
+      "validation": "Published curation; no Bloom host model evaluation",
+      "abstain": "No tissue or measurement constraints",
+      "rights": "artifact-specific review pending",
+      "status": "candidate; not executed"
+    },
+    {
+      "id": "cobrapy",
+      "name": "COBRApy",
+      "originalVersion": "2013 publication",
+      "artifactRelease": null,
+      "sourceId": "cobrapy-2013",
+      "method": "FBA/FVA and perturbation toolkit",
+      "inputs": [
+        "SBML or equivalent",
+        "solver",
+        "objective",
+        "bounds"
+      ],
+      "assumptions": [
+        "mathematical model validity"
+      ],
+      "sensitivity": [
+        "solver tolerance",
+        "bounds",
+        "objective"
+      ],
+      "validation": "Published software methods; environment not installed",
+      "abstain": "Infeasible or unpinned model",
+      "rights": "artifact-specific review pending",
+      "status": "candidate; not executed"
+    }
+  ],
+  "benchmarkSpecifications": [
+    {
+      "id": "B11-01",
+      "type": "synthetic_mass_balance",
+      "input": {
+        "stoichiometry": [
+          [
+            -1,
+            1
+          ]
+        ],
+        "bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            100
+          ]
+        ],
+        "objective": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "optimalObjective": 10
+      },
+      "tolerance": 1e-8,
+      "status": "fixture specified; solver not run"
+    },
+    {
+      "id": "B11-02",
+      "type": "closed_exchange",
+      "input": {
+        "stoichiometry": [
+          [
+            -1,
+            1
+          ]
+        ],
+        "bounds": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            100
+          ]
+        ],
+        "objective": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "optimalObjective": 0
+      },
+      "tolerance": 1e-8,
+      "status": "fixture specified; solver not run"
+    },
+    {
+      "id": "B11-03",
+      "type": "mapping_failure",
+      "input": {
+        "taxon": "unresolved synthetic taxon",
+        "medium": null
+      },
+      "expected": {
+        "status": "abstain"
+      },
+      "status": "specified; integration not run"
+    },
+    {
+      "id": "B11-04",
+      "type": "measurement_boundary",
+      "input": {
+        "predictedFlux": 2,
+        "unit": "mmol/gDW/h",
+        "measuredConcentration": null
+      },
+      "expected": {
+        "measuredConcentration": null,
+        "claim": "model_prediction"
+      },
+      "status": "specified; integration not run"
+    },
+    {
+      "id": "B11-05",
+      "type": "external_validation",
+      "input": {
+        "dataset": null,
+        "required": [
+          "paired diet metadata",
+          "strain or taxon mapping",
+          "measured exchange flux or isotope tracer",
+          "held-out cohort"
+        ]
+      },
+      "expected": {
+        "status": "blocked until dataset secured"
+      },
+      "status": "not executed"
+    }
+  ],
+  "investigationPrompts": [],
+  "acquisitionCandidates": [],
+  "canonicalMappings": []
+}

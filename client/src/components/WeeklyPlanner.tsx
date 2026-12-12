@@ -1,3 +1,11 @@
+import {useQuickLogSession} from '@/lib/quick-log-session';
+import RecipePortionEntry from './RecipePortionEntry';
+import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from './ui/dialog';
+import PlanningShoppingList from "./PlanningShoppingList";
+import type {ShoppingCollected,ManualShoppingItem} from "@shared/planning-shopping";
+import {accountContextGuard} from "@/lib/request-actor";
+import "@/styles/weekly-planner-editorial.css";
+import {plannedMealReviewHref,planningDayDate,plannedPreparationServings} from "@shared/weekly-planner";
 import{MicrobiomeFoodReason,useMicrobiomeFoodSetting}from'./MicrobiomeFoodPreferences';
 import {quantityFromCanonical,quantityToCanonical} from "@shared/display-units";
 import { recipeDisplayName } from "@/lib/recipe-display";
@@ -5,16 +13,16 @@ import { useExperience } from "@/lib/experience";
 import { energyAmount, foodMass, nutrientDisplay } from "@shared/nutrition-display";
 import { recipePreparation } from "@shared/recipe-preparation";
 import MetaboliteResearch from "./MetaboliteResearch";
-import { useEffect,useState } from "react";
-import { Link } from "wouter";
+import { useEffect,useState,useRef } from "react";
+import { Link,useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import type {
+  PlannedMeal,
   WeeklyPlan,
   WeeklyRequest,
   PlanningRecipe,
-  PlannedMeal,
 } from "@shared/weekly-planner";
 import type { PrecisionRecord } from "@shared/precision-nutrition";
 const defaults: WeeklyRequest = {
@@ -43,13 +51,27 @@ const targetFields = [
 ] as const;
 const rounded = (v: number | null | undefined) =>
   v == null ? "Unavailable" : Math.round(v * 10) / 10;
-export default function WeeklyPlanner() {
+export default function WeeklyPlanner({onEditPreferences}:{onEditPreferences?:()=>void}) {
   const { settings } = useExperience();
+  const session=useQuickLogSession(),[,navigate]=useLocation();
+  const [batchEntry,setBatchEntry]=useState<{owner:string;meal:PlannedMeal;yield:number}|null>(null),[batchError,setBatchError]=useState('');
   const foodSetting=useMicrobiomeFoodSetting();
+  const actor=useRef(foodSetting.user?.id);actor.current=foodSetting.user?.id;
+  const live=useRef(true);useEffect(()=>{live.current=true;return()=>{live.current=false;};},[]);
+  const ownedRequest=async(method:string,path:string,body?:unknown,headers?:Record<string,string>,expectedOwner?:string)=>{const owner=expectedOwner??actor.current;if(!owner||owner!==actor.current)throw Error('Sign in before planning in this account.');const guard=accountContextGuard(owner);const response=await apiRequest(method,path,body,headers);const value=await response.json();guard();if(!live.current||actor.current!==owner)throw Error('The account changed. Reopen planning.');return value;};
+  const [formOwner,setFormOwner]=useState(foodSetting.user?.id);
+  const ownedMutation=async(method:string,path:string,body:unknown,headers?:Record<string,string>)=>{if(formOwner!==actor.current)throw Error('Reopen planning in the current account.');const owner=actor.current;const value=await ownedRequest(method,path,body,headers);return{owner,value};};
   const units = settings.displayUnits;
   const [request, setRequest] = useState<WeeklyRequest>(defaults);
   const [display, setDisplay] = useState<WeeklyPlan | null>(null);
   const [message, setMessage] = useState("");
+  const [collected,setCollected]=useState<ShoppingCollected>({});
+  const [shoppingOpen,setShoppingOpen]=useState(false);
+  const [manualShopping,setManualShopping]=useState<ManualShoppingItem[]>([]);
+  const [settingsOpen,setSettingsOpen]=useState(true),[selectedDay,setSelectedDay]=useState(1);
+  const settingsChanged=!!display&&JSON.stringify(request)!==JSON.stringify(display.request);
+  const activeDay=display?.days.find(d=>d.day===selectedDay)??display?.days[0];
+  const dayLabel=(day:number,short=false)=>{const date=planningDayDate(display?.request.startDate,day);return date?new Intl.DateTimeFormat(undefined,{weekday:short?'short':'long',day:'numeric',month:short?undefined:'short',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')):`Day ${day}`;};
   const historicalOutput = (display as (WeeklyPlan & {historicalOutput?:{withheld:boolean;recordedMeals:number}}) | null)?.historicalOutput;
   const [historicalSavedAt, setHistoricalSavedAt] = useState<string | null>(null);
   useEffect(()=>{
@@ -60,40 +82,33 @@ export default function WeeklyPlanner() {
   const [aiConsent, setAIConsent] = useState(false),
     [recipeRequest, setRecipeRequest] = useState("");
   const saved = useQuery<PrecisionRecord[]>({
-    queryKey: ["/api/precision/weekly-plans"],
+    queryKey: ["/api/precision/weekly-plans",foodSetting.user?.id],enabled:!!foodSetting.user,queryFn:()=>ownedRequest("GET","/api/precision/weekly-plans",undefined,undefined,foodSetting.user?.id),
   });
   const menu = useQuery<{
     recipes: PlanningRecipe[];
     unknownAllergies: string[];
-  }>({ queryKey: ["/api/precision/planning-recipes"] });
+  }>({ queryKey: ["/api/precision/planning-recipes",foodSetting.user?.id],enabled:!!foodSetting.user,queryFn:()=>ownedRequest("GET","/api/precision/planning-recipes",undefined,undefined,foodSetting.user?.id) });
   const providers = useQuery<any>({ queryKey: ["/api/analysis/status"] });
   const build = useMutation({
-    mutationFn: async (r: WeeklyRequest) =>
-      (
-        await apiRequest("POST", "/api/precision/weekly-plans/preview", r)
-      ).json() as Promise<WeeklyPlan>,
-    onSuccess: (p) => {
+    mutationFn: (r:WeeklyRequest)=>ownedMutation("POST","/api/precision/weekly-plans/preview",r),
+    onSuccess: ({owner,value}) => {
+      if(!live.current||actor.current!==owner)return;const p=value as WeeklyPlan;
       setHistoricalSavedAt(null);
+      setSettingsOpen(false);
+      setShoppingOpen(false);
       setDisplay(p);
       setRequest(p.request);
       setMessage(
-        "Plan recalculated. Review each day’s target checks before saving.",
+        "",
       );
     },
   });
   const save = useMutation({
-    mutationFn: async () =>
-      (
-        await apiRequest(
-          "POST",
-          "/api/precision/weekly-plans/save",
-          display!.request,
-          display!.inputGuard?.microbiomeFood?{'X-Bloom-Plan-Food-Source':JSON.stringify(display!.inputGuard.microbiomeFood),'X-Bloom-Plan-Actor':foodSetting.user!.id}:undefined,
-        )
-      ).json(),
-    onSuccess: () => {
+    mutationFn:()=>ownedMutation("POST","/api/precision/weekly-plans/save",display!.request,display!.inputGuard?.microbiomeFood?{'X-Bloom-Plan-Food-Source':JSON.stringify(display!.inputGuard.microbiomeFood),'X-Bloom-Plan-Actor':actor.current!}:undefined),
+    onSuccess: ({owner}) => {
+      if(!live.current||actor.current!==owner)return;
       setMessage(
-        "Weekly plan saved to your account. You can link response check-ins in Precision nutrition.",
+        "Plan saved.",
       );
       queryClient.invalidateQueries({
         queryKey: ["/api/precision/weekly-plans"],
@@ -102,14 +117,9 @@ export default function WeeklyPlanner() {
     },
   });
   const ideas = useMutation({
-    mutationFn: async () =>
-      (
-        await apiRequest("POST", "/api/precision/recipe-ideas", {
-          aiConsent,
-          instruction: recipeRequest,
-        })
-      ).json(),
-    onSuccess: (r) => {
+    mutationFn:()=>ownedMutation("POST","/api/precision/recipe-ideas",{aiConsent,instruction:recipeRequest}),
+    onSuccess: ({owner,value:r}) => {
+      if(!live.current||actor.current!==owner)return;
       setRequest((current) => ({
         ...current,
         customRecipes: r.recipes,
@@ -118,28 +128,9 @@ export default function WeeklyPlanner() {
       setMessage(r.note + " Generate a new weekly plan to include them.");
     },
   });
+  useEffect(()=>{setFormOwner(foodSetting.user?.id);setBatchEntry(null);setBatchError('');setCollected({});setManualShopping([]);setShoppingOpen(false);setDisplay(null);setRequest(defaults);setHistoricalSavedAt(null);setSettingsOpen(true);setSelectedDay(1);setMessage('');setAIConsent(false);setRecipeRequest('');build.reset();save.reset();ideas.reset();},[foodSetting.user?.id]);
   const busy = build.isPending || save.isPending || ideas.isPending;
-  const log = useMutation({
-    mutationFn: async (m: PlannedMeal) =>
-      (
-        await apiRequest("POST", "/api/meals", {
-          mealText: m.recipe.ingredients
-            .map(
-              (i) =>
-                `${Math.round(i.grams * m.portion)} g ${i.name.replaceAll(",", " ")}`,
-            )
-            .join(", "),
-          mealType: m.slot,
-          aiConsent: false,
-        })
-      ).json(),
-    onSuccess: () => {
-      setMessage("Meal logged with source-backed nutrient estimates.");
-      queryClient.invalidateQueries({ queryKey: ["/api/meals"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/precision"] });
-    },
-  });
-  function swap(day: number, slot: string, recipeId: string, portion: number) {
+  function swap(day: number, slot: string, recipeId: string, portion: number, yieldChoice?:string) {
     if (!display) return;
     const locked: WeeklyRequest["locked"] = {};
     for (const d of display.days)
@@ -149,29 +140,33 @@ export default function WeeklyPlanner() {
           portion: m.portion,
         };
     locked[`d${day - 1}-${slot}`] = { recipeId, portion };
-    build.mutate({ ...display.request, locked });
+    let preparationServings=display.request.preparationServings;
+    if(yieldChoice!==undefined){preparationServings={...preparationServings};const key=`d${day-1}-${slot}`;if(yieldChoice==='')delete preparationServings[key];else preparationServings[key]=Number(yieldChoice);}
+    build.mutate({ ...display.request, ...(preparationServings?{preparationServings}:{}),locked });
   }
+  if(formOwner!==foodSetting.user?.id)return <section role="status">Checking the current account…</section>;
   return (
-    <section className="space-y-5 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:h-auto" aria-labelledby="weekly-title">
-      <div className="bloom-panel space-y-4">
-        <p className="eyebrow">BIOLOGY-INFORMED PLANNING</p>
-        <h2 id="weekly-title">Build a balanced week</h2>
+    <section className="weekly-planner space-y-5 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:h-auto" aria-labelledby="weekly-title">
+      <div className="weekly-plan-toolbar"><h2 id="weekly-title">{display?.name??"Plan your week"}</h2><Button type="button" variant="ghost" aria-expanded={settingsOpen} aria-controls="weekly-plan-settings" onClick={()=>setSettingsOpen(value=>!value)}>Plan settings</Button></div>
+      {message&&<p role="status">{message}</p>}
+      <details id="weekly-plan-settings" className="weekly-plan-settings" open={settingsOpen} onToggle={event=>{if(event.target===event.currentTarget)setSettingsOpen(event.currentTarget.open);}}><summary>Plan settings</summary><div className="space-y-4">
         <p>
-          Connect your saved biology, preferences and nutrient targets to
-          complete recipes. Meal combinations are checked against your targets;
-          microbial pathway explanations remain hypotheses.
+          Use your saved preferences and review the targets for this plan.
         </p>
         <Link href="/precision" className="text-link">
           Set up genetics, bloodwork, allergies & health context →
         </Link>
+        {onEditPreferences&&<Button type="button" variant="outline" onClick={onEditPreferences}>Food preferences</Button>}
         <form
           className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
             setMessage("");
-            build.mutate({ ...request, locked: {} });
+            build.mutate({ ...request,...(request.preparationServings?{preparationServings:Object.fromEntries(Object.entries(request.preparationServings).filter(([key])=>Number(key[1])<request.days))}:{}), locked: {} });
           }}
-        >
+        ><fieldset disabled={busy} className="space-y-4 min-w-0">
+          <legend className="sr-only">Plan configuration</legend>
+          <label className="block">Start date (optional)<input type="date" className="bloom-input w-full" value={request.startDate??''} onChange={event=>{const {startDate,...rest}=request;setRequest(event.target.value?{...rest,startDate:event.target.value}:rest);}}/></label>
           <label className="block">
             Plan name
             <input
@@ -290,7 +285,7 @@ export default function WeeklyPlanner() {
           <Button disabled={busy}>
             {build.isPending ? "Balancing meals…" : "Generate a weekly plan"}
           </Button>
-        </form>
+        </fieldset></form>
         {providers.data?.ai?.features?.recipeGeneration && <>
         <details>
           <summary>Optional AI recipe ideas</summary>
@@ -369,51 +364,213 @@ export default function WeeklyPlanner() {
         {providers.isError && (
           <p role="alert">Provider status could not load.</p>
         )}
-        {message && <p role="status">{message}</p>}
         {(build.isError || save.isError) && (
           <p role="alert">{build.error?.message || save.error?.message}</p>
         )}
-        {log.isError && <p role="alert">{log.error.message}</p>}
-      </div>
+      </div></details>
+      {(build.isError||save.isError)&&!settingsOpen&&<p role="alert">{build.error?.message||save.error?.message}</p>}
+      {settingsChanged&&<p role="status">Settings changed. Rebuild the plan before saving.</p>}
 
       {display && (
-        <>
-          <section className="bloom-panel space-y-3">
-            <h2>{display.name}</h2>
+        shoppingOpen?<PlanningShoppingList key={foodSetting.user?.id} items={display.shoppingList} collected={collected} onCollected={setCollected} manual={manualShopping} onManual={setManualShopping} onBack={()=>{setShoppingOpen(false);requestAnimationFrame(()=>document.getElementById('weekly-shop-open')?.focus());}}/>:<>
+          <section className="weekly-plan-status space-y-3">
+            <h3 className="sr-only">Plan status</h3>
+            <p className="panel-note">Record actual portions in Food.</p>
             {historicalSavedAt && <div role="note" className="panel-note">
               <p>Saved snapshot · {new Date(historicalSavedAt).toLocaleDateString()}</p>
-              <p>{historicalOutput?.withheld ? `${historicalOutput.recordedMeals} historical meal suggestions are withheld. Original targets and recorded context remain available; rebuild to review current choices.` : "Recorded estimates and checks only. Current health, preferences and sources have not been rechecked. Rebuild before using this as a current plan."}</p>
+              <p>{historicalOutput?.withheld ? `${historicalOutput.recordedMeals} historical meal suggestions are withheld. Original targets and recorded context remain available; rebuild to review current choices.` : "Saved estimates only. Rebuild to check current health context, preferences and sources before using this plan."}</p>
               <Button variant="outline" disabled={busy} onClick={() => build.mutate(display.request)}>Rebuild with current inputs</Button>
             </div>}
-            <p role="status">
-              {historicalOutput?.withheld ? "Historical genotype-influenced selections are unavailable. Rebuild before using this as a current plan." : historicalSavedAt ? "Checks and reasoning below describe the plan at save time; they are not current safety clearance." : display.status === "feasible"
-                ? "All planned days meet your specified nutrient checks."
+            {!historicalSavedAt&&<p role="status">
+              {display.status === "feasible"
+                ? "Your selected nutrient targets are met."
                 : display.status === "blocked"
                   ? "Your profile needs review before automated planning."
                   : "Some targets could not be met. Restrictions were preserved."}
-            </p>
+            </p>}
             {display.blocks.map((b) => (
               <p key={b}>{b}</p>
             ))}
+            <Button variant="outline"
+              disabled={busy || settingsChanged || !!historicalSavedAt || !display.checksPassed}
+              onClick={() => save.mutate()}
+            >
+              {save.isPending ? "Saving…" : "Save plan"}
+            </Button>
+          </section>
+          {display.shoppingList.length>0&&<Button id="weekly-shop-open" variant="outline" onClick={()=>{setSettingsOpen(false);setShoppingOpen(true);}}>Shopping list · {display.shoppingList.length} ingredients</Button>}
+          {display.days.length>0&&<nav className="weekly-day-picker" aria-label="Planned days">{Array.from({length:display.request.days},(_,i)=>i+1).map(day=>{const available=display.days.some(d=>d.day===day);return <button type="button" key={day} disabled={!available} aria-label={`${dayLabel(day)} · ${available?'Planned':'Unavailable'}`} aria-pressed={activeDay?.day===day} onClick={()=>setSelectedDay(day)}><span>{dayLabel(day,true)}</span><small>{available?'Planned':'Unavailable'}</small></button>;})}</nav>}
+          {display.days.filter(d=>d.day===activeDay?.day).map((d) => (
+            <details
+              className="weekly-day-canvas space-y-4"
+              key={d.day}
+              open
+            >
+              <summary className="weekly-day-heading"><span>{dayLabel(d.day)}</span><small>{d.meals.length} planned meals{d.checks.some(c=>!c.passed)?' · Review targets':''}</small></summary>
+              {d.microbiomeFood&&<MicrobiomeFoodReason trace={d.microbiomeFood}/>}
+
+              {d.meals.map((m) => (
+                <article
+                  className="weekly-plan-meal rounded-xl border p-4 space-y-3 min-w-0"
+                  key={m.slot}
+                >
+                  <p className="eyebrow">{m.slot}</p>
+                  <h3>{recipeDisplayName(m.recipe.name)}</h3>
+                  <p>
+                    {energyAmount(m.nutrients.calories, units.energy)} {units.energy} ·{" "}
+                    {rounded(m.nutrients.protein_g)} g protein · {m.portion} ×
+                    base portion
+                  </p>
+                  {plannedMealReviewHref(m)?<Link className="hero-button inline-flex min-h-11 items-center" href={plannedMealReviewHref(m)!}>Review actual portion</Link>:<p role="status">Review unavailable. Check the planned ingredient amounts.</p>}
+                  <Button type="button" variant="ghost" disabled={busy||settingsChanged||!foodSetting.user} onClick={()=>{if(foodSetting.user){setBatchError('');setBatchEntry({owner:foodSetting.user.id,meal:m,yield:plannedPreparationServings(display.request,d.day,m)});}}}>From a batch</Button>
+                  <details className="weekly-meal-details"><summary>Meal details</summary><div className="space-y-3">
+                  <p>{plannedPreparationServings(display.request,d.day,m)} planned standard portions · your intended portion {m.portion} ×</p>
+                  <details>
+                    <summary>Preparation, recipe & evidence</summary>
+                    <ul className="list-disc pl-5">
+                      {m.recipe.ingredients.map((i) => (
+                        <li key={i.name}>
+                          {foodMass(i.grams==null?null:i.grams * plannedPreparationServings(display.request,d.day,m), units.foodWeight)} {i.name}
+                        </li>
+                      ))}
+                    </ul>
+                    <ol className="list-decimal pl-5">
+                      {[
+                        ...recipePreparation(m.recipe).instructions,
+                        ...m.recipe.steps,
+                      ].map((s, i) => (
+                        <li key={i}>{s}</li>
+                      ))}
+                    </ol>
+                    <p className="panel-note">
+                      Planned amounts match each food’s named preparation. Raw and cooked weights are not interchangeable. Confirm the actual batch and portion when logging; cooking times and yields can vary.
+                    </p>
+                    <a
+                      className="text-link"
+                      href={recipePreparation(m.recipe).source}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Cooking safety
+                    </a>
+                  </details>
+                  <details>
+                    <summary>
+                      Why this meal suits you & nutrient details
+                    </summary>
+                    {m.reasons.map((r) => (
+                      <p key={r}>{r}</p>
+                    ))}
+                    {m.pathways.map((p) => (
+                      <p key={p.id}>
+                        {p.substrate} → {p.molecules.join(", ")}.{" "}
+                        {p.relationship}
+                      </p>
+                    ))}
+                    <dl>
+                      {display.nutrientDefinitions.map((n) => {
+                        const value = nutrientDisplay(n.key, m.nutrients[n.key], n.unit, units);
+                        return (
+                        <div className="flex justify-between gap-3" key={n.key}>
+                          <dt>{n.name}</dt>
+                          <dd>
+                            {rounded(value.amount)}{" "}
+                            {value.amount === null ? "" : value.unit}
+                          </dd>
+                        </div>
+                        );
+                })}
+                    </dl>
+                  </details>
+                  </div></details>
+                  <details className="weekly-meal-adjust"><summary>Adjust meal</summary><div className="space-y-3"><fieldset disabled={busy||settingsChanged} className="space-y-3 min-w-0"><legend className="sr-only">Adjust planned meal</legend>
+                  <label className="block">
+                    Swap meal
+                    <select
+                      className="bloom-input w-full max-w-full"
+                      aria-label={`Day ${d.day} ${m.slot} recipe`}
+                      value={m.recipeId}
+                      disabled={busy || !menu.data}
+                      onChange={(e) =>
+                        swap(d.day, m.slot, e.target.value, m.portion)
+                      }
+                    >
+                      {[
+                        ...(menu.data?.recipes || []),
+                        ...(m.recipeId.startsWith("custom-") ? [m.recipe] : []),
+                      ]
+                        .filter((r) => r.mealType === m.recipe.mealType)
+                        .map((r) => (
+                          <option key={r.id} value={r.id}>
+                            {r.name}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                  <div className="weekly-yield-control" role="group" aria-label={`Day ${d.day} ${m.slot} recipe yield`}>
+                    <div><span>Recipe yield</span><small>Standard portions</small></div><div className="weekly-yield-stepper">
+                      <Button type="button" variant="outline" aria-label={`Decrease day ${d.day} ${m.slot} recipe yield`} disabled={busy||Math.ceil(plannedPreparationServings(display.request,d.day,m))-1<Math.ceil(m.portion)} onClick={()=>swap(d.day,m.slot,m.recipeId,m.portion,String(Math.ceil(plannedPreparationServings(display.request,d.day,m))-1))}>−</Button>
+                      <output aria-label={`Day ${d.day} ${m.slot} yield count`}>{plannedPreparationServings(display.request,d.day,m)}</output>
+                      <Button type="button" variant="outline" aria-label={`Increase day ${d.day} ${m.slot} recipe yield`} disabled={busy||plannedPreparationServings(display.request,d.day,m)>=16} onClick={()=>swap(d.day,m.slot,m.recipeId,m.portion,String(Math.floor(plannedPreparationServings(display.request,d.day,m))+1))}>+</Button>
+                    </div>
+                  </div>
+                  {display.request.preparationServings?.[`d${d.day-1}-${m.slot}`]!==undefined&&<Button type="button" variant="ghost" disabled={busy} onClick={()=>swap(d.day,m.slot,m.recipeId,m.portion,'')}>Use household plan</Button>}
+                  <p className="panel-note">Recipe yield changes shopping, not your personal target. One standard portion uses the listed recipe amounts.</p>
+                  <label className="block">
+                    Your intended portion
+                    <select
+                      className="bloom-input"
+                      aria-label={`Day ${d.day} ${m.slot} portion`}
+                      value={m.portion}
+                      disabled={busy}
+                      onChange={(e) =>
+                        swap(d.day, m.slot, m.recipeId, Number(e.target.value))
+                      }
+                    >
+                      {[0.5, 0.75, 1, 1.25, 1.5, 2].map((p) => (
+                        <option key={p} value={p} disabled={display.request.preparationServings?.[`d${d.day-1}-${m.slot}`]!==undefined&&p>plannedPreparationServings(display.request,d.day,m)}>
+                          {p} ×
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  </fieldset></div></details>
+                </article>
+              ))}
+              <details className="weekly-daily-checks" open={d.checks.some(c=>!c.passed)}><summary>Daily checks</summary><p>{energyAmount(d.nutrients.calories,units.energy)} {units.energy} · {rounded(d.nutrients.protein_g)} g protein</p>
+              <ul className="list-disc pl-5">
+                {d.checks.map((c) => {
+                  const unit = c.key === "calories" ? "kcal" : "";
+                  const value = nutrientDisplay(c.key, c.value, unit, units);
+                  const min = nutrientDisplay(c.key, c.min, unit, units);
+                  const max = nutrientDisplay(c.key, c.max, unit, units);
+                  return (
+                  <li key={c.key}>
+                    {c.passed ? "✓" : "Needs review"} {c.label}{c.key === "calories" ? ` (${units.energy})` : ""}:{" "}
+                    {rounded(value.amount)}
+                    {min.amount !== null ? ` (minimum ${rounded(min.amount)})` : ""}
+                    {max.amount !== null ? ` (maximum ${rounded(max.amount)})` : ""}
+                  </li>
+                  );
+                })}
+              </ul></details>
+            </details>
+          ))}
+            <details className="weekly-plan-coverage"><summary>Plan coverage & limits</summary>
             <p className="panel-note">
               {display.catalogue.eligibleRecipes} eligible recipes from{" "}
               {display.catalogue.foods} sourced ingredients. Energy may vary
               within 10% of your target. No nutrient is silently filled with
               zero.
             </p>
-            <Button
-              disabled={busy || !!historicalSavedAt || !display.checksPassed}
-              onClick={() => save.mutate()}
-            >
-              {save.isPending ? "Saving…" : "Save this checked plan"}
-            </Button>
+
             {display.limitations.map((l) => (
               <p className="panel-note" key={l}>
                 {l}
               </p>
-            ))}
-          </section>
-          <section className="bloom-panel space-y-3">
+            ))}</details>
+          <details className="weekly-plan-context"><summary>Why these meals?</summary><section className="space-y-3">
             <h2>{historicalOutput?.withheld ? "Recorded source context" : historicalSavedAt ? "Recorded reasoning at save time" : "Why this plan for you?"}</h2>
             <p>
               Laboratory flags provide context for food-pattern priorities; they
@@ -470,190 +627,11 @@ export default function WeeklyPlanner() {
                   ))}
               </details>
             ))}
-          </section>
-          {display.days.map((d) => (
-            <details
-              className="bloom-panel space-y-4"
-              key={d.day}
-              open={d.day === 1}
-            >
-              <summary>
-                Day {d.day} · {energyAmount(d.nutrients.calories, units.energy)} {units.energy} ·{" "}
-                {rounded(d.nutrients.protein_g)} g protein ·{" "}
-                {d.checks.every((c) => c.passed)
-                  ? "targets met"
-                  : "review targets"}
-              </summary>
-              {d.microbiomeFood&&<MicrobiomeFoodReason trace={d.microbiomeFood}/>}
-              <ul className="list-disc pl-5">
-                {d.checks.map((c) => {
-                  const unit = c.key === "calories" ? "kcal" : "";
-                  const value = nutrientDisplay(c.key, c.value, unit, units);
-                  const min = nutrientDisplay(c.key, c.min, unit, units);
-                  const max = nutrientDisplay(c.key, c.max, unit, units);
-                  return (
-                  <li key={c.key}>
-                    {c.passed ? "✓" : "Needs review"} {c.label}{c.key === "calories" ? ` (${units.energy})` : ""}:{" "}
-                    {rounded(value.amount)}
-                    {min.amount !== null ? ` (minimum ${rounded(min.amount)})` : ""}
-                    {max.amount !== null ? ` (maximum ${rounded(max.amount)})` : ""}
-                  </li>
-                  );
-                })}
-              </ul>
-              {d.meals.map((m) => (
-                <article
-                  className="rounded-xl border p-4 space-y-3 min-w-0"
-                  key={m.slot}
-                >
-                  <p className="eyebrow">{m.slot}</p>
-                  <h3>{recipeDisplayName(m.recipe.name)}</h3>
-                  <p>
-                    {energyAmount(m.nutrients.calories, units.energy)} {units.energy} ·{" "}
-                    {rounded(m.nutrients.protein_g)} g protein · {m.portion} ×
-                    base portion
-                  </p>
-                  <details>
-                    <summary>Ingredients, recipe & evidence</summary>
-                    <ul className="list-disc pl-5">
-                      {recipePreparation(m.recipe).shopping.map((i) => (
-                        <li key={i.name}>
-                          {i.estimated ? "Approximately " : ""}
-                          {foodMass(i.grams * m.portion, units.foodWeight)} {i.name}
-                        </li>
-                      ))}
-                    </ul>
-                    <ol className="list-decimal pl-5">
-                      {[
-                        ...recipePreparation(m.recipe).instructions,
-                        ...m.recipe.steps,
-                      ].map((s, i) => (
-                        <li key={i}>{s}</li>
-                      ))}
-                    </ol>
-                    <p className="panel-note">
-                      {recipePreparation(m.recipe).note}
-                    </p>
-                    <a
-                      className="text-link"
-                      href={recipePreparation(m.recipe).source}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Cooking safety
-                    </a>
-                  </details>
-                  <details>
-                    <summary>
-                      Why this meal suits you & nutrient details
-                    </summary>
-                    {m.reasons.map((r) => (
-                      <p key={r}>{r}</p>
-                    ))}
-                    {m.pathways.map((p) => (
-                      <p key={p.id}>
-                        {p.substrate} → {p.molecules.join(", ")}.{" "}
-                        {p.relationship}
-                      </p>
-                    ))}
-                    <dl>
-                      {display.nutrientDefinitions.map((n) => {
-                        const value = nutrientDisplay(n.key, m.nutrients[n.key], n.unit, units);
-                        return (
-                        <div className="flex justify-between gap-3" key={n.key}>
-                          <dt>{n.name}</dt>
-                          <dd>
-                            {rounded(value.amount)}{" "}
-                            {value.amount === null ? "" : value.unit}
-                          </dd>
-                        </div>
-                        );
-                })}
-                    </dl>
-                  </details>
-                  <label className="block">
-                    Swap meal
-                    <select
-                      className="bloom-input w-full max-w-full"
-                      aria-label={`Day ${d.day} ${m.slot} recipe`}
-                      value={m.recipeId}
-                      disabled={busy || !menu.data}
-                      onChange={(e) =>
-                        swap(d.day, m.slot, e.target.value, m.portion)
-                      }
-                    >
-                      {[
-                        ...(menu.data?.recipes || []),
-                        ...(m.recipeId.startsWith("custom-") ? [m.recipe] : []),
-                      ]
-                        .filter((r) => r.mealType === m.recipe.mealType)
-                        .map((r) => (
-                          <option key={r.id} value={r.id}>
-                            {r.name}
-                          </option>
-                        ))}
-                    </select>
-                  </label>
-                  <label className="block">
-                    Portion
-                    <select
-                      className="bloom-input"
-                      aria-label={`Day ${d.day} ${m.slot} portion`}
-                      value={m.portion}
-                      disabled={busy}
-                      onChange={(e) =>
-                        swap(d.day, m.slot, m.recipeId, Number(e.target.value))
-                      }
-                    >
-                      {[0.5, 0.75, 1, 1.25, 1.5, 2].map((p) => (
-                        <option key={p} value={p}>
-                          {p} ×
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <Button
-                    variant="outline"
-                    disabled={log.isPending}
-                    onClick={() => log.mutate(m)}
-                  >
-                    Log this meal as eaten now
-                  </Button>
-                </article>
-              ))}
-            </details>
-          ))}
-          {display.shoppingList.length > 0 && (
-            <section className="bloom-panel space-y-3">
-              <h2>Shopping & preparation list</h2>
-              <p>
-                For {display.request.householdServings} equal servings per meal.
-                Amounts are edible cooked/prepared weights where stated; raw
-                purchase weights and prices are not inferred.
-              </p>
-              <ul className="list-disc pl-5">
-                {display.shoppingList.map((i) => (
-                  <li key={i.foodId}>
-                    {foodMass(i.grams, units.foodWeight)} {i.name} ·{" "}
-                    <a
-                      className="underline"
-                      href={i.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      composition source
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <Button variant="outline" onClick={() => window.print()}>
-                Print plan & shopping list
-              </Button>
-            </section>
-          )}
+          </section></details>
         </>
       )}
-      <section className="bloom-panel space-y-3">
+      <Dialog open={!!batchEntry&&batchEntry.owner===foodSetting.user?.id} onOpenChange={open=>{if(!open)setBatchEntry(null);}}><DialogContent className="weekly-batch-dialog" onInteractOutside={event=>event.preventDefault()}><DialogHeader><DialogTitle>Your portion</DialogTitle><DialogDescription>Confirm the batch you made and the portion you ate.</DialogDescription></DialogHeader>{batchEntry&&<><p className="panel-note">Plan: {batchEntry.yield} standard portions. Confirm your actual batch below.</p><RecipePortionEntry recipe={batchEntry.meal.recipe} batchScale={batchEntry.yield} sourceKind="copied-planning-template" disabled={false} onManual={()=>{if(actor.current!==batchEntry.owner||!live.current)return;const slot=batchEntry.meal.slot;setBatchEntry(null);navigate('/log-meal?type='+slot+'&method=describe');}} onApply={(source,ingredients)=>{if(actor.current!==batchEntry.owner||!live.current)return;const key=session.stageRecipe(source,ingredients);if(!key){setBatchError('Finish your current Food entry, then try this batch again.');return;}const slot=batchEntry.meal.slot;setBatchEntry(null);navigate('/log-meal?type='+slot,{state:{kind:'bloom-recipe-portion-v1',key}});}}/>{batchError&&<p role="alert">{batchError}</p>}</>}</DialogContent></Dialog>
+      {!shoppingOpen&&<section className="bloom-panel space-y-3">
         <h2>Saved weekly plans</h2>
         {saved.isLoading && <p role="status">Loading saved plans…</p>}
         {saved.isError && <p role="alert">Saved plans could not load.</p>}
@@ -667,11 +645,13 @@ export default function WeeklyPlanner() {
             <Button
               variant="outline"
               onClick={() => {
+                setSettingsOpen(false);
+                setShoppingOpen(false);
                 setHistoricalSavedAt(new Date(p.createdAt).toISOString());
                 setDisplay(p.payload as WeeklyPlan);
                 setRequest((p.payload as WeeklyPlan).request);
                 setMessage(
-                  "Historical snapshot loaded. Rebuild to check current inputs; your saved record is preserved.",
+                  "",
                 );
               }}
             >
@@ -682,7 +662,7 @@ export default function WeeklyPlanner() {
         <Link href="/precision" className="text-link">
           Track adherence, symptoms and repeat measurements →
         </Link>
-      </section>
+      </section>}
     </section>
   );
 }

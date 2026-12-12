@@ -1,0 +1,152 @@
+[
+  {
+    "id": "candidate:drug:fluvastatin",
+    "name": "fluvastatin",
+    "class": "statin",
+    "target_candidate": "HMGCR",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:simvastatin",
+    "name": "simvastatin",
+    "class": "statin",
+    "target_candidate": "HMGCR",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:pravastatin",
+    "name": "pravastatin",
+    "class": "statin",
+    "target_candidate": "HMGCR",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:esomeprazole",
+    "name": "esomeprazole",
+    "class": "PPI",
+    "target_candidate": "ATP4A",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:famotidine",
+    "name": "famotidine",
+    "class": "H2 antagonist",
+    "target_candidate": "HRH2",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:escitalopram",
+    "name": "escitalopram",
+    "class": "SSRI",
+    "target_candidate": "SLC6A4",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:paroxetine",
+    "name": "paroxetine",
+    "class": "SSRI",
+    "target_candidate": "SLC6A4",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:venlafaxine",
+    "name": "venlafaxine",
+    "class": "SNRI",
+    "target_candidate": "SLC6A4;SLC6A2",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:codeine",
+    "name": "codeine",
+    "class": "opioid prodrug",
+    "target_candidate": "OPRM1 via morphine",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:tramadol",
+    "name": "tramadol",
+    "class": "opioid analgesic",
+    "target_candidate": "OPRM1;monoamine transport",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:allopurinol",
+    "name": "allopurinol",
+    "class": "xanthine oxidase inhibitor",
+    "target_candidate": "XDH",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:carbamazepine",
+    "name": "carbamazepine",
+    "class": "antiseizure drug",
+    "target_candidate": "voltage-gated sodium channels",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:phenytoin",
+    "name": "phenytoin",
+    "class": "antiseizure drug",
+    "target_candidate": "voltage-gated sodium channels",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:azathioprine",
+    "name": "azathioprine",
+    "class": "thiopurine",
+    "target_candidate": "purine metabolism",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:drug:tacrolimus",
+    "name": "tacrolimus",
+    "class": "calcineurin inhibitor",
+    "target_candidate": "FKBP12-calcineurin complex",
+    "rxnorm_id": null,
+    "source_url": null,
+    "review_status": "expert_candidate_not_source_audited",
+    "consumer_eligible": false
+  }
+]

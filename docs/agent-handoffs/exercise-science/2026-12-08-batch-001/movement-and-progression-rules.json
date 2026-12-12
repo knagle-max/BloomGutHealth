@@ -1,0 +1,25 @@
+[
+  {
+    "id": "proposal-load-reps",
+    "scope": "existing progression engine only",
+    "rule": "Compare completed sets with same exercise, equipment/load scope and similar range; after repeatable target reps with tolerable effort and no concerning symptoms, suggest smallest available increment or another rep; do not require progression.",
+    "sourceIds": [
+      "ACSM-2026"
+    ],
+    "status": "proposal"
+  },
+  {
+    "id": "proposal-isometric",
+    "rule": "Compare duration at same lever and support; optionally increase duration or change lever with new baseline.",
+    "sourceIds": [
+      "ACSM-2026"
+    ],
+    "status": "proposal"
+  },
+  {
+    "id": "proposal-safety",
+    "rule": "Preserve truthful logging regardless of discomfort; with new or worsening pain withhold automatic escalation and suggest appropriate assessment; do not diagnose.",
+    "sourceIds": [],
+    "status": "proposal"
+  }
+]

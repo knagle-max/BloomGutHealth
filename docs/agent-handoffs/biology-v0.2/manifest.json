@@ -1,0 +1,153 @@
+{
+  "version": "biology-v0.2.0",
+  "date": "2026-12-08",
+  "baseCommit": "bc45bf64e442aed3941b8c9e5eec1f8b9d5285b1",
+  "previousPackage": "../scfa-v0.1/scfa-package.json",
+  "packages": {
+    "BIO-002": {
+      "entities": 17,
+      "relationships": 14,
+      "sources": 4,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-003": {
+      "entities": 12,
+      "relationships": 9,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-004": {
+      "entities": 11,
+      "relationships": 10,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-005": {
+      "entities": 7,
+      "relationships": 6,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-006": {
+      "entities": 12,
+      "relationships": 10,
+      "sources": 3,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-007": {
+      "entities": 7,
+      "relationships": 2,
+      "sources": 1,
+      "reactions": 1,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-008": {
+      "entities": 6,
+      "relationships": 5,
+      "sources": 1,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-009": {
+      "entities": 11,
+      "relationships": 8,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-010": {
+      "entities": 19,
+      "relationships": 0,
+      "sources": 4,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-011": {
+      "entities": 0,
+      "relationships": 0,
+      "sources": 4,
+      "reactions": 0,
+      "models": 4,
+      "benchmarks": 5
+    },
+    "BIO-012": {
+      "entities": 6,
+      "relationships": 5,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-013": {
+      "entities": 11,
+      "relationships": 6,
+      "sources": 1,
+      "reactions": 3,
+      "models": 0,
+      "benchmarks": 0
+    },
+    "BIO-014": {
+      "entities": 7,
+      "relationships": 5,
+      "sources": 4,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "totals": {
+    "packages": 13,
+    "uniqueEntityReferences": 112,
+    "relationships": 80,
+    "uniqueSources": 29,
+    "reactions": 4,
+    "models": 4,
+    "benchmarks": 5
+  },
+  "status": "initial candidate coverage, not comprehensive scientific completion or approval",
+  "files": [
+    "bio-002.json",
+    "bio-003.json",
+    "bio-004.json",
+    "bio-005.json",
+    "bio-006.json",
+    "bio-007.json",
+    "bio-008.json",
+    "bio-009.json",
+    "bio-010.json",
+    "bio-011.json",
+    "bio-012.json",
+    "bio-013.json",
+    "bio-014.json",
+    "manifest.json",
+    "validation.json",
+    "review-status.json",
+    "rights.md",
+    "limitations.md",
+    "integration-instructions.md"
+  ],
+  "validation": {
+    "thirteenPackages": true,
+    "uniqueRelationships": true,
+    "endpointIntegrity": true,
+    "sourceIntegrity": true,
+    "detailCoverage": true,
+    "contextOnly": true,
+    "reactionReferences": true,
+    "modelReferences": true
+  }
+}

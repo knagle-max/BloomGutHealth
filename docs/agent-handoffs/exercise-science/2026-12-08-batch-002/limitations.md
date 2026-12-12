@@ -1,0 +1,2 @@
+# Limitations
+Manufacturer specifications are source-qualified claims, not Bloom measurements or product recommendations. Commercial models and variants can change. Exact safety, compatibility, recall status and user inventory require verification. Chains/cardio generic records lack specific manufacturer calibration; no fabricated values. Original 151-item queue recovered from owner Library and triaged, not automatically accepted. Source rights reference/factual extraction only; independent review and legal review pending. No private health data or code changes.

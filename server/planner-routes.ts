@@ -1,3 +1,5 @@
+import type {Ingredient} from "../shared/meal-intelligence";
+import {validRecipeAllocation,preserveRecipePortionContext} from "../shared/recipe-portion";
 import{applyMicrobiomeFoodInfluence}from"../shared/microbiome-food-influence";
 import {preserveMealTimeZone} from "../shared/meal-time";
 import {contextSchema} from "../shared/precision-nutrition";
@@ -202,18 +204,24 @@ export function registerPlannerRoutes(
           preferences.goals.includes(c.id as any),
         ),
         recentMeals: recent.length,
+        cautions:checked.unknownAllergies.length?["Some recorded allergies could not be matched. Review My Biology before choosing recipes."]:["Check ingredients, labels and cross-contact. Recipe filters are not allergen certification."],
         note: (checked.unknownAllergies.length?"Suggestions are withheld because some recorded allergies cannot be matched. Review My Biology. ":"Recorded allergy restrictions were applied. Check exact ingredients, labels and cross-contact; filters are not allergen certification. ")+"Curated complete recipes ranked by supported goals and recent food mentions. Recipes are practical translations, not trial-tested interventions. AI ingredient parsing is optional when analyzing meals; this planner does not yet generate unrestricted recipes.",
       });
     } catch {
       res.status(503).json({ error: "Meal plan could not load." });
     }
   });
+  async function validRecipeContext(input:{mealContext?:z.infer<typeof mealContextSchema>;ingredients?:Ingredient[];products?:Ingredient[]}){
+    const portion=input.mealContext?.recipePortion;
+    return !portion||((portion.allocationStatus==='edited-portion'||!input.products?.length)&&await validRecipeAllocation(portion,input.ingredients));
+  }
   const handleMealReview=(complete=false):RequestHandler=>async(req,res)=>{
     const p = requestSchema.safeParse(req.body);
     if (!p.success)
       return res
         .status(400)
         .json({ error: "Invalid meal description or context." });
+    if(!await validRecipeContext(p.data))return res.status(400).json({error:"Review the recipe portion and its ingredient amounts."});
     try {
       const result=await analyzer(p.data.mealText,p.data.aiConsent,await reviewIngredients(storage,req.session.userId!,p.data),{userId:req.session.userId!,store:storage,products:complete&&p.data.ingredients?[]:p.data.products});
       res.setHeader("Cache-Control","no-store");res.setHeader("X-Bloom-Meal-Review",mealReviewRevision(req.session.userId!,result));
@@ -245,12 +253,13 @@ export function registerPlannerRoutes(
     try {
       const receipt = key ? mealSaveReceipt(req.session.userId!, key, match===undefined?p.data:{...p.data,reviewRevision:match.slice(1,-1),...(complete?{completeIngredients:true}:{})}) : undefined;
       if (receipt) {
-        const previous = await storage.getMeal(receipt.id,req.session.userId!);
+        const previous = await (storage.getMealSaveRecord ?? storage.getMeal).call(storage,receipt.id,req.session.userId!);
         if (previous) {
           if (previous.userId !== req.session.userId!) throw new Error("MEAL_SAVE_CONFLICT");
           return res.json(checkMealReceipt(previous, receipt));
         }
       }
+      if(!await validRecipeContext(p.data))return res.status(400).json({error:"Review the recipe portion and its ingredient amounts."});
       // A completed-save replay needs no analysis and must remain recoverable
       // even when the account's analysis budget has been consumed.
       let withinLimit = false;
@@ -288,6 +297,8 @@ export function registerPlannerRoutes(
       } as any, receipt);
       res.json(meal);
     } catch (error) {
+      if(error instanceof Error && error.message==='MEAL_SAVE_DELETED')
+        return res.status(409).json({error:'This meal was deleted. Start a new entry if you want to log it again.',code:'MEAL_SAVE_DELETED'});
       if(error instanceof MealIngredientLimitError)return res.status(400).json({error:error.message});
       if (error instanceof Error && error.message === "MEAL_SAVE_CONFLICT")
         return res.status(409).json({ error: "This save reference was already used for different meal details. Check your journal before saving again." });
@@ -309,6 +320,7 @@ export function registerPlannerRoutes(
     res.setHeader('Cache-Control','no-store');
     const match=req.get('If-Match'),key=req.get('Idempotency-Key'),parsed=editRequestSchema.safeParse(req.body);
     if(!match||!/^"[a-f0-9]{64}"$/.test(match)||!key||!z.string().uuid().safeParse(key).success||!parsed.success)return res.status(400).json({error:'Review the complete meal and its latest saved details before confirming changes.'});
+    if(!await validRecipeContext(parsed.data))return res.status(400).json({error:'Review the recipe portion and its ingredient amounts.'});
     if(!storage.updateReviewedMeal)return res.status(503).json({error:'Reviewed meal updates are unavailable. Your changes have not been saved.'});
     try{
       const userId=req.session.userId!,id=req.params.mealId,p=parsed.data;
@@ -323,7 +335,7 @@ export function registerPlannerRoutes(
       const updated=await storage.updateReviewedMeal(id,userId,p.expectedMealRevision,{
         mealText:[p.mealText,...(p.products||[]).map(i=>`${i.product!.servings} serving(s) ${i.name}`)].filter(Boolean).join("; "),
         ...(p.mealType!==undefined?{mealType:p.mealType}:{}),
-        ...(p.mealContext?{mealContext:preserveMealTimeZone(current.mealContext,p.mealContext,current.loggedAt)}:{}),
+        ...(p.mealContext?{mealContext:preserveRecipePortionContext(current.mealContext,preserveMealTimeZone(current.mealContext,p.mealContext,current.loggedAt))}:{}),
         ...(p.mealContext?.eatenAt?{loggedAt:new Date(p.mealContext.eatenAt)}:{}),
         intelligence:result.intelligence,nutritionalData:result.nutritionalData,...nutritionTotals(result.nutritionalData),
       },receipt);
@@ -341,6 +353,7 @@ export function registerPlannerRoutes(
       return res
         .status(400)
         .json({ error: "Invalid meal description or context." });
+    if(!await validRecipeContext(p.data))return res.status(400).json({error:"Review the recipe portion and its ingredient amounts."});
     try {
       const meal = await storage.getMeal(req.params.mealId,req.session.userId!);
       if (!meal) return res.status(404).json({ error: "Meal not found" });
@@ -351,7 +364,7 @@ export function registerPlannerRoutes(
       // nutrition snapshot with fields read before a concurrent correction.
       const metadata = {
         ...(p.data.mealType !== undefined ? {mealType:p.data.mealType} : {}),
-        ...(p.data.mealContext ? {mealContext:{...preserveMealTimeZone(meal.mealContext,p.data.mealContext,meal.loggedAt),...((meal.mealContext as any)?._saveReceipt?{_saveReceipt:(meal.mealContext as any)._saveReceipt}:{})}} : {}),
+        ...(p.data.mealContext ? {mealContext:{...preserveRecipePortionContext(meal.mealContext,preserveMealTimeZone(meal.mealContext,p.data.mealContext,meal.loggedAt)),...((meal.mealContext as any)?._saveReceipt?{_saveReceipt:(meal.mealContext as any)._saveReceipt}:{})}} : {}),
         ...(p.data.mealContext?.eatenAt ? {loggedAt:new Date(p.data.mealContext.eatenAt)} : {}),
       };
       if(p.data.mealText===meal.mealText&&p.data.ingredients===undefined&&p.data.products===undefined){

@@ -1,0 +1,183 @@
+[
+  {
+    "subject": "candidate:drug:pantoprazole",
+    "predicate": "candidate_pharmacological_target",
+    "object": "ATP4A",
+    "source_ids": [
+      "ppi"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:omeprazole",
+    "predicate": "candidate_pharmacological_target",
+    "object": "ATP4A",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:metformin",
+    "predicate": "candidate_pharmacological_target",
+    "object": "multiple;not single settled target",
+    "source_ids": [
+      "metmicro"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:levothyroxine",
+    "predicate": "candidate_pharmacological_target",
+    "object": "THRA;THRB",
+    "source_ids": [
+      "thyroid"
+    ],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:warfarin",
+    "predicate": "candidate_pharmacological_target",
+    "object": "VKORC1",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:atorvastatin",
+    "predicate": "candidate_pharmacological_target",
+    "object": "HMGCR",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:rosuvastatin",
+    "predicate": "candidate_pharmacological_target",
+    "object": "HMGCR",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:lisinopril",
+    "predicate": "candidate_pharmacological_target",
+    "object": "ACE",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:losartan",
+    "predicate": "candidate_pharmacological_target",
+    "object": "AGTR1",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:amlodipine",
+    "predicate": "candidate_pharmacological_target",
+    "object": "L-type calcium channels",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:hydrochlorothiazide",
+    "predicate": "candidate_pharmacological_target",
+    "object": "SLC12A3",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:furosemide",
+    "predicate": "candidate_pharmacological_target",
+    "object": "SLC12A1",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:spironolactone",
+    "predicate": "candidate_pharmacological_target",
+    "object": "NR3C2",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:ibuprofen",
+    "predicate": "candidate_pharmacological_target",
+    "object": "PTGS1;PTGS2",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:acetaminophen",
+    "predicate": "candidate_pharmacological_target",
+    "object": "mechanism incompletely resolved",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:amoxicillin",
+    "predicate": "candidate_pharmacological_target",
+    "object": "bacterial penicillin-binding proteins",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:doxycycline",
+    "predicate": "candidate_pharmacological_target",
+    "object": "bacterial 30S ribosome",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:ciprofloxacin",
+    "predicate": "candidate_pharmacological_target",
+    "object": "bacterial DNA gyrase;topoisomerase IV",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:sertraline",
+    "predicate": "candidate_pharmacological_target",
+    "object": "SLC6A4",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:fluoxetine",
+    "predicate": "candidate_pharmacological_target",
+    "object": "SLC6A4",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:clopidogrel",
+    "predicate": "candidate_pharmacological_target",
+    "object": "P2RY12",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:apixaban",
+    "predicate": "candidate_pharmacological_target",
+    "object": "F10",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:semaglutide",
+    "predicate": "candidate_pharmacological_target",
+    "object": "GLP1R",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:loperamide",
+    "predicate": "candidate_pharmacological_target",
+    "object": "OPRM1",
+    "source_ids": [],
+    "consumer_eligible": false
+  },
+  {
+    "subject": "candidate:drug:cetirizine",
+    "predicate": "candidate_pharmacological_target",
+    "object": "HRH1",
+    "source_ids": [],
+    "consumer_eligible": false
+  }
+]

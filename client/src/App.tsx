@@ -1,6 +1,8 @@
+import {QuickLogSessionProvider,QuickLogCaptureRoute} from '@/lib/quick-log-session';
+import {LabReportOverlayProvider} from "@/lib/lab-report-overlays";
 import { ExperienceProvider, useExperience } from "@/lib/experience";
 import { useState, useEffect, lazy, Suspense } from "react";
-import { Switch, Route, useLocation, Redirect } from "wouter";
+import { Switch, Route, useLocation, useSearch, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -16,8 +18,11 @@ const FeatureManagement = lazy(() => import('@/pages/FeatureManagement'));
 const Progress = lazy(() => import("@/pages/Progress"));
 const AthleteWorkspace = lazy(() => import("@/pages/AthleteWorkspace"));
 const PlanDay = lazy(() => import("@/pages/PlanDay"));
+const LogSupplement = lazy(() => import("@/pages/LogSupplement"));
 const WeeklyReview = lazy(() => import("@/components/WeeklyReview"));
 const SavedMeals = lazy(() => import("@/components/SavedMeals"));
+const BodyMapPreview = lazy(() => import("@/pages/BodyMapPreview"));
+const PainMapPreview = () => <BodyMapPreview kind="pain"/>;
 const ActivityLog = lazy(() => import("@/pages/ActivityLog"));
 const LogMeal = lazy(() => import("@/pages/LogMeal"));
 const Upload = lazy(() => import("@/pages/Upload"));
@@ -66,7 +71,7 @@ function ProfileWrapper({
 }
 
 function HomeExperience() { const {mode,loading,hasSettings}=useExperience(); if(loading&&!hasSettings)return <main className="science-page" role="status">Loading your workspace…</main>;return mode==="athlete"?<Redirect to="/athlete"/>:<Dashboard/>; }
-function PlannerExperience(){const {mode}=useExperience();return mode==="athlete"?<Redirect to="/athlete/fueling"/>:<MealPlanner/>;}
+function PlannerExperience(){const {mode}=useExperience(),search=useSearch();return mode==="athlete"&&new URLSearchParams(search).get("view")!=="recipes"?<Redirect to="/athlete/fueling"/>:<MealPlanner/>;}
 function AppContent() {
   const [location] = useLocation();
   const {mode}=useExperience();
@@ -105,7 +110,7 @@ function AppContent() {
   };
 
   useEffect(() => {
-    const labels: Record<string, string> = { "/admin/features":"Feature management", "/biology/reports":"Manage reports", "/explore":"Explore", "/progress":"Progress", "/activity":"Activity log", "/athlete":"Training day", "/athlete/fueling":"Athlete fueling", "/athlete/recovery":"Athlete recovery", "/athlete/competition":"Competition", "/plan-day":"Plan my day", "/weekly-review":"Weekly review", "/saved-meals":"Saved meals", "/": "Today", "/nutrition": "Food journal", "/meal-planner": "Meal plans", "/precision": "My biology", "/microbiome": "Gut reports", "/log-meal": "Log a meal", "/upload": "Add a report", "/profile": "Profile", "/insights": "Diet coach", "/health-insights": "Progress & insights" };
+    const labels: Record<string, string> = { "/log-supplement":"Log supplement", "/pain-preview":"Pain & discomfort", "/body-map-preview":"Explore body regions", "/admin/features":"Feature management", "/biology/reports":"Manage reports", "/explore":"Explore", "/progress":"Progress", "/activity":"Activity log", "/athlete":"Training day", "/athlete/fueling":"Athlete fueling", "/athlete/recovery":"Athlete recovery", "/athlete/competition":"Competition", "/plan-day":"Plan my day", "/weekly-review":"Weekly review", "/saved-meals":"Saved meals", "/": "Today", "/nutrition": "Food journal", "/meal-planner": "Meal plans", "/precision": "My biology", "/microbiome": "Gut reports", "/log-meal": "Log a meal", "/upload": "Add a report", "/profile": "Profile", "/insights": "Diet coach", "/health-insights": "Progress & insights" };
     document.title = `${labels[location] || "Welcome"} · Bloom`;
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location]);
@@ -141,18 +146,18 @@ function AppContent() {
           <Route path="/biology/reports"><ProtectedRoute component={ReportManagement}/></Route>
           <Route path="/explore"><ProtectedRoute component={Explore}/></Route>
           <Route path="/progress"><ProtectedRoute component={Progress}/></Route>
-          <Route path="/athlete/:section"><ProtectedRoute component={AthleteWorkspace}/></Route>
-          <Route path="/athlete"><ProtectedRoute component={AthleteWorkspace}/></Route>
+          <Route path="/athlete/:section?"><ProtectedRoute component={AthleteWorkspace}/></Route>
           <Route path="/plan-day"><ProtectedRoute component={PlanDay}/></Route>
-          <Route path="/weekly-review"><ProtectedRoute component={WeeklyReview}/></Route>
+          <Route path="/log-supplement">{()=>null}</Route>
+          <Route path="/weekly-review">{()=>null}</Route>
           <Route path="/saved-meals"><ProtectedRoute component={SavedMeals}/></Route>
           <Route path="/nutrition">
             {() => <ProtectedRoute component={NutritionHistory} />}
           </Route>
-          <Route path="/activity"><ProtectedRoute component={ActivityLog}/></Route>
-          <Route path="/log-meal">
-            {() => <ProtectedRoute component={LogMeal} />}
-          </Route>
+          <Route path="/pain-preview">{()=>null}</Route>
+          <Route path="/body-map-preview"><ProtectedRoute component={BodyMapPreview}/></Route>
+          <Route path="/activity">{()=>null}</Route>
+          <Route path="/log-meal">{()=>null}</Route>
           <Route path="/microbiome">
             {() => <ProtectedRoute component={Microbiome} />}
           </Route>
@@ -195,6 +200,11 @@ function AppContent() {
           </Route>
           <Route component={NotFound} />
         </Switch>
+        <QuickLogCaptureRoute path="/activity" retainOnVisit><ProtectedRoute component={ActivityLog}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/log-meal"><ProtectedRoute component={LogMeal}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/pain-preview"><ProtectedRoute component={PainMapPreview}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/log-supplement"><ProtectedRoute component={LogSupplement}/></QuickLogCaptureRoute>
+        <QuickLogCaptureRoute path="/weekly-review"><ProtectedRoute component={WeeklyReview}/></QuickLogCaptureRoute>
       </Suspense>
       </div>
       {showNav && <BottomNav />}
@@ -206,12 +216,13 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <LabReportOverlayProvider>
         <ExperienceProvider>
         <TooltipProvider>
-          <AppContent />
-          <Toaster />
+          <QuickLogSessionProvider><AppContent /><Toaster /></QuickLogSessionProvider>
         </TooltipProvider>
         </ExperienceProvider>
+        </LabReportOverlayProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

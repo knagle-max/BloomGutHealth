@@ -1,0 +1,2 @@
+# Original approval packages
+The full exact original archives and recorded approvals are stored in the private full handoff ZIP in the Bloom Library. See parent ASSET-MANIFEST.json for SHA-256 fingerprints. This repository keeps directly usable exact approved review derivatives (everyday/assets and athlete/assets), not duplicate original large archives. Anatomy originals are exact copies of existing repository Git blobs. Do not regenerate artwork or infer production approval from visual review.

@@ -25,7 +25,7 @@ test("low-risk actions distinguish missing context/calendar and listed activity 
   const view=await choices.view("a",day);assert.equal(view.primaryActionId,"balanced-meal-pattern");assert.equal(view.actions.find((a:any)=>a.action.id==="familiar-movement").eligible,true);
   const ctx=buildWellnessContext("a",undefined,{id:"a"},now);
   const fallback=buildWellnessActionView({context:ctx,settings:await experience.getExperienceSettings("a"),day,sessions:null,activities:null,choices:[],now});
-  assert.equal(fallback.primaryActionId,"record-usual-meal");assert.equal(fallback.actions.filter(a=>a.eligible).length,1);
+  assert.equal(fallback.primaryActionId,null);assert.equal(fallback.actions.filter(a=>a.eligible).length,1);
   assert.equal(fallback.movementSources?.status,"unavailable");assert.deepEqual(fallback.movementSources?.observations,[]);
   await experience.createActivity("a",activitySchema.parse({title:"Running — duration unknown",startedAt:now.toISOString(),minutes:null}),randomUUID());
   const recorded=await choices.view("a",day);assert.equal(recorded.actions.find((a:any)=>a.action.id==="familiar-movement").eligible,false);
@@ -39,10 +39,10 @@ test("low-risk actions distinguish missing context/calendar and listed activity 
   for(const context of [{...health,pregnancy:"yes"},{...health,conditions:["kidney disease"]},{...health,medications:["recorded medication"]}]){
    const source=buildWellnessContext("a",context,{id:"a",age:30,dietaryPreferences:preferences},now);
    const limited=buildWellnessActionView({context:source,settings,day,sessions:[],activities:[],choices:[],now});
-   assert.equal(limited.primaryActionId,"record-usual-meal");assert.ok(limited.actions.filter(a=>a.action.category!=="routine").every(a=>!a.eligible));
+   assert.equal(limited.primaryActionId,null);assert.ok(limited.actions.filter(a=>a.action.category!=="routine").every(a=>!a.eligible));
   }
   const source=buildWellnessContext("a",health,{id:"a",age:16,dietaryPreferences:preferences},now);
-  assert.equal(buildWellnessActionView({context:source,settings,day,sessions:[],activities:[],choices:[],now}).primaryActionId,"record-usual-meal");
+  assert.equal(buildWellnessActionView({context:source,settings,day,sessions:[],activities:[],choices:[],now}).primaryActionId,null);
   const expired=await choices.view("a",{...day,date:"2026-11-06"});assert.equal(expired.dateCurrent,false);assert.equal(expired.primaryActionId,null);
  });
 });
@@ -114,5 +114,30 @@ test("actual source-scoped action APIs preserve ordinary settings JSON and requi
    assert.equal((await send("/records/"+record.id,"a","DELETE")).status,400);
    assert.equal((await send("/settings","a","PATCH",{lifecycleId:randomUUID()})).status,400);
   }finally{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}
+ });
+});
+test('bounded sources never hide unrelated choices or claim an empty movement day; incomplete choice history only stops new choice writes',async()=>{
+ await fixture(async({pg,choices,experience}:any)=>{
+  const before=await choices.view('a',day),firstCommand=command(before),receipt=await choices.create('a',firstCommand);
+  const current=await experience.createActivity('a',activitySchema.parse({title:'Current-day source outside loaded page',startedAt:now.toISOString(),minutes:null}),randomUUID());
+  const older=activitySchema.parse({title:'Synthetic older record',startedAt:'2026-11-06T12:00:00Z',minutes:null});
+  const payload=encryptPrecision(older,'a');
+  await pg.query("INSERT INTO experience_records(id,user_id,kind,encrypted_payload,created_at,updated_at) SELECT 'bounded-movement-'||i,'a','activity',$1,'2030-01-01'::timestamp,'2030-01-01'::timestamp FROM generate_series(1,6000) i",[payload]);
+  const partial=await choices.view('a',day);assert.equal(partial.choiceHistoryComplete,true);assert.equal(partial.history.length,1,'A large activity history cannot displace saved choices');assert.equal(partial.actions.find((row:any)=>row.action.id==='balanced-meal-pattern').choice.id,receipt.id);assert.equal(partial.actions.find((row:any)=>row.action.id==='balanced-meal-pattern').eligible,true);assert.equal(partial.movementSources.status,'unavailable');assert.equal(partial.movementSources.limited,true);assert.deepEqual(partial.movementSources.observations,[]);assert.equal(partial.actions.find((row:any)=>row.action.id==='familiar-movement').eligible,false,'Unseen current-day activity must not become another movement suggestion');assert.deepEqual(await choices.create('a',firstCommand),receipt);
+  assert.equal((await choices.view('b',day)).movementSources.limited,false);
+  await pg.query("DELETE FROM experience_records WHERE user_id='a' AND id LIKE 'bounded-movement-%'");const complete=await choices.view('a',day);assert.equal(complete.movementSources.status,'available');assert.equal(complete.movementSources.limited,false);assert.deepEqual(complete.movementSources.observations.map((row:any)=>row.sourceId),[current.id]);
+  const routine=command(complete,'later','record-usual-meal');await choices.create('a',routine);
+  await pg.query("INSERT INTO experience_records(id,user_id,kind,encrypted_payload,created_at,updated_at) SELECT 'bounded-choice-'||i,'a','wellness-choice',$1,'2030-01-01'::timestamp,'2030-01-01'::timestamp FROM generate_series(1,2000) i",[encryptPrecision(receipt.payload,'a')]);
+  const incomplete=await choices.view('a',day);assert.equal(incomplete.choiceHistoryComplete,false);assert.equal(incomplete.history.length,2000);assert.ok(incomplete.actions.every((row:any)=>!row.eligible));assert.equal(incomplete.primaryActionId,null);await assert.rejects(choices.create('a',{...firstCommand,intentId:randomUUID()}),(error:any)=>error.code==='not-eligible');assert.deepEqual(await choices.create('a',firstCommand),receipt,'An exact completed receipt remains recoverable without reactivating a new event');
+ });
+});
+
+test('later and dismissed choices stay out of the primary slot while ordinary logging remains available',async()=>{
+ await fixture(async({choices,experience}:any)=>{
+  const first=await choices.view('a',day);await choices.create('a',command(first,'later'));
+  const next=await choices.view('a',day);assert.equal(next.primaryActionId,'familiar-movement');
+  await choices.create('a',command(next,'not-relevant','familiar-movement'));
+  const calm=await choices.view('a',day);assert.equal(calm.primaryActionId,null);assert.equal(calm.actions.find((x:any)=>x.action.id==='record-usual-meal').eligible,true);
+  const intended=await choices.create('a',command(calm,'try','record-usual-meal'));const explicit=await choices.view('a',day);assert.equal(explicit.primaryActionId,'record-usual-meal');assert.equal(explicit.actions.find((x:any)=>x.action.id==='record-usual-meal').choice.id,intended.id);assert.equal((await experience.getExperienceRecords('a','activity')).length,0);
  });
 });

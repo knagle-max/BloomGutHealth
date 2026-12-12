@@ -1,0 +1,10 @@
+{
+  "bloom-wordmark-dark.svg": {
+    "sha256": "59c966667ddd4b8da66829844c9a7618c36a07433d01621cab024d0238184869",
+    "bytes": 630
+  },
+  "bloom-wordmark-light.svg": {
+    "sha256": "fc0d280c01626bc93fb78e2f9c7912969fd95910c3c79ab13ebc7022381b41fa",
+    "bytes": 630
+  }
+}

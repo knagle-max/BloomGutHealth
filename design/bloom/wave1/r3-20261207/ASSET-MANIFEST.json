@@ -1,0 +1,408 @@
+{
+  "baseline": "5b0406ff24dfc13723cee5e12de693003398e0c6",
+  "note": "Fingerprints calculated from delivered bytes. Approval/source status governed by reconciliations and original manifests, not this list. Anatomy source blobs separately recorded in ANATOMY-SOURCES.json.",
+  "files": [
+    {
+      "path": "everyday/assets/BVA-0001-today-desktop-1200.webp",
+      "bytes": 119178,
+      "sha256": "46e73fdb03d9bef8bddec5828607239f9bdefb5eec82ac1f6600bb5867d3f3f0",
+      "gitBlob": "cd95f3cf58a31389a8464b0925293d2d95812de6"
+    },
+    {
+      "path": "everyday/assets/BVA-0001-today-desktop-1672.webp",
+      "bytes": 187568,
+      "sha256": "35870ca515f18943b805ca18a30cf6d0744d1b0dc3fa890c67121423dce2c4d9",
+      "gitBlob": "0aa7a3f4ebc7cf528da2d4962bc1c8bb5a9ed0fd"
+    },
+    {
+      "path": "everyday/assets/BVA-0001-today-mobile-576x1024.webp",
+      "bytes": 62068,
+      "sha256": "d2c800e32b9b7be234809654e6cae74911cb224375914dd856a020b3cb290dfb",
+      "gitBlob": "5004656c1c22e337a1ef85c6697c0171ca12a34c"
+    },
+    {
+      "path": "everyday/assets/BVA-0001-today-mobile-768x1024.webp",
+      "bytes": 101900,
+      "sha256": "92cf5446f8086e0d68b74004e55ee6a2cad048bb6f7c07f374796d12c2ed101f",
+      "gitBlob": "9523477f9cf754c7d06fdcf5b3aaf918ce2e37c2"
+    },
+    {
+      "path": "everyday/assets/BVA-0003-biology-desktop-1200.webp",
+      "bytes": 127186,
+      "sha256": "46720e4aeb8501756a170026b26419c32b00a56c48d494e22a202105a4dc0d63",
+      "gitBlob": "7b84b81fed59413d234fe6e0eaeb7b0206169fde"
+    },
+    {
+      "path": "everyday/assets/BVA-0003-biology-desktop-1672.webp",
+      "bytes": 194962,
+      "sha256": "69d78ccd5ab01ff8935bb66b5c71e51dec1c210357b413ac42d3de9d6cbe3fef",
+      "gitBlob": "ad7d234387c957b406a2f524d50602d17e3dc72b"
+    },
+    {
+      "path": "everyday/assets/BVA-0003-biology-desktop-800.webp",
+      "bytes": 70146,
+      "sha256": "7f90011cf388489c3b36db8252905da18c419e323428a3373c1c1536252cda97",
+      "gitBlob": "19a8cc68619c0eeec78dad98de9466d67059a7ca"
+    },
+    {
+      "path": "everyday/assets/BVA-0003-biology-mobile-576x1024.webp",
+      "bytes": 123122,
+      "sha256": "7cef77c45d2acdd4204d70a639063770cc100c6c0a5b3c49df668b35ed00965e",
+      "gitBlob": "0e35c10623a7dbe6689a9977354bbc197abbf902"
+    },
+    {
+      "path": "everyday/assets/BVA-0003-biology-mobile-768x1024.webp",
+      "bytes": 152704,
+      "sha256": "150be5f72f8ea144fbb33210758f8f4cff4f4dd9368804a4d88c3fa724cd4926",
+      "gitBlob": "80dc2d6f1df6802ef9d102f7db8cbfbdb0cd5731"
+    },
+    {
+      "path": "everyday/assets/BVA-0032-biology-bloodwork-vial-text-safe.webp",
+      "bytes": 43352,
+      "sha256": "c0845e423257961d1da5d2eaffc8ae68031b2f7704789f8b56973e7af2ea0633",
+      "gitBlob": "b7046b280ae8fce1d62eb1d23013997dc3033a9b"
+    },
+    {
+      "path": "everyday/assets/BVA-0032-biology-bloodwork-vial-text-safe@2x.webp",
+      "bytes": 117104,
+      "sha256": "297a42a20a15ad19b94406d50649c851babd0748724b43135d90559b5ae87677",
+      "gitBlob": "6d7b6a57a6d2d0e69483973d88d1d8dd01fcfc05"
+    },
+    {
+      "path": "everyday/assets/BVA-0033-biology-gut-reports-text-safe.webp",
+      "bytes": 43918,
+      "sha256": "dc88f5242930b7d5b39660b97efdd04133ceb203ea2a3327679b2ab3843b59b7",
+      "gitBlob": "5d33f971e91fc8eb4b13728ce817ed024a800a2f"
+    },
+    {
+      "path": "everyday/assets/BVA-0033-biology-gut-reports-text-safe@2x.webp",
+      "bytes": 112652,
+      "sha256": "a2c31c6b01ff47533b70bd510b107f623b9c45eba6ef6ba40ee0221ec6b40fbf",
+      "gitBlob": "a50d9589191c6f6e58870c7b2bac0e120de3662e"
+    },
+    {
+      "path": "everyday/assets/BVA-0034-biology-genetics-text-safe.webp",
+      "bytes": 45624,
+      "sha256": "607aa4505c5f1f1552a7d5896d378c65f67d2ff0b8076681b94419429bd29f3c",
+      "gitBlob": "48c417447f1199dc1c0eb3c96c07d6f3714a6ce8"
+    },
+    {
+      "path": "everyday/assets/BVA-0034-biology-genetics-text-safe@2x.webp",
+      "bytes": 115866,
+      "sha256": "5fa95c7d5f4c9edb33e1b2bfd87c82850cadc6e9742f85269844d310ac0e027c",
+      "gitBlob": "d94fb00da384dbde8840f1b0bfdfb92f6e1cf3da"
+    },
+    {
+      "path": "everyday/assets/BVA-0035-biology-measurements-text-safe.webp",
+      "bytes": 38120,
+      "sha256": "7443c821c8f25848b1f18a686597e3f93d502dc545e48399968225eaa58a0f0e",
+      "gitBlob": "d7f9552f35a5c66dee40285292f863323dd36d5d"
+    },
+    {
+      "path": "everyday/assets/BVA-0035-biology-measurements-text-safe@2x.webp",
+      "bytes": 94154,
+      "sha256": "c4464546e5a816de326395b86f828b341a2af472335d1847ac61247a99450e39",
+      "gitBlob": "943d767812a3c61cb589ba1f65ab93f57fd95dd4"
+    },
+    {
+      "path": "everyday/assets/BVA-0051_desktop_1200x600.webp",
+      "bytes": 50112,
+      "sha256": "d2c185ff2e15ea2ce0bbf51a5ce9a084953179e713060828f086605a2cea78a5",
+      "gitBlob": "9f2a89e9d4ed2e9047e06a7c1ea0484c5dc60855"
+    },
+    {
+      "path": "everyday/assets/BVA-0051_desktop_1600x800.webp",
+      "bytes": 75078,
+      "sha256": "d06ad52b30dce819b11c492ff054dfed7601ed54a199413b54ab09bed7fd9d6f",
+      "gitBlob": "5b213c26111019df229112767908ed9a508aa4d7"
+    },
+    {
+      "path": "everyday/assets/BVA-0051_desktop_800x400.webp",
+      "bytes": 27444,
+      "sha256": "a29c38e794796e8453c87f0f8a6e97f1a70b7692d434541f57a9e2f60676c884",
+      "gitBlob": "b303d330989d6e709a0509f5a4099f5556ae8ae5"
+    },
+    {
+      "path": "everyday/assets/BVA-0051_mobile_right_576x1024.webp",
+      "bytes": 50356,
+      "sha256": "975e2f33932b90d7b1cf329d1e1fa452e34da4a22476f05c0cb245fa219b6b69",
+      "gitBlob": "2d127681f60dbdc86579ee419ac05db133ea23f7"
+    },
+    {
+      "path": "everyday/assets/BVA-0051_mobile_right_768x1024.webp",
+      "bytes": 66566,
+      "sha256": "00f8e2194e0f19cedb9bc8fa08e1b4accc05efaed9cf8838b3348bc8ec86ce44",
+      "gitBlob": "cab9d4da69df99e06f0a4b46dafa46126fbcef24"
+    },
+    {
+      "path": "everyday/assets/bloom-wordmark-dark.svg",
+      "bytes": 630,
+      "sha256": "59c966667ddd4b8da66829844c9a7618c36a07433d01621cab024d0238184869",
+      "gitBlob": "0fc88afdc7ba4af6b86554a3a987a3f5545822ff"
+    },
+    {
+      "path": "everyday/assets/bloom-wordmark-light.svg",
+      "bytes": 630,
+      "sha256": "fc0d280c01626bc93fb78e2f9c7912969fd95910c3c79ab13ebc7022381b41fa",
+      "gitBlob": "29ed82dcd48fc37cbc569582b50cddbbcfec64a9"
+    },
+    {
+      "path": "athlete/assets/BVA-0005-athlete-desktop-1200.webp",
+      "bytes": 176784,
+      "sha256": "ce7aa15735509b30f6859ba880ba82bad982ab4255c08cdc03759cf79f2836cc",
+      "gitBlob": "dff83511bdfd892d7386349f0c2a3cf5e45b5b19"
+    },
+    {
+      "path": "athlete/assets/BVA-0005-athlete-desktop-1672.webp",
+      "bytes": 278046,
+      "sha256": "375c3dd917f2a3bb21c8f3f8f7fa59d4ee93086adb7c4506f6b74ddcd5911e7b",
+      "gitBlob": "e1c89c7aa859f16c575013f4ea8839056143ab88"
+    },
+    {
+      "path": "athlete/assets/BVA-0005-athlete-desktop-800.webp",
+      "bytes": 94590,
+      "sha256": "2c4ce972ede0d559d893d15c8aade488b27953548afcaf92ae7fc420bd55a07d",
+      "gitBlob": "bc240871d0deabdad349a13350da53f711ac1e00"
+    },
+    {
+      "path": "athlete/assets/BVA-0005-athlete-mobile-576x1024.webp",
+      "bytes": 156542,
+      "sha256": "3ebae07316a4aa032dbe8fa4e8c23ba2f42f1ec153bc47d8b9528b696e0664ad",
+      "gitBlob": "20622599967378c531368a45e11589591239274d"
+    },
+    {
+      "path": "athlete/assets/BVA-0005-athlete-mobile-768x1024.webp",
+      "bytes": 216644,
+      "sha256": "03aab93990ddf54a2b34a9b5bf4f4fd28fac14d8cd816b07cf4dd0ed5748ffd8",
+      "gitBlob": "90bfdb4ef3661a8637dff692f899b37148b33e22"
+    },
+    {
+      "path": "athlete/assets/bloom-wordmark-dark.svg",
+      "bytes": 630,
+      "sha256": "59c966667ddd4b8da66829844c9a7618c36a07433d01621cab024d0238184869",
+      "gitBlob": "0fc88afdc7ba4af6b86554a3a987a3f5545822ff"
+    },
+    {
+      "path": "athlete/assets/bloom-wordmark-light.svg",
+      "bytes": 630,
+      "sha256": "fc0d280c01626bc93fb78e2f9c7912969fd95910c3c79ab13ebc7022381b41fa",
+      "gitBlob": "29ed82dcd48fc37cbc569582b50cddbbcfec64a9"
+    },
+    {
+      "path": "athlete/assets/fixed-hex-20lb.svg",
+      "bytes": 1976,
+      "sha256": "d4bf528fa0fedfdf4b2c40f83200055221293b1183009c92e5d52e4d6bb91490",
+      "gitBlob": "d1e4bd7541dedf8fc3ea15989877e7c6766ee846"
+    },
+    {
+      "path": "athlete/assets/fixed-hex-30lb.svg",
+      "bytes": 1968,
+      "sha256": "3631994ac684bdf57446f08ed05023dc33d829457d77abefdfbf91e6c3e83f2b",
+      "gitBlob": "d288e71e09bd0e428aa704628d2088b87024ba2c"
+    },
+    {
+      "path": "athlete/assets/fixed-hex-40lb.svg",
+      "bytes": 1965,
+      "sha256": "b770b1616412fc82c65720ce6c8f0ced57218fcfa152a03fb53723fab58e1243",
+      "gitBlob": "05f4948b9e63cffd1812214660b0356d857061a5"
+    },
+    {
+      "path": "athlete/assets/olympic-50mm-loaded-5.svg",
+      "bytes": 8284,
+      "sha256": "56cc32ee6e87ca42c2f120d0099080ed8bfefe44552c032ae25693704875e239",
+      "gitBlob": "3aa536c12dbf5d7b0d64658d22992cc8417be029"
+    },
+    {
+      "path": "athlete/assets/olympic-50mm-loaded-7p5.svg",
+      "bytes": 10647,
+      "sha256": "2cece8cd83039bca84a46ea4f421d119751861acd3d0dd329177e9e2342c8bae",
+      "gitBlob": "81c6f2189a520dae9b14c31d0a3bddc1df7503b2"
+    },
+    {
+      "path": "athlete/assets/olympic-coloured-face-20kg.svg",
+      "bytes": 878,
+      "sha256": "9db8de5569df142b111a9bec841fb1318a4d2fcffba996a01babf057e3590fa7",
+      "gitBlob": "bf7b1964bbf3a3859daf9d0c9407ab9305871ead"
+    },
+    {
+      "path": "athlete/assets/olympic-iron-face-20kg.svg",
+      "bytes": 900,
+      "sha256": "597dafa1362c8b5eef04ecaf7a24291e9971af22469a14efad7c3924ff3463c1",
+      "gitBlob": "0f5a1c626b2c5d29644035b1b816635dc6a2925f"
+    },
+    {
+      "path": "athlete/assets/olympic-kg-coloured.svg",
+      "bytes": 7818,
+      "sha256": "9de07a927d14d8232d541fda7085b117c0d696dae32511f366a9332042d9affd",
+      "gitBlob": "ecc5399a4b9c040ca5c50032d8ed02834e031e1b"
+    },
+    {
+      "path": "athlete/assets/olympic-kg-iron.svg",
+      "bytes": 7916,
+      "sha256": "fd17e4f7b57baa85d67a0a7f70c103d9f11cf2d4bed2ad29b3a231feeb3cd3e3",
+      "gitBlob": "7b1e0c0894039c155159d2b9330090b5089c26d1"
+    },
+    {
+      "path": "athlete/assets/olympic-side-elevation.svg",
+      "bytes": 3942,
+      "sha256": "96998c5768a685a3215e6fd8f1d58c252c2f62678f54b317527658b310e3547b",
+      "gitBlob": "85db8c9115f85e84ede8b85d500f5bc028cc4ce8"
+    },
+    {
+      "path": "athlete/assets/stack-0lb-rest.svg",
+      "bytes": 7060,
+      "sha256": "54371aabd3957a9369e5659838161f154e8bb96f4d12061b573a35bbdb14c05f",
+      "gitBlob": "ac0aff59d6b407098fe9aeb2cd5af28357794328"
+    },
+    {
+      "path": "athlete/assets/stack-160lb-rest.svg",
+      "bytes": 7302,
+      "sha256": "8e04d4b08fe14aadc18646224e7b8a3f796a451808d92a3f196a831a01ce4c7b",
+      "gitBlob": "b7a993d350e7be29842203c1bc4bca3488d04012"
+    },
+    {
+      "path": "athlete/assets/stack-40lb-rest.svg",
+      "bytes": 7290,
+      "sha256": "98a16ca4d258eef3c64e24434bded12bc22454680afac22cc058e5d8581c0e33",
+      "gitBlob": "7469e966c0c19f3b813a1c70b316eb2d94fe1cc6"
+    },
+    {
+      "path": "athlete/assets/stack-80lb-rest.svg",
+      "bytes": 7291,
+      "sha256": "8e600348e27bb5886983967019a61771fb8f876cffc567d185f257c08517355e",
+      "gitBlob": "d1e3b1a83ab7c4e636c0a766b503fa760c9d7342"
+    },
+    {
+      "path": "athlete/assets/standard-1-inch-loaded-5.svg",
+      "bytes": 9470,
+      "sha256": "ee6a8ed3002dbfe6f14a07c88c66f3924e5b075f2544cdb5c29033f344a6d169",
+      "gitBlob": "048a5a13cc6f99bf8d603adb60a9f410b27cd450"
+    },
+    {
+      "path": "athlete/assets/standard-1-inch-loaded-7p5.svg",
+      "bytes": 11749,
+      "sha256": "56ffe5cdbbd13c5738eafb46113168e3c59a4833cc3daf82ba0d7758b2d0e20c",
+      "gitBlob": "4a96a8777748df78f71d18656c48b4e8689c6913"
+    },
+    {
+      "path": "athlete/assets/standard-coloured-face-20kg.svg",
+      "bytes": 867,
+      "sha256": "998a763e60aa76456521c13ad1dbddfc15c2d6ff04075566d36dcb94ec87a7ad",
+      "gitBlob": "ed36fc3e178c549ea36d73d2461705b7390c7af8"
+    },
+    {
+      "path": "athlete/assets/standard-iron-face-20kg.svg",
+      "bytes": 900,
+      "sha256": "2fd28f8c024a1ffe1044e9c89b8cac205934b14c5c39f54432f2e22ee063b332",
+      "gitBlob": "e1e1f868b838794af67cfb6b04d9b42b8b565eee"
+    },
+    {
+      "path": "athlete/assets/standard-kg-coloured.svg",
+      "bytes": 11649,
+      "sha256": "31d922fca8a241f606571c8a0ce8f60d37b5d75a4b4a60aee3ba7267512e4133",
+      "gitBlob": "c10c3fbd0cc11feab9cb765790918b21d637e76f"
+    },
+    {
+      "path": "athlete/assets/standard-kg-iron.svg",
+      "bytes": 11747,
+      "sha256": "4e98750ce32c965bbe930a43b8edc734047ccc051eaeaaf2c4be611097974f71",
+      "gitBlob": "b1a7cbc23399e1a0507c7369dac0888decee6fba"
+    },
+    {
+      "path": "athlete/assets/standard-side-elevation.svg",
+      "bytes": 7705,
+      "sha256": "4b18ced9a75bf5f17bbb1d4354bde6b4aef3ab3dee5550bc2a3a39ccc73eb11f",
+      "gitBlob": "7272d1ee76972e3259aa29662f30af580b511d23"
+    },
+    {
+      "path": "approved-source-archives/Bloom_BVA_0001_Today_Approved_2026-11-21.zip",
+      "bytes": 2353652,
+      "sha256": "f0476f8e0f73c3228926f88af502c0c0dd75fca0f5fbe05158f8912a626e1783",
+      "gitBlob": "d41c0e71500125a0d2f30321d97f207d3ee97e4f"
+    },
+    {
+      "path": "approved-source-archives/Bloom_BVA_0003_Biology_Approved_2026-11-21.zip",
+      "bytes": 2845407,
+      "sha256": "b0ad7dad4aa02c5b1725c6c4ae45c2e89c14adfbfea6c7da486c4bae42153a7c",
+      "gitBlob": "64289961c5ed6d2330d195173f2c31147acaddec"
+    },
+    {
+      "path": "approved-source-archives/Bloom_BVA_0005_Athlete_Approved_2026-11-21.zip",
+      "bytes": 3358560,
+      "sha256": "c795e4614ebdbc3acef6458860b779279c791635410ea0f5a05f356e69eb1052",
+      "gitBlob": "e3694b7b07b2f9e62e1c0549e7748cc90f213b37"
+    },
+    {
+      "path": "approved-source-archives/Bloom_BVA_0051_Microbiome_Overview_Approved_2026-11-21.zip",
+      "bytes": 1854736,
+      "sha256": "df51cca56cdf8c1ba49dd0f15e6161086cb5b681a3599567282b3022b5ca6904",
+      "gitBlob": "e9daaebdc774e8801c7e64e870e275a767decf76"
+    },
+    {
+      "path": "approved-source-archives/Bloom_BVA_0102_0103_Visual_Approval.md",
+      "bytes": 745,
+      "sha256": "dacf718631ddcd0d1f3ec91a866800e083f09e4970ad6f02fd3657a8bf7cee31",
+      "gitBlob": "17b432e2433ce096345f58a95e2112d9dca056c0"
+    },
+    {
+      "path": "approved-source-archives/Bloom_BVA_0103_v2.3_Orthographic_Review.zip",
+      "bytes": 383788,
+      "sha256": "0f7668a9d1325345d67dfaa7d6a95513c5819a78996c506dbf151b7cf0fd47c0",
+      "gitBlob": "da1705c80850a4244f4e0c70c27907929ef30a72"
+    },
+    {
+      "path": "approved-source-archives/Bloom_BVA_0104_v1_Dumbbell_Review.zip",
+      "bytes": 311390,
+      "sha256": "e42e7929094522ee91f21e057f57ff6701a803fe9b5bf381410a2e1114c2a67b",
+      "gitBlob": "9f6c2c02ae2a1be2c4a3205517f0018d589ce2a8"
+    },
+    {
+      "path": "approved-source-archives/Bloom_Biology_4_TextSafe_Editorial_Assets_2026-11-15.zip",
+      "bytes": 7913099,
+      "sha256": "83b32dd71c6e87fc2b6d858988dc91c3ca9629cc894f7772d682c221c227d39d",
+      "gitBlob": "d47cf108cf1288a1a58f209dbdb8a907c11bceae"
+    },
+    {
+      "path": "approved-source-archives/Bloom_Brand_First_Pass_Consumer_Experience_Handoff_2026-12-03.md",
+      "bytes": 2833,
+      "sha256": "54387b32794649e131debfe35a52519564ea9318127994ee9c7cbb74bfeb9282",
+      "gitBlob": "ca1f98835c7475af48586efe8f5a2b8813501a93"
+    },
+    {
+      "path": "approved-source-archives/Bloom_Canonical_Anatomy_553_Exercises_Completed_Package_2026-11-26.zip",
+      "bytes": 115867,
+      "sha256": "980f4cbf74688f0e2e70efd0e4f9a5d259a51e4db1cef45186653f3f9d416d4f",
+      "gitBlob": "6b7341d29b9e4171e23a2a68033f537cc666c591"
+    },
+    {
+      "path": "approved-source-archives/Bloom_Dumbbell_Visual_Approval.md",
+      "bytes": 568,
+      "sha256": "79c26ce152d051fd0606e392e0e73479fbeaebbd7cffd369287a108e646feda1",
+      "gitBlob": "3469c0822e713fd14f490f81cf7831233216ef5d"
+    },
+    {
+      "path": "approved-source-archives/Bloom_EMP_UI01-09_Consolidated_Approved_Design_Handoff_2026-11-26.zip",
+      "bytes": 9795672,
+      "sha256": "bb32c88fa80b5e35930dd5c67f7a39deca632b18159253bea08a5d9955647d5e",
+      "gitBlob": "ba91b18ce0044d312d22e6dac2753290c46a702a"
+    },
+    {
+      "path": "approved-source-archives/Bloom_EMP_UI04_Approved_Visual_Handoff.zip",
+      "bytes": 1520047,
+      "sha256": "71c91d6287c9dd3f34ff361fb4ac3d498199ca21665e5bd47a8b4c63042055e2",
+      "gitBlob": "9f35bef2835eb208552d95a76a89ffd84a659bb7"
+    },
+    {
+      "path": "approved-source-archives/Bloom_EQ_ART_04_v1_Selectorized_Stack_Review.zip",
+      "bytes": 182315,
+      "sha256": "11827e343f11815bb11f4cadc78909f8eecd9b084d10acf16425ef155cfb3e5e",
+      "gitBlob": "67a10f2ff71389c73018d940ee3fac6d57d95206"
+    },
+    {
+      "path": "approved-source-archives/Bloom_Stack_Visual_Approval.md",
+      "bytes": 303,
+      "sha256": "4dbbfa0679d1b8e5ee1ac922eb94b4806eada46b7de41898b51e8d3ce107edab",
+      "gitBlob": "89cb8cab6764335d79b1125fff95f10d6d17b81c"
+    }
+  ]
+}

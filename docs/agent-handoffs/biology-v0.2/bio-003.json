@@ -1,0 +1,594 @@
+{
+  "manifest": {
+    "id": "BIO-003",
+    "version": "0.2.0",
+    "status": "candidate",
+    "counts": {
+      "entities": 12,
+      "relationships": 9,
+      "sources": 2,
+      "reactions": 0,
+      "models": 0,
+      "benchmarks": 0
+    }
+  },
+  "registry": {
+    "version": "biology-candidate-0.2.0-BIO-003",
+    "summary": "Tryptophan, microbial indoles and mucosal signalling",
+    "entities": [
+      {
+        "id": "candidate:bio:tryptophan",
+        "label": "L-tryptophan",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:ipa",
+        "label": "Indole-3-propionic acid",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:c-sporogenes-study",
+        "label": "Clostridium sporogenes studied isolate",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study isolate; accession pending"
+        }
+      },
+      {
+        "id": "candidate:bio:reductive-aaa",
+        "label": "Reductive aromatic amino acid metabolism",
+        "kind": "pathway",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:csp-fldh",
+        "label": "fldH (C. sporogenes)",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:csp-fldc",
+        "label": "fldC (C. sporogenes)",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:csp-acda",
+        "label": "acdA (C. sporogenes)",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:csp-fldz",
+        "label": "fldZ (C. sporogenes)",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:lactobacilli-zelante",
+        "label": "Lactobacilli studied by Zelante et al.",
+        "kind": "organism",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending",
+          "rank": "study group; not genus-wide"
+        }
+      },
+      {
+        "id": "candidate:bio:indole3aldehyde",
+        "label": "Indole-3-aldehyde",
+        "kind": "molecule",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:ahr",
+        "label": "Aryl hydrocarbon receptor",
+        "kind": "protein",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:bio:il22",
+        "label": "IL22",
+        "kind": "gene",
+        "summary": "Reference entity; no personal measurement implied.",
+        "metadata": {
+          "canonicalMapping": "pending"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "bio-003:tr-ipa",
+        "from": "candidate:bio:tryptophan",
+        "to": "candidate:bio:ipa",
+        "claim": "A bacterial pathway converts tryptophan to indolepropionate.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. sporogenes and colonized mice",
+        "limitation": "Microbial culture and mouse physiology do not establish human clinical response.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "dodd2017"
+        ]
+      },
+      {
+        "id": "bio-003:sp-aaa",
+        "from": "candidate:bio:c-sporogenes-study",
+        "to": "candidate:bio:reductive-aaa",
+        "claim": "The studied C. sporogenes isolate generates aromatic amino acid metabolites.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. sporogenes and colonized mice",
+        "limitation": "Microbial culture and mouse physiology do not establish human clinical response.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "dodd2017"
+        ]
+      },
+      {
+        "id": "bio-003:fldh",
+        "from": "candidate:bio:csp-fldh",
+        "to": "candidate:bio:reductive-aaa",
+        "claim": "Disruption evidence supports a requirement for fldH in reductive aromatic amino acid metabolism.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. sporogenes and colonized mice",
+        "limitation": "Microbial culture and mouse physiology do not establish human clinical response.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "dodd2017"
+        ]
+      },
+      {
+        "id": "bio-003:fldc",
+        "from": "candidate:bio:csp-fldc",
+        "to": "candidate:bio:reductive-aaa",
+        "claim": "Disruption evidence supports a requirement for fldC in reductive aromatic amino acid metabolism.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. sporogenes and colonized mice",
+        "limitation": "Microbial culture and mouse physiology do not establish human clinical response.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "dodd2017"
+        ]
+      },
+      {
+        "id": "bio-003:acda",
+        "from": "candidate:bio:csp-acda",
+        "to": "candidate:bio:reductive-aaa",
+        "claim": "Disruption evidence supports a requirement for acdA in reductive aromatic amino acid metabolism.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. sporogenes and colonized mice",
+        "limitation": "Microbial culture and mouse physiology do not establish human clinical response.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "dodd2017"
+        ]
+      },
+      {
+        "id": "bio-003:fldz",
+        "from": "candidate:bio:csp-fldz",
+        "to": "candidate:bio:reductive-aaa",
+        "claim": "Study did not support fldZ involvement in the reductive pathway.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "C. sporogenes and colonized mice",
+        "limitation": "Microbial culture and mouse physiology do not establish human clinical response.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "dodd2017"
+        ]
+      },
+      {
+        "id": "bio-003:lb-ia",
+        "from": "candidate:bio:lactobacilli-zelante",
+        "to": "candidate:bio:indole3aldehyde",
+        "claim": "Studied lactobacilli generated indole-3-aldehyde under tryptophan-dependent conditions.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "experimental mucosal systems and mice",
+        "limitation": "Does not demonstrate benefit of tryptophan supplementation in humans.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "zelante2013"
+        ]
+      },
+      {
+        "id": "bio-003:ia-ahr",
+        "from": "candidate:bio:indole3aldehyde",
+        "to": "candidate:bio:ahr",
+        "claim": "Indole-3-aldehyde acts as an AhR ligand in the studied system.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "experimental mucosal systems and mice",
+        "limitation": "Does not demonstrate benefit of tryptophan supplementation in humans.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "zelante2013"
+        ]
+      },
+      {
+        "id": "bio-003:ahr-il22",
+        "from": "candidate:bio:ahr",
+        "to": "candidate:bio:il22",
+        "claim": "AhR-dependent signalling contributed to Il22 transcription.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Restricted research context; no personalized clinical inference.",
+        "direction": "subject-to-object",
+        "context": "experimental mucosal systems and mice",
+        "limitation": "Does not demonstrate benefit of tryptophan supplementation in humans.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "zelante2013"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "dodd2017",
+        "title": "Dodd et al. Aromatic amino acid metabolism",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5850949/",
+        "design": "genetic perturbation and metabolite profiling",
+        "population": "C. sporogenes and colonized mice",
+        "limitation": "Microbial culture and mouse physiology do not establish human clinical response.",
+        "locator": "Results; Extended Data 3–7",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      },
+      {
+        "id": "zelante2013",
+        "title": "Zelante et al. Microbial tryptophan catabolites and AhR",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23973224/",
+        "design": "mechanistic microbial and host experiments",
+        "population": "experimental mucosal systems and mice",
+        "limitation": "Does not demonstrate benefit of tryptophan supplementation in humans.",
+        "locator": "Abstract",
+        "reviewDepth": "retrieved source excerpt or abstract; full independent review pending",
+        "accessed": "2026-12-08"
+      }
+    ]
+  },
+  "id": "BIO-003",
+  "title": "Tryptophan, microbial indoles and mucosal signalling",
+  "claimDetails": [
+    {
+      "relationshipId": "bio-003:tr-ipa",
+      "predicate": "converted_via_multistep_pathway",
+      "experimentSystem": "culture genetics",
+      "endpoint": "metabolite production",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. sporogenes and colonized mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "dodd2017",
+      "sourceLocator": "Results; Extended Data 3–7",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Microbial culture and mouse physiology do not establish human clinical response."
+    },
+    {
+      "relationshipId": "bio-003:sp-aaa",
+      "predicate": "has_characterized_pathway",
+      "experimentSystem": "culture genetics",
+      "endpoint": "metabolite profile",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. sporogenes and colonized mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "dodd2017",
+      "sourceLocator": "Results; Extended Data 3–7",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Microbial culture and mouse physiology do not establish human clinical response."
+    },
+    {
+      "relationshipId": "bio-003:fldh",
+      "predicate": "required_in_tested_system",
+      "experimentSystem": "gene perturbation",
+      "endpoint": "loss of reductive metabolism",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. sporogenes and colonized mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "dodd2017",
+      "sourceLocator": "Results; Extended Data 3–7",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Microbial culture and mouse physiology do not establish human clinical response."
+    },
+    {
+      "relationshipId": "bio-003:fldc",
+      "predicate": "required_in_tested_system",
+      "experimentSystem": "gene perturbation",
+      "endpoint": "loss of reductive metabolism",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. sporogenes and colonized mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "dodd2017",
+      "sourceLocator": "Results; Extended Data 3–7",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Microbial culture and mouse physiology do not establish human clinical response."
+    },
+    {
+      "relationshipId": "bio-003:acda",
+      "predicate": "required_in_tested_system",
+      "experimentSystem": "gene perturbation",
+      "endpoint": "loss of reductive metabolism",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. sporogenes and colonized mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "dodd2017",
+      "sourceLocator": "Results; Extended Data 3–7",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Microbial culture and mouse physiology do not establish human clinical response."
+    },
+    {
+      "relationshipId": "bio-003:fldz",
+      "predicate": "not_supported_as_required",
+      "experimentSystem": "gene perturbation",
+      "endpoint": "negative functional inference",
+      "measurementClass": "observed_negative",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "C. sporogenes and colonized mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "dodd2017",
+      "sourceLocator": "Results; Extended Data 3–7",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Microbial culture and mouse physiology do not establish human clinical response."
+    },
+    {
+      "relationshipId": "bio-003:lb-ia",
+      "predicate": "produces",
+      "experimentSystem": "microbial culture",
+      "endpoint": "metabolite formation",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "experimental mucosal systems and mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "zelante2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Does not demonstrate benefit of tryptophan supplementation in humans."
+    },
+    {
+      "relationshipId": "bio-003:ia-ahr",
+      "predicate": "acts_as_ligand",
+      "experimentSystem": "mechanistic experiment",
+      "endpoint": "receptor signalling",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": null,
+      "conditions": "experimental mucosal systems and mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "zelante2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Does not demonstrate benefit of tryptophan supplementation in humans."
+    },
+    {
+      "relationshipId": "bio-003:ahr-il22",
+      "predicate": "contributes_to_transcription",
+      "experimentSystem": "mouse mucosal experiment",
+      "endpoint": "transcription",
+      "measurementClass": "experimentally_observed",
+      "speciesOrStrain": null,
+      "tissue": "mucosa",
+      "conditions": "experimental mucosal systems and mice",
+      "dose": null,
+      "comparator": null,
+      "resultDirection": "as described",
+      "numericObservation": null,
+      "sourceId": "zelante2013",
+      "sourceLocator": "Abstract",
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "withdrawalStatus": "not_evaluated",
+      "limitations": "Does not demonstrate benefit of tryptophan supplementation in humans."
+    }
+  ],
+  "scientificEvidence": [],
+  "contradictoryEvidence": [
+    {
+      "relationshipId": "bio-003:fldz",
+      "sourceId": "dodd2017",
+      "type": "negative_gene_function"
+    }
+  ],
+  "biochemicalReactions": [],
+  "modelCandidates": [],
+  "benchmarkSpecifications": [],
+  "investigationPrompts": [
+    {
+      "question": "Can a tryptophan-rich diet predict host AhR activity?",
+      "alternatives": [
+        "host kynurenine pathway",
+        "microbial pathway diversity",
+        "substrate delivery",
+        "receptor context"
+      ],
+      "requiredMeasurements": [
+        "targeted metabolites",
+        "site and timing",
+        "receptor-specific readout"
+      ],
+      "boundary": "No nutrient-to-immune benefit inference."
+    }
+  ],
+  "acquisitionCandidates": [],
+  "canonicalMappings": [
+    {
+      "id": "candidate:bio:tryptophan",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:ipa",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:c-sporogenes-study",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:reductive-aaa",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:csp-fldh",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:csp-fldc",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:csp-acda",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:csp-fldz",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:lactobacilli-zelante",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:indole3aldehyde",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:ahr",
+      "target": null,
+      "status": "pending"
+    },
+    {
+      "id": "candidate:bio:il22",
+      "target": null,
+      "status": "pending"
+    }
+  ]
+}

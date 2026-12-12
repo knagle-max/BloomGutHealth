@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "unique_ingredient_ids": true,
+    "form_and_safety_references": true,
+    "source_ids_resolve": true,
+    "all_ingredients_consumer_disabled": true,
+    "synthetic_fixtures_marked": true
+  },
+  "fixture_execution": "not run; expected outcomes only",
+  "scientific_validation": "not performed"
+}

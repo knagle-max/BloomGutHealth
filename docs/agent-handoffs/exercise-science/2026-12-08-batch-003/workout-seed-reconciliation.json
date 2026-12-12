@@ -1,0 +1,1809 @@
+[
+  {
+    "sourceCandidateId": "BW-001",
+    "sourceTitle": "Dumbbell full body foundations",
+    "revisedWorkoutId": "BWS-001",
+    "originalLabels": [
+      {
+        "label": "Goblet squat",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ede77da13c8fe14ce10b70fb"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell floor press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.43934973c028358e7979cbaf"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "One arm dumbbell row",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.4dbca541863638e230e641da"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell Romanian deadlift",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.594ecd24795137cc08365ce4"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dead bug",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.5870523a3d3a118f53515b15"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.ede77da13c8fe14ce10b70fb",
+      "exercise.43934973c028358e7979cbaf",
+      "exercise.4dbca541863638e230e641da",
+      "exercise.594ecd24795137cc08365ce4",
+      "exercise.5870523a3d3a118f53515b15"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-002",
+    "sourceTitle": "Dumbbell upper body balance",
+    "revisedWorkoutId": "BWS-002",
+    "originalLabels": [
+      {
+        "label": "Dumbbell bench press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.f9e1f8613a4d18773045cc6d"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "One arm dumbbell row",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.4dbca541863638e230e641da"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Seated dumbbell shoulder press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.52c05b3808f8f9f25bd0afaf"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell lateral raise",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.3e344b2588a75bfe2165be39"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell curl",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.f9e1f8613a4d18773045cc6d",
+      "exercise.4dbca541863638e230e641da",
+      "exercise.52c05b3808f8f9f25bd0afaf",
+      "exercise.3e344b2588a75bfe2165be39",
+      "exercise.de7bd210c6a6908e9a500d53"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-003",
+    "sourceTitle": "Dumbbell lower body foundations",
+    "revisedWorkoutId": "BWS-003",
+    "originalLabels": [
+      {
+        "label": "Goblet squat",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ede77da13c8fe14ce10b70fb"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell Romanian deadlift",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.594ecd24795137cc08365ce4"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Reverse lunge",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Standing calf raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.ede77da13c8fe14ce10b70fb",
+      "exercise.594ecd24795137cc08365ce4",
+      "exercise.0afcb918d3d6be03f2a61dbd",
+      "exercise.66db79dce949f577e80d11c7"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-004",
+    "sourceTitle": "Dumbbell shoulders and arms",
+    "revisedWorkoutId": "BWS-004",
+    "originalLabels": [
+      {
+        "label": "Dumbbell shoulder press",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Lateral raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Rear delt raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Hammer curl",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.6ae5b4dec1ff373dc7b79a02"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Overhead triceps extension",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.52c05b3808f8f9f25bd0afaf",
+      "exercise.3e344b2588a75bfe2165be39",
+      "exercise.b882a2a6307de04262ac4b94",
+      "exercise.6ae5b4dec1ff373dc7b79a02",
+      "exercise.4231826dedd6b04407c24da7"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-005",
+    "sourceTitle": "Dumbbell chest and triceps",
+    "revisedWorkoutId": "BWS-005",
+    "originalLabels": [
+      {
+        "label": "Dumbbell bench press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.f9e1f8613a4d18773045cc6d"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Incline dumbbell press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.9a31f41d7887c9e219df99c1"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Push up",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.0e1559233b2e9cd9e23fa0d5"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell triceps extension",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.f9e1f8613a4d18773045cc6d",
+      "exercise.9a31f41d7887c9e219df99c1",
+      "exercise.0e1559233b2e9cd9e23fa0d5",
+      "exercise.4231826dedd6b04407c24da7"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-006",
+    "sourceTitle": "Dumbbell back and biceps",
+    "revisedWorkoutId": "BWS-006",
+    "originalLabels": [
+      {
+        "label": "One arm dumbbell row",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.4dbca541863638e230e641da"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Chest supported dumbbell row",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.c24e2e41c5b358d9b789acd4"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Rear delt raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Dumbbell curl",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Hammer curl",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.6ae5b4dec1ff373dc7b79a02"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.4dbca541863638e230e641da",
+      "exercise.c24e2e41c5b358d9b789acd4",
+      "exercise.b882a2a6307de04262ac4b94",
+      "exercise.de7bd210c6a6908e9a500d53",
+      "exercise.6ae5b4dec1ff373dc7b79a02"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-007",
+    "sourceTitle": "Barbell full body technique",
+    "revisedWorkoutId": "BWS-007",
+    "originalLabels": [
+      {
+        "label": "Barbell squat",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Barbell bench press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.3d18d6eed29e8dfb4edccbcf"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Barbell row",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Farmer carry",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.600096d08957b2dcb9fc97ea",
+      "exercise.3d18d6eed29e8dfb4edccbcf",
+      "exercise.f229fa50f1ce81653cc76c83",
+      "exercise.1e4235a85d041b9d8f238a03"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-008",
+    "sourceTitle": "Barbell hinge and press",
+    "revisedWorkoutId": "BWS-008",
+    "originalLabels": [
+      {
+        "label": "Deadlift",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Overhead press",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Split squat",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Lat pulldown",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.de2896118f44874eda296dfc"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.1adbf2ebc14fcb7bd4c01141",
+      "exercise.b0dc1c7902bd5b072e92e6ae",
+      "exercise.f52ab0715e00591d6dc87d73",
+      "exercise.de2896118f44874eda296dfc"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-009",
+    "sourceTitle": "Machine full body introduction",
+    "revisedWorkoutId": "BWS-009",
+    "originalLabels": [
+      {
+        "label": "Leg press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.4b8ea6d1222eeb4e08ab30c0"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Chest press machine",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Lat pulldown",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.de2896118f44874eda296dfc"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Seated leg curl",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.99d18e56b9955f053db33d41"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Seated row",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.4b8ea6d1222eeb4e08ab30c0",
+      "exercise.92813a79347279004563bc3b",
+      "exercise.de2896118f44874eda296dfc",
+      "exercise.99d18e56b9955f053db33d41",
+      "exercise.80dc79dadf388504dba27690"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-010",
+    "sourceTitle": "Gym push day",
+    "revisedWorkoutId": "BWS-010",
+    "originalLabels": [
+      {
+        "label": "Bench press",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Incline dumbbell press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.9a31f41d7887c9e219df99c1"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Cable lateral raise",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.f7ad0a3ab98035dea4b58608"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Triceps pushdown",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.3d18d6eed29e8dfb4edccbcf",
+      "exercise.9a31f41d7887c9e219df99c1",
+      "exercise.f7ad0a3ab98035dea4b58608",
+      "exercise.55c5dd6edcc46c43ce2d0edf"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-011",
+    "sourceTitle": "Gym pull day",
+    "revisedWorkoutId": "BWS-011",
+    "originalLabels": [
+      {
+        "label": "Lat pulldown",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.de2896118f44874eda296dfc"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Seated cable row",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.42e47dbc0deb257398728604"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Chest supported row",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Face pull",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.f41cdeb429e744b7cb6c151d"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell curl",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.de2896118f44874eda296dfc",
+      "exercise.42e47dbc0deb257398728604",
+      "exercise.c24e2e41c5b358d9b789acd4",
+      "exercise.f41cdeb429e744b7cb6c151d",
+      "exercise.de7bd210c6a6908e9a500d53"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-012",
+    "sourceTitle": "Gym leg day",
+    "revisedWorkoutId": "BWS-012",
+    "originalLabels": [
+      {
+        "label": "Squat",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Romanian deadlift",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.5f238ccaee1b13a469ecdfd9"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Leg press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.4b8ea6d1222eeb4e08ab30c0"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Leg curl",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Calf raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.600096d08957b2dcb9fc97ea",
+      "exercise.5f238ccaee1b13a469ecdfd9",
+      "exercise.4b8ea6d1222eeb4e08ab30c0",
+      "exercise.99d18e56b9955f053db33d41",
+      "exercise.ca2bcb6b4d696f82cc62a8d0"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-013",
+    "sourceTitle": "Glute focused resistance",
+    "revisedWorkoutId": "BWS-013",
+    "originalLabels": [
+      {
+        "label": "Hip thrust",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Romanian deadlift",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.5f238ccaee1b13a469ecdfd9"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Bulgarian split squat",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.f1704dbc9a563f08c4fefe68"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Cable hip abduction",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.61a6527dbddaf77de30ac8cd",
+      "exercise.5f238ccaee1b13a469ecdfd9",
+      "exercise.f1704dbc9a563f08c4fefe68",
+      "exercise.656f7f7e245b66fd5aa15499"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-014",
+    "sourceTitle": "Cable upper body",
+    "revisedWorkoutId": "BWS-014",
+    "originalLabels": [
+      {
+        "label": "Cable chest press",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Seated cable row",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.42e47dbc0deb257398728604"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Cable lateral raise",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.f7ad0a3ab98035dea4b58608"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Cable curl",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Triceps pushdown",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c16294d9cb4e9eb8d7c5fc34",
+      "exercise.42e47dbc0deb257398728604",
+      "exercise.f7ad0a3ab98035dea4b58608",
+      "exercise.25b72b71d42fd4e6244fd51b",
+      "exercise.55c5dd6edcc46c43ce2d0edf"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-015",
+    "sourceTitle": "Band full body travel",
+    "revisedWorkoutId": "BWS-015",
+    "originalLabels": [
+      {
+        "label": "Band squat",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Band row",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Band chest press",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Band hip hinge",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Pallof press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.9360606e36648fcf3b581ca6"
+        ],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c1e3c66517d63b27a9fdb8a6",
+      "exercise.28982d97bc816e0f4599dd19",
+      "exercise.327d9e7595358b44de63df97",
+      "exercise.af0ff1a4ac76925d05e0c5cd",
+      "exercise.bffd08929348b05859e01861"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-016",
+    "sourceTitle": "Kettlebell strength foundations",
+    "revisedWorkoutId": "BWS-016",
+    "originalLabels": [
+      {
+        "label": "Kettlebell deadlift",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.985536611fe97e2b30602141"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Goblet squat",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ede77da13c8fe14ce10b70fb"
+        ],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "One arm kettlebell row",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Suitcase carry",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.5f6c9e828919da51ac20ba87"
+        ],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.985536611fe97e2b30602141",
+      "exercise.51045a3c4d862ed93758542f",
+      "exercise.a30a2474fefcade0b5f3e7cf",
+      "exercise.af8cbac1fd64096f786e3761"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-017",
+    "sourceTitle": "Bodyweight full body foundations",
+    "revisedWorkoutId": "BWS-017",
+    "originalLabels": [
+      {
+        "label": "Chair squat",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Incline push up",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.df22d37f49633a11ee8782ab"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Glute bridge",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.c94de413bbc56658f212af54"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Bird dog",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.8cd9ed8234a242ace94f2026"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Calf raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.6ed9f793297628e3fd46580d",
+      "exercise.df22d37f49633a11ee8782ab",
+      "exercise.c94de413bbc56658f212af54",
+      "exercise.8cd9ed8234a242ace94f2026",
+      "exercise.48a45e78d0529dbf59abec62"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-018",
+    "sourceTitle": "Calisthenics pull and push",
+    "revisedWorkoutId": "BWS-018",
+    "originalLabels": [
+      {
+        "label": "Pull up",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.9d5afd54cb3d0ffd86c5fc31"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Push up",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.0e1559233b2e9cd9e23fa0d5"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Inverted row",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Split squat",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Hollow hold",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.9d5afd54cb3d0ffd86c5fc31",
+      "exercise.0e1559233b2e9cd9e23fa0d5",
+      "exercise.4a770227f456bfce2323b1cd",
+      "exercise.6e3ba5d0ad12132c3d9a81de",
+      "exercise.f63d87a89ba841a7fa935fc0"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-019",
+    "sourceTitle": "Seated strength introduction",
+    "revisedWorkoutId": "BWS-019",
+    "originalLabels": [
+      {
+        "label": "Seated dumbbell press",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Seated biceps curl",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Seated knee extension",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Seated march",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.52c05b3808f8f9f25bd0afaf",
+      "exercise.de7bd210c6a6908e9a500d53",
+      "exercise.121e68f87e222fe492a7a226",
+      "exercise.486b7d3f0b6a58b7df5af67a"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-020",
+    "sourceTitle": "Quick office movement break",
+    "revisedWorkoutId": "BWS-020",
+    "originalLabels": [
+      {
+        "label": "Sit to stand",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Wall push up",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Standing march",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Calf raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.6ed9f793297628e3fd46580d",
+      "exercise.df22d37f49633a11ee8782ab",
+      "exercise.c40f949e051c931617d99974",
+      "exercise.8b49aa16e2b59991935e5a67"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-021",
+    "sourceTitle": "Core stability foundations",
+    "revisedWorkoutId": "BWS-021",
+    "originalLabels": [
+      {
+        "label": "Dead bug",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.5870523a3d3a118f53515b15"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Bird dog",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.8cd9ed8234a242ace94f2026"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Side plank from knees",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Glute bridge",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.c94de413bbc56658f212af54"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.5870523a3d3a118f53515b15",
+      "exercise.8cd9ed8234a242ace94f2026",
+      "exercise.c80bf876dd9ec503d72e9cfc",
+      "exercise.c94de413bbc56658f212af54"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-022",
+    "sourceTitle": "Anti rotation and carries",
+    "revisedWorkoutId": "BWS-022",
+    "originalLabels": [
+      {
+        "label": "Pallof press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.9360606e36648fcf3b581ca6"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Suitcase carry",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.5f6c9e828919da51ac20ba87"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dead bug",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.5870523a3d3a118f53515b15"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Side plank",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.11381c867b7a9ceb48307a1f"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.9360606e36648fcf3b581ca6",
+      "exercise.5f6c9e828919da51ac20ba87",
+      "exercise.5870523a3d3a118f53515b15",
+      "exercise.11381c867b7a9ceb48307a1f"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-023",
+    "sourceTitle": "Standing core session",
+    "revisedWorkoutId": "BWS-023",
+    "originalLabels": [
+      {
+        "label": "Standing march",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Standing cross body knee raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Standing side bend",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.8df099a137537fab3bc7f9b5"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Standing balance",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c40f949e051c931617d99974",
+      "exercise.23e4630aae5b2bd01fca3b94",
+      "exercise.8df099a137537fab3bc7f9b5",
+      "exercise.6ed9f793297628e3fd46580d"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-024",
+    "sourceTitle": "Hip mobility basics",
+    "revisedWorkoutId": "BWS-024",
+    "originalLabels": [
+      {
+        "label": "Hip flexor stretch",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.b93b8aef6157757658eb6622"
+        ],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "90 90 hip rotation",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.6246059a323677fb5f3c68b8"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Adductor rock back",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.cba999e7aed7b502f5e0a8e5"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Glute bridge",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.c94de413bbc56658f212af54"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.a685120acc4c1f7e28303cad",
+      "exercise.6246059a323677fb5f3c68b8",
+      "exercise.cba999e7aed7b502f5e0a8e5",
+      "exercise.c94de413bbc56658f212af54"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-025",
+    "sourceTitle": "Shoulder and thoracic mobility",
+    "revisedWorkoutId": "BWS-025",
+    "originalLabels": [
+      {
+        "label": "Wall slide",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Thoracic rotation",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Shoulder circle",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Doorway chest stretch",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.7396ba9e1cf8b6c097e9073a"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.02b24e847689bfdd92186468",
+      "exercise.23e4630aae5b2bd01fca3b94",
+      "exercise.11ed51880be7e5c6f55400a2",
+      "exercise.7396ba9e1cf8b6c097e9073a"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-026",
+    "sourceTitle": "Desk break mobility",
+    "revisedWorkoutId": "BWS-026",
+    "originalLabels": [
+      {
+        "label": "Shoulder roll",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Thoracic rotation",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Standing hip extension",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Calf stretch",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.11ed51880be7e5c6f55400a2",
+      "exercise.23e4630aae5b2bd01fca3b94",
+      "exercise.a3f5b296786bebd2cc25e01f",
+      "exercise.8b49aa16e2b59991935e5a67"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-027",
+    "sourceTitle": "Ankle and lower leg mobility",
+    "revisedWorkoutId": "BWS-027",
+    "originalLabels": [
+      {
+        "label": "Ankle circle",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Knee to wall ankle mobilization",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Calf stretch",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Calf raise",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.486b7d3f0b6a58b7df5af67a",
+      "exercise.fa6ee057be108c6212fc9082",
+      "exercise.8b49aa16e2b59991935e5a67",
+      "exercise.48a45e78d0529dbf59abec62"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-028",
+    "sourceTitle": "Supported balance foundations",
+    "revisedWorkoutId": "BWS-028",
+    "originalLabels": [
+      {
+        "label": "Supported single leg stand",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Tandem stance",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Heel toe walk",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Sit to stand",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c40f949e051c931617d99974",
+      "exercise.48a45e78d0529dbf59abec62",
+      "exercise.ba6e47f1374d2334df10ffdc",
+      "exercise.6ed9f793297628e3fd46580d"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-029",
+    "sourceTitle": "Low impact bodyweight circuit",
+    "revisedWorkoutId": "BWS-029",
+    "originalLabels": [
+      {
+        "label": "March in place",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Chair squat",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Wall push up",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Standing step touch",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c40f949e051c931617d99974",
+      "exercise.6ed9f793297628e3fd46580d",
+      "exercise.df22d37f49633a11ee8782ab",
+      "exercise.37ff20583960759de8bb0200"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-030",
+    "sourceTitle": "Kettlebell conditioning technique",
+    "revisedWorkoutId": "BWS-030",
+    "originalLabels": [
+      {
+        "label": "Kettlebell swing",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.350c19bfc69cf7acf1b52bce"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Goblet squat",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ede77da13c8fe14ce10b70fb"
+        ],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Farmer carry",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.350c19bfc69cf7acf1b52bce",
+      "exercise.51045a3c4d862ed93758542f",
+      "exercise.af8cbac1fd64096f786e3761"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-031",
+    "sourceTitle": "Dumbbell mixed circuit",
+    "revisedWorkoutId": "BWS-031",
+    "originalLabels": [
+      {
+        "label": "Dumbbell squat",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.3eb129163b89edf57a030abe"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Dumbbell row",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Dumbbell floor press",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.43934973c028358e7979cbaf"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Farmer carry",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.3eb129163b89edf57a030abe",
+      "exercise.4dbca541863638e230e641da",
+      "exercise.43934973c028358e7979cbaf",
+      "exercise.1e4235a85d041b9d8f238a03"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-032",
+    "sourceTitle": "Walking pad easy movement",
+    "revisedWorkoutId": "BWS-032",
+    "originalLabels": [
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.37ff20583960759de8bb0200"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-033",
+    "sourceTitle": "Brisk walking intervals",
+    "revisedWorkoutId": "BWS-033",
+    "originalLabels": [
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Brisk walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.8eb005a2efd7bc2ba36c5f1c"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.37ff20583960759de8bb0200",
+      "exercise.8eb005a2efd7bc2ba36c5f1c",
+      "exercise.37ff20583960759de8bb0200"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-034",
+    "sourceTitle": "Treadmill incline walk",
+    "revisedWorkoutId": "BWS-034",
+    "originalLabels": [
+      {
+        "label": "Treadmill walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.c7c425be3fb6c781a2ae236b"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Incline treadmill walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ff5bd186046f94d637dede2a"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Treadmill walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.c7c425be3fb6c781a2ae236b"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c7c425be3fb6c781a2ae236b",
+      "exercise.ff5bd186046f94d637dede2a",
+      "exercise.c7c425be3fb6c781a2ae236b"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-035",
+    "sourceTitle": "Intro walk run intervals",
+    "revisedWorkoutId": "BWS-035",
+    "originalLabels": [
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Running",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.37ff20583960759de8bb0200",
+      "exercise.0dd1ebb4ff63a8432f381b87",
+      "exercise.37ff20583960759de8bb0200"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-036",
+    "sourceTitle": "Easy continuous run",
+    "revisedWorkoutId": "BWS-036",
+    "originalLabels": [
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Running",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.37ff20583960759de8bb0200",
+      "exercise.0dd1ebb4ff63a8432f381b87",
+      "exercise.37ff20583960759de8bb0200"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-037",
+    "sourceTitle": "Stationary bike aerobic base",
+    "revisedWorkoutId": "BWS-037",
+    "originalLabels": [
+      {
+        "label": "Stationary cycling",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ad3bafc6cf6fe76b5f6531d8"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Stationary cycling",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ad3bafc6cf6fe76b5f6531d8"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Stationary cycling",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ad3bafc6cf6fe76b5f6531d8"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.ad3bafc6cf6fe76b5f6531d8",
+      "exercise.ad3bafc6cf6fe76b5f6531d8",
+      "exercise.ad3bafc6cf6fe76b5f6531d8"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-038",
+    "sourceTitle": "Stationary bike intervals",
+    "revisedWorkoutId": "BWS-038",
+    "originalLabels": [
+      {
+        "label": "Stationary cycling",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ad3bafc6cf6fe76b5f6531d8"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Stationary cycling",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ad3bafc6cf6fe76b5f6531d8"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Stationary cycling",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.ad3bafc6cf6fe76b5f6531d8"
+        ],
+        "retainedInRevisedPlan": true
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.ad3bafc6cf6fe76b5f6531d8",
+      "exercise.ad3bafc6cf6fe76b5f6531d8",
+      "exercise.ad3bafc6cf6fe76b5f6531d8"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-039",
+    "sourceTitle": "Rowing technique and endurance",
+    "revisedWorkoutId": "BWS-039",
+    "originalLabels": [
+      {
+        "label": "Indoor rowing",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Indoor rowing",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Indoor rowing",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c57a80d0de83b5ba84d832e7",
+      "exercise.c57a80d0de83b5ba84d832e7",
+      "exercise.c57a80d0de83b5ba84d832e7"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-040",
+    "sourceTitle": "Rowing aerobic intervals",
+    "revisedWorkoutId": "BWS-040",
+    "originalLabels": [
+      {
+        "label": "Indoor rowing",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Indoor rowing",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Indoor rowing",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.c57a80d0de83b5ba84d832e7",
+      "exercise.c57a80d0de83b5ba84d832e7",
+      "exercise.c57a80d0de83b5ba84d832e7"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-041",
+    "sourceTitle": "Elliptical steady session",
+    "revisedWorkoutId": "BWS-041",
+    "originalLabels": [
+      {
+        "label": "Elliptical",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Elliptical",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Elliptical",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.97f2228ba76de0ff90a62865",
+      "exercise.97f2228ba76de0ff90a62865",
+      "exercise.97f2228ba76de0ff90a62865"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-042",
+    "sourceTitle": "Outdoor cycling base",
+    "revisedWorkoutId": "BWS-042",
+    "originalLabels": [
+      {
+        "label": "Cycling",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Cycling",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Cycling",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.a884780ba3d713b1ea9f660b",
+      "exercise.a884780ba3d713b1ea9f660b",
+      "exercise.a884780ba3d713b1ea9f660b"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-043",
+    "sourceTitle": "Pool aerobic intervals",
+    "revisedWorkoutId": "BWS-043",
+    "originalLabels": [
+      {
+        "label": "Swimming",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Swimming",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Swimming",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.e2b3ad274cd7c165fd3452b1",
+      "exercise.e2b3ad274cd7c165fd3452b1",
+      "exercise.e2b3ad274cd7c165fd3452b1"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  },
+  {
+    "sourceCandidateId": "BW-044",
+    "sourceTitle": "Gentle whole body movement",
+    "revisedWorkoutId": "BWS-044",
+    "originalLabels": [
+      {
+        "label": "Walking",
+        "identityMatchStatus": "unique_exact_or_normalized_alias",
+        "candidateCanonicalIds": [
+          "exercise.37ff20583960759de8bb0200"
+        ],
+        "retainedInRevisedPlan": true
+      },
+      {
+        "label": "Shoulder circle",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Hip hinge",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Thoracic rotation",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      },
+      {
+        "label": "Calf stretch",
+        "identityMatchStatus": "unresolved",
+        "candidateCanonicalIds": [],
+        "retainedInRevisedPlan": false
+      }
+    ],
+    "revisedExerciseIds": [
+      "exercise.37ff20583960759de8bb0200",
+      "exercise.11ed51880be7e5c6f55400a2",
+      "exercise.a3f5b296786bebd2cc25e01f",
+      "exercise.23e4630aae5b2bd01fca3b94",
+      "exercise.8b49aa16e2b59991935e5a67"
+    ],
+    "disposition": "Source inspected; explicit editorial rewrite. Unresolved labels are not treated as synonyms. Original draft prescription remains in owner seed file."
+  }
+]

@@ -1,0 +1,1307 @@
+[
+  {
+    "id": "candidate:ingredient:vitamin-a",
+    "name": "Vitamin A",
+    "aliases": [
+      "retinol",
+      "retinyl palmitate",
+      "beta-carotene"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "vision and epithelial differentiation",
+    "dietary_sources": [
+      "liver",
+      "orange vegetables"
+    ],
+    "safety_note": "preformed excess and pregnancy risk; beta-carotene smoker risk",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": "vitamin_a_ug",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:thiamin",
+    "name": "Thiamin",
+    "aliases": [
+      "thiamine hydrochloride",
+      "thiamine mononitrate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "thiamin diphosphate enzyme cofactor",
+    "dietary_sources": [
+      "pork",
+      "whole grains"
+    ],
+    "safety_note": "no established UL is not proof of safety",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:riboflavin",
+    "name": "Riboflavin",
+    "aliases": [
+      "riboflavin",
+      "riboflavin-5-phosphate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "FMN and FAD redox cofactors",
+    "dietary_sources": [
+      "milk",
+      "eggs"
+    ],
+    "safety_note": "limited high-dose safety data",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:niacin",
+    "name": "Niacin",
+    "aliases": [
+      "nicotinic acid",
+      "nicotinamide"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "NAD precursor",
+    "dietary_sources": [
+      "meat",
+      "legumes"
+    ],
+    "safety_note": "form-specific flushing and liver toxicity",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:pantothenate",
+    "name": "Pantothenic acid",
+    "aliases": [
+      "calcium pantothenate",
+      "pantethine"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "coenzyme A precursor",
+    "dietary_sources": [
+      "meat",
+      "whole grains"
+    ],
+    "safety_note": "large amounts may cause diarrhea",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:vitamin-b6",
+    "name": "Vitamin B6",
+    "aliases": [
+      "pyridoxine hydrochloride",
+      "pyridoxal-5-phosphate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "amino acid metabolism cofactor",
+    "dietary_sources": [
+      "poultry",
+      "potatoes"
+    ],
+    "safety_note": "chronic excess neuropathy",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": "vitamin_b6_mg",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:biotin",
+    "name": "Biotin",
+    "aliases": [
+      "D-biotin"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "carboxylase cofactor",
+    "dietary_sources": [
+      "eggs",
+      "nuts"
+    ],
+    "safety_note": "assay interference",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "biotin"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:folate",
+    "name": "Folate",
+    "aliases": [
+      "folic acid",
+      "5-MTHF",
+      "food folate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "one-carbon transfer",
+    "dietary_sources": [
+      "leafy greens",
+      "beans"
+    ],
+    "safety_note": "excess folic acid can obscure B12 deficiency",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": "folate_ug",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:vitamin-b12",
+    "name": "Vitamin B12",
+    "aliases": [
+      "cyanocobalamin",
+      "methylcobalamin",
+      "hydroxocobalamin",
+      "adenosylcobalamin"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "methionine synthase and methylmalonyl-CoA mutase cofactor",
+    "dietary_sources": [
+      "animal foods",
+      "fortified foods"
+    ],
+    "safety_note": "form superiority not established universally",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:vitamin-c",
+    "name": "Vitamin C",
+    "aliases": [
+      "ascorbic acid",
+      "sodium ascorbate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "collagen hydroxylation;redox",
+    "dietary_sources": [
+      "citrus",
+      "peppers"
+    ],
+    "safety_note": "GI upset;stone risk in susceptible people",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:vitamin-d",
+    "name": "Vitamin D",
+    "aliases": [
+      "ergocalciferol",
+      "cholecalciferol"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "calcium homeostasis through VDR signaling",
+    "dietary_sources": [
+      "fatty fish",
+      "fortified foods"
+    ],
+    "safety_note": "excess hypercalcemia",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": "vitamin_d_ug",
+    "source_ids": [
+      "dri"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:vitamin-e",
+    "name": "Vitamin E",
+    "aliases": [
+      "RRR-alpha-tocopherol",
+      "all-rac-alpha-tocopherol"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "lipid antioxidant",
+    "dietary_sources": [
+      "nuts",
+      "seeds"
+    ],
+    "safety_note": "high supplemental intake bleeding concern",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": "vitamin_e_mg",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:vitamin-k",
+    "name": "Vitamin K",
+    "aliases": [
+      "phylloquinone",
+      "menaquinone-4",
+      "menaquinone-7"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "gamma-carboxylation cofactor",
+    "dietary_sources": [
+      "leafy vegetables",
+      "fermented foods"
+    ],
+    "safety_note": "warfarin interaction;do not combine K1 and K2 into K1 field",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": "vitamin_k_ug",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:calcium",
+    "name": "Calcium",
+    "aliases": [
+      "calcium carbonate",
+      "calcium citrate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "bone mineral;cell signaling",
+    "dietary_sources": [
+      "dairy",
+      "fortified foods"
+    ],
+    "safety_note": "absorption interactions;excess risk",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:magnesium",
+    "name": "Magnesium",
+    "aliases": [
+      "magnesium citrate",
+      "magnesium oxide",
+      "magnesium bisglycinate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "ATP-associated enzymatic reactions",
+    "dietary_sources": [
+      "nuts",
+      "legumes"
+    ],
+    "safety_note": "diarrhea;renal impairment toxicity risk",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": "magnesium_mg",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:zinc",
+    "name": "Zinc",
+    "aliases": [
+      "zinc gluconate",
+      "zinc sulfate",
+      "zinc picolinate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "enzyme cofactor;transcription",
+    "dietary_sources": [
+      "meat",
+      "legumes"
+    ],
+    "safety_note": "chronic excess impairs copper status",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": "zinc_mg",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:copper",
+    "name": "Copper",
+    "aliases": [
+      "copper gluconate",
+      "copper sulfate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "oxidase cofactor",
+    "dietary_sources": [
+      "shellfish",
+      "nuts"
+    ],
+    "safety_note": "excess liver toxicity",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:iron",
+    "name": "Iron",
+    "aliases": [
+      "ferrous sulfate",
+      "ferrous fumarate",
+      "ferrous bisglycinate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "oxygen transport;electron transfer",
+    "dietary_sources": [
+      "meat",
+      "beans"
+    ],
+    "safety_note": "overload;acute poisoning risk",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": "iron_mg",
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:selenium",
+    "name": "Selenium",
+    "aliases": [
+      "selenomethionine",
+      "sodium selenite"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "selenoproteins",
+    "dietary_sources": [
+      "Brazil nuts",
+      "seafood"
+    ],
+    "safety_note": "selenosis from excess",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:iodine",
+    "name": "Iodine",
+    "aliases": [
+      "potassium iodide",
+      "potassium iodate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "thyroid hormone substrate",
+    "dietary_sources": [
+      "iodized salt",
+      "seafood"
+    ],
+    "safety_note": "excess can disrupt thyroid function",
+    "native_unit": "ug",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:manganese",
+    "name": "Manganese",
+    "aliases": [
+      "manganese sulfate",
+      "manganese gluconate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "enzyme cofactor",
+    "dietary_sources": [
+      "whole grains",
+      "nuts"
+    ],
+    "safety_note": "excess neurotoxicity",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:sodium",
+    "name": "Sodium",
+    "aliases": [
+      "sodium chloride",
+      "sodium citrate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "extracellular fluid and electrical gradients",
+    "dietary_sources": [
+      "salt",
+      "processed foods"
+    ],
+    "safety_note": "excess blood pressure risk",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "dri"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:potassium",
+    "name": "Potassium",
+    "aliases": [
+      "potassium chloride",
+      "potassium citrate"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "membrane potential",
+    "dietary_sources": [
+      "beans",
+      "potatoes"
+    ],
+    "safety_note": "hyperkalemia in susceptible patients",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:choline",
+    "name": "Choline",
+    "aliases": [
+      "choline bitartrate",
+      "phosphatidylcholine",
+      "alpha-GPC"
+    ],
+    "batch": "PHARMA-001",
+    "physiological_role": "phospholipid and acetylcholine precursor",
+    "dietary_sources": [
+      "eggs",
+      "soy"
+    ],
+    "safety_note": "compound mass not choline mass",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:creatine",
+    "name": "Creatine",
+    "aliases": [
+      "creatine monohydrate",
+      "creatine hydrochloride"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "phosphocreatine energy buffering",
+    "dietary_sources": [
+      "meat",
+      "fish"
+    ],
+    "safety_note": "water mass changes;form equivalence uncertain",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "exercise"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:whey",
+    "name": "Whey protein",
+    "aliases": [
+      "concentrate",
+      "isolate",
+      "hydrolysate"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "dietary essential amino acids",
+    "dietary_sources": [
+      "milk"
+    ],
+    "safety_note": "milk allergy;protein vs powder mass",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "exercise"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:casein",
+    "name": "Casein",
+    "aliases": [
+      "micellar casein",
+      "caseinate"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "dietary amino acids",
+    "dietary_sources": [
+      "milk"
+    ],
+    "safety_note": "milk allergy",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "exercise"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:leucine",
+    "name": "Leucine",
+    "aliases": [
+      "L-leucine"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "amino acid signaling and protein substrate",
+    "dietary_sources": [
+      "protein foods"
+    ],
+    "safety_note": "isolated leucine not complete protein",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "exercise"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:glutamine",
+    "name": "Glutamine",
+    "aliases": [
+      "L-glutamine"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "nitrogen transport and cellular substrate",
+    "dietary_sources": [
+      "protein foods"
+    ],
+    "safety_note": "clinical benefit indication-specific",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "exercise"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:glycine",
+    "name": "Glycine",
+    "aliases": [
+      "glycine"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "protein and glutathione precursor",
+    "dietary_sources": [
+      "protein foods"
+    ],
+    "safety_note": "clinical effects insufficiently characterized",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:citrulline",
+    "name": "Citrulline",
+    "aliases": [
+      "L-citrulline",
+      "citrulline malate"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "arginine precursor",
+    "dietary_sources": [
+      "watermelon"
+    ],
+    "safety_note": "malate mixture ratio not assumed",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "exercise"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:beta-alanine",
+    "name": "Beta-alanine",
+    "aliases": [
+      "beta-alanine"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "carnosine precursor",
+    "dietary_sources": [
+      "meat"
+    ],
+    "safety_note": "paresthesia",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "exercise"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:epa",
+    "name": "EPA",
+    "aliases": [
+      "free fatty acid",
+      "ethyl ester",
+      "triglyceride-bound"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "lipid mediator precursor",
+    "dietary_sources": [
+      "fatty fish"
+    ],
+    "safety_note": "oil mass not EPA mass",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:dha",
+    "name": "DHA",
+    "aliases": [
+      "free fatty acid",
+      "ethyl ester",
+      "triglyceride-bound"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "membrane lipid component",
+    "dietary_sources": [
+      "fatty fish"
+    ],
+    "safety_note": "oil mass not DHA mass",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:ala",
+    "name": "Alpha-linolenic acid",
+    "aliases": [
+      "ALA"
+    ],
+    "batch": "PHARMA-002",
+    "physiological_role": "essential omega-3 fatty acid",
+    "dietary_sources": [
+      "flax",
+      "walnuts"
+    ],
+    "safety_note": "limited conversion to EPA and DHA",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "ods"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:inulin",
+    "name": "Inulin",
+    "aliases": [
+      "chicory inulin"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "fermentable fructan",
+    "dietary_sources": [
+      "chicory",
+      "onions"
+    ],
+    "safety_note": "gas and bloating;individual response varies",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:phgg",
+    "name": "Partially hydrolyzed guar gum",
+    "aliases": [
+      "PHGG"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "fermentable soluble fiber",
+    "dietary_sources": [
+      "guar seed derived"
+    ],
+    "safety_note": "not equivalent to unhydrolyzed guar gum",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:resistant-starch",
+    "name": "Resistant starch",
+    "aliases": [
+      "RS1",
+      "RS2",
+      "RS3",
+      "RS4",
+      "RS5"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "microbial fermentation substrate",
+    "dietary_sources": [
+      "legumes",
+      "cooled starch foods"
+    ],
+    "safety_note": "type and preparation affect exposure",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:psyllium",
+    "name": "Psyllium",
+    "aliases": [
+      "Plantago ovata husk"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "viscous fiber",
+    "dietary_sources": [
+      "psyllium husk"
+    ],
+    "safety_note": "swallowing and obstruction risk with inadequate fluid",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:acacia",
+    "name": "Acacia fiber",
+    "aliases": [
+      "gum arabic"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "fermentable fiber",
+    "dietary_sources": [
+      "Acacia exudate"
+    ],
+    "safety_note": "GI tolerance varies",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:s-boulardii",
+    "name": "Saccharomyces boulardii",
+    "aliases": [
+      "S. cerevisiae var. boulardii"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "live yeast exposure",
+    "dietary_sources": [
+      "not assumed dietary source"
+    ],
+    "safety_note": "fungemia concern in vulnerable patients;strain required",
+    "native_unit": "CFU",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "probiotic"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:lgg",
+    "name": "Lacticaseibacillus rhamnosus GG",
+    "aliases": [
+      "Lactobacillus rhamnosus GG",
+      "ATCC 53103"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "live bacterial exposure",
+    "dietary_sources": [
+      "strain-specific preparations"
+    ],
+    "safety_note": "do not generalize across strains;vulnerable host risk",
+    "native_unit": "CFU",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "probiotic"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:bromelain",
+    "name": "Bromelain",
+    "aliases": [
+      "stem bromelain",
+      "fruit bromelain"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "proteolytic enzyme preparation",
+    "dietary_sources": [
+      "pineapple"
+    ],
+    "safety_note": "activity and mass distinct;allergy concern",
+    "native_unit": "activity",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:nattokinase",
+    "name": "Nattokinase",
+    "aliases": [
+      "subtilisin NAT"
+    ],
+    "batch": "PHARMA-003",
+    "physiological_role": "proteolytic enzyme preparation",
+    "dietary_sources": [
+      "natto"
+    ],
+    "safety_note": "bleeding concern;clinical interaction strength unresolved",
+    "native_unit": "FU",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:collagen",
+    "name": "Collagen peptides",
+    "aliases": [
+      "hydrolyzed collagen"
+    ],
+    "batch": "PHARMA-004",
+    "physiological_role": "peptide and amino acid substrate",
+    "dietary_sources": [
+      "animal connective tissue"
+    ],
+    "safety_note": "not nutritionally equivalent to complete protein",
+    "native_unit": "g",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:coq10",
+    "name": "Coenzyme Q10",
+    "aliases": [
+      "ubiquinone",
+      "ubiquinol"
+    ],
+    "batch": "PHARMA-004",
+    "physiological_role": "mitochondrial electron transport",
+    "dietary_sources": [
+      "meat",
+      "fish"
+    ],
+    "safety_note": "clinical outcome and form evidence variable",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:curcumin",
+    "name": "Curcumin",
+    "aliases": [
+      "curcumin",
+      "curcuminoid extract"
+    ],
+    "batch": "PHARMA-004",
+    "physiological_role": "polyphenolic compound",
+    "dietary_sources": [
+      "turmeric"
+    ],
+    "safety_note": "enhanced-bioavailability preparations linked to liver injury concern",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [
+      "turmeric"
+    ],
+    "source_resolution": "reference_level_not_claim_audited",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:berberine",
+    "name": "Berberine",
+    "aliases": [
+      "berberine chloride"
+    ],
+    "batch": "PHARMA-004",
+    "physiological_role": "isoquinoline alkaloid",
+    "dietary_sources": [
+      "Berberis species"
+    ],
+    "safety_note": "interaction and pregnancy concerns require review",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:quercetin",
+    "name": "Quercetin",
+    "aliases": [
+      "quercetin aglycone",
+      "quercetin glycosides"
+    ],
+    "batch": "PHARMA-004",
+    "physiological_role": "flavonol",
+    "dietary_sources": [
+      "onions",
+      "apples"
+    ],
+    "safety_note": "form-specific exposure;clinical benefit uncertain",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  },
+  {
+    "id": "candidate:ingredient:nac",
+    "name": "N-acetylcysteine",
+    "aliases": [
+      "NAC",
+      "acetylcysteine"
+    ],
+    "batch": "PHARMA-004",
+    "physiological_role": "cysteine precursor;thiol chemistry",
+    "dietary_sources": [
+      "not a standard dietary nutrient"
+    ],
+    "safety_note": "drug and supplement indications must remain separate",
+    "native_unit": "mg",
+    "bloom_nutrient_key_candidate": null,
+    "source_ids": [],
+    "source_resolution": "unverified_candidate",
+    "studied_quantity": null,
+    "studied_duration": null,
+    "clinical_effectiveness": null,
+    "contradictory_evidence": null,
+    "review_status": "candidate",
+    "consumer_eligible": false
+  }
+]

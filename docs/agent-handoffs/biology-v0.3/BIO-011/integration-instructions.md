@@ -1,0 +1,2 @@
+# Integration
+Run node benchmark-runner.mjs from this directory to reproduce numerical checks, compare to benchmark-results.json. Keep source model identifiers and units. Reconcile taxonomy and media before community modeling. Use infeasible status to abstain; do not force predictions. Reference-model outputs are not measured biological activity. No integration or deployment until independent review.

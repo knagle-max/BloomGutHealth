@@ -1,0 +1,37 @@
+{
+  "release": "biology-v0.3",
+  "status": "research artifacts; no production activation",
+  "packages": [
+    {
+      "id": "BIO-007",
+      "path": "BIO-007/manifest.json",
+      "reactions": 577,
+      "entities": 1700,
+      "relationships": 1972,
+      "evidence": 41
+    },
+    {
+      "id": "BIO-010",
+      "path": "BIO-010/manifest.json",
+      "species": 14802,
+      "externalMetadataRows": {
+        "agora2": 7302,
+        "uhgg": 4744
+      },
+      "rawSnapshot": "source-snapshots/madin-2020/manifest.json"
+    },
+    {
+      "id": "BIO-011",
+      "path": "BIO-011/manifest.json",
+      "numericalChecksPassed": 7,
+      "numericalChecks": 7,
+      "externalBenchmark": "BIO-011/experimental-benchmark-results.json"
+    }
+  ],
+  "sourceVerification": "source-snapshots/verification.json",
+  "priorPackages": [
+    "../scfa-v0.1/scfa-package.json",
+    "../biology-v0.2/"
+  ],
+  "limits": "Full taxonomy/genome/protein and microbial reconstruction downloads, rights reconciliation, canonical mapping, whole-model optimization and prospective clinical validation remain outstanding. No report-derived records exported."
+}

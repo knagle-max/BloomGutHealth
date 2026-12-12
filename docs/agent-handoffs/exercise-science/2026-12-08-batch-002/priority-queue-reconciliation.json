@@ -1,0 +1,1210 @@
+[
+  {
+    "sourceIndex": 0,
+    "name": "Cable chest fly",
+    "canonicalExerciseId": "exercise.8ac42148eee9a91f56437262",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 1,
+    "name": "Dumbbell chest fly",
+    "canonicalExerciseId": "exercise.dfb26bcbf94a25b0f8dcfa46",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 2,
+    "name": "High-to-low cable fly",
+    "canonicalExerciseId": "exercise.0ef092674b2f069a92660eb7",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 3,
+    "name": "Incline dumbbell chest fly",
+    "canonicalExerciseId": "exercise.53cf4f034c23871dcd737463",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 4,
+    "name": "Low-to-high cable fly",
+    "canonicalExerciseId": "exercise.d2095cba3a2cfef6edfb2107",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 5,
+    "name": "Machine chest fly",
+    "canonicalExerciseId": "exercise.f39d1a1e14b16570124ef8a7",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 6,
+    "name": "Pec deck fly",
+    "canonicalExerciseId": "exercise.fba3377f72c13dec44622774",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 7,
+    "name": "Resistance-band chest fly",
+    "canonicalExerciseId": "exercise.dbcad9f040d6407b6a84c9ec",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 8,
+    "name": "Barbell thruster",
+    "canonicalExerciseId": "exercise.c3eae1e0221300866cb9c4cc",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 9,
+    "name": "Cable lateral raise",
+    "canonicalExerciseId": "exercise.f7ad0a3ab98035dea4b58608",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 10,
+    "name": "Dumbbell lateral raise",
+    "canonicalExerciseId": "exercise.3e344b2588a75bfe2165be39",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 11,
+    "name": "Dumbbell thruster",
+    "canonicalExerciseId": "exercise.b54cb63dd5212dbb881e5745",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 12,
+    "name": "Kettlebell thruster",
+    "canonicalExerciseId": "exercise.9e376c1c2aaced41b66d5979",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 13,
+    "name": "Leaning cable lateral raise",
+    "canonicalExerciseId": "exercise.7a77575d161906624936460d",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 14,
+    "name": "Machine lateral raise",
+    "canonicalExerciseId": "exercise.2cc4e0992c43cf767a992b99",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 15,
+    "name": "Resistance-band lateral raise",
+    "canonicalExerciseId": "exercise.737f3baf751898a0edacd118",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 16,
+    "name": "Seated dumbbell lateral raise",
+    "canonicalExerciseId": "exercise.3c501fa045eb4a17c1ae70ac",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 17,
+    "name": "Bent-over dumbbell reverse fly",
+    "canonicalExerciseId": "exercise.b882a2a6307de04262ac4b94",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 18,
+    "name": "Cable reverse fly",
+    "canonicalExerciseId": "exercise.04e8f817fc19bd861d3cf6e9",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 19,
+    "name": "Reverse dumbbell fly",
+    "canonicalExerciseId": "exercise.b073aefd9753b89cdf0cc44c",
+    "originalFlags": "Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 20,
+    "name": "Snatch-grip deadlift",
+    "canonicalExerciseId": "exercise.e67c65a734ef3ab4e2c8ca1f",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 21,
+    "name": "Copenhagen plank",
+    "canonicalExerciseId": "exercise.70d2a3bf23644f3808f09496",
+    "originalFlags": "Need exact pose-specific anatomy review before scientific approval",
+    "triage": "pose_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 22,
+    "name": "Machine hip adduction",
+    "canonicalExerciseId": "exercise.bc2527d19528ca0c93f99da9",
+    "originalFlags": "Need exact pose-specific anatomy review before scientific approval",
+    "triage": "pose_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 23,
+    "name": "Aerobic dance",
+    "canonicalExerciseId": "exercise.7817b0137eaf06e760c84277",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 24,
+    "name": "Agility ladder run",
+    "canonicalExerciseId": "exercise.06477219a117b709e392f05c",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 25,
+    "name": "Air bike",
+    "canonicalExerciseId": "exercise.ba0c84900bde525037ed1048",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 26,
+    "name": "Battle ropes alternating waves",
+    "canonicalExerciseId": "exercise.a7e81bf39d666d99e96f67d9",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 27,
+    "name": "Battle ropes double waves",
+    "canonicalExerciseId": "exercise.e58386ca7f16b18df7c71aff",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 28,
+    "name": "Bear crawl locomotion",
+    "canonicalExerciseId": "exercise.13078111dd1aa9c99efb5a71",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 29,
+    "name": "Boxing bag intervals",
+    "canonicalExerciseId": "exercise.a7d475279cc6348e313d2892",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 30,
+    "name": "Brisk walking",
+    "canonicalExerciseId": "exercise.8eb005a2efd7bc2ba36c5f1c",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 31,
+    "name": "Burpee",
+    "canonicalExerciseId": "exercise.866cce6b2d0051d0ab8623dd",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 32,
+    "name": "Butt kicks",
+    "canonicalExerciseId": "exercise.25dbde5bf2626e0aecd913f5",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 33,
+    "name": "Canoeing",
+    "canonicalExerciseId": "exercise.87ce4b3879b2cc466af77da8",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 34,
+    "name": "Carioca drill",
+    "canonicalExerciseId": "exercise.1245773be33b291791ecc61e",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 35,
+    "name": "Cross-country skiing",
+    "canonicalExerciseId": "exercise.1cc574356ca142c42f0cf0ea",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 36,
+    "name": "Dance cardio",
+    "canonicalExerciseId": "exercise.44d77a98269747f27ecd5b9d",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 37,
+    "name": "Double-under jump rope",
+    "canonicalExerciseId": "exercise.270f8fb039db7a05f8556537",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 38,
+    "name": "Easy jogging",
+    "canonicalExerciseId": "exercise.0dd1ebb4ff63a8432f381b87",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 39,
+    "name": "Elliptical trainer",
+    "canonicalExerciseId": "exercise.97f2228ba76de0ff90a62865",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 40,
+    "name": "High knees",
+    "canonicalExerciseId": "exercise.56c4ee71143f46287c5cd1c8",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 41,
+    "name": "Hiking stairs",
+    "canonicalExerciseId": "exercise.cb201fa453e15bdd7c4b3e9f",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 42,
+    "name": "Hill sprinting",
+    "canonicalExerciseId": "exercise.37640fc67dd5085f5ea09dba",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 43,
+    "name": "Hill walking",
+    "canonicalExerciseId": "exercise.aea56d94d2dda5f581a22398",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 44,
+    "name": "Ice skating",
+    "canonicalExerciseId": "exercise.603623cf30a3099d078e724a",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 45,
+    "name": "Incline treadmill walking",
+    "canonicalExerciseId": "exercise.ff5bd186046f94d637dede2a",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 46,
+    "name": "Indoor cycling",
+    "canonicalExerciseId": "exercise.90f9aacb3e1c43a0faef49c2",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 47,
+    "name": "Inline skating",
+    "canonicalExerciseId": "exercise.fe206cb9c47be1e135a90c06",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 48,
+    "name": "Interval running",
+    "canonicalExerciseId": "exercise.21fa30a1589707fd0c094bc2",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 49,
+    "name": "Jogging in place",
+    "canonicalExerciseId": "exercise.7983ff64cbb230872129cbe8",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 50,
+    "name": "Jump rope",
+    "canonicalExerciseId": "exercise.cea5e81d207328fd27ee54f5",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 51,
+    "name": "Kayaking",
+    "canonicalExerciseId": "exercise.b60fc8cea67f6b80ecbbd53b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 52,
+    "name": "Lateral quick steps",
+    "canonicalExerciseId": "exercise.4a31a53f46b8676e13ac76cb",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 53,
+    "name": "Low-impact aerobics",
+    "canonicalExerciseId": "exercise.644e88fc395ba1a506d2512a",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 54,
+    "name": "Marching in place",
+    "canonicalExerciseId": "exercise.c40f949e051c931617d99974",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 55,
+    "name": "Mountain climber",
+    "canonicalExerciseId": "exercise.08cd011f617f2026410ecfd6",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 56,
+    "name": "Nordic walking",
+    "canonicalExerciseId": "exercise.70a1df3a5b8e33f3a7c3f86d",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 57,
+    "name": "Open-water swimming",
+    "canonicalExerciseId": "exercise.5448aea43b036baee6ed8e85",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 58,
+    "name": "Outdoor hiking",
+    "canonicalExerciseId": "exercise.ffd0348459a36f3f688a3334",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 59,
+    "name": "Outdoor running",
+    "canonicalExerciseId": "exercise.0abfc69410035bd23efae959",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 60,
+    "name": "Paddleboarding",
+    "canonicalExerciseId": "exercise.2d540bcebb6c9f24101f84d3",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 61,
+    "name": "Pool walking",
+    "canonicalExerciseId": "exercise.480910e503d5c52ef4e35b0a",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 62,
+    "name": "Power walking",
+    "canonicalExerciseId": "exercise.16e4b5d4125015008edd1a97",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 63,
+    "name": "Recumbent cycling",
+    "canonicalExerciseId": "exercise.8e96d671b87b2ceaaf98bc07",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 64,
+    "name": "Road cycling",
+    "canonicalExerciseId": "exercise.a884780ba3d713b1ea9f660b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 65,
+    "name": "Roller skiing",
+    "canonicalExerciseId": "exercise.d963ccb9137a943b97a0dc04",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 66,
+    "name": "Rowing ergometer",
+    "canonicalExerciseId": "exercise.c57a80d0de83b5ba84d832e7",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 67,
+    "name": "Rucking",
+    "canonicalExerciseId": "exercise.1b64ffcca6820666bc64fe9a",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 68,
+    "name": "Shadow boxing",
+    "canonicalExerciseId": "exercise.909f9215ad627b837033c4df",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 69,
+    "name": "Side shuffle",
+    "canonicalExerciseId": "exercise.f62889e252106263bd50849b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 70,
+    "name": "Skate skiing",
+    "canonicalExerciseId": "exercise.6fc616c65664afbf0c56792c",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 71,
+    "name": "Ski ergometer",
+    "canonicalExerciseId": "exercise.e4a7a2948efdc5023f97ef74",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 72,
+    "name": "Spin class",
+    "canonicalExerciseId": "exercise.ac74c625f0202c974eb3bece",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 73,
+    "name": "Stair climbing",
+    "canonicalExerciseId": "exercise.5b4d925e64fe24a99f0e5683",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 74,
+    "name": "Stair stepper",
+    "canonicalExerciseId": "exercise.6809107cbd6d79cd676dd1b6",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 75,
+    "name": "Stationary cycling",
+    "canonicalExerciseId": "exercise.ad3bafc6cf6fe76b5f6531d8",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 76,
+    "name": "Step aerobics",
+    "canonicalExerciseId": "exercise.b60a88588185bd25a162777f",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 77,
+    "name": "Swimming backstroke",
+    "canonicalExerciseId": "exercise.548eb495212d62540bed6895",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 78,
+    "name": "Swimming breaststroke",
+    "canonicalExerciseId": "exercise.28c83ac31d2b335f30088113",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 79,
+    "name": "Swimming butterfly",
+    "canonicalExerciseId": "exercise.8ac48431f931f419caf21960",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 80,
+    "name": "Swimming freestyle",
+    "canonicalExerciseId": "exercise.e2b3ad274cd7c165fd3452b1",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 81,
+    "name": "Tempo running",
+    "canonicalExerciseId": "exercise.b1486130dcd86917cb0faed8",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 82,
+    "name": "Track sprinting",
+    "canonicalExerciseId": "exercise.0b5ef276e28293757f213d1b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 83,
+    "name": "Trail running",
+    "canonicalExerciseId": "exercise.f0a7b019d23b2f8c638714c5",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 84,
+    "name": "Treadmill running",
+    "canonicalExerciseId": "exercise.c15bde0ef37dccd71485bfd9",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 85,
+    "name": "Treadmill walking",
+    "canonicalExerciseId": "exercise.c7c425be3fb6c781a2ae236b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 86,
+    "name": "Upright exercise bike",
+    "canonicalExerciseId": "exercise.d7eac58693251577cea9494f",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 87,
+    "name": "Walking",
+    "canonicalExerciseId": "exercise.37ff20583960759de8bb0200",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 88,
+    "name": "Water aerobics",
+    "canonicalExerciseId": "exercise.be52ed8cd337ecf4ba622adc",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 89,
+    "name": "Water rowing",
+    "canonicalExerciseId": "exercise.100d718213d984eb1652ca15",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 90,
+    "name": "Weighted-vest walking",
+    "canonicalExerciseId": "exercise.a80a00263e803730266572fe",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 91,
+    "name": "Zumba class",
+    "canonicalExerciseId": "exercise.ad52760791577b35610566a3",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 92,
+    "name": "Arm circles",
+    "canonicalExerciseId": "exercise.b7133975ed898c9b993453b3",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Need exact pose-specific anatomy review before scientific approval",
+    "triage": "pose_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 93,
+    "name": "Band external rotation",
+    "canonicalExerciseId": "exercise.88824f883715555adf0876f3",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 94,
+    "name": "Band internal rotation",
+    "canonicalExerciseId": "exercise.565ebdd111a9927897bc4033",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 95,
+    "name": "Cross-body shoulder stretch",
+    "canonicalExerciseId": "exercise.ef5c96adf0a2d7ad4d2a63c5",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 96,
+    "name": "Doorway chest stretch",
+    "canonicalExerciseId": "exercise.7396ba9e1cf8b6c097e9073a",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 97,
+    "name": "Overhead triceps stretch",
+    "canonicalExerciseId": "exercise.fea93ef58b295c1202508534",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 98,
+    "name": "Prone shoulder extension stretch",
+    "canonicalExerciseId": "exercise.14909ca41389c0b4391f3873",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 99,
+    "name": "Scapular push-up",
+    "canonicalExerciseId": "exercise.4ed250c40aa90d5ff1823bc1",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 100,
+    "name": "Scapular wall slide",
+    "canonicalExerciseId": "exercise.02b24e847689bfdd92186468",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 101,
+    "name": "Shoulder CARs",
+    "canonicalExerciseId": "exercise.512e1e6463ced10b050689c4",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 102,
+    "name": "Shoulder circles",
+    "canonicalExerciseId": "exercise.11ed51880be7e5c6f55400a2",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Need exact pose-specific anatomy review before scientific approval",
+    "triage": "pose_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 103,
+    "name": "Shoulder dislocates with band",
+    "canonicalExerciseId": "exercise.b2710cac06dd222e15b4ff29",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 104,
+    "name": "Side-lying shoulder external rotation",
+    "canonicalExerciseId": "exercise.975b57cf44a5da2850c2ca0d",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 105,
+    "name": "Sleeper stretch",
+    "canonicalExerciseId": "exercise.872f343f331bb88b8e65b749",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Need exact pose-specific anatomy review before scientific approval",
+    "triage": "pose_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 106,
+    "name": "Wall angels",
+    "canonicalExerciseId": "exercise.4eb4a23bebb7d2f78378faf0",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 107,
+    "name": "Wall shoulder flexion slide",
+    "canonicalExerciseId": "exercise.5e4fb7b1c4876ab4d912ac46",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 108,
+    "name": "90/90 hip rotation",
+    "canonicalExerciseId": "exercise.6246059a323677fb5f3c68b8",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 109,
+    "name": "90/90 hip switches",
+    "canonicalExerciseId": "exercise.fe3b56a1e6dee740b9f4c987",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 110,
+    "name": "Adductor rock-back",
+    "canonicalExerciseId": "exercise.cba999e7aed7b502f5e0a8e5",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 111,
+    "name": "Butterfly stretch",
+    "canonicalExerciseId": "exercise.7044e2d108a5879f9ac31aad",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence | Movement taxonomy limitation: selected nearest allowed enum, not equivalent to true mechanical action",
+    "triage": "movement_classification_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 112,
+    "name": "Couch stretch",
+    "canonicalExerciseId": "exercise.b24a8e117eb3ce72858d7fb6",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 113,
+    "name": "Dowel hip hinge drill",
+    "canonicalExerciseId": "exercise.963f654361f9bf08c069f840",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 114,
+    "name": "Figure-four stretch",
+    "canonicalExerciseId": "exercise.f340ea4b216ca5cf7f74ab14",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 115,
+    "name": "Frog stretch",
+    "canonicalExerciseId": "exercise.6bfb727c8bc7eaf0464ecd76",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 116,
+    "name": "Half-kneeling hip flexor stretch",
+    "canonicalExerciseId": "exercise.a685120acc4c1f7e28303cad",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 117,
+    "name": "Hip flexor stretch",
+    "canonicalExerciseId": "exercise.b93b8aef6157757658eb6622",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 118,
+    "name": "Pigeon pose",
+    "canonicalExerciseId": "exercise.51e1eaffd31820069a89bd18",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 119,
+    "name": "Prone quadriceps stretch",
+    "canonicalExerciseId": "exercise.a5f28c1e136a4d67d04cd44b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 120,
+    "name": "Seated hamstring stretch",
+    "canonicalExerciseId": "exercise.2a694d2667c9b3b0dda6987a",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 121,
+    "name": "Standing hamstring stretch",
+    "canonicalExerciseId": "exercise.b8f29916854341646b2efb3b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 122,
+    "name": "Standing hip hinge drill",
+    "canonicalExerciseId": "exercise.a3f5b296786bebd2cc25e01f",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 123,
+    "name": "Standing quadriceps stretch",
+    "canonicalExerciseId": "exercise.9526611eba538ce156f5ab22",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 124,
+    "name": "Supine hamstring strap stretch",
+    "canonicalExerciseId": "exercise.00718870c84981c335a403c7",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 125,
+    "name": "Supine piriformis stretch",
+    "canonicalExerciseId": "exercise.d95051dceb876358279e0516",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 126,
+    "name": "Cat-cow",
+    "canonicalExerciseId": "exercise.d588cb21955b4476d767f6d4",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 127,
+    "name": "Child's pose",
+    "canonicalExerciseId": "exercise.43ca17117c2ed5a502f5ddc0",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 128,
+    "name": "Cobra stretch",
+    "canonicalExerciseId": "exercise.7d3bb307d341f3c6e3e4af27",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 129,
+    "name": "Double knee-to-chest",
+    "canonicalExerciseId": "exercise.14fee4f1965964eb97f263ac",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 130,
+    "name": "Pelvic tilt",
+    "canonicalExerciseId": "exercise.80ceb5ce4b4b1013fc07ec4f",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 131,
+    "name": "Quadruped thoracic rotation",
+    "canonicalExerciseId": "exercise.db5e24ba6fc775b1468bb606",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 132,
+    "name": "Seated spinal twist",
+    "canonicalExerciseId": "exercise.57c8bb1c1862b3ca15a16848",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 133,
+    "name": "Segmental cat-camel",
+    "canonicalExerciseId": "exercise.b71948868753f1af322df03f",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 134,
+    "name": "Sphinx pose",
+    "canonicalExerciseId": "exercise.6e6f068f434723ac27317d01",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 135,
+    "name": "Standing back extension mobility",
+    "canonicalExerciseId": "exercise.82a85d4b9f7f8be0f4a67af1",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 136,
+    "name": "Standing side bend",
+    "canonicalExerciseId": "exercise.8df099a137537fab3bc7f9b5",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 137,
+    "name": "Standing thoracic rotation",
+    "canonicalExerciseId": "exercise.23e4630aae5b2bd01fca3b94",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 138,
+    "name": "Supine knee-to-chest",
+    "canonicalExerciseId": "exercise.a2057cf7f42cd761bc6c28f9",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 139,
+    "name": "Supine spinal twist",
+    "canonicalExerciseId": "exercise.1729502e8edf2e3216a3438b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 140,
+    "name": "Thoracic extension on foam roller",
+    "canonicalExerciseId": "exercise.130b8233ce4af55fc8944bf8",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 141,
+    "name": "Thoracic open book",
+    "canonicalExerciseId": "exercise.cea6f9bf3d14f3760acba117",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 142,
+    "name": "Thread-the-needle stretch",
+    "canonicalExerciseId": "exercise.b483f137eb45e4ef6ccf3a8b",
+    "originalFlags": "Pattern-level generic muscle involvement; verify actual sport/pose and remove implied ranking if no applicable evidence",
+    "triage": "withhold_ranked_attribution_until_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 143,
+    "name": "Box jump",
+    "canonicalExerciseId": "exercise.27936c26a96dc692c2494250",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 144,
+    "name": "Dumbbell snatch",
+    "canonicalExerciseId": "exercise.9659c3890b8238589a6a539b",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 145,
+    "name": "Hang power clean",
+    "canonicalExerciseId": "exercise.9acafeaa2ec4a111e664b90a",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 146,
+    "name": "Hang power snatch",
+    "canonicalExerciseId": "exercise.dc4fc3c858e77c15e39b3d18",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 147,
+    "name": "Kettlebell clean",
+    "canonicalExerciseId": "exercise.1862e4ea36f68e62b5de9c47",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 148,
+    "name": "Kettlebell snatch",
+    "canonicalExerciseId": "exercise.00c2c84824552506971df4ea",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 149,
+    "name": "Power clean",
+    "canonicalExerciseId": "exercise.69c8345dd0461efaf377e4fd",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  },
+  {
+    "sourceIndex": 150,
+    "name": "Power snatch",
+    "canonicalExerciseId": "exercise.f717f6a6322ea53ffad56af2",
+    "originalFlags": "Multi-phase exercise: single movement pattern is an approximation",
+    "triage": "phase_specific_review",
+    "status": "triage_only_not_accepted"
+  }
+]

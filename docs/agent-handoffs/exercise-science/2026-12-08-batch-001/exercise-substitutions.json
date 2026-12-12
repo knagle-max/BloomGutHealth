@@ -1,0 +1,177 @@
+[
+  {
+    "from": "exercise.3d18d6eed29e8dfb4edccbcf",
+    "to": "exercise.f9e1f8613a4d18773045cc6d",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Grip and arch change shoulder demand; use safeties.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.f9e1f8613a4d18773045cc6d",
+    "to": "exercise.3d18d6eed29e8dfb4edccbcf",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Independent loads require control; no fixed bar equivalence.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.0e1559233b2e9cd9e23fa0d5",
+    "to": "exercise.f9e1f8613a4d18773045cc6d",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Incline changes resistance; body mass is not effective load.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.9d5afd54cb3d0ffd86c5fc31",
+    "to": "exercise.de2896118f44874eda296dfc",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Grip, range and assistance change demand.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.fc4c1f004ed3b07b6c0f9e21",
+    "to": "exercise.9d5afd54cb3d0ffd86c5fc31",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Supinated grip may be poorly tolerated.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.de2896118f44874eda296dfc",
+    "to": "exercise.9d5afd54cb3d0ffd86c5fc31",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Stack load differs by pulley ratio.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.42e47dbc0deb257398728604",
+    "to": "exercise.c24e2e41c5b358d9b789acd4",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Elbow path changes relative muscle contribution.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.4dbca541863638e230e641da",
+    "to": "exercise.42e47dbc0deb257398728604",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Support and elbow path change trunk demand.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.c24e2e41c5b358d9b789acd4",
+    "to": "exercise.42e47dbc0deb257398728604",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Trunk demand reduced, not necessarily absent.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.52c05b3808f8f9f25bd0afaf",
+    "to": "exercise.b0dc1c7902bd5b072e92e6ae",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Bench angle and grip change demand.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.b0dc1c7902bd5b072e92e6ae",
+    "to": "exercise.52c05b3808f8f9f25bd0afaf",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Push press is a distinct movement.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.3e344b2588a75bfe2165be39",
+    "to": "exercise.52c05b3808f8f9f25bd0afaf",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Scapular motion is normal; range and angle alter demand.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.de7bd210c6a6908e9a500d53",
+    "to": "exercise.fc4c1f004ed3b07b6c0f9e21",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Grip changes contribution; neutral grip is a variation.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.55c5dd6edcc46c43ce2d0edf",
+    "to": "exercise.0e1559233b2e9cd9e23fa0d5",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Attachment and pulley ratio affect comparability.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.600096d08957b2dcb9fc97ea",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Depth and torso angle depend on anatomy and mobility.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.ede77da13c8fe14ce10b70fb",
+    "to": "exercise.600096d08957b2dcb9fc97ea",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Kettlebell-specific identity also exists; do not merge.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.4b8ea6d1222eeb4e08ab30c0",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Machine geometry and unloaded sled differ; ankle plantarflexion not required.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.5f238ccaee1b13a469ecdfd9",
+    "to": "exercise.594ecd24795137cc08365ce4",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Depth determined by available hip motion; not floor requirement.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.1adbf2ebc14fcb7bd4c01141",
+    "to": "exercise.5f238ccaee1b13a469ecdfd9",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Start height and proportions change mechanics.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.594ecd24795137cc08365ce4",
+    "to": "exercise.5f238ccaee1b13a469ecdfd9",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Spinal erectors mainly resist flexion in conventional version.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.ca2bcb6b4d696f82cc62a8d0",
+    "to": "exercise.4b8ea6d1222eeb4e08ab30c0",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Machine lever and range change knee torque.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.99d18e56b9955f053db33d41",
+    "to": "exercise.5f238ccaee1b13a469ecdfd9",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Hip angle and ankle position influence demand.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.c80bf876dd9ec503d72e9cfc",
+    "to": "exercise.0e1559233b2e9cd9e23fa0d5",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Duration and lever length matter; no activation percentages.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.972f9a7385026070d404cefb",
+    "to": "exercise.ede77da13c8fe14ce10b70fb",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Record reps per side or total explicitly.",
+    "resetPerformanceBaseline": true
+  },
+  {
+    "from": "exercise.61a6527dbddaf77de30ac8cd",
+    "to": "exercise.5f238ccaee1b13a469ecdfd9",
+    "scope": "goal-dependent alternative, not equivalent load or stimulus",
+    "limitations": "Foot placement and knee angle affect hamstring role.",
+    "resetPerformanceBaseline": true
+  }
+]

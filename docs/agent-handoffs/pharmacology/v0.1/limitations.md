@@ -1,0 +1,2 @@
+# Limitations
+This is a candidate seed spanning six workstreams, not complete pharmacology coverage. Many records are unverified expert hypotheses or broad reference locators rather than claim-level evidence. Study quantities, negative evidence, external IDs, exact versions, product serving basis and population-specific limits remain unresolved. No clinical safety rules approved. No application tests or live data inspection. Previous DSLD IDs 77468 and 274961 could not be read and are excluded.

@@ -21,28 +21,18 @@ test("loading and failed requests never imply the user has no logged food", () =
 });
 
 import { todayContextAction } from "../shared/today-focus";
-test("Today routes upcoming local-day planned training without inventing nutrition targets", () => {
-  const now = new Date("2026-10-23T12:00:00Z");
-  const sessions = [
-    {title:"Cancelled",startsAt:"2026-10-23T13:00:00Z",status:"cancelled"},
-    {title:"Done",startsAt:"2026-10-23T14:00:00Z",status:"completed"},
-    {title:"Later",startsAt:"2026-10-23T18:00:00Z",status:"planned"},
-    {title:"Next",startsAt:"2026-10-23T15:00:00Z",status:"planned"},
-    {title:"Tomorrow",startsAt:"2026-10-24T15:00:00Z",status:"planned"},
-    {title:"Invalid",startsAt:"invalid",status:"planned"},
-  ];
-  const action = todayContextAction({mealCount:2,now,sessions});
-  assert.equal(action.href,"/athlete/fueling");
-  assert.match(action.reason,/Next/);
-  assert.match(action.reason,/does not establish an energy requirement/);
-  for (const state of [{mealCount:0},{mealCount:2,loading:true},{mealCount:2,unavailable:true},{mealCount:2,missingNutritionCount:1}]) {
-    assert.notEqual(todayContextAction({...state,now,sessions}).href,"/athlete/fueling");
-  }
+test("Today reviews source-bound planned training independently from journal completeness",()=>{
+ const now=new Date('2026-10-23T12:00:00Z'),sessions=[
+ {id:'cancelled',title:'Cancelled',startsAt:'2026-10-23T13:00:00Z',status:'cancelled'},
+ {id:'completed',title:'Done',startsAt:'2026-10-23T14:00:00Z',status:'completed'},
+ {id:'later',title:'Later',startsAt:'2026-10-23T18:00:00Z',status:'planned'},
+ {id:'next',title:'Next',startsAt:'2026-10-23T15:00:00Z',status:'planned'},
+ {id:'tomorrow',title:'Tomorrow',startsAt:'2026-10-24T15:00:00Z',status:'planned'},
+ {id:'invalid',title:'Invalid',startsAt:'invalid',status:'planned'}];
+ for(const food of[{mealCount:0},{mealCount:2},{mealCount:2,loading:true},{mealCount:2,unavailable:true},{mealCount:2,missingNutritionCount:1}]){const action=todayContextAction({...food,now,sessions});assert.equal(action.href,'/athlete?session=next');assert.match(action.reason,/Next/);assert.match(action.reason,/completion has not been confirmed/);assert.doesNotMatch(action.reason,/fuel requirement|calorie deficit/);}
+ const elapsed=todayContextAction({mealCount:0,now:new Date('2026-10-23T19:00:00Z'),sessions});assert.equal(elapsed.href,'/athlete?session=later');
 });
-test("only sourced goals enrich complete journals; missing schedules remain a useful meal action", () => {
-  const goal = {mapping:"Protein distribution",sourceIds:["goal-protein"]};
-  assert.match(todayContextAction({mealCount:1,goal}).reason,/Protein distribution/);
-  assert.match(todayContextAction({mealCount:1,goal}).reason,/not evidence of deficiency/);
-  assert.equal(todayContextAction({mealCount:1,goal:{...goal,sourceIds:[]}}).reason,todayJournalAction({mealCount:1}).reason);
-  assert.equal(todayContextAction({mealCount:1,sessions:[]}).href,"/plan-day");
+test("a goal or missing schedule alone never manufactures a primary food action",()=>{
+ const goal={mapping:'Protein distribution',sourceIds:['goal-protein']};
+ for(const context of[{goal},{goal:{...goal,sourceIds:[]}},{sessions:[]},{}]){const action=todayContextAction({mealCount:1,...context});assert.equal(action.kind,'neutral');assert.equal(action.href,null);}
 });

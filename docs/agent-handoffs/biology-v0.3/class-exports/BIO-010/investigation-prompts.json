@@ -1,0 +1,1 @@
+[{"question":"Can a genus-only report resolve a strain's enzyme activity?","alternatives":["multiple species","multiple strains","taxonomy version mismatch"],"requiredMeasurements":["strain-resolved assay","gene or enzyme assay where applicable"],"boundary":"Never fuzzy-match to functional identity."}]

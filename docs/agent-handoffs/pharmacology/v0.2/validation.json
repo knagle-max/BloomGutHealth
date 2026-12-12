@@ -1,0 +1,8 @@
+{
+  "unique_study_ids": true,
+  "conflict_refs_resolve": true,
+  "all_candidates_disabled": true,
+  "full_formulations_verified": 0,
+  "independent_review": false,
+  "fixture_execution": false
+}

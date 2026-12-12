@@ -1,0 +1,218 @@
+[
+  {
+    "id": "ACSM26",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+    "evidenceClass": "systematic-review overview",
+    "scope": "Healthy adults, resistance training over >=6 weeks; 137 reviews, >30,000 participants. Programming guidance not proof of individual exercise efficacy.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "CDC",
+    "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html",
+    "evidenceClass": "public health guideline",
+    "scope": "Adults; moderate activity and strengthening targets, not individualized prescription.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "TALK",
+    "url": "https://www.cdc.gov/physicalactivity/basics/measuring/index.html",
+    "evidenceClass": "public health guideline",
+    "scope": "Relative aerobic intensity talk test.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "ANAT",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+    "evidenceClass": "anatomy textbook",
+    "scope": "Upper limb functional anatomy; role inference.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "LOWER",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+    "evidenceClass": "anatomy textbook",
+    "scope": "Lower limb functional anatomy.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "AXIAL",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+    "evidenceClass": "anatomy textbook",
+    "scope": "Trunk anatomy.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "TBCLX",
+    "url": "https://theraband.com/blogs/news/theraband-color-chart-explained-choosing-the-right-resistance-level",
+    "evidenceClass": "manufacturer",
+    "scope": "CLX product-specific approximate force at 100% elongation; not independently measured by Bloom.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "TBFORCE16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4868225/",
+    "evidenceClass": "bench experiment",
+    "scope": "2016 traditional TheraBand 0.5 m samples; 25–250% elongation; Table 4 mean and SD in kgf; manufacturer overestimated several colors.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "CLX23",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36649724/",
+    "evidenceClass": "bench experiment",
+    "scope": "CLX 10 bands per color, ten repetitions; sampled speeds and lengths; manufacturer underestimated force 2.3–33.1%; abstract inspected, regression coefficients not extracted.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "ROGUEBAND",
+    "url": "https://www.roguefitness.com/gb/rogue-echo-resistance-bands-eu",
+    "evidenceClass": "manufacturer",
+    "scope": "41-inch Echo bands; estimated force at manufacturer-stated 100% stretched length; exact force setup not specified.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "IWF",
+    "url": "https://www.worldlift.org/equipment",
+    "evidenceClass": "competition rules summary",
+    "scope": "IWF competition bars 20 kg and 15 kg; not all Olympic-style bars.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "ROGUEBAR",
+    "url": "https://www.roguefitness.com/weightlifting-bars-plates/barbells/barbell-components",
+    "evidenceClass": "manufacturer",
+    "scope": "50 mm Olympic sleeves.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "YORK",
+    "url": "https://yorkbarbell.com/product-category/barbells/1-bars/",
+    "evidenceClass": "manufacturer",
+    "scope": "One-inch standard bar family, model-specific dimensions required.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "HEX",
+    "url": "https://www.roguefitness.com/rogue-dumbbells?sku=IP0509-90-2",
+    "evidenceClass": "manufacturer",
+    "scope": "Fixed rubber hex range 2.5–125 lb.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "BOW",
+    "url": "https://www.bowflex.ca/products/bowflex-results-series-552-selecttech-dumbbells",
+    "evidenceClass": "manufacturer",
+    "scope": "Results Series 552 range 5–52.5 lb per dumbbell; not safety clearance.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "RECALL",
+    "url": "https://www.cpsc.gov/Recalls/2025/Johnson-Health-Tech-Trading-Recalls-BowFlex-Adjustable-Dumbbells-Due-to-Impact-Hazard-Including-3-7-Million-Sold-by-Nautilus-Inc",
+    "evidenceClass": "regulator",
+    "scope": "2025 recall Model 552/1090; check exact model and serial eligibility; not an assumption all units affected.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "KB",
+    "url": "https://www.roguefitness.com/rogue-competition-kettlebells",
+    "evidenceClass": "manufacturer",
+    "scope": "Competition bell series 8–48 kg, 5.5 in base, 282 mm height, 33 mm handle width.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "REP",
+    "url": "https://ca.repfitness.com/products/selectorized-side-mount-functional-trainer",
+    "evidenceClass": "manufacturer",
+    "scope": "Athena selectorized 2:1 ratio; nominal 170 lb per stack, upgrade 220 lb.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "LEG1",
+    "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/life-fitness-linear-leg-press",
+    "evidenceClass": "manufacturer",
+    "scope": "Life Fitness linear leg press nominal starting resistance 103 lb (47 kg).",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "LEG2",
+    "url": "https://shop.lifefitness.com/products/hammer-strength-plate-loaded-linear-leg-press",
+    "evidenceClass": "manufacturer",
+    "scope": "Hammer Strength linear leg press nominal starting resistance 118 lb (53 kg); distinguish exact models.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "ASSIST",
+    "url": "https://www.forceusa.com/products/solitude-assisted-chin-up-dip-machine",
+    "evidenceClass": "manufacturer",
+    "scope": "Adjustable counterweight supports chin/dip.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "BENCH",
+    "url": "https://www.roguefitness.com/strength-equipment/strength-training/benches",
+    "evidenceClass": "manufacturer",
+    "scope": "Bench type, stability, angle and rated capacity vary.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "VEST",
+    "url": "https://www.roguefitness.com/rogue-usa-cast-weight-vest-plates",
+    "evidenceClass": "manufacturer",
+    "scope": "Plate mass options per plate 5,7.5,10,20 lb; dimensions 11.25 x 9.25 inches.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  },
+  {
+    "id": "PM5",
+    "url": "https://www.concept2.com/support/monitors/pm5/how-to-use",
+    "evidenceClass": "manufacturer",
+    "scope": "PM5 time, distance, pace and power; drag factor/device context.",
+    "accessed": "2026-12-08",
+    "rights": "reference and factual extraction only; do not copy source text or media",
+    "reviewStatus": "agent source review; independent acceptance pending"
+  }
+]

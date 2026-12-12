@@ -1,0 +1,108 @@
+{
+  "archive": "Bloom_All_Design_Updates_HTML_R4.zip",
+  "bytes": 11788420,
+  "sha256": "3996f23aac43a969a66344cc5143109ec56b1dc83c385a44bdd03b3805c94087",
+  "entries": 135,
+  "parts": [
+    {
+      "file": "parts/part-00.bin",
+      "gitBlobSha": "e01d4c191ddc84c23ec0cfe6e4f9fb351c31f5c3",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-01.bin",
+      "gitBlobSha": "1c45099c2af3e076599b88b9cc2e867fcfaf1b49",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-02.bin",
+      "gitBlobSha": "cef44fb93c57c1c77ff6fee769785191d22b00b5",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-03.bin",
+      "gitBlobSha": "62a79270d98deb16f361a02597b71f7bbef48085",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-04.bin",
+      "gitBlobSha": "7f94f41d704b84b8edc48e5979f1338cd4a21541",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-05.bin",
+      "gitBlobSha": "4ed0fe44e31c6a5565aa8e8d4028c39da560a890",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-06.bin",
+      "gitBlobSha": "5fe31593c01ae0791a0328dbe099bcacd7c9fca4",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-07.bin",
+      "gitBlobSha": "0abc248dea3797cbef9175735e514ad4ce437561",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-08.bin",
+      "gitBlobSha": "17c88037820fd7c2516f78bae41aa733461c6195",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-09.bin",
+      "gitBlobSha": "a1fa9aefc85058136caf732aad77432094b06430",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-10.bin",
+      "gitBlobSha": "196bc271971bb203dbf4d1649619deb68789d39a",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-11.bin",
+      "gitBlobSha": "d8a31ddd8002a4e8f05d04e0676224c7fc37e5ad",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-12.bin",
+      "gitBlobSha": "a09cc3308ac9a1a445144f6ecca0f63edb867a4e",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-13.bin",
+      "gitBlobSha": "2c78e520622c7cfdec1b0e01f6858043a4b77b31",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-14.bin",
+      "gitBlobSha": "b9e8ba998204142a6db7faba170cace35f423958",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-15.bin",
+      "gitBlobSha": "d315f869f4f89aeac3c52b7b111ff51a39887d74",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-16.bin",
+      "gitBlobSha": "f5a76d90bee3896d71c2a0a6368a23fb7a617427",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-17.bin",
+      "gitBlobSha": "ee09ba0acac7ed259860999c928589c3634fb6d0",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-18.bin",
+      "gitBlobSha": "642e35616c1db5b62ef5d7867db522a31fe9bbb2",
+      "bytes": 600000
+    },
+    {
+      "file": "parts/part-19.bin",
+      "gitBlobSha": "c6fd2cfbb1799ca76d0fd8530173698ade4e09ff",
+      "bytes": 388420
+    }
+  ]
+}

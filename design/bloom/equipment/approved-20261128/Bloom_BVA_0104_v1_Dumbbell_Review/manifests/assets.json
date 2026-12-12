@@ -1,0 +1,159 @@
+[
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-5lb",
+    "mass_fixture_lb": 5,
+    "head_height_mm": 58.00000000000001,
+    "head_width_mm": 29.999999999999996,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-5lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-10lb",
+    "mass_fixture_lb": 10,
+    "head_height_mm": 72.4031718362935,
+    "head_width_mm": 39.04025566325801,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-10lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-15lb",
+    "mass_fixture_lb": 15,
+    "head_height_mm": 82.43407994043898,
+    "head_width_mm": 45.543597379486926,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-15lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-20lb",
+    "mass_fixture_lb": 20,
+    "head_height_mm": 90.38309124061799,
+    "head_width_mm": 50.804718741751635,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-20lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-30lb",
+    "mass_fixture_lb": 30,
+    "head_height_mm": 102.90498026024753,
+    "head_width_mm": 59.2677895173219,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-30lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-40lb",
+    "mass_fixture_lb": 40,
+    "head_height_mm": 112.82797389982512,
+    "head_width_mm": 66.11430695259664,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-40lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-50lb",
+    "mass_fixture_lb": 50,
+    "head_height_mm": 121.1791755895343,
+    "head_width_mm": 71.96498757058471,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-50lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-75lb",
+    "mass_fixture_lb": 75,
+    "head_height_mm": 137.96762758198437,
+    "head_width_mm": 83.95294456073682,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-75lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "fixed-hex-100lb",
+    "mass_fixture_lb": 100,
+    "head_height_mm": 151.27166677912817,
+    "head_width_mm": 93.6510504519604,
+    "geometry": "illustrative estimate; handle diameter manufacturer referenced",
+    "file": "svg/fixed-hex-100lb.svg"
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "standard-1-inch",
+    "axis_y": 225,
+    "stops": [
+      214,
+      386
+    ],
+    "ends": [
+      60,
+      540
+    ],
+    "scale_svg_per_mm": 1.35,
+    "nominal_bore_mm": 25.4,
+    "file": "svg/standard-1-inch-unloaded.svg",
+    "physical_fit_verified": false
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "standard-1-inch-loaded-5",
+    "plates_per_side_lb": [
+      5
+    ],
+    "added_mass_lb": 10,
+    "file": "svg/standard-1-inch-loaded-5.svg",
+    "illustrative_stack_bounds_pass": true
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "standard-1-inch-loaded-7p5",
+    "plates_per_side_lb": [
+      5,
+      2.5
+    ],
+    "added_mass_lb": 15.0,
+    "file": "svg/standard-1-inch-loaded-7p5.svg",
+    "illustrative_stack_bounds_pass": true
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "olympic-50mm",
+    "axis_y": 225,
+    "stops": [
+      192,
+      408
+    ],
+    "ends": [
+      52,
+      548
+    ],
+    "scale_svg_per_mm": 1.35,
+    "nominal_bore_mm": 50,
+    "file": "svg/olympic-50mm-unloaded.svg",
+    "physical_fit_verified": false
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "olympic-50mm-loaded-5",
+    "plates_per_side_lb": [
+      5
+    ],
+    "added_mass_lb": 10,
+    "file": "svg/olympic-50mm-loaded-5.svg",
+    "illustrative_stack_bounds_pass": true
+  },
+  {
+    "asset_id": "BVA-0104",
+    "variant": "olympic-50mm-loaded-7p5",
+    "plates_per_side_lb": [
+      5,
+      2.5
+    ],
+    "added_mass_lb": 15.0,
+    "file": "svg/olympic-50mm-loaded-7p5.svg",
+    "illustrative_stack_bounds_pass": true
+  }
+]

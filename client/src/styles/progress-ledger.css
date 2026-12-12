@@ -1,0 +1,45 @@
+/* Approved R5 Observation Ledger: the recorded chart is the focal point.
+   Reuse existing projections, source routes, tabs and theme roles. */
+.progress-ledger-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:16px;}
+.app-shell .progress-ledger-heading h1 {font:400 clamp(2rem,4vw,2.875rem)/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.035em;margin:6px 0 10px;}
+.progress-ledger-heading>div>p:last-child {color:hsl(var(--muted-foreground));line-height:1.5;max-width:38rem;margin:0;}
+.progress-ledger-heading>a {display:inline-flex;align-items:center;min-height:44px;font-size:14px;}
+.progress-review-tools {display:flex;gap:24px;flex-wrap:wrap;border-block:1px solid hsl(var(--border));}
+.progress-review-tools>a {display:inline-flex;align-items:center;min-height:44px;padding:6px 0;color:hsl(var(--primary));font-weight:600;}
+.progress-review-tools>a:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:3px;}
+.app-shell .progress-workspace .progress-domain-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;min-height:48px;padding:3px;width:100%;}
+.app-shell .progress-workspace .progress-domain-tabs>[role=tab] {min-height:44px;height:auto;min-width:0;padding:8px;font-size:14px;white-space:normal;line-height:1.3;}
+.progress-ledger-overview[data-state=active] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:start;}
+.progress-ledger-overview>.food-progress-overview {grid-column:1/-1;}
+.app-shell .progress-workspace .progress-ledger-overview>.bloom-panel {margin:0;padding:24px 0;border:0;border-top:1px solid hsl(var(--border));border-radius:0;box-shadow:none;background:transparent;min-width:0;}
+.app-shell .progress-workspace :is(.progress-ledger-overview h2,#food-progress-heading) {font:400 28px/1.2 var(--font-serif,Georgia,serif);letter-spacing:-.03em;}
+.app-shell .progress-workspace .food-overview-value {font-family:var(--font-sans,Arial,sans-serif);font-size:clamp(2.5rem,5vw,3.5rem);font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums;}
+.progress-ledger-overview strong {font-family:var(--font-sans,Arial,sans-serif);font-variant-numeric:tabular-nums;}
+.progress-workspace .food-progress-controls {display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;}
+.progress-workspace .food-progress-controls>label {flex:1;min-width:min(100%,180px);max-width:320px;}
+.progress-workspace .food-progress-controls>[role=group] {flex:1;min-width:min(100%,220px);max-width:320px;}
+.app-shell .progress-workspace .progress-ledger-review {border:0;border-block:1px solid hsl(var(--border));border-radius:0;box-shadow:none;background:transparent;padding:12px 0;}
+.progress-ledger-review>summary {min-height:44px;cursor:pointer;font-weight:600;color:hsl(var(--primary));scroll-margin-top:104px;}
+@media(max-width:767px) {
+ .progress-ledger-heading {gap:12px;}
+ .progress-ledger-heading>a {max-width:90px;}
+ .app-shell .progress-ledger-heading h1 {font-size:34px;}
+ .progress-ledger-heading .eyebrow {font-size:10px;letter-spacing:.08em;}
+ .progress-ledger-heading>div>p:last-child {font-size:14px;}
+ .progress-ledger-overview[data-state=active] {grid-template-columns:minmax(0,1fr);gap:24px;}
+ .progress-workspace .food-progress-controls>label,.progress-workspace .food-progress-controls>[role=group] {max-width:none;}
+ .app-shell .progress-workspace .progress-domain-tabs>[role=tab] {font-size:13px;padding:6px 3px;}
+ .progress-review-tools {gap:24px;}
+}
+
+/* Keep the chart in the first phone viewport; labels retain full accessible names. */
+.app-shell .progress-workspace [role=tabpanel][data-state=active]>.bloom-panel {border:0;border-top:1px solid hsl(var(--border));border-radius:0;box-shadow:none;background:transparent;padding:24px 0;}
+.app-shell .progress-workspace [role=tabpanel][data-state=active]>.bloom-panel:first-child {border-top:0;padding-top:0;}
+.progress-workspace .food-progress-controls {gap:8px;}
+.progress-workspace .food-progress-controls>label {min-width:min(100%,130px);}
+.progress-workspace .food-progress-controls>[role=group] {min-width:min(100%,142px);}
+@media(max-width:599px) {
+ .progress-workspace .food-progress-controls>label {flex:1 1 130px;}
+ .progress-workspace .food-progress-controls>[role=group] {flex:1 1 142px;}
+ .progress-workspace .food-progress-controls select {font-size:14px;padding-left:10px;padding-right:24px;}
+}

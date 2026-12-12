@@ -1,0 +1,55 @@
+[
+  {
+    "id": "agora2-author-validation",
+    "source": "https://doi.org/10.1038/s41587-022-01628-0",
+    "metric": "reported overall qualitative uptake/secretion accuracy",
+    "results": [
+      {
+        "dataset": "NJC19",
+        "accuracy": 0.82
+      },
+      {
+        "dataset": "BacDive",
+        "accuracy": 0.81
+      },
+      {
+        "dataset": "Madin",
+        "accuracy": 0.84
+      }
+    ],
+    "limitations": "author-reported comparison, not independently recomputed here; false positives noted for glutamate uptake in E. coli; no personal quantitative flux validity"
+  },
+  {
+    "id": "mcmm-2024",
+    "source": "https://doi.org/10.1038/s41564-024-01728-4",
+    "metric": "reported Pearson r",
+    "results": [
+      {
+        "scope": "low-richness synthetic cultures butyrate",
+        "n": 882,
+        "r": 0.15
+      },
+      {
+        "scope": "individual ex vivo datasets butyrate/propionate where significant",
+        "range": [
+          0.4,
+          0.97
+        ]
+      }
+    ],
+    "limitations": "dataset-dependent agreement; exceptions and low sample sizes; not proof of universal accuracy"
+  },
+  {
+    "id": "micom-2025-reanalysis",
+    "source": "https://doi.org/10.3389/fnut.2025.1623418",
+    "artifact": "experimental-benchmark-results.json",
+    "status": "recomputed from paired source data",
+    "limitations": "Z scores are dimensionless; RMSE is not mmol/gDW/h. Repeated technical replicates do not constitute independent participants. Weaning infant pooled fecal fermentation does not validate adult personalized prediction. No new model trained or fitted."
+  },
+  {
+    "id": "microbial-interactions-2024",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10804772/",
+    "finding": "Semi-curated GEM tools did not reliably reproduce measured mono/co-culture growth and interaction strengths in the evaluation.",
+    "limitations": "retain null/negative evidence; compare curated and semi-curated reconstruction quality"
+  }
+]

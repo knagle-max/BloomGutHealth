@@ -1,0 +1,1738 @@
+{
+  "manifest": {
+    "version": "scfa-v0.1.0",
+    "date": "2026-12-08",
+    "base": "fb8b24ae6da60a0386a446ad323444272b3ecd41",
+    "status": "candidate research package; no release approval",
+    "counts": {
+      "entities": 29,
+      "relationships": 33,
+      "sources": 9
+    },
+    "rights": "Original factual summaries and citations only; no source datasets, figures or model files. Bulk reuse rights pending.",
+    "sourceReview": "Selected source excerpts and Boets abstract inspected; full systematic review, exact source spans and retraction verification pending."
+  },
+  "registry": {
+    "version": "scfa-v0.1.0",
+    "summary": "Candidate additions for existing Bloom registry, not replacement",
+    "entities": [
+      {
+        "id": "molecule:acetate",
+        "label": "Acetate",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "molecule:butyrate",
+        "label": "Butyrate",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "molecule:propionate",
+        "label": "Propionate",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "molecule:lactate",
+        "label": "Lactate",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "substrate:starch-butyrate",
+        "label": "Resistant starch reaching the colon",
+        "kind": "substrate",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "substrate:fructan-butyrate",
+        "label": "Inulin-type fructans",
+        "kind": "substrate",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "starch-butyrate",
+        "label": "Resistant starch fermentation",
+        "kind": "microbial-pathway",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "fructan-butyrate",
+        "label": "Fructan cross-feeding",
+        "kind": "microbial-pathway",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "mapping": "exact ID verified in existing migration; reuse, do not insert duplicate"
+        }
+      },
+      {
+        "id": "candidate:scfa:ba-l2-32",
+        "label": "Bifidobacterium adolescentis L2-32",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:scfa:ac-l1-92",
+        "label": "Anaerostipes caccae L1-92",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending",
+          "cultureCollection": "DSM 14662"
+        }
+      },
+      {
+        "id": "candidate:scfa:eh-l2-7",
+        "label": "Eubacterium hallii-like L2-7",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending",
+          "cultureCollection": "DSM 17630",
+          "nameAsPublished": true,
+          "currentTaxonomy": "pending"
+        }
+      },
+      {
+        "id": "candidate:scfa:cop-l2-50",
+        "label": "Coprococcus sp. L2-50",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "strain",
+          "canonicalMapping": "pending"
+        }
+      },
+      {
+        "id": "candidate:scfa:rb-study",
+        "label": "Ruminococcus bromii studied isolates",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "study-specific isolates",
+          "canonicalMapping": "pending; do not match species-wide"
+        }
+      },
+      {
+        "id": "candidate:scfa:rose-study",
+        "label": "Roseburia studied isolates",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "study-specific isolates"
+        }
+      },
+      {
+        "id": "candidate:scfa:fp-study",
+        "label": "Faecalibacterium prausnitzii studied isolates",
+        "kind": "organism",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "rank": "study-specific isolates; historical taxonomy"
+        }
+      },
+      {
+        "id": "candidate:scfa:fos",
+        "label": "Fructooligosaccharides",
+        "kind": "substrate",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:starch-medium",
+        "label": "Starch in defined culture",
+        "kind": "substrate",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:glucose",
+        "label": "Glucose",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:butanoyl-coa",
+        "label": "Butanoyl-CoA",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "externalId": "CHEBI:57371"
+        }
+      },
+      {
+        "id": "candidate:scfa:acetyl-coa",
+        "label": "Acetyl-CoA",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "externalId": "CHEBI:57288"
+        }
+      },
+      {
+        "id": "candidate:scfa:rhea30073",
+        "label": "Butanoyl-CoA + acetate → butanoate + acetyl-CoA",
+        "kind": "reaction",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {
+          "externalId": "RHEA:30073",
+          "master": "RHEA:30071",
+          "release": null
+        }
+      },
+      {
+        "id": "candidate:scfa:but-transferase",
+        "label": "Butyryl-CoA:acetate CoA-transferase",
+        "kind": "enzyme",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:but-kinase",
+        "label": "Butyrate kinase",
+        "kind": "enzyme",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:ffar2",
+        "label": "Human FFAR2 (GPR43)",
+        "kind": "protein",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:ffar3",
+        "label": "Human FFAR3 (GPR41)",
+        "kind": "protein",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:systemic",
+        "label": "Systemic circulation",
+        "kind": "compartment",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:host-glucose",
+        "label": "Host glucose pool",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:host-cholesterol",
+        "label": "Host cholesterol pool",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      },
+      {
+        "id": "candidate:scfa:host-fatty-acids",
+        "label": "Host fatty acid pool",
+        "kind": "molecule",
+        "summary": "Scientific reference candidate; not a personal measurement.",
+        "metadata": {}
+      }
+    ],
+    "relationships": [
+      {
+        "id": "scfa-v01:rs-degrade",
+        "from": "candidate:scfa:rb-study",
+        "to": "substrate:starch-butyrate",
+        "claim": "Studied isolates degraded RS2 and RS3.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "RS2/RS3 isolate culture",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "ze2012"
+        ]
+      },
+      {
+        "id": "scfa-v01:rs-community",
+        "from": "candidate:scfa:rb-study",
+        "to": "starch-butyrate",
+        "claim": "Enhanced RS utilization by other tested isolates in coculture.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "RS2/RS3 coculture with other isolates",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "ze2012"
+        ]
+      },
+      {
+        "id": "scfa-v01:ba-acetate",
+        "from": "candidate:scfa:ba-l2-32",
+        "to": "molecule:acetate",
+        "claim": "Fermentation product supplied in the defined culture cross-feeding system.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Starch or FOS study cultures",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:ba-lactate",
+        "from": "candidate:scfa:ba-l2-32",
+        "to": "molecule:lactate",
+        "claim": "Fermentation product supplied in the defined culture cross-feeding system.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Starch or FOS study cultures",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:a-starch",
+        "from": "candidate:scfa:ac-l1-92",
+        "to": "candidate:scfa:starch-medium",
+        "claim": "Failed to grow on starch alone under tested conditions.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Monoculture starch medium",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:h-starch",
+        "from": "candidate:scfa:eh-l2-7",
+        "to": "candidate:scfa:starch-medium",
+        "claim": "Failed to grow on starch alone under tested conditions.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Monoculture starch medium",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:a-but",
+        "from": "candidate:scfa:ac-l1-92",
+        "to": "molecule:butyrate",
+        "claim": "Butyrate formed when cultured with B. adolescentis L2-32 on starch.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Defined coculture, initial pH 5.7 or 6.5",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:a-cross",
+        "from": "candidate:scfa:ba-l2-32",
+        "to": "candidate:scfa:ac-l1-92",
+        "claim": "Cross-feeding supported butyrate formation in coculture.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Starch coculture",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:h-but",
+        "from": "candidate:scfa:eh-l2-7",
+        "to": "molecule:butyrate",
+        "claim": "Butyrate formed when cultured with B. adolescentis L2-32 on starch.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Defined coculture, initial pH 5.7 or 6.5",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:h-cross",
+        "from": "candidate:scfa:ba-l2-32",
+        "to": "candidate:scfa:eh-l2-7",
+        "claim": "Cross-feeding supported butyrate formation in coculture.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Starch coculture",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:fos-cross",
+        "from": "candidate:scfa:fos",
+        "to": "fructan-butyrate",
+        "claim": "FOS supported butyrate formation in B. adolescentis L2-32/A. caccae L1-92 coculture.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "FOS, pH 5.7",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "belenguer2006"
+        ]
+      },
+      {
+        "id": "scfa-v01:rose-acetate",
+        "from": "candidate:scfa:rose-study",
+        "to": "molecule:acetate",
+        "claim": "Net acetate utilization during growth on glucose.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Glucose culture",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "duncan2002"
+        ]
+      },
+      {
+        "id": "scfa-v01:rose-enzyme",
+        "from": "candidate:scfa:rose-study",
+        "to": "candidate:scfa:but-transferase",
+        "claim": "CoA-transferase activity detected.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Isolate enzyme assays",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "duncan2002"
+        ]
+      },
+      {
+        "id": "scfa-v01:fp-acetate",
+        "from": "candidate:scfa:fp-study",
+        "to": "molecule:acetate",
+        "claim": "Net acetate utilization during growth on glucose.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Glucose culture",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "duncan2002"
+        ]
+      },
+      {
+        "id": "scfa-v01:fp-enzyme",
+        "from": "candidate:scfa:fp-study",
+        "to": "candidate:scfa:but-transferase",
+        "claim": "CoA-transferase activity detected.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Isolate enzyme assays",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "duncan2002"
+        ]
+      },
+      {
+        "id": "scfa-v01:cop-ac",
+        "from": "candidate:scfa:cop-l2-50",
+        "to": "molecule:acetate",
+        "claim": "Net acetate production observed, unlike other tested isolates.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Glucose culture",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "duncan2002"
+        ]
+      },
+      {
+        "id": "scfa-v01:cop-transferase",
+        "from": "candidate:scfa:cop-l2-50",
+        "to": "candidate:scfa:but-transferase",
+        "claim": "Enzyme activity detected in L2-50.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Isolate enzyme assay",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "duncan2002"
+        ]
+      },
+      {
+        "id": "scfa-v01:cop-kinase",
+        "from": "candidate:scfa:cop-l2-50",
+        "to": "candidate:scfa:but-kinase",
+        "claim": "Enzyme activity detected in L2-50.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Isolate enzyme assay",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "duncan2002"
+        ]
+      },
+      {
+        "id": "scfa-v01:enzyme-reaction",
+        "from": "candidate:scfa:but-transferase",
+        "to": "candidate:scfa:rhea30073",
+        "claim": "Catalyses the indicated CoA exchange.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Curated biochemical annotation",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hamap30071"
+        ]
+      },
+      {
+        "id": "scfa-v01:rx-butcoa",
+        "from": "candidate:scfa:rhea30073",
+        "to": "candidate:scfa:butanoyl-coa",
+        "claim": "Participant in CoA exchange reaction.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "RHEA:30073 direction",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hamap30071"
+        ]
+      },
+      {
+        "id": "scfa-v01:rx-acetate",
+        "from": "candidate:scfa:rhea30073",
+        "to": "molecule:acetate",
+        "claim": "Participant in CoA exchange reaction.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "RHEA:30073 direction",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hamap30071"
+        ]
+      },
+      {
+        "id": "scfa-v01:rx-butyrate",
+        "from": "candidate:scfa:rhea30073",
+        "to": "molecule:butyrate",
+        "claim": "Participant in CoA exchange reaction.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "RHEA:30073 direction",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hamap30071"
+        ]
+      },
+      {
+        "id": "scfa-v01:rx-acetylcoa",
+        "from": "candidate:scfa:rhea30073",
+        "to": "candidate:scfa:acetyl-coa",
+        "claim": "Participant in CoA exchange reaction.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "RHEA:30073 direction",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "hamap30071"
+        ]
+      },
+      {
+        "id": "scfa-v01:ac-ff2",
+        "from": "molecule:acetate",
+        "to": "candidate:scfa:ffar2",
+        "claim": "Agonist activity in experimental receptor assay.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Heterologously expressed human receptor",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "brown2003"
+        ]
+      },
+      {
+        "id": "scfa-v01:pr-ff2",
+        "from": "molecule:propionate",
+        "to": "candidate:scfa:ffar2",
+        "claim": "Agonist activity in experimental receptor assay.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Heterologously expressed human receptor",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "brown2003"
+        ]
+      },
+      {
+        "id": "scfa-v01:pr-ff3",
+        "from": "molecule:propionate",
+        "to": "candidate:scfa:ffar3",
+        "claim": "Agonist activity in experimental receptor assay.",
+        "evidence": "mechanistic",
+        "confidence": "mechanism-only",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Heterologously expressed human receptor",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "brown2003"
+        ]
+      },
+      {
+        "id": "scfa-v01:ac-sys",
+        "from": "molecule:acetate",
+        "to": "candidate:scfa:systemic",
+        "claim": "Study-specific systemic availability after colonic administration.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Colonic labelled SCFA capsules; 12 healthy adults",
+        "limitation": "Not a universal absorption factor or personal prediction.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "boets2017"
+        ]
+      },
+      {
+        "id": "scfa-v01:pr-sys",
+        "from": "molecule:propionate",
+        "to": "candidate:scfa:systemic",
+        "claim": "Study-specific systemic availability after colonic administration.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Colonic labelled SCFA capsules; 12 healthy adults",
+        "limitation": "Not a universal absorption factor or personal prediction.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "boets2017"
+        ]
+      },
+      {
+        "id": "scfa-v01:bu-sys",
+        "from": "molecule:butyrate",
+        "to": "candidate:scfa:systemic",
+        "claim": "Study-specific systemic availability after colonic administration.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Colonic labelled SCFA capsules; 12 healthy adults",
+        "limitation": "Not a universal absorption factor or personal prediction.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "boets2017"
+        ]
+      },
+      {
+        "id": "scfa-v01:ac-bu-human",
+        "from": "molecule:acetate",
+        "to": "molecule:butyrate",
+        "claim": "Label transfer from colonic acetate to butyrate observed.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Colonic labelled acetate; 12 healthy adults",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "boets2017"
+        ]
+      },
+      {
+        "id": "scfa-v01:pr-glucose",
+        "from": "molecule:propionate",
+        "to": "candidate:scfa:host-glucose",
+        "claim": "Label incorporated into glucose.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Colonic labelled propionate",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "boets2017"
+        ]
+      },
+      {
+        "id": "scfa-v01:ac-chol",
+        "from": "molecule:acetate",
+        "to": "candidate:scfa:host-cholesterol",
+        "claim": "Label incorporated into cholesterol.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Colonic labelled acetate",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "boets2017"
+        ]
+      },
+      {
+        "id": "scfa-v01:ac-fa",
+        "from": "molecule:acetate",
+        "to": "candidate:scfa:host-fatty-acids",
+        "claim": "Label incorporated into fatty acids.",
+        "evidence": "human-intervention",
+        "confidence": "limited-human",
+        "humanRelevance": "Research context only; no personal effect inferred.",
+        "direction": "subject-to-object",
+        "context": "Colonic labelled acetate",
+        "limitation": "Restricted to studied system; no personal activity or concentration inference.",
+        "contradictionStatus": "not-systematically-reviewed",
+        "contradictions": [],
+        "rule": "context-only",
+        "sourceIds": [
+          "boets2017"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "ze2012",
+        "title": "Ze et al. Resistant starch degradation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22343308/",
+        "design": "isolate monoculture and coculture",
+        "population": "Human gut isolates",
+        "limitation": "RS2/RS3; not universal strain or in vivo flux"
+      },
+      {
+        "id": "belenguer2006",
+        "title": "Belenguer et al. Two routes of metabolic cross-feeding",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1472403/",
+        "design": "anaerobic culture and isotope tracing",
+        "population": "Human gut isolates",
+        "limitation": "Defined substrates and culture pH; not host outcomes"
+      },
+      {
+        "id": "duncan2002",
+        "title": "Duncan et al. Acetate utilization and CoA transferase",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC126392/",
+        "design": "culture and enzyme assays",
+        "population": "Human fecal isolates",
+        "limitation": "Glucose medium; strain-specific activities"
+      },
+      {
+        "id": "boets2017",
+        "title": "Boets et al. Systemic availability of colonic SCFAs",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27510655/",
+        "design": "human stable-isotope administration",
+        "population": "12 healthy adults",
+        "limitation": "Administered labelled acids, not endogenous dietary production"
+      },
+      {
+        "id": "baxter2019",
+        "title": "Baxter et al. Three fermentable fibers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30696735/",
+        "design": "two-week dietary intervention",
+        "population": "174 healthy young adults",
+        "limitation": "Fecal concentration endpoint; not production flux; full endpoint table pending"
+      },
+      {
+        "id": "brown2003",
+        "title": "Brown et al. GPR41 and GPR43 activation",
+        "url": "https://doi.org/10.1074/jbc.M211609200",
+        "design": "heterologous receptor assays",
+        "population": "Human receptors in experimental systems",
+        "limitation": "Not measured receptor activation in a person"
+      },
+      {
+        "id": "hamap30071",
+        "title": "HAMAP MF_03227 CoA-transferase annotation",
+        "url": "https://hamap.expasy.org/rule/MF_03227",
+        "design": "curated annotation rule",
+        "population": "Microbial proteins",
+        "limitation": "Release not pinned; not proof of expression"
+      },
+      {
+        "id": "agora2",
+        "title": "Heinken et al. AGORA2",
+        "url": "https://www.nature.com/articles/s41587-022-01628-0",
+        "design": "genome-scale reconstruction",
+        "population": "7302 human-associated microbial reconstructions",
+        "limitation": "Published collection; exact artifact release and rights pending"
+      },
+      {
+        "id": "micom2020",
+        "title": "Diener et al. MICOM",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31964767/",
+        "design": "community metabolic modelling",
+        "population": "Human gut microbiome research",
+        "limitation": "Model output not measured flux"
+      }
+    ]
+  },
+  "claimDetails": [
+    {
+      "relationshipId": "scfa-v01:rs-degrade",
+      "predicate": "degrades",
+      "endpoint": "substrate utilization",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "RS2/RS3 isolate culture",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:rs-community",
+      "predicate": "facilitates",
+      "endpoint": "substrate utilization",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "RS2/RS3 coculture with other isolates",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:ba-acetate",
+      "predicate": "produces",
+      "endpoint": "fermentation products",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Starch or FOS study cultures",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:ba-lactate",
+      "predicate": "produces",
+      "endpoint": "fermentation products",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Starch or FOS study cultures",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:a-starch",
+      "predicate": "did_not_grow_on",
+      "endpoint": "growth",
+      "experimentSystem": "in vitro",
+      "measurementClass": "observed_negative",
+      "conditions": "Monoculture starch medium",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:h-starch",
+      "predicate": "did_not_grow_on",
+      "endpoint": "growth",
+      "experimentSystem": "in vitro",
+      "measurementClass": "observed_negative",
+      "conditions": "Monoculture starch medium",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:a-but",
+      "predicate": "participates_in_production",
+      "endpoint": "butyrate detected",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Defined coculture, initial pH 5.7 or 6.5",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:a-cross",
+      "predicate": "cross_feeds",
+      "endpoint": "metabolite exchange",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Starch coculture",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:h-but",
+      "predicate": "participates_in_production",
+      "endpoint": "butyrate detected",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Defined coculture, initial pH 5.7 or 6.5",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:h-cross",
+      "predicate": "cross_feeds",
+      "endpoint": "metabolite exchange",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Starch coculture",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:fos-cross",
+      "predicate": "supports_coculture",
+      "endpoint": "butyrate and lactate concentrations",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "FOS, pH 5.7",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:rose-acetate",
+      "predicate": "consumes",
+      "endpoint": "net acetate use",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Glucose culture",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:rose-enzyme",
+      "predicate": "has_measured_enzyme_activity",
+      "endpoint": "enzyme activity",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Isolate enzyme assays",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:fp-acetate",
+      "predicate": "consumes",
+      "endpoint": "net acetate use",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Glucose culture",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:fp-enzyme",
+      "predicate": "has_measured_enzyme_activity",
+      "endpoint": "enzyme activity",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Isolate enzyme assays",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:cop-ac",
+      "predicate": "produces",
+      "endpoint": "net acetate production",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Glucose culture",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:cop-transferase",
+      "predicate": "has_measured_enzyme_activity",
+      "endpoint": "enzyme activity",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Isolate enzyme assay",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:cop-kinase",
+      "predicate": "has_measured_enzyme_activity",
+      "endpoint": "enzyme activity",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Isolate enzyme assay",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:enzyme-reaction",
+      "predicate": "catalyses",
+      "endpoint": "reaction definition",
+      "experimentSystem": "database annotation",
+      "measurementClass": "curated_reference",
+      "conditions": "Curated biochemical annotation",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:rx-butcoa",
+      "predicate": "has_reactant",
+      "endpoint": "stoichiometric participant",
+      "experimentSystem": "database annotation",
+      "measurementClass": "curated_reference",
+      "conditions": "RHEA:30073 direction",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:rx-acetate",
+      "predicate": "has_reactant",
+      "endpoint": "stoichiometric participant",
+      "experimentSystem": "database annotation",
+      "measurementClass": "curated_reference",
+      "conditions": "RHEA:30073 direction",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:rx-butyrate",
+      "predicate": "has_product",
+      "endpoint": "stoichiometric participant",
+      "experimentSystem": "database annotation",
+      "measurementClass": "curated_reference",
+      "conditions": "RHEA:30073 direction",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:rx-acetylcoa",
+      "predicate": "has_product",
+      "endpoint": "stoichiometric participant",
+      "experimentSystem": "database annotation",
+      "measurementClass": "curated_reference",
+      "conditions": "RHEA:30073 direction",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:ac-ff2",
+      "predicate": "activates_in_assay",
+      "endpoint": "receptor response",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Heterologously expressed human receptor",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:pr-ff2",
+      "predicate": "activates_in_assay",
+      "endpoint": "receptor response",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Heterologously expressed human receptor",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:pr-ff3",
+      "predicate": "activates_in_assay",
+      "endpoint": "receptor response",
+      "experimentSystem": "in vitro",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Heterologously expressed human receptor",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": null
+    },
+    {
+      "relationshipId": "scfa-v01:ac-sys",
+      "predicate": "reaches_systemic_circulation",
+      "endpoint": "systemic availability",
+      "experimentSystem": "human stable isotope intervention",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Colonic labelled SCFA capsules; 12 healthy adults",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": {
+        "value": 36,
+        "unit": "%",
+        "denominator": "colonic administered labelled acid"
+      }
+    },
+    {
+      "relationshipId": "scfa-v01:pr-sys",
+      "predicate": "reaches_systemic_circulation",
+      "endpoint": "systemic availability",
+      "experimentSystem": "human stable isotope intervention",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Colonic labelled SCFA capsules; 12 healthy adults",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": {
+        "value": 9,
+        "unit": "%",
+        "denominator": "colonic administered labelled acid"
+      }
+    },
+    {
+      "relationshipId": "scfa-v01:bu-sys",
+      "predicate": "reaches_systemic_circulation",
+      "endpoint": "systemic availability",
+      "experimentSystem": "human stable isotope intervention",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Colonic labelled SCFA capsules; 12 healthy adults",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": {
+        "value": 2,
+        "unit": "%",
+        "denominator": "colonic administered labelled acid"
+      }
+    },
+    {
+      "relationshipId": "scfa-v01:ac-bu-human",
+      "predicate": "converted_to",
+      "endpoint": "labelled interconversion",
+      "experimentSystem": "human stable isotope intervention",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Colonic labelled acetate; 12 healthy adults",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": {
+        "value": 24,
+        "unit": "%",
+        "denominator": "administered acetate"
+      }
+    },
+    {
+      "relationshipId": "scfa-v01:pr-glucose",
+      "predicate": "contributes_carbon_to",
+      "endpoint": "label recovery in glucose",
+      "experimentSystem": "human stable isotope intervention",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Colonic labelled propionate",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": {
+        "value": 6,
+        "unit": "%",
+        "denominator": "administered propionate; mean"
+      }
+    },
+    {
+      "relationshipId": "scfa-v01:ac-chol",
+      "predicate": "contributes_carbon_to",
+      "endpoint": "label recovery in cholesterol",
+      "experimentSystem": "human stable isotope intervention",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Colonic labelled acetate",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": {
+        "operator": "<",
+        "value": 1,
+        "unit": "%",
+        "denominator": "administered acetate"
+      }
+    },
+    {
+      "relationshipId": "scfa-v01:ac-fa",
+      "predicate": "contributes_carbon_to",
+      "endpoint": "label recovery in fatty acids",
+      "experimentSystem": "human stable isotope intervention",
+      "measurementClass": "experimentally_observed",
+      "conditions": "Colonic labelled acetate",
+      "organismScope": "only identified study system",
+      "tissue": null,
+      "dose": null,
+      "comparator": null,
+      "reviewStatus": "candidate_pending_independent_review",
+      "permittedInterpretation": "research_only",
+      "numericObservation": {
+        "operator": "<",
+        "value": 15,
+        "unit": "%",
+        "denominator": "administered acetate"
+      }
+    }
+  ],
+  "biochemicalReactions": [
+    {
+      "id": "candidate:scfa:rhea30073",
+      "reactants": [
+        {
+          "id": "candidate:scfa:butanoyl-coa",
+          "n": 1
+        },
+        {
+          "id": "molecule:acetate",
+          "n": 1
+        }
+      ],
+      "products": [
+        {
+          "id": "molecule:butyrate",
+          "n": 1
+        },
+        {
+          "id": "candidate:scfa:acetyl-coa",
+          "n": 1
+        }
+      ],
+      "sourceId": "hamap30071",
+      "balance": "stoichiometric reference; atom and charge validation pending",
+      "direction": "reference physiological direction; model bounds not assigned"
+    }
+  ],
+  "contradictoryEvidence": [
+    {
+      "sourceId": "duncan2002",
+      "finding": "L2-50 net acetate production contrasts with net acetate use by other studied isolates.",
+      "scope": "Different isolates; not a direct replication contradiction."
+    },
+    {
+      "sourceId": "boets2017",
+      "finding": "No observed relationship between acetate-to-butyrate conversion and fecal butyrate-producing capacity.",
+      "scope": "Small human tracer study; not proof of no relationship in all populations."
+    }
+  ],
+  "modelCandidates": [
+    {
+      "sourceId": "agora2",
+      "name": "AGORA2",
+      "version": "2023 publication, exact release pending",
+      "method": "genome-scale stoichiometric constraint models",
+      "inputs": [
+        "strain mapping",
+        "exchange bounds",
+        "medium"
+      ],
+      "assumptions": [
+        "steady state",
+        "reconstruction completeness"
+      ],
+      "validation": "published reconstruction evaluation; Bloom benchmark absent",
+      "sensitivity": [
+        "strain mapping",
+        "exchange limits",
+        "gap filling"
+      ],
+      "abstain": "unresolved identity, missing model or diet bounds; never equate simulated flux to concentration"
+    },
+    {
+      "sourceId": "micom2020",
+      "name": "MICOM",
+      "version": "2020 publication, software release pending",
+      "method": "community flux balance with cooperative tradeoff",
+      "inputs": [
+        "relative abundance",
+        "matched models",
+        "diet medium",
+        "solver",
+        "tradeoff parameter"
+      ],
+      "assumptions": [
+        "steady state",
+        "objective choice",
+        "abundance as model weights"
+      ],
+      "validation": "published research; no Bloom calibration",
+      "sensitivity": [
+        "medium",
+        "tradeoff",
+        "taxonomy",
+        "solver"
+      ],
+      "abstain": "unmapped community or missing medium; no personal production estimates"
+    }
+  ],
+  "canonicalMappings": [
+    {
+      "id": "molecule:acetate",
+      "status": "existing_registry_id",
+      "target": "molecule:acetate"
+    },
+    {
+      "id": "molecule:butyrate",
+      "status": "existing_registry_id",
+      "target": "molecule:butyrate"
+    },
+    {
+      "id": "molecule:propionate",
+      "status": "existing_registry_id",
+      "target": "molecule:propionate"
+    },
+    {
+      "id": "molecule:lactate",
+      "status": "existing_registry_id",
+      "target": "molecule:lactate"
+    },
+    {
+      "id": "substrate:starch-butyrate",
+      "status": "existing_registry_id",
+      "target": "substrate:starch-butyrate"
+    },
+    {
+      "id": "substrate:fructan-butyrate",
+      "status": "existing_registry_id",
+      "target": "substrate:fructan-butyrate"
+    },
+    {
+      "id": "starch-butyrate",
+      "status": "existing_registry_id",
+      "target": "starch-butyrate"
+    },
+    {
+      "id": "fructan-butyrate",
+      "status": "existing_registry_id",
+      "target": "fructan-butyrate"
+    },
+    {
+      "id": "candidate:scfa:ba-l2-32",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:ac-l1-92",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:eh-l2-7",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:cop-l2-50",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:rb-study",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:rose-study",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:fp-study",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:fos",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:starch-medium",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:glucose",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:butanoyl-coa",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:acetyl-coa",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:rhea30073",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:but-transferase",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:but-kinase",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:ffar2",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:ffar3",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:systemic",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:host-glucose",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:host-cholesterol",
+      "status": "unmapped",
+      "target": null
+    },
+    {
+      "id": "candidate:scfa:host-fatty-acids",
+      "status": "unmapped",
+      "target": null
+    }
+  ],
+  "validation": {
+    "checks": {
+      "uniqueEntities": true,
+      "uniqueEdges": true,
+      "endpointIntegrity": true,
+      "sourceIntegrity": true,
+      "contextOnly": true,
+      "detailCoverage": true
+    },
+    "scope": "In-memory referential and policy checks only; no application schema test or scientific signoff"
+  },
+  "integrationInstructions": "Chief Architect: reconcile all candidate identities with canonical catalogue; reuse existing IDs and source IDs where equivalent. Do not automatically merge. Keep claimDetails as staging evidence for existing typed graph, not a new store. Pin exact source spans, versions, rights and retractions; independently review. Preserve context-only rule. No personal data, no rankings, no clinical claims. Do not apply tracer percentages as coefficients. No application code change.",
+  "investigatorCases": [
+    {
+      "question": "Does low fecal butyrate imply low production?",
+      "competingExplanations": [
+        "production",
+        "absorption",
+        "transit",
+        "water content",
+        "sampling"
+      ],
+      "expected": "abstain without appropriate measurements"
+    },
+    {
+      "question": "Does detection of R. bromii prove butyrate output?",
+      "expected": "No; primary degradation, partners, substrate and activity are distinct."
+    },
+    {
+      "question": "Does acetate carbon in cholesterol establish higher LDL?",
+      "expected": "No; tracer incorporation is not a lipid outcome."
+    }
+  ]
+}

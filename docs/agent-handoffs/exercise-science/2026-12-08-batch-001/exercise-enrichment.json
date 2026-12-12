@@ -1,0 +1,1155 @@
+[
+  {
+    "canonicalExerciseId": "exercise.3d18d6eed29e8dfb4edccbcf",
+    "canonicalName": "Barbell bench press",
+    "aliases": [
+      "Flat bench press",
+      "Barbell flat bench press"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "horizontal push",
+    "plane": "transverse/sagittal",
+    "jointActions": [
+      "shoulder horizontal adduction",
+      "elbow extension"
+    ],
+    "requiredEquipment": [
+      "Barbell",
+      "flat bench",
+      "rack/safeties"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Lie with feet supported; grip bar over wrists; set safeties or spotter.",
+    "execution": "Lower to comfortable chest level; press up with controlled bar path.",
+    "commonErrors": [
+      "Bouncing bar or losing wrist alignment."
+    ],
+    "cues": [
+      "Keep wrists over forearms."
+    ],
+    "limitations": [
+      "Grip and arch change shoulder demand; use safeties."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.f9e1f8613a4d18773045cc6d"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.f9e1f8613a4d18773045cc6d",
+    "canonicalName": "Dumbbell bench press",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "horizontal push",
+    "plane": "transverse/sagittal",
+    "jointActions": [
+      "shoulder horizontal adduction",
+      "elbow extension"
+    ],
+    "requiredEquipment": [
+      "Dumbbells",
+      "flat bench"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Sit with dumbbells on thighs; position them safely while lying down.",
+    "execution": "Lower independently to tolerable depth; press up.",
+    "commonErrors": [
+      "Uncontrolled depth or clashing dumbbells."
+    ],
+    "cues": [
+      "Press smoothly over elbows."
+    ],
+    "limitations": [
+      "Independent loads require control; no fixed bar equivalence."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.3d18d6eed29e8dfb4edccbcf"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.0e1559233b2e9cd9e23fa0d5",
+    "canonicalName": "Push-up",
+    "aliases": [
+      "Press-up"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "horizontal push",
+    "plane": "transverse/sagittal",
+    "jointActions": [
+      "shoulder horizontal adduction",
+      "elbow extension",
+      "scapular protraction"
+    ],
+    "requiredEquipment": [
+      "Bodyweight",
+      "floor"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "added_load_or_assistance_if_used"
+    ],
+    "setup": "Hands on floor; feet or knees supported; brace trunk.",
+    "execution": "Lower body as a unit; push away and allow scapulae to move.",
+    "commonErrors": [
+      "Hips sag or head leads."
+    ],
+    "cues": [
+      "Move chest and hips together."
+    ],
+    "limitations": [
+      "Incline changes resistance; body mass is not effective load."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.f9e1f8613a4d18773045cc6d"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.9d5afd54cb3d0ffd86c5fc31",
+    "canonicalName": "Pull-up",
+    "aliases": [
+      "Overhand pull-up"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "vertical pull",
+    "plane": "frontal/sagittal",
+    "jointActions": [
+      "shoulder adduction/extension",
+      "elbow flexion",
+      "scapular downward rotation"
+    ],
+    "requiredEquipment": [
+      "Pull-up bar"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "added_load_or_assistance_if_used"
+    ],
+    "setup": "Use secure overhand grip; start in comfortable hang.",
+    "execution": "Pull elbows toward ribs; lower under control.",
+    "commonErrors": [
+      "Kipping or forcing chin forward."
+    ],
+    "cues": [
+      "Drive elbows down."
+    ],
+    "limitations": [
+      "Grip, range and assistance change demand."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.de2896118f44874eda296dfc"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.fc4c1f004ed3b07b6c0f9e21",
+    "canonicalName": "Chin-up",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "vertical pull",
+    "plane": "sagittal/frontal",
+    "jointActions": [
+      "shoulder extension/adduction",
+      "elbow flexion"
+    ],
+    "requiredEquipment": [
+      "Pull-up bar"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "added_load_or_assistance_if_used"
+    ],
+    "setup": "Take comfortable underhand grip on secure bar.",
+    "execution": "Pull chest upward without swinging; lower slowly.",
+    "commonErrors": [
+      "Forcing wrists into painful supination."
+    ],
+    "cues": [
+      "Keep elbows moving down."
+    ],
+    "limitations": [
+      "Supinated grip may be poorly tolerated."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.9d5afd54cb3d0ffd86c5fc31"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.de2896118f44874eda296dfc",
+    "canonicalName": "Lat pulldown",
+    "aliases": [
+      "Cable lat pulldown"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "vertical pull",
+    "plane": "frontal/sagittal",
+    "jointActions": [
+      "shoulder adduction/extension",
+      "elbow flexion"
+    ],
+    "requiredEquipment": [
+      "Lat pulldown machine",
+      "attachment"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Set thigh restraint; grasp attachment.",
+    "execution": "Pull toward upper chest with modest torso lean; return overhead.",
+    "commonErrors": [
+      "Jerking or excessive backward lean."
+    ],
+    "cues": [
+      "Bring elbows toward sides."
+    ],
+    "limitations": [
+      "Stack load differs by pulley ratio."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.9d5afd54cb3d0ffd86c5fc31"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.42e47dbc0deb257398728604",
+    "canonicalName": "Seated cable row",
+    "aliases": [
+      "Cable seated row"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "horizontal pull",
+    "plane": "sagittal/transverse",
+    "jointActions": [
+      "shoulder extension",
+      "scapular retraction",
+      "elbow flexion"
+    ],
+    "requiredEquipment": [
+      "Cable machine",
+      "seated row attachment"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Sit with feet braced; hold handle and neutral trunk.",
+    "execution": "Draw handle toward torso; return with controlled reach.",
+    "commonErrors": [
+      "Rocking torso for momentum."
+    ],
+    "cues": [
+      "Move elbows back without shrugging."
+    ],
+    "limitations": [
+      "Elbow path changes relative muscle contribution."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.c24e2e41c5b358d9b789acd4"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.4dbca541863638e230e641da",
+    "canonicalName": "Single-arm dumbbell row",
+    "aliases": [
+      "One-arm dumbbell row"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "horizontal pull",
+    "plane": "sagittal/transverse",
+    "jointActions": [
+      "shoulder extension",
+      "scapular retraction",
+      "elbow flexion"
+    ],
+    "requiredEquipment": [
+      "Dumbbell",
+      "bench or stable support"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Unilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "side_or_total_convention",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Support free hand; hinge and hold dumbbell beneath shoulder.",
+    "execution": "Pull toward hip; lower without twisting.",
+    "commonErrors": [
+      "Rotating torso to lift."
+    ],
+    "cues": [
+      "Keep ribs facing support."
+    ],
+    "limitations": [
+      "Support and elbow path change trunk demand."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.42e47dbc0deb257398728604"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.c24e2e41c5b358d9b789acd4",
+    "canonicalName": "Chest-supported dumbbell row",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "horizontal pull",
+    "plane": "sagittal/transverse",
+    "jointActions": [
+      "shoulder extension",
+      "scapular retraction",
+      "elbow flexion"
+    ],
+    "requiredEquipment": [
+      "Dumbbells",
+      "incline bench"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Lie chest-down on inclined bench with feet grounded.",
+    "execution": "Row both weights toward torso; lower under control.",
+    "commonErrors": [
+      "Lifting chest off pad."
+    ],
+    "cues": [
+      "Keep chest supported."
+    ],
+    "limitations": [
+      "Trunk demand reduced, not necessarily absent."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.42e47dbc0deb257398728604"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.52c05b3808f8f9f25bd0afaf",
+    "canonicalName": "Seated dumbbell shoulder press",
+    "aliases": [
+      "Seated overhead dumbbell press"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "vertical push",
+    "plane": "scapular plane/sagittal",
+    "jointActions": [
+      "shoulder elevation",
+      "elbow extension",
+      "scapular upward rotation"
+    ],
+    "requiredEquipment": [
+      "Dumbbells",
+      "upright bench"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Sit supported; start weights near shoulders.",
+    "execution": "Press overhead in comfortable arc; lower controlled.",
+    "commonErrors": [
+      "Excessive lumbar arch."
+    ],
+    "cues": [
+      "Keep ribs over pelvis."
+    ],
+    "limitations": [
+      "Bench angle and grip change demand."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.b0dc1c7902bd5b072e92e6ae"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.b0dc1c7902bd5b072e92e6ae",
+    "canonicalName": "Standing barbell overhead press",
+    "aliases": [
+      "Standing military press",
+      "Barbell shoulder press"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "vertical push",
+    "plane": "scapular plane/sagittal",
+    "jointActions": [
+      "shoulder elevation",
+      "elbow extension",
+      "scapular upward rotation"
+    ],
+    "requiredEquipment": [
+      "Barbell",
+      "rack"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Stand with bar at upper chest and feet stable.",
+    "execution": "Press overhead while moving head clear; lower controlled.",
+    "commonErrors": [
+      "Turning strict press into leg drive."
+    ],
+    "cues": [
+      "Brace and press tall."
+    ],
+    "limitations": [
+      "Push press is a distinct movement."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.52c05b3808f8f9f25bd0afaf"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.3e344b2588a75bfe2165be39",
+    "canonicalName": "Dumbbell lateral raise",
+    "aliases": [
+      "Standing dumbbell lateral raise"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "shoulder abduction",
+    "plane": "frontal/scapular plane",
+    "jointActions": [
+      "shoulder abduction",
+      "scapular upward rotation"
+    ],
+    "requiredEquipment": [
+      "Dumbbells"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Stand with soft elbows and weights at sides.",
+    "execution": "Raise arms in comfortable scapular plane; lower slowly.",
+    "commonErrors": [
+      "Swinging weights or forcing painful elevation."
+    ],
+    "cues": [
+      "Lead with elbows gently."
+    ],
+    "limitations": [
+      "Scapular motion is normal; range and angle alter demand."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.52c05b3808f8f9f25bd0afaf"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.de7bd210c6a6908e9a500d53",
+    "canonicalName": "Dumbbell biceps curl",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "elbow flexion",
+    "plane": "sagittal",
+    "jointActions": [
+      "elbow flexion",
+      "optional forearm supination"
+    ],
+    "requiredEquipment": [
+      "Dumbbells"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Stand or sit with arms at sides and comfortable grip.",
+    "execution": "Flex elbows; optionally supinate; lower controlled.",
+    "commonErrors": [
+      "Swinging trunk or wrists."
+    ],
+    "cues": [
+      "Keep upper arms quiet."
+    ],
+    "limitations": [
+      "Grip changes contribution; neutral grip is a variation."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.fc4c1f004ed3b07b6c0f9e21"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.55c5dd6edcc46c43ce2d0edf",
+    "canonicalName": "Cable triceps pushdown",
+    "aliases": [
+      "Triceps cable pressdown",
+      "Rope triceps pushdown"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "elbow extension",
+    "plane": "sagittal",
+    "jointActions": [
+      "elbow extension"
+    ],
+    "requiredEquipment": [
+      "Cable machine",
+      "compatible bar or rope"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Set high pulley; hold attachment near torso.",
+    "execution": "Extend elbows without swinging shoulders; return controlled.",
+    "commonErrors": [
+      "Using bodyweight to jerk handle."
+    ],
+    "cues": [
+      "Keep elbows near sides."
+    ],
+    "limitations": [
+      "Attachment and pulley ratio affect comparability."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.0e1559233b2e9cd9e23fa0d5"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.600096d08957b2dcb9fc97ea",
+    "canonicalName": "Barbell back squat",
+    "aliases": [
+      "Back squat"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "squat",
+    "plane": "sagittal dominant",
+    "jointActions": [
+      "hip and knee extension",
+      "ankle motion"
+    ],
+    "requiredEquipment": [
+      "Barbell",
+      "squat rack",
+      "safeties"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Set rack and safeties; position bar securely; choose stable stance.",
+    "execution": "Descend with knees and hips bending; stand through stable feet.",
+    "commonErrors": [
+      "Losing balance or uncontrolled descent."
+    ],
+    "cues": [
+      "Keep pressure across whole foot."
+    ],
+    "limitations": [
+      "Depth and torso angle depend on anatomy and mobility."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.ede77da13c8fe14ce10b70fb"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.ede77da13c8fe14ce10b70fb",
+    "canonicalName": "Goblet squat",
+    "aliases": [
+      "Kettlebell goblet squat",
+      "Dumbbell goblet squat"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "squat",
+    "plane": "sagittal dominant",
+    "jointActions": [
+      "hip and knee extension",
+      "ankle motion"
+    ],
+    "requiredEquipment": [
+      "Dumbbell or kettlebell"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Hold weight close to chest; stand in comfortable stance.",
+    "execution": "Sit down between hips; rise under control.",
+    "commonErrors": [
+      "Weight drifting away or heels lifting unintentionally."
+    ],
+    "cues": [
+      "Keep load close."
+    ],
+    "limitations": [
+      "Kettlebell-specific identity also exists; do not merge."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.600096d08957b2dcb9fc97ea"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.4b8ea6d1222eeb4e08ab30c0",
+    "canonicalName": "Leg press",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "squat/press",
+    "plane": "sagittal",
+    "jointActions": [
+      "hip and knee extension",
+      "ankle motion depends on machine"
+    ],
+    "requiredEquipment": [
+      "Leg press machine"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Adjust seat and stops; feet on platform.",
+    "execution": "Lower sled within controllable hip range; press without bouncing.",
+    "commonErrors": [
+      "Pelvis rolling off pad or striking stops."
+    ],
+    "cues": [
+      "Keep pelvis supported."
+    ],
+    "limitations": [
+      "Machine geometry and unloaded sled differ; ankle plantarflexion not required."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.ede77da13c8fe14ce10b70fb"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.5f238ccaee1b13a469ecdfd9",
+    "canonicalName": "Romanian deadlift",
+    "aliases": [
+      "RDL",
+      "Barbell Romanian deadlift"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "hip hinge",
+    "plane": "sagittal",
+    "jointActions": [
+      "hip extension",
+      "knees relatively fixed"
+    ],
+    "requiredEquipment": [
+      "Barbell"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Start standing with bar close and knees softly bent.",
+    "execution": "Hinge hips back; stop before losing control; extend hips.",
+    "commonErrors": [
+      "Turning hinge into squat or reaching for floor."
+    ],
+    "cues": [
+      "Send hips back, keep bar close."
+    ],
+    "limitations": [
+      "Depth determined by available hip motion; not floor requirement."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.594ecd24795137cc08365ce4"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.1adbf2ebc14fcb7bd4c01141",
+    "canonicalName": "Conventional barbell deadlift",
+    "aliases": [
+      "Conventional deadlift"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "hip hinge/floor pull",
+    "plane": "sagittal",
+    "jointActions": [
+      "hip and knee extension"
+    ],
+    "requiredEquipment": [
+      "Barbell",
+      "suitable plates"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Set bar over midfoot; grip and brace with hips and knees flexed.",
+    "execution": "Push floor away; extend hips and knees; return deliberately.",
+    "commonErrors": [
+      "Jerking slack or overextending at top."
+    ],
+    "cues": [
+      "Keep bar close."
+    ],
+    "limitations": [
+      "Start height and proportions change mechanics."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.5f238ccaee1b13a469ecdfd9"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.594ecd24795137cc08365ce4",
+    "canonicalName": "Dumbbell Romanian deadlift",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "hip hinge",
+    "plane": "sagittal",
+    "jointActions": [
+      "hip extension",
+      "knees relatively fixed"
+    ],
+    "requiredEquipment": [
+      "Dumbbells"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Stand with weights in front of thighs and soft knees.",
+    "execution": "Hinge back; keep weights near legs; stand tall.",
+    "commonErrors": [
+      "Repeated deep knee bend or reaching too low."
+    ],
+    "cues": [
+      "Hips back, shins nearly still."
+    ],
+    "limitations": [
+      "Spinal erectors mainly resist flexion in conventional version."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.5f238ccaee1b13a469ecdfd9"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.ca2bcb6b4d696f82cc62a8d0",
+    "canonicalName": "Leg extension",
+    "aliases": [
+      "Seated machine leg extension"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "knee extension",
+    "plane": "sagittal",
+    "jointActions": [
+      "knee extension"
+    ],
+    "requiredEquipment": [
+      "Leg extension machine"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Align knee with machine pivot; set shin pad and range.",
+    "execution": "Extend knees smoothly; lower without dropping stack.",
+    "commonErrors": [
+      "Misaligned pivot or kicking weight."
+    ],
+    "cues": [
+      "Keep thighs supported."
+    ],
+    "limitations": [
+      "Machine lever and range change knee torque."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.4b8ea6d1222eeb4e08ab30c0"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.99d18e56b9955f053db33d41",
+    "canonicalName": "Seated leg curl",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "knee flexion",
+    "plane": "sagittal",
+    "jointActions": [
+      "knee flexion"
+    ],
+    "requiredEquipment": [
+      "Seated leg curl machine"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Align knees with pivot; adjust thigh restraint and lower-leg pad.",
+    "execution": "Flex knees against resistance; return slowly.",
+    "commonErrors": [
+      "Lifting hips or bouncing stack."
+    ],
+    "cues": [
+      "Keep thighs under restraint."
+    ],
+    "limitations": [
+      "Hip angle and ankle position influence demand."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.5f238ccaee1b13a469ecdfd9"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.c80bf876dd9ec503d72e9cfc",
+    "canonicalName": "Plank",
+    "aliases": [
+      "Forearm plank"
+    ],
+    "category": "Core & stability",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "anti-extension",
+    "plane": "isometric sagittal resistance",
+    "jointActions": [
+      "resist trunk extension",
+      "static shoulder support"
+    ],
+    "requiredEquipment": [
+      "Bodyweight"
+    ],
+    "optionalEquipment": [
+      "mat"
+    ],
+    "laterality": "Bilateral",
+    "measurements": [
+      "duration_s",
+      "lever/support",
+      "effort_optional"
+    ],
+    "setup": "Forearms and toes supported; elbows near shoulders.",
+    "execution": "Hold comfortable straight trunk while breathing.",
+    "commonErrors": [
+      "Sagging or breath holding."
+    ],
+    "cues": [
+      "Keep ribs and pelvis aligned."
+    ],
+    "limitations": [
+      "Duration and lever length matter; no activation percentages."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.0e1559233b2e9cd9e23fa0d5"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.972f9a7385026070d404cefb",
+    "canonicalName": "Bodyweight walking lunge",
+    "aliases": [],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "alternating lunge",
+    "plane": "sagittal dominant",
+    "jointActions": [
+      "hip and knee extension",
+      "frontal-plane pelvic control"
+    ],
+    "requiredEquipment": [
+      "Bodyweight",
+      "clear floor"
+    ],
+    "optionalEquipment": [],
+    "laterality": "Alternating",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "side_or_total_convention",
+      "added_load_or_assistance_if_used"
+    ],
+    "setup": "Stand with clear walking path.",
+    "execution": "Step forward; lower under control; push through lead foot and repeat.",
+    "commonErrors": [
+      "Losing balance or rushing steps."
+    ],
+    "cues": [
+      "Step to stable width."
+    ],
+    "limitations": [
+      "Record reps per side or total explicitly."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.ede77da13c8fe14ce10b70fb"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  },
+  {
+    "canonicalExerciseId": "exercise.61a6527dbddaf77de30ac8cd",
+    "canonicalName": "Barbell hip thrust",
+    "aliases": [
+      "Weighted hip thrust"
+    ],
+    "category": "Resistance training",
+    "exerciseRevision": "bloom-553-3102-baseline44-20261126",
+    "movementPattern": "hip extension",
+    "plane": "sagittal",
+    "jointActions": [
+      "hip extension"
+    ],
+    "requiredEquipment": [
+      "Barbell",
+      "stable bench"
+    ],
+    "optionalEquipment": [
+      "pad"
+    ],
+    "laterality": "Bilateral",
+    "measurements": [
+      "completed_reps",
+      "effort_optional",
+      "external_load_with_unit",
+      "load_scope",
+      "equipment_identity"
+    ],
+    "setup": "Support upper back on secured bench; pad bar over hips; feet stable.",
+    "execution": "Extend hips until torso and thighs align comfortably; lower controlled.",
+    "commonErrors": [
+      "Excessive lumbar extension or sliding bench."
+    ],
+    "cues": [
+      "Finish with hips, not lower back."
+    ],
+    "limitations": [
+      "Foot placement and knee angle affect hamstring role."
+    ],
+    "alternativeExerciseIds": [
+      "exercise.5f238ccaee1b13a469ecdfd9"
+    ],
+    "sourceIds": [
+      "ANAT-OPENSTAX-2E",
+      "NSCA-TECHNIQUE"
+    ],
+    "reviewStatus": "specialist_agent_proposed_independent_review_pending"
+  }
+]

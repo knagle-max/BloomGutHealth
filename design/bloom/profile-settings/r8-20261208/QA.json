@@ -1,0 +1,22 @@
+{
+  "layout": {
+    "passed": 1280,
+    "failed": []
+  },
+  "journeys": {
+    "membership gate and expiry preservation": "PASS",
+    "profile edit": "PASS",
+    "independent unit preference": "PASS",
+    "food preference edit": "PASS",
+    "reported absence versus unknown": "PASS",
+    "report influence and restoration": "PASS",
+    "reference copy invalidates review": "PASS",
+    "active genetics deletion without promotion": "PASS",
+    "source outage recovery": "PASS",
+    "memory removal separate from source records": "PASS",
+    "export acknowledgment": "PASS",
+    "account deletion simulation": "PASS"
+  },
+  "page_errors": [],
+  "html_sha256": "a0277bd8bc44ac594fcc4d937089379cc1c7f4222be52a8657f805563214aae7"
+}

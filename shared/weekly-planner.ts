@@ -13,7 +13,7 @@ import { type PrecisionReport } from "./precision-nutrition";
 import { personalEvidence, NETWORK_VERSION } from "./evidence-network";
 import { pathways } from "./science-coach";
 
-export const PLAN_VERSION = "weekly-2026-10-25.1";
+export const PLAN_VERSION = "weekly-2026-12-11.1";
 const nutrientTarget = z
   .object({
     min: z.number().finite().nonnegative().max(100000).nullable(),
@@ -46,11 +46,21 @@ export const recipeProposalSchema = z
   })
   .strict();
 export type RecipeProposal = z.infer<typeof recipeProposalSchema>;
+export const plannedMealChoiceSchema=z.object({recipeId:z.string().max(100),portion:z.number().min(0.5).max(2)}).strict();
+const planningStartDateSchema=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value=>{const date=new Date(value+'T00:00:00Z');return Number.isFinite(+date)&&date.toISOString().slice(0,10)===value;},'Choose a valid calendar date.');
+/** A date-only plan label, never a recorded consumption instant or inferred zone. */
+export function planningDayDate(startDate:string|undefined,day:number):string|null {
+ if(!startDate||!planningStartDateSchema.safeParse(startDate).success||!Number.isInteger(day)||day<1||day>7)return null;
+ const value=new Date(Date.parse(startDate+'T00:00:00Z')+(day-1)*86400000).toISOString().slice(0,10);
+ return planningStartDateSchema.safeParse(value).success?value:null;
+}
 export const weeklyRequestSchema = z
   .object({
     name: z.string().trim().min(1).max(100).default("My weekly plan"),
     days: z.number().int().min(1).max(7).default(7),
+    startDate:planningStartDateSchema.optional(),
     householdServings: z.number().int().min(1).max(8).default(1),
+    preparationServings:z.record(z.string().regex(/^d[0-6]-(breakfast|lunch|dinner|snack)$/),z.number().int().min(1).max(16)).optional(),
     targets: z
       .object({
         calories: z.number().int().min(1200).max(4500),
@@ -72,12 +82,7 @@ export const weeklyRequestSchema = z
     locked: z
       .record(
         z.string(),
-        z
-          .object({
-            recipeId: z.string().max(100),
-            portion: z.number().min(0.5).max(2),
-          })
-          .strict(),
+        plannedMealChoiceSchema,
       )
       .refine((v) => Object.keys(v).length <= 28)
       .prefault({}),
@@ -91,7 +96,7 @@ export const weeklyRequestSchema = z
     (r) =>
       new Set(r.customRecipes.map((x) => x.id)).size === r.customRecipes.length,
     "Custom recipe IDs must be distinct.",
-  );
+  ).refine(r=>!r.startDate||planningDayDate(r.startDate,r.days)!==null,'The plan extends beyond the supported calendar.').refine(r=>Object.keys(r.preparationServings??{}).every(key=>Number(key[1])<r.days),'Recipe yield refers to a day outside this plan.');
 export type WeeklyRequest = z.infer<typeof weeklyRequestSchema>;
 export const planningFoods = snapshotFoods;
 export type PlanningRecipe = Recipe & {
@@ -353,6 +358,21 @@ export type PlannedMeal = {
   reasons: string[];
   pathways: typeof pathways;
 };
+/** Editable handoff only. Relative plan days and household quantities never
+ * establish when or how much the owner actually consumed. */
+export function plannedMealReviewHref(meal:Pick<PlannedMeal,'recipe'|'portion'|'slot'>):string|null {
+ if(!['breakfast','lunch','dinner','snack'].includes(meal.slot)||!Number.isFinite(meal.portion)||meal.portion<=0||meal.portion>2||!meal.recipe.ingredients.length)return null;
+ const parts:string[]=[];
+ for(const ingredient of meal.recipe.ingredients){
+  const grams=ingredient.grams*meal.portion;
+  if(!ingredient.name.trim()||ingredient.grams===null||!Number.isFinite(grams)||grams<=0||grams>3000)return null;
+  parts.push(`${grams} g ${ingredient.name.replaceAll(',',' ')}`);
+ }
+ const description=parts.join(', ');if(description.length>2000)return null;
+ return '/log-meal?'+new URLSearchParams({description,type:meal.slot}).toString();
+}
+/** Explicit yield is independent of personal intent. Absence preserves legacy shopping semantics. */
+export function plannedPreparationServings(request:WeeklyRequest,day:number,meal:Pick<PlannedMeal,'slot'|'portion'>):number {return request.preparationServings?.[`d${day-1}-${meal.slot}`]??request.householdServings*meal.portion;}
 function totals(meals: PlannedMeal[]) {
   return Object.fromEntries(
     nutrientDefinitions.map(([key]) => [
@@ -715,6 +735,11 @@ export function buildWeeklyPlan(
       checks: dailyChecks(nutrients, parsed.targets, parsed.nutrientTargets),
     };
   }).filter((d): d is NonNullable<typeof d> => d !== null);
+  const preparationReady=days.every(day=>day.meals.every(meal=>{
+    const enough=plannedPreparationServings(parsed,day.day,meal)>=meal.portion;
+    if(!enough)blocks.push(`Day ${day.day} ${meal.slot}: recipe yield is smaller than your intended portion. Increase yield or review the intended portion.`);
+    return enough;
+  }));
   const shopping = new Map<string, number>();
   for (const d of days)
     for (const m of d.meals)
@@ -722,7 +747,7 @@ export function buildWeeklyPlan(
         shopping.set(
           i.foodId,
           (shopping.get(i.foodId) || 0) +
-            i.grams * m.portion * parsed.householdServings,
+            i.grams * plannedPreparationServings(parsed,d.day,m),
         );
   const shoppingList = Array.from(shopping).map(([id, grams]) => ({
     foodId: id,
@@ -733,7 +758,7 @@ export function buildWeeklyPlan(
     note: "Edible quantity in the stated preparation, not raw purchase weight.",
   }));
   const checksPassed =
-    days.length === parsed.days &&
+    preparationReady && days.length === parsed.days &&
     days.every((d) => d.checks.every((c) => c.passed));
   return {
     ...base,

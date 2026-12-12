@@ -1,3 +1,5 @@
+import EditorialMedia from "@/components/EditorialMedia";
+import "@/styles/cookbook-editorial.css";
 import MicrobiomeFoodPreferences,{MicrobiomeFoodReason}from"@/components/MicrobiomeFoodPreferences";
 import type{MicrobiomeFoodTrace}from"@shared/microbiome-food-influence";
 import {useAuth} from "@/lib/auth";
@@ -10,7 +12,7 @@ import { recipePreparation } from "@shared/recipe-preparation";
 import TodayPlanner from "@/components/TodayPlanner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useEffect, useState, useRef } from "react";
-import { Link } from "wouter";
+import { Link,useSearch,useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
@@ -285,15 +287,25 @@ interface Plan {
   cohorts: typeof cohortResearch;
   note: string;
   recentMeals: number;
+  cautions?:string[];
 }
 export default function MealPlanner() {
   const {user}=useAuth(),actor=useRef(user?.id),active=useRef(true),rankedPlan=useRef<Plan|null>(null);actor.current=user?.id;
   useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
-  const { settings } = useExperience();
+  const { settings,mode } = useExperience();
+  const search=useSearch(),[,navigate]=useLocation();
   const plan = useQuery<Plan>({ queryKey: ["/api/meal-planner"] });
   const currentPlan = plan.fetchStatus === "idle" && !plan.isError&&!plan.isStale ? plan.data : undefined;
   const progress = useQuery<any>({ queryKey: ["/api/meal-planner/progress"] });
   const [selected, setSelected] = useState<string | null>(null);
+  const [view,setView]=useState(new URLSearchParams(window.location.search).get("view")==="recipes"?"recipes":"today");
+  const selectedRecipeId=new URLSearchParams(search).get('recipe');
+  const activeRecipe=selectedRecipeId?currentPlan?.suggestions.find(recipe=>recipe.id===selectedRecipeId):undefined;
+  const [recipeQuery,setRecipeQuery]=useState(""),[timeLimit,setTimeLimit]=useState("any");
+  useEffect(()=>{const requested=new URLSearchParams(search).get("view");setView(mode==="athlete"?"recipes":requested==="recipes"||requested==="week"?requested:"today");},[search,mode]);
+  const terms=recipeQuery.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const visibleRecipes=(currentPlan?.suggestions??[]).filter(recipe=>{const searchable=[recipeDisplayName(recipe.name),recipe.name,...recipe.ingredients.map(item=>item.name)].join(' ').normalize('NFKC').toLocaleLowerCase();return terms.every(term=>searchable.includes(term))&&(timeLimit==='any'||recipePreparation(recipe).minutes<=Number(timeLimit));});
+
   const [aiConsent, setConsent] = useState(false);
   const aiStatus=useQuery<{ai:{features?:{ingredientParsing:boolean;recipeRanking:boolean}}}>({queryKey:["/api/analysis/status"]});
   const analyze = useMutation({
@@ -320,15 +332,7 @@ export default function MealPlanner() {
       rankedPlan.current=queryClient.setQueryData<Plan>(["/api/meal-planner"], {...source.basis,suggestions:result.suggestions}) ?? null;
     },
   });
-  return (
-    <main className="science-page meal-planner-workspace space-y-5">
-      <div className="science-heading">
-        <p className="eyebrow">{editingPreferences?"YOUR SHARED PREFERENCES":"PERSONALIZED MEAL PLANNING"}</p>
-        <h1>{editingPreferences?"Food preferences":"Meal plans"}</h1>
-        <p>
-          {editingPreferences?"Set what to leave out, what you enjoy and what you want help planning around.":"Find your next meal, plan your week, or explore recipes that fit your preferences."}
-        </p>
-        <details className="planning-related-workspaces"><summary>Related workspaces</summary>        <div className="flex flex-wrap gap-3">
+  const relatedWorkspaces=<details className="planning-related-workspaces"><summary>Related workspaces</summary>        <div className="flex flex-wrap gap-3">
           <Link className="text-link" href="/insights">
             Evidence coach
           </Link>
@@ -338,17 +342,31 @@ export default function MealPlanner() {
           <Link className="text-link" href="/profile">
             Profile
           </Link>
-        </div></details>
+        </div></details>;
+  return (
+    <main className={`science-page meal-planner-workspace space-y-5 ${view==='recipes'?'cookbook-workspace':view==='week'?'weekly-planner-workspace':''}`}>
+      {view==="recipes"&&<Link className="cookbook-back text-link" href={selectedRecipeId?'/meal-planner?view=recipes':'/nutrition'}>{selectedRecipeId?'‹ Cookbook':'‹ Food workspace'}</Link>}
+      <div className={`science-heading${view==='week'&&!editingPreferences?' meal-planning-masthead':''}`}>
+        {view==='week'&&!editingPreferences&&<EditorialMedia slot="food" sizes="(max-width:991px) 100vw,1100px" priority showCaption={false}/>}
+        {view!=="recipes"&&<p className="eyebrow">{editingPreferences?"YOUR SHARED PREFERENCES":view==='week'?"MEAL PLANNING":"PERSONALIZED MEAL PLANNING"}</p>}
+        <h1>{editingPreferences?"Food preferences":view==="recipes"?(activeRecipe?recipeDisplayName(activeRecipe.name):selectedRecipeId?"Recipe unavailable":"The Bloom Cookbook"):"Meal plans"}</h1>{view==="recipes"&&!selectedRecipeId&&<Button className="cookbook-preferences" variant="ghost" onClick={()=>setEditing(!editingPreferences)}>{editingPreferences?"Close preferences":"Preferences"}</Button>}
+        <p>
+          {editingPreferences?"Set what to leave out, what you enjoy and what you want help planning around.":view==="recipes"?(activeRecipe?`${recipePreparation(activeRecipe).minutes} minutes · Recipe and preparation`:selectedRecipeId?"Return to the current Cookbook to choose a recipe.":"Find something to cook, then log what you eat."):view==='week'?"Good food, thoughtfully planned.":"Find your next meal, plan your week, or explore recipes that fit your preferences."}
+        </p>
+        {view!=="recipes"&&view!=="week"&&relatedWorkspaces}
       </div>
-      <Button variant="outline" onClick={() => setEditing(!editingPreferences)}>
+      {view!=="recipes"&&(view!=="week"||editingPreferences)&&<Button variant="outline" onClick={() => setEditing(!editingPreferences)}>
         {editingPreferences ? "Close preferences" : "Edit saved preferences"}
-      </Button>
+      </Button>}
       {editingPreferences && <><DietaryPreferenceEditor /><MicrobiomeFoodPreferences key={`microfood:${user?.id}`}/></>}
-      <Tabs defaultValue={new URLSearchParams(window.location.search).get("view")==="recipes"?"recipes":"today"} className="workspace-tabs">
-        <TabsList aria-label="Meal planning views"><TabsTrigger value="today">Rest of today</TabsTrigger><TabsTrigger value="week">Weekly plan</TabsTrigger><TabsTrigger value="recipes">Recipe library</TabsTrigger></TabsList>
-        <TabsContent value="today" forceMount><TodayPlanner onEditPreferences={() => setEditing(true)} /></TabsContent>
-        <TabsContent value="week" forceMount><WeeklyPlanner /></TabsContent>
-        <TabsContent value="recipes" forceMount>
+      <Tabs value={view} onValueChange={next=>{setView(next);const url=new URL(window.location.href);if(next==='today')url.searchParams.delete('view');else url.searchParams.set('view',next);navigate(url.pathname+url.search,{replace:true});}} className="workspace-tabs" data-cookbook-mode={mode}>
+        <TabsList className={view==='recipes'?'cookbook-planning-tabs':undefined} aria-label="Meal planning views">{mode!=="athlete"&&<><TabsTrigger value="today">Rest of today</TabsTrigger><TabsTrigger value="week">Weekly plan</TabsTrigger></>}<TabsTrigger value="recipes">Cookbook</TabsTrigger></TabsList>
+        {mode!=="athlete"&&<><TabsContent value="today" forceMount><TodayPlanner onEditPreferences={() => setEditing(true)} /></TabsContent>
+        <TabsContent value="week" forceMount><WeeklyPlanner onEditPreferences={()=>setEditing(true)}/>{relatedWorkspaces}</TabsContent></>}
+        <TabsContent value="recipes" forceMount className="cookbook-view">
+      {!selectedRecipeId&&<><div className="cookbook-search"><label>Search recipes<input className="bloom-input w-full" type="search" placeholder="Recipes or ingredients" value={recipeQuery} onChange={e=>setRecipeQuery(e.target.value)}/></label></div>
+      <div className="cookbook-filter-tabs" role="group" aria-label="Preparation time">{[['any','All'],['30','30 min or less'],['60','60 min or less']].map(([value,label])=><button key={value} type="button" aria-pressed={timeLimit===value} onClick={()=>setTimeLimit(value)}>{label}</button>)}</div></>}
+
       {(plan.isPending || plan.fetchStatus !== "idle") && <p role="status">Checking recipes against your current preferences…</p>}
       {plan.isError && (
         <p role="alert">
@@ -358,66 +376,29 @@ export default function MealPlanner() {
       )}
       {currentPlan && (
         <>
-          <p className="panel-note">
-            {currentPlan.note} Based on {currentPlan.recentMeals} meals in the last
-            14 days.
-          </p>
-          {aiStatus.data?.ai?.features?.recipeRanking && <>
-          <label className="block text-sm">
-            <input
-              type="checkbox"
-              checked={aiConsent}
-              onChange={(e) => setConsent(e.target.checked)}
-            />{" "}
-            Use optional AI for recipe prioritization and ingredient parsing.
-            Sends recipe text and saved preferences to the configured AI
-            provider; off by default.
-          </label>
-          </>}
-          <div className="flex flex-wrap gap-3">
-            <Button
-              disabled={prioritize.isPending}
-              onClick={() => {if(currentPlan&&user)prioritize.mutate({basis:currentPlan,owner:user.id});}}
-            >
-              {prioritize.isPending
-                ? "Prioritizing…"
-                : "Prioritize meals for my preferences"}
-            </Button>
-            {prioritize.data&&currentPlan===rankedPlan.current && (
-              <p role="status" className="panel-note">
-                {prioritize.data.aiStatus}
-              </p>
-            )}
-            {prioritize.isError && (
-              <p role="alert">{prioritize.error.message}</p>
-            )}
-          </div>
+          {Array.isArray(currentPlan.cautions)&&currentPlan.cautions.length?<div className="cookbook-safety">{currentPlan.cautions.map(note=><p key={note}>{note}</p>)}</div>:<p className="cookbook-safety">{currentPlan.note}</p>}
           {!currentPlan.suggestions.length && (
             <section className="bloom-panel">
               <h2>No supported recipes fit these choices yet.</h2>
               <p>
-                Adjust your preferences or select a supported food-intervention
-                goal. Liver health, muscle and healthy-aging goals have
-                dietary-pattern mappings; specialized medical diets may require
-                review.
+                Try changing your saved preferences. Your exclusions still apply.
               </p>
             </section>
           )}
-          {currentPlan.suggestions.map((r) => (
-            <article key={r.id} className="bloom-panel space-y-3">
-              <h2>{recipeDisplayName(r.name)}</h2>
-              <p className="panel-note">
+          {!selectedRecipeId&&!!currentPlan.suggestions.length&&<h2 className="cookbook-library-heading">Recipe library <span role="status">{visibleRecipes.length} {visibleRecipes.length===1?'recipe':'recipes'}</span></h2>}
+          {!selectedRecipeId&&!!currentPlan.suggestions.length&&!visibleRecipes.length&&<section className="cookbook-empty"><h2>No matching recipes</h2><p>Try another ingredient or preparation time.</p><Button type="button" variant="outline" onClick={()=>{setRecipeQuery('');setTimeLimit('any');}}>Clear filters</Button></section>}
+          <div className={`cookbook-recipes-grid ${selectedRecipeId?'is-recipe-detail':''}`}>{(selectedRecipeId?activeRecipe?[activeRecipe]:[]:visibleRecipes).map((r) => (
+            <article key={r.id} data-recipe-id={r.id} className="cookbook-recipe space-y-3">
+              {!selectedRecipeId&&<><p className="cookbook-recipe-meta">
                 {recipePreparation(r).minutes} minutes ·{" "}
-                {r.matchedGoals.join(", ")} ·{" "}
-                {r.alreadyMentioned
-                  ? "Familiar ingredients in journal"
-                  : "An option to explore"}
+                {r.alreadyMentioned ? "Familiar ingredients" : "Recipe idea"}
               </p>
-              <p>{r.rationale}</p>
-              {r.microbiomeFood&&<MicrobiomeFoodReason trace={r.microbiomeFood}/>}
-              {r.warnings?.map(warning => <p key={warning} className="report-context">{warning}</p>)}
-              <details>
-                <summary>Ingredients, recipe & evidence</summary>
+              <h2>{recipeDisplayName(r.name)}</h2></>}
+              {r.warnings?.map(warning => <p key={warning} className="cookbook-recipe-warning">{warning}</p>)}
+              {!selectedRecipeId?<Button className="cookbook-view-recipe" type="button" variant="ghost" onClick={()=>{const url=new URL(window.location.href);url.searchParams.set('view','recipes');url.searchParams.set('recipe',r.id);navigate(url.pathname+url.search);window.scrollTo({top:0});}}>View recipe ›</Button>:<div className="cookbook-recipe-content">
+              <details><summary>Why this recipe</summary><p>{r.rationale}</p><p className="panel-note">{r.matchedGoals.join(", ")}</p>{r.microbiomeFood&&<MicrobiomeFoodReason trace={r.microbiomeFood}/>}</details>
+              <details open>
+                <summary>Ingredients & method</summary>
                 <ul className="list-disc pl-5">
                   {recipePreparation(r).shopping.map((i) => (
                     <li key={i.name}>
@@ -478,10 +459,10 @@ export default function MealPlanner() {
                     analyze.mutate(r);
                   }}
                 >
-                  Estimate macros & micronutrients
+                  Estimate nutrition
                 </Button>
-                <Link className="text-link" href={`/log-meal?recipe=${r.id}`}>
-                  Use this meal in my journal
+                <Link className="hero-button" href={`/log-meal?recipe=${r.id}`}>
+                  Review consumed portion
                 </Link>
               </div>
               {selected === r.id && analyze.isPending && (
@@ -493,8 +474,43 @@ export default function MealPlanner() {
               {selected === r.id && analyze.data && (
                 <MealAnalysis analysis={analyze.data.intelligence} />
               )}
+              </div>}
             </article>
-          ))}
+          ))}</div>
+          <details className="cookbook-secondary"><summary>Sources & meal planning</summary><p className="panel-note">{currentPlan.note} Based on {currentPlan.recentMeals} journal meals in the last 14 days.</p><nav aria-label="Related food workspaces"><Link className="text-link" href={mode==='athlete'?'/athlete/fueling':'/meal-planner'}>Meal planning</Link><Link className="text-link" href="/saved-meals">Saved meals</Link><Link className="text-link" href="/insights">Evidence coach</Link><Link className="text-link" href="/progress">Progress</Link><Link className="text-link" href="/profile">Profile</Link></nav>
+          <details className="cookbook-sort"><summary>Sort & options</summary>
+          {aiStatus.data?.ai?.features?.recipeRanking && <>
+          <label className="block text-sm">
+            <input
+              type="checkbox"
+              checked={aiConsent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />{" "}
+            Use optional AI for recipe prioritization and ingredient parsing.
+            Sends recipe text and saved preferences to the configured AI
+            provider; off by default.
+          </label>
+          </>}
+          <div className="flex flex-wrap gap-3">
+            <Button
+              disabled={prioritize.isPending}
+              onClick={() => {if(currentPlan&&user)prioritize.mutate({basis:currentPlan,owner:user.id});}}
+            >
+              {prioritize.isPending
+                ? "Prioritizing…"
+                : "Prioritize meals for my preferences"}
+            </Button>
+            {prioritize.data&&currentPlan===rankedPlan.current && (
+              <p role="status" className="panel-note">
+                {prioritize.data.aiStatus}
+              </p>
+            )}
+            {prioritize.isError && (
+              <p role="alert">{prioritize.error.message}</p>
+            )}
+          </div>
+          </details>
+          </details>
           {currentPlan.cohorts.length > 0 && (
             <section className="bloom-panel">
               <h2>Research population comparison</h2>

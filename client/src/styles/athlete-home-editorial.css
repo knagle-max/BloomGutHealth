@@ -1,0 +1,63 @@
+/* R3 session-first editorial home. Reuse actual calendar actions and source ledger. */
+.app-shell .athlete-home-page>.science-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:0;margin:0;}
+.app-shell .athlete-home-page>.science-heading h1 {font:400 clamp(2rem,4vw,2.875rem)/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.035em;margin:0;}
+.athlete-home-page>.athlete-day-selector {font-size:14px;color:hsl(var(--muted-foreground));}
+.athlete-overview-layout {display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start;}
+.app-shell[data-bloom-visual="premium"] .athlete-home-hero.today-editorial {position:relative;isolation:isolate;overflow:hidden;margin:0;min-width:0;min-height:440px;padding:0;border-radius:18px;border:0;background:hsl(var(--card));}
+.app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-art {position:absolute;inset:0;z-index:0;width:100%;height:100%;background:#10283a;}
+.athlete-home-hero .today-editorial-art>.bv-media {position:absolute;inset:0;width:100%;height:100%;block-size:100%;max-block-size:none;margin:0;border:0;border-radius:0;aspect-ratio:auto;}
+.athlete-home-hero .today-editorial-art .bv-media :is(picture,img,.bv-media-placeholder) {width:100%;height:100%;block-size:100%;max-block-size:none;aspect-ratio:auto;object-fit:cover;object-position:right center;}
+.app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-art::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,21,36,.90),rgba(5,21,36,.55) 58%,transparent),linear-gradient(0deg,rgba(5,21,36,.74),transparent 80%);}
+.app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-copy {position:relative;z-index:1;width:100%;padding:32px;}
+.app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-copy :is(h2,p,.eyebrow,summary,.panel-note,.text-link) {color:#f6f9ff;}
+.athlete-home-hero .today-focus-mark {display:none;}
+.app-shell[data-bloom-visual="premium"] .athlete-home-hero h2 {font:400 clamp(1.75rem,3vw,2.75rem)/1.15 var(--font-serif,Georgia,serif);letter-spacing:-.035em;overflow-wrap:anywhere;}
+.app-shell[data-bloom-visual="premium"] .athlete-home-hero[data-editorial-media=true] .hero-button {background:#f6f9ff;color:#12283d;min-height:44px;}
+.athlete-home-hero .today-focus-evidence {margin-top:16px;border-color:rgba(255,255,255,.3);}
+.athlete-home-ledger {min-width:0;}
+.app-shell .athlete-home-ledger>h2 {font:400 28px/1.2 var(--font-serif,Georgia,serif);letter-spacing:-.025em;margin:0 0 12px;}
+.athlete-home-links {display:block;}
+.app-shell .athlete-home-links .workspace-shortcut {display:flex;align-items:center;gap:12px;width:100%;min-height:76px;border:0;border-bottom:1px solid hsl(var(--border));border-radius:0;padding:16px 0;background:transparent;box-shadow:none;text-align:left;}
+.athlete-home-links strong {display:block;font-size:16px;font-weight:600;}
+.athlete-home-links small {display:block;font-size:14px;color:hsl(var(--muted-foreground));line-height:1.5;}
+.athlete-home-links .workspace-shortcut>svg:first-child {color:hsl(var(--primary));flex-shrink:0;}
+.athlete-source-context {font-size:14px;}
+.athlete-source-context:empty {display:none;}
+.athlete-source-context summary,.athlete-source-context button {min-height:44px;}
+.athlete-record-tools {display:flex;gap:8px 24px;flex-wrap:wrap;border-block:1px solid hsl(var(--border));padding:8px 0;}
+.athlete-record-tools :is(a,button) {display:inline-flex;align-items:center;min-height:44px;}
+@media(max-width:991px) {
+ .athlete-overview-layout {grid-template-columns:minmax(0,1fr);gap:24px;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero.today-editorial {display:flex;flex-direction:column;min-height:0;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-art {position:relative;inset:auto;flex:none;height:128px;block-size:128px;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-art::after {display:none;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-copy {padding:20px;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-copy :is(h2,p,.eyebrow,summary,.panel-note,.text-link) {color:hsl(var(--foreground));}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero h2 {font-size:30px;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero[data-editorial-media=true] .hero-button {background:hsl(var(--primary));color:hsl(var(--primary-foreground));}
+ .athlete-home-hero .today-focus-evidence {border-color:hsl(var(--border));}
+}
+@media(forced-colors:active) {
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-art {display:none;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero .today-editorial-copy :is(h2,p,.eyebrow,summary,.panel-note,.text-link) {color:CanvasText;}
+ .app-shell[data-bloom-visual="premium"] .athlete-home-hero[data-editorial-media=true] .hero-button {color:ButtonText;background:ButtonFace;border:1px solid ButtonText;}
+}
+
+/* Same protected artwork and hit geometry; only the desktop canvas is sized. */
+.athlete-anatomy-preparation {display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;margin-top:32px;align-items:start;}
+.athlete-anatomy-preparation h2 {font:400 28px/1.2 var(--font-serif,Georgia,serif);margin:0 0 12px;}
+.athlete-home-anatomy {min-width:0;}
+.athlete-home-anatomy .anatomy-selector-layout {grid-template-columns:minmax(0,1fr);gap:16px;}
+.athlete-home-anatomy .anatomy-selector-figure {height:448px;max-width:none;background:#121518;border-radius:12px;overflow:hidden;}
+.athlete-home-anatomy .anatomy-selector-svg {height:448px;width:100%;}
+.athlete-home-anatomy .anatomy-region-selector>fieldset legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.athlete-home-anatomy .anatomy-region-selector>fieldset {margin-top:16px;}
+.athlete-home-anatomy .anatomy-region-details p {font-size:14px;}
+.athlete-session-preparation {border-top:1px solid hsl(var(--border));padding-top:24px;min-width:0;}
+.athlete-session-preparation h3 {font-size:18px;font-weight:600;margin:20px 0 12px;overflow-wrap:anywhere;}
+.athlete-session-preparation dl {margin:0 0 20px;}
+.athlete-session-preparation dl>div {display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid hsl(var(--border));padding:12px 0;}
+.athlete-session-preparation dt {color:hsl(var(--muted-foreground));}
+.athlete-session-preparation dd {margin:0;text-align:right;}
+.athlete-anatomy-preparation .text-link {display:inline-flex;align-items:center;min-height:44px;}
+@media(max-width:991px) {.athlete-anatomy-preparation {display:block;margin-top:24px;}.athlete-home-anatomy {display:none;}}

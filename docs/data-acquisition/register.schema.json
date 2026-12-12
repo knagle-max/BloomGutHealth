@@ -1,0 +1,794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bloom acquisition discovery and planning manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "policy": {
+      "const": "BLOOM-DATA-ACQ-A01"
+    },
+    "asOf": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 35,
+      "maxItems": 35,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 35
+          },
+          "name": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^ACQ-[0-9]{4,}$"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ]
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "candidates"
+        ]
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ACQ-[0-9]{4,}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 35
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "ownerSuppliedUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ownerSuppliedNotes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "classifications": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "Authoritative factual database",
+                "Analytical reference dataset",
+                "Manufacturer specification",
+                "Community-contributed factual database",
+                "Scientific evidence repository",
+                "Scientific knowledge database",
+                "Ontology or terminology",
+                "Interoperability standard",
+                "Clinical guideline",
+                "Computational model",
+                "Research cohort",
+                "Measurement-validation dataset",
+                "User-authorized connected-source API",
+                "Restricted or licensed reference resource",
+                "Original Bloom knowledge"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "status": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "discovery": {
+                "enum": [
+                  "Discovered",
+                  "Triaged",
+                  "Evaluated",
+                  "Unsuitable"
+                ]
+              },
+              "rights": {
+                "enum": [
+                  "Not assessed",
+                  "Review pending",
+                  "Approved for specified purposes",
+                  "Restricted",
+                  "Unavailable",
+                  "Withdrawn"
+                ]
+              },
+              "acquisition": {
+                "enum": [
+                  "Not acquired",
+                  "Sample acquired",
+                  "Subset acquired",
+                  "Full eligible dataset acquired",
+                  "On-demand access configured",
+                  null
+                ]
+              },
+              "technicalIntegration": {
+                "enum": [
+                  "Not started",
+                  "In development",
+                  "Imported",
+                  "Normalized",
+                  "Canonically mapped",
+                  "Locally tested",
+                  "Consumer integrated",
+                  "Hosted verified",
+                  null
+                ]
+              },
+              "scientificQualification": {
+                "enum": [
+                  "Not assessed",
+                  "Reference only",
+                  "Provisional",
+                  "Reviewed",
+                  "Qualified for specified uses",
+                  "Restricted",
+                  "Rejected",
+                  "Superseded"
+                ]
+              }
+            },
+            "required": [
+              "discovery",
+              "rights",
+              "acquisition",
+              "technicalIntegration",
+              "scientificQualification"
+            ]
+          },
+          "identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceOwner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "officialUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "documentationUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceClassification": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "geographicCoverage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "populationCoverage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidenceReference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "accessAndRights": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "downloadAvailability": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "apiAvailability": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "authenticationRequirements": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "accessRestrictions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "acquisitionCost": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "recurringCost": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "licenceIdentifier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "licenceEvidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "redistributionRights": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "commercialUseRights": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "noncommercialUseRights": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "transformationAndDerivativeDataRights": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "aiAndModelTrainingRights": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "attributionRequirements": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requiredAgreements": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rightsAssessmentDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rightsAssessmentStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "technical": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "releaseDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "retrievalDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "refreshFrequency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "recordCount": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "datasetSize": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fileFormats": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "availableFields": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sourceNativeIdentifiers": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "measurementUnits": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "schemaVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "datasetChecksum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "estimatedStorageRequirements": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "estimatedProcessingRequirements": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "apiLimitations": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "supportedIngestionStrategy": {
+                "enum": [
+                  "Full local dataset",
+                  "Compact local search index",
+                  "Selective local subset",
+                  "On-demand API retrieval",
+                  "Versioned source cache",
+                  "Metadata-only index",
+                  "User-authorized connected source",
+                  "Restricted research environment",
+                  "Licensed external integration",
+                  "Reference only",
+                  "Community expansion",
+                  null
+                ]
+              }
+            }
+          },
+          "integration": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "canonicalEntityMappings": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "crossSourceIdentifierMappings": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "existingBloomImplementationReferences": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "duplicateHandling": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conflictHandling": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "normalizationRules": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "historicalVersionHandling": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourcePrecedenceRules": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "consumerFacingIntegrations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "scientificKnowledgeIntegrations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dependencies": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "implementationStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "testEvidence": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "knownGaps": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "scientificQuality": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceMethodology": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "measurementConditions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidenceType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "populationApplicability": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "knownLimitations": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fieldLevelQualityRequirements": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scientificReviewStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "permittedInterpretationScope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "prohibitedInterpretationScope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "uncertaintyRequirements": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "withdrawalAndCorrectionHandling": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "planning": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tier": {
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ]
+              },
+              "acquisitionPriority": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expectedPersonalUsefulness": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expectedScientificUsefulness": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dependencyPriority": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "estimatedEffort": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "estimatedInfrastructureCost": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "optionalLicensedAlternatives": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "currentBlockers": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "nextIndependentlyUsefulImplementationSlice": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "domains",
+          "ownerSuppliedUrls",
+          "ownerSuppliedNotes",
+          "classifications",
+          "status",
+          "planning"
+        ]
+      }
+    },
+    "rubric": {
+      "type": "array",
+      "minItems": 28,
+      "maxItems": 28,
+      "items": {
+        "type": "string"
+      }
+    },
+    "additionalDiscoveryLeads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "existingReference": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "existingReference",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "policy",
+    "asOf",
+    "purpose",
+    "categories",
+    "records",
+    "rubric"
+  ]
+}

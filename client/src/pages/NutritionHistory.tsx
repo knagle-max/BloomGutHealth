@@ -1,3 +1,4 @@
+import "@/styles/food-editorial.css";
 import {useLocation} from "wouter";
 import EditorialMedia from "@/components/EditorialMedia";
 import {recordedMealTime} from "@shared/meal-time";
@@ -8,6 +9,8 @@ import { useExperience } from "@/lib/experience";
 import { energyAmount, formatNutrientAmount } from "@shared/nutrition-display";
 import { SaveMealButton } from "@/components/SavedMeals";
 import MealAnalysis from "@/components/MealAnalysis";
+import SupplementIntakes from '@/components/SupplementIntakes';
+import RecordedIntakeSources from '@/components/RecordedIntakeSources';
 import { explainFoods } from "@shared/meal-intelligence";
 import { type MealIntelligence } from "@shared/meal-intelligence";
 import { useEffect, useRef, useState } from "react";
@@ -52,24 +55,34 @@ function HistoricalTrends({
 }) {
   const { settings } = useExperience();
   const energyUnit = settings.displayUnits.energy;
+  const historyHeading = useRef<HTMLHeadingElement>(null);
+  const [retryingHistory, setRetryingHistory] = useState(false);
   const currentTargets = targets || {};
   const currentDate = new Date();
   const currentMonth = currentDate.getUTCMonth();
   const currentYear = currentDate.getUTCFullYear();
 
-  const { data: monthlyData, isError: monthlyError } = useQuery<any>({
+  const { data: monthlyData, isError: monthlyError, refetch: retryMonth, isFetching: monthlyFetching } = useQuery<any>({
     queryKey: [
       `/api/nutrition/monthly/${userId}?year=${currentYear}&month=${currentMonth}`,
     ],
     enabled: !!userId,
   });
 
-  const { data: yearlyData, isError: yearlyError } = useQuery<any>({
+  const { data: yearlyData, isError: yearlyError, refetch: retryYear, isFetching: yearlyFetching } = useQuery<any>({
     queryKey: [`/api/nutrition/yearly/${userId}?year=${currentYear}`],
     enabled: !!userId,
   });
 
-  if (!monthlyData && !yearlyData && !monthlyError && !yearlyError) return null;
+  async function retryHistory() {
+    if (retryingHistory) return;
+    setRetryingHistory(true);
+    const results = await Promise.allSettled([monthlyError ? retryMonth() : null, yearlyError ? retryYear() : null]);
+    setRetryingHistory(false);
+    if (results.every(result => result.status === "fulfilled" && !result.value?.isError)) historyHeading.current?.focus();
+  }
+
+  if (!monthlyData && !yearlyData && !monthlyError && !yearlyError && !retryingHistory) return null;
 
   // Recorded partial days are not an adequacy assessment against today's targets.
   const historyAmount = (period: any, key: string, unit: string) => {
@@ -81,15 +94,15 @@ function HistoricalTrends({
 
   return (
     <div className="mb-6 space-y-4">
-      <h2 className="text-lg font-semibold flex items-center gap-2">
+      <h2 ref={historyHeading} tabIndex={-1} className="text-lg font-semibold flex items-center gap-2">
         <Calendar className="h-5 w-5" />
         Historical Trends
       </h2>
       <p className="text-sm text-muted-foreground">Known recorded contributions per UTC day with a meal. Unlogged meals and missing nutrients are not measured zeros; these averages do not establish total intake or adequacy.</p>
-      {(monthlyError||yearlyError)&&<p role="alert">Some nutrition history could not load. Missing reports are not empty records; your daily journal remains available.</p>}
+      {(monthlyError||yearlyError||retryingHistory)&&<div role="alert" className="space-y-2"><p>Some nutrition history could not load. Missing reports are not empty records; your daily journal remains available.</p><Button type="button" variant="outline" className="min-h-11" disabled={retryingHistory||monthlyFetching||yearlyFetching} onClick={()=>void retryHistory()}>{retryingHistory||monthlyFetching||yearlyFetching?"Retrying history…":"Retry nutrition history"}</Button></div>}
 
       {monthlyData?.dailyAverages && (
-        <Card data-testid="card-monthly-averages">
+        <Card className="bloom-food-history-panel" data-testid="card-monthly-averages">
           <CardHeader>
             <CardTitle className="text-base">
               {new Date(currentYear, currentMonth).toLocaleDateString("en-US", {
@@ -200,7 +213,7 @@ function HistoricalTrends({
       )}
 
       {yearlyData?.dailyAverages && yearlyData.monthlyBreakdown?.length > 0 && (
-        <Card data-testid="card-yearly-overview">
+        <Card className="bloom-food-history-panel" data-testid="card-yearly-overview">
           <CardHeader>
             <CardTitle className="text-base">
               {currentYear} - Annual Overview
@@ -371,14 +384,6 @@ export default function NutritionHistory() {
     });
   };
 
-  if (dailyLoading || targetsLoading || mealsLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <p className="text-muted-foreground">Loading nutrition history...</p>
-      </div>
-    );
-  }
-
   const journalSource = !mealsError && allMeals
     ? allMeals
     : !dailyError ? dailyData?.meals || [] : [];
@@ -412,259 +417,40 @@ export default function NutritionHistory() {
   const getStatusColor = (_percentage: number) => "text-foreground";
 
   return (
-    <main className="science-page journal-page">
-      <div className="science-heading">
-        <p className="eyebrow">YOUR DAILY RECORD</p>
-        <h1>Food journal</h1>
-        <p>Your meals and nutrient totals, together in one place.</p>
+    <main className="science-page journal-page bloom-food-editorial bloom-food-history">
+      <header className="journal-intro">
+        <div><h1>Food journal</h1><p>{format(today, "EEEE, MMMM d")}</p></div>
+        <Button onClick={() => navigate("/log-meal")} disabled={deleteMealMutation.isPending} data-testid="button-show-log-meal"><Plus aria-hidden="true" className="h-4 w-4 mr-1" />Log a meal</Button>
+      </header>
+      <div className="journal-masthead">
+        <EditorialMedia slot="food" sizes="(max-width:991px) 100vw, 1100px" priority showCaption={false}/>
+        <div className="journal-masthead-copy"><p className="eyebrow">YOUR DAILY RECORD</p><h2>Nourish with intention.</h2></div>
       </div>
-      <EditorialMedia slot="food" sizes="(max-width:767px) 100vw, 1000px" />
-
-      {!dailyError && dailyData?.isPartial && (
-        <p className="bloom-panel text-sm" role="status">
-          Partial daily totals: known nutrition is included. Some meals or
-          nutrients are missing; unavailable values are not counted as zero.
-        </p>
-      )}
-      <div className="journal-workspace">
+      <div className="journal-workspace bloom-food-journal">
+        <section className="journal-recorded-summary" aria-labelledby="journal-intake-heading">
+          <h2 id="journal-intake-heading">Recorded intake</h2>
+          {dailyChecking ? <p role="status">Checking recorded totals…</p> : dailyError || !dailyData ? <div role="alert"><p>Recorded totals unavailable.</p><Button variant="outline" onClick={()=>void retryDaily()}>Retry totals</Button></div> : dailyData.meals?.length===0 ? <><p>No intake recorded today.</p><p className="panel-note">An empty diary does not establish zero intake.</p></> : <>
+            <p className="journal-recorded-energy">{summaryValueKnown("calories")?`${energyAmount(totals.calories,energyUnit)} ${energyUnit}`:"Unavailable"}</p>
+            <p className="panel-note">Known recorded contributions for today{dailyData.isPartial?" · partial":""}. Not total intake or adequacy.</p>
+            <dl className="journal-recorded-metrics"><div><dt>Protein</dt><dd className={!summaryValueKnown("protein")?"journal-value-unavailable":undefined}>{summaryAmount("protein","g")}{summaryValueKnown("protein")&&dailyData.nutritionCoverage?.protein?.partial?" · partial":""}</dd></div><div><dt>Fiber</dt><dd className={!summaryValueKnown("fiber")?"journal-value-unavailable":undefined}>{summaryAmount("fiber","g")}{summaryValueKnown("fiber")&&dailyData.nutritionCoverage?.fiber?.partial?" · partial":""}</dd></div><div><dt>Meals</dt><dd>{Array.isArray(dailyData.meals)?dailyData.meals.length:"Unavailable"}</dd></div></dl>
+            {dailyData.isPartial&&<p className="panel-note">Missing nutrition stays unknown.</p>}
+          </>}
+        </section>
+      <section className="journal-meals-column" aria-labelledby="journal-meals-heading">
       {mealsChecking&&<p role="status">Checking current journal history. Only current available entries for today are shown.</p>}
-      {mealsError && (
-        <div role="alert" className="bloom-panel space-y-3">
-          <p>The full journal could not load. Available entries for today are shown; this is not your complete history.</p>
-          <Button variant="outline" onClick={() => {void retryMeals();}}>Retry journal</Button>
-        </div>
-      )}
-
-
-      <Card className="mb-6" data-testid="card-daily-summary">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Calendar className="h-5 w-5" />
-            Today's Summary
-          </CardTitle>
-          {targets?.basis?.note && !targetsError && <p className="text-sm text-muted-foreground">{targets.basis.note} <a className="text-primary underline" href="/profile#measurement-units">Review profile inputs</a></p>}
-        </CardHeader>
-        {dailyError || !dailyData ? (
-          <CardContent className="space-y-3">
-            {dailyChecking?<p role="status">Checking current recorded totals…</p>:<p role="alert">Today's totals could not load. Your saved journal remains available.</p>}
-            <Button variant="outline" onClick={retrySummary}>Retry summary</Button>
-          </CardContent>
-        ) : targetsError || !targets ? (
-          <CardContent className="space-y-3">
-          {targetsChecking?<p role="status">Checking current planning targets. Recorded totals are shown without target comparisons.</p>:<p role="alert">Planning targets could not load. Recorded totals are shown without target comparisons.</p>}
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              ["calories", "Energy", energyUnit], ["protein", "Protein", "g"],
-              ["carbs", "Carbs", "g"], ["fat", "Fat", "g"], ["fiber", "Fiber", "g"],
-              ["sugar", "Sugar", "g"], ["sodium", "Sodium", "mg"], ["potassium", "Potassium", "mg"],
-            ].map(([key, label, unit]) => (
-              <div key={key}>
-                <dt>{label}</dt>
-                <dd>
-                  {key === "calories"
-                    ? summaryValueKnown(key) ? `${energyAmount(totals[key], energyUnit)} ${unit}` : "Unavailable"
-                    : summaryAmount(key, unit)}
-                  {dailyData.nutritionCoverage?.[key]?.partial ? " · partial" : ""}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <Button variant="outline" onClick={retrySummary}>Retry summary</Button>
-        </CardContent>
-        ) : (<CardContent className="space-y-4">
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Energy ({energyUnit})</span>
-              <div className="flex items-center gap-2">
-                <span
-                  className={`text-sm font-semibold ${getStatusColor(calculatePercentage(totals.calories, nutrientTargets.calories))}`}
-                >
-                  {energyAmount(totals.calories, energyUnit)}
-                  {dailyData?.nutritionCoverage?.calories?.partial
-                    ? " (partial)"
-                    : ""}{" "}
-                  / {energyAmount(nutrientTargets.calories, energyUnit)} {energyUnit}
-                </span>
-                {summaryCanCompare("calories") && (<Badge
-                  variant="outline"
-                  className={getStatusColor(
-                    calculatePercentage(
-                      totals.calories,
-                      nutrientTargets.calories,
-                    ),
-                  )}
-                  data-testid="badge-calories-percentage"
-                >
-                  {Math.round(
-                    calculatePercentage(
-                      totals.calories,
-                      nutrientTargets.calories,
-                    ),
-                  )}
-                  %
-                </Badge>)}
-              </div>
-            </div>
-            {summaryCanCompare("calories") && (<Progress
-              value={calculatePercentage(
-                totals.calories,
-                nutrientTargets.calories,
-              )}
-              className="h-2"
-            />)}
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Protein</span>
-              <div className="flex items-center gap-2">
-                <span
-                  className={`text-sm font-semibold ${getStatusColor(calculatePercentage(totals.protein, nutrientTargets.protein))}`}
-                >
-                  {summaryAmount("protein", "g")} /{" "}
-                  {showAmount(nutrientTargets.protein)}g
-                </span>
-                {summaryCanCompare("protein") && (<Badge
-                  variant="outline"
-                  className={getStatusColor(
-                    calculatePercentage(
-                      totals.protein,
-                      nutrientTargets.protein,
-                    ),
-                  )}
-                >
-                  {Math.round(
-                    calculatePercentage(
-                      totals.protein,
-                      nutrientTargets.protein,
-                    ),
-                  )}
-                  %
-                </Badge>)}
-              </div>
-            </div>
-            {summaryCanCompare("protein") && (<Progress
-              value={calculatePercentage(
-                totals.protein,
-                nutrientTargets.protein,
-              )}
-              className="h-2"
-            />)}
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Carbs</span>
-              <div className="flex items-center gap-2">
-                <span
-                  className={`text-sm font-semibold ${getStatusColor(calculatePercentage(totals.carbs, nutrientTargets.carbs))}`}
-                >
-                  {summaryAmount("carbs", "g")} / {showAmount(nutrientTargets.carbs)}g
-                </span>
-                {summaryCanCompare("carbs") && (<Badge
-                  variant="outline"
-                  className={getStatusColor(
-                    calculatePercentage(totals.carbs, nutrientTargets.carbs),
-                  )}
-                >
-                  {Math.round(
-                    calculatePercentage(totals.carbs, nutrientTargets.carbs),
-                  )}
-                  %
-                </Badge>)}
-              </div>
-            </div>
-            {summaryCanCompare("carbs") && (<Progress
-              value={calculatePercentage(totals.carbs, nutrientTargets.carbs)}
-              className="h-2"
-            />)}
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Fat</span>
-              <div className="flex items-center gap-2">
-                <span
-                  className={`text-sm font-semibold ${getStatusColor(calculatePercentage(totals.fat, nutrientTargets.fat))}`}
-                >
-                  {summaryAmount("fat", "g")} / {showAmount(nutrientTargets.fat)}g
-                </span>
-                {summaryCanCompare("fat") && (<Badge
-                  variant="outline"
-                  className={getStatusColor(
-                    calculatePercentage(totals.fat, nutrientTargets.fat),
-                  )}
-                >
-                  {Math.round(
-                    calculatePercentage(totals.fat, nutrientTargets.fat),
-                  )}
-                  %
-                </Badge>)}
-              </div>
-            </div>
-            {summaryCanCompare("fat") && (<Progress
-              value={calculatePercentage(totals.fat, nutrientTargets.fat)}
-              className="h-2"
-            />)}
-          </div>
-
-          <div className="pt-4 border-t">
-            <h3 className="text-sm font-semibold mb-3">Fiber, sugars & minerals</h3>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <p className="text-xs text-muted-foreground">Fiber</p>
-                <p className="text-sm font-medium">
-                  {summaryAmount("fiber", "g")} / {nutrientTargets.fiber}g
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Sugar</p>
-                <p className="text-sm font-medium">
-                  {summaryAmount("sugar", "g")} / {nutrientTargets.sugar}g
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Sodium</p>
-                <p className="text-sm font-medium">
-                  {summaryAmount("sodium", "mg")} / {nutrientTargets.sodium}
-                  mg
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Potassium</p>
-                <p className="text-sm font-medium">
-                  {summaryAmount("potassium", "mg")} / {nutrientTargets.potassium}
-                  mg
-                </p>
-              </div>
-            </div>
-          </div>
-        </CardContent>)}
-      </Card>
-
-      <div className="mb-6">
+      {mealsError&&<div role="alert" className="space-y-3"><p>The full journal could not load. Available entries for today are shown; this is not your complete history.</p><Button variant="outline" onClick={()=>void retryMeals()}>Retry journal</Button></div>}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <h2 className="text-lg font-semibold flex items-center gap-2">
+          <h2 id="journal-meals-heading" className="text-lg font-semibold flex items-center gap-2">
             <TrendingUp className="h-5 w-5" />
             Recent Meals
           </h2>
-          {(
-            <Button
-              onClick={() => navigate("/log-meal")}
-              size="sm"
-              disabled={deleteMealMutation.isPending}
-              data-testid="button-show-log-meal"
-            >
-              <Plus className="h-4 w-4 mr-1" />
-              Add Meal
-            </Button>
-          )}
+
         </div>
 
         {meals.length === 0 ? (
           <Card>
             <CardContent className="py-8 text-center">
-              <p className="text-muted-foreground">{allMeals||dailyData?"No meals in the available journal.":"Current journal entries are unavailable."}</p>
+              <p className="text-muted-foreground">{mealsChecking?"Checking your saved meals…":allMeals||dailyData?"No meals in the available journal.":"Current journal entries are unavailable."}</p>
               <p className="text-sm text-muted-foreground mt-1">
                 You can add a meal while keeping missing records distinct from zero intake.
               </p>
@@ -679,9 +465,9 @@ export default function NutritionHistory() {
               const identity = journalIdentity(meal);
 
               return (
-                <Card id={`journal-meal-${meal.id}`} key={meal.id} data-testid={`card-meal-${index}`}>
+                <Card id={`journal-meal-${meal.id}`} key={meal.id} className="bloom-food-meal-row" data-testid={`card-meal-${index}`}>
                   <CardContent className="pt-4">
-                    <div className="flex items-start justify-between mb-2">
+                    <div className="flex items-start justify-between mb-2 bloom-food-meal-heading">
                       <button
                         type="button"
                         className={`flex-1 min-w-0 text-left rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${hasItems ? "hover-elevate" : ""}`}
@@ -703,7 +489,7 @@ export default function NutritionHistory() {
                           {meal.mealType && ` • ${meal.mealType}`}
                         </span>
                       </button>
-                      <div className="flex gap-1 ml-2">
+                      <div className="flex gap-1 ml-2 bloom-food-meal-actions">
                         <Button
                           size="icon"
                           variant="ghost"
@@ -972,6 +758,7 @@ export default function NutritionHistory() {
                             (meal.intelligence as MealIntelligence).analyzedAt
                           }
                           analysis={meal.intelligence as MealIntelligence}
+                          recordedMeal={{id:meal.id,userId:meal.userId,loggedAt:meal.loggedAt}}
                         />}
                       </details>
                     )}
@@ -981,10 +768,225 @@ export default function NutritionHistory() {
             })}
           </div>
         )}
-      </div>
+      </section>
+      <details className="journal-nutrition-details"><summary>All nutrients &amp; references</summary>
+      <Card className="mb-6 min-w-0 [overflow-wrap:anywhere] bloom-food-summary" data-testid="card-daily-summary">
+        <CardHeader>
+          <CardTitle className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+            <Calendar className="h-5 w-5" />
+            Today's Summary
+          </CardTitle>
+          {targets?.basis?.note && !targetsError && <p className="text-sm text-muted-foreground">{targets.basis.note} <a className="text-primary underline" href="/profile#measurement-units">Review profile inputs</a></p>}
+        </CardHeader>
+        {dailyError || !dailyData ? (
+          <CardContent className="space-y-3">
+            {dailyChecking?<p role="status">Checking current recorded totals…</p>:<p role="alert">Today's totals could not load. Your saved journal remains available.</p>}
+            <Button variant="outline" onClick={retrySummary}>Retry summary</Button>
+          </CardContent>
+        ) : Array.isArray(dailyData.meals) && dailyData.meals.length === 0 ? (
+          <CardContent className="space-y-3">
+            <p>No food intake recorded for today.</p>
+            <p className="panel-note">Diary completeness is unknown. No entries do not establish zero intake or a complete day.</p>
+            <Button onClick={() => navigate("/log-meal")}>Log a meal</Button>
+          </CardContent>
+        ) : targetsError || !targets ? (
+          <CardContent className="space-y-3">
+          {targetsChecking?<p role="status">Checking current planning targets. Recorded totals are shown without target comparisons.</p>:<p role="alert">Planning targets could not load. Recorded totals are shown without target comparisons.</p>}
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              ["calories", "Energy", energyUnit], ["protein", "Protein", "g"],
+              ["carbs", "Carbs", "g"], ["fat", "Fat", "g"], ["fiber", "Fiber", "g"],
+              ["sugar", "Sugar", "g"], ["sodium", "Sodium", "mg"], ["potassium", "Potassium", "mg"],
+            ].map(([key, label, unit]) => (
+              <div key={key}>
+                <dt>{label}</dt>
+                <dd>
+                  {key === "calories"
+                    ? summaryValueKnown(key) ? `${energyAmount(totals[key], energyUnit)} ${unit}` : "Unavailable"
+                    : summaryAmount(key, unit)}
+                  {dailyData.nutritionCoverage?.[key]?.partial ? " · partial" : ""}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <Button variant="outline" onClick={retrySummary}>Retry summary</Button>
+        </CardContent>
+        ) : (<CardContent className="space-y-4">
+          <div className="space-y-2">
+            <div className="flex flex-wrap justify-between items-center gap-2 min-w-0">
+              <span className="text-sm font-medium">Energy ({energyUnit})</span>
+              <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+                <span
+                  className={`text-sm font-semibold min-w-0 ${getStatusColor(calculatePercentage(totals.calories, nutrientTargets.calories))}`}
+                >
+                  {energyAmount(totals.calories, energyUnit)}
+                  {dailyData?.nutritionCoverage?.calories?.partial
+                    ? " (partial)"
+                    : ""}{" "}
+                  / {energyAmount(nutrientTargets.calories, energyUnit)} {energyUnit}
+                </span>
+                {summaryCanCompare("calories") && (<Badge
+                  variant="outline"
+                  className={getStatusColor(
+                    calculatePercentage(
+                      totals.calories,
+                      nutrientTargets.calories,
+                    ),
+                  )}
+                  data-testid="badge-calories-percentage"
+                >
+                  {Math.round(
+                    calculatePercentage(
+                      totals.calories,
+                      nutrientTargets.calories,
+                    ),
+                  )}
+                  %
+                </Badge>)}
+              </div>
+            </div>
+            {summaryCanCompare("calories") && (<Progress
+              value={calculatePercentage(
+                totals.calories,
+                nutrientTargets.calories,
+              )}
+              className="h-2"
+            />)}
+          </div>
 
+          <div className="space-y-2">
+            <div className="flex flex-wrap justify-between items-center gap-2 min-w-0">
+              <span className="text-sm font-medium">Protein</span>
+              <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+                <span
+                  className={`text-sm font-semibold min-w-0 ${getStatusColor(calculatePercentage(totals.protein, nutrientTargets.protein))}`}
+                >
+                  {summaryAmount("protein", "g")} /{" "}
+                  {showAmount(nutrientTargets.protein)}g
+                </span>
+                {summaryCanCompare("protein") && (<Badge
+                  variant="outline"
+                  className={getStatusColor(
+                    calculatePercentage(
+                      totals.protein,
+                      nutrientTargets.protein,
+                    ),
+                  )}
+                >
+                  {Math.round(
+                    calculatePercentage(
+                      totals.protein,
+                      nutrientTargets.protein,
+                    ),
+                  )}
+                  %
+                </Badge>)}
+              </div>
+            </div>
+            {summaryCanCompare("protein") && (<Progress
+              value={calculatePercentage(
+                totals.protein,
+                nutrientTargets.protein,
+              )}
+              className="h-2"
+            />)}
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap justify-between items-center gap-2 min-w-0">
+              <span className="text-sm font-medium">Carbs</span>
+              <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+                <span
+                  className={`text-sm font-semibold min-w-0 ${getStatusColor(calculatePercentage(totals.carbs, nutrientTargets.carbs))}`}
+                >
+                  {summaryAmount("carbs", "g")} / {showAmount(nutrientTargets.carbs)}g
+                </span>
+                {summaryCanCompare("carbs") && (<Badge
+                  variant="outline"
+                  className={getStatusColor(
+                    calculatePercentage(totals.carbs, nutrientTargets.carbs),
+                  )}
+                >
+                  {Math.round(
+                    calculatePercentage(totals.carbs, nutrientTargets.carbs),
+                  )}
+                  %
+                </Badge>)}
+              </div>
+            </div>
+            {summaryCanCompare("carbs") && (<Progress
+              value={calculatePercentage(totals.carbs, nutrientTargets.carbs)}
+              className="h-2"
+            />)}
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap justify-between items-center gap-2 min-w-0">
+              <span className="text-sm font-medium">Fat</span>
+              <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+                <span
+                  className={`text-sm font-semibold min-w-0 ${getStatusColor(calculatePercentage(totals.fat, nutrientTargets.fat))}`}
+                >
+                  {summaryAmount("fat", "g")} / {showAmount(nutrientTargets.fat)}g
+                </span>
+                {summaryCanCompare("fat") && (<Badge
+                  variant="outline"
+                  className={getStatusColor(
+                    calculatePercentage(totals.fat, nutrientTargets.fat),
+                  )}
+                >
+                  {Math.round(
+                    calculatePercentage(totals.fat, nutrientTargets.fat),
+                  )}
+                  %
+                </Badge>)}
+              </div>
+            </div>
+            {summaryCanCompare("fat") && (<Progress
+              value={calculatePercentage(totals.fat, nutrientTargets.fat)}
+              className="h-2"
+            />)}
+          </div>
+
+          <div className="pt-4 border-t">
+            <h3 className="text-sm font-semibold mb-3">Fiber, sugars & minerals</h3>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <p className="text-xs text-muted-foreground">Fiber</p>
+                <p className="text-sm font-medium">
+                  {summaryAmount("fiber", "g")} / {nutrientTargets.fiber}g
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Sugar</p>
+                <p className="text-sm font-medium">
+                  {summaryAmount("sugar", "g")} / {nutrientTargets.sugar}g
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Sodium</p>
+                <p className="text-sm font-medium">
+                  {summaryAmount("sodium", "mg")} / {nutrientTargets.sodium}
+                  mg
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Potassium</p>
+                <p className="text-sm font-medium">
+                  {summaryAmount("potassium", "mg")} / {nutrientTargets.potassium}
+                  mg
+                </p>
+              </div>
+            </div>
+          </div>
+        </CardContent>)}
+      </Card>
+
+      </details>
       </div>
-      <details className="bloom-panel workspace-disclosure mb-6">
+      <div className="journal-related-sources"><RecordedIntakeSources/><SupplementIntakes/><div className="journal-saved-link"><h2>Saved meals</h2><p>Return to familiar meals.</p><Button variant="ghost" onClick={()=>navigate("/saved-meals")}>Browse saved meals</Button></div></div>
+      <details className="bloom-panel workspace-disclosure mb-6 bloom-food-trends">
+
         <summary>Nutrition history & trends</summary>
         <HistoricalTrends userId={userId} targets={targetsError ? null : targets} />
       </details>
