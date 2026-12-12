@@ -1,6 +1,6 @@
 /** Presentation anchors for the existing /profile editors; no new records or destinations. */
 export const profileSections=[
- {id:'profile-personal',anchor:'nutrition-profile',group:'About you',title:'Personal profile',description:'Age, measurements and activity',icon:'user'},
+ {id:'profile-personal',anchor:'profile-personal',group:'About you',title:'Personal profile',description:'Age, measurements and activity',icon:'user'},
  {id:'health-profile',anchor:'health-profile',group:'About you',title:'Health profile',description:'Conditions and concerns',icon:'heart'},
  {id:'profile-food',anchor:'food-preferences',group:'About you',title:'Food preferences',description:'Dietary choices and safety context',icon:'food'},
  {id:'profile-appearance',anchor:'profile-appearance',group:'Your experience',title:'Appearance & mode',description:'Everyday, Athlete and visual appearance',icon:'appearance'},
@@ -12,4 +12,4 @@ export const profileSections=[
  {id:'profile-about',anchor:'profile-about',group:'Bloom',title:'About Bloom',description:'Release and milestones',icon:'about'},
 ] as const;
 export type ProfileSectionId=typeof profileSections[number]['id'];
-export function profileSectionForAnchor(anchor:string):ProfileSectionId|null{return profileSections.find(row=>row.id===anchor||row.anchor===anchor)?.id??null;}
+export function profileSectionForAnchor(anchor:string):ProfileSectionId|null{if(anchor==='nutrition-profile')return 'profile-personal';return profileSections.find(row=>row.id===anchor||row.anchor===anchor)?.id??null;}

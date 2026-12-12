@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {profileSummaryRows} from '../shared/profile-summary';
+test('Read-only Profile summary uses saved values and keeps missing, unsupported and invalid separate',()=>{
+ const units={height:'cm',bodyWeight:'kg'}as const;const rows=profileSummaryRows({birthYear:1985,birthYearSupported:true,age:22,sex:'female',heightCm:170,weightKg:65,activityLevel:'moderate'},units,2026);assert.equal(rows.find(r=>r.key==='age')?.value,'41');assert.equal(rows.find(r=>r.key==='height')?.value,'170 cm');
+ const unknown=profileSummaryRows({birthYearSupported:false,age:30,heightCm:null,weightKg:0,activityLevel:'unrecognized'},units,2026);assert.equal(unknown.find(r=>r.key==='birthYear')?.value,'Not available from this source');assert.equal(unknown.find(r=>r.key==='age')?.label,'Reported age');assert.equal(unknown.find(r=>r.key==='height')?.value,'Not provided');assert.equal(unknown.find(r=>r.key==='weight')?.value,'Unavailable');assert.equal(unknown.find(r=>r.key==='activity')?.value,'Unavailable');
+ assert.equal(profileSummaryRows({heightCm:182.8799},{height:'ft-in',bodyWeight:'kg'},2026).find(r=>r.key==='height')?.value,'6 ft 0 in');
+ const source={heightCm:175,weightKg:65};const before=JSON.stringify(source);assert.match(profileSummaryRows(source,{height:'ft-in',bodyWeight:'lb'},2026).find(r=>r.key==='height')!.value,/ft/);assert.equal(JSON.stringify(source),before);
+});

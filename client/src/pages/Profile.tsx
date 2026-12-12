@@ -1,3 +1,5 @@
+import ProfileSummary from '@/components/ProfileSummary';
+import {AlertDialog,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter,AlertDialogCancel,AlertDialogAction} from '@/components/ui/alert-dialog';
 import '@/styles/profile-editorial.css';
 import {profileSections,profileSectionForAnchor,type ProfileSectionId} from '@shared/profile-navigation';
 import {UserRound,Heart,Utensils,SlidersHorizontal,Ruler,Link2,Shield,Settings,Info,ChevronRight,ArrowLeft} from 'lucide-react';
@@ -45,18 +47,19 @@ export default function Profile({
   const revisionValid=profile.data?.profileRevision===undefined||(typeof profile.data.profileRevision==="string"&&/^[a-f0-9]{64}$/.test(profile.data.profileRevision));
   const currentProfile=revisionValid&&!!profile.data&&profile.fetchStatus==="idle"&&!profile.isStale&&!profile.isError;
   const [dirty,setDirty]=useState(false);
+  const [editingProfile,setEditingProfile]=useState(false),[discardProfile,setDiscardProfile]=useState(false);
   const sourceBasis=useRef<string|null>(null);
   const sourceRevision=useRef<string|null>(null);
   const profileBasis=(value:any)=>JSON.stringify([user?.id,value?.sex??null,value?.age??null,value?.birthYear??null,value?.heightCm??null,value?.weightKg??null,value?.activityLevel??null,value?.measurementSource?.revision??null]);
   const sourceChanged=dirty&&sourceBasis.current!==null&&!!profile.data&&profileBasis(profile.data)!==sourceBasis.current;
-  useEffect(()=>{sourceBasis.current=null;sourceRevision.current=null;setDirty(false);},[user?.id]);
+  useEffect(()=>{sourceBasis.current=null;sourceRevision.current=null;setDirty(false);setEditingProfile(false);setDiscardProfile(false);},[user?.id]);
   const [form, setForm] = useState({
     sex: "",
     age: "",
     birthYear: "",
     heightCm: "",
     weightKg: "",
-    activityLevel: "moderate",
+    activityLevel: "",
   });
   useEffect(() => {
     if (profile.data&&!dirty) {
@@ -68,7 +71,7 @@ export default function Profile({
         birthYear: profile.data.birthYear?.toString() || "",
         heightCm: profile.data.heightCm?.toString() || "",
         weightKg: profile.data.weightKg?.toString() || "",
-        activityLevel: profile.data.activityLevel || "moderate",
+        activityLevel: profile.data.activityLevel || "",
       });
     }
   }, [profile.data,dirty]);
@@ -81,13 +84,14 @@ export default function Profile({
         ...(profile.data?.birthYearSupported?{birthYear:form.birthYear?Number(form.birthYear):null}:{}),
         heightCm: heightParsed.kind==="valid" ? heightParsed.canonical : null,
         weightKg: massParsed.kind==="valid" ? massParsed.canonical : null,
-        activityLevel: form.activityLevel,
+        ...(["sedentary","light","moderate","active","very_active"].includes(form.activityLevel)?{activityLevel:form.activityLevel}:{}),
         ...(profile.data?.measurementSource?.available?{measurementSource:{version:1,expectedRevision:profile.data.measurementSource.revision,fields:{
           ...(originalHeightEntry(heightEntry)?{height:originalHeightEntry(heightEntry)}:{}),
           ...(originalMassEntry(massEntry)?{weight:originalMassEntry(massEntry)}:{}),
         }}}:{}),
       };
-      await apiRequest("PATCH", `/api/user/${user!.id}/profile`, data,sourceRevision.current?{"If-Match":`"${sourceRevision.current}"`}:undefined);
+      const response=await apiRequest("PATCH", `/api/user/${user!.id}/profile`, data,sourceRevision.current?{"If-Match":`"${sourceRevision.current}"`}:undefined);
+      if((await response.json())?.success!==true)throw Error("The profile save could not be confirmed. Your draft is retained.");
     },
     onSettled: async (_data,error) => {
       // A failed response can follow a committed write. Recheck authoritative
@@ -97,7 +101,7 @@ export default function Profile({
         invalidatePlanningInputs(),
       ]);
       // Only an acknowledged save may adopt refreshed values automatically.
-      if(!error)setDirty(false);
+      if(!error){setDirty(false);setEditingProfile(false);window.location.hash="profile-personal";}
     },
   });
   // Convert drafts only after the shared preference has actually saved.
@@ -136,10 +140,11 @@ export default function Profile({
   };
   const [focusedSection,setFocusedSection]=useState<ProfileSectionId|null>(null);
   const profileHeading=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{if(focusedSection!=='profile-personal'||!editingProfile)setDiscardProfile(false);},[focusedSection,editingProfile]);
   const selectedSection=profileSections.find(row=>row.id===focusedSection);
   const icons={user:UserRound,heart:Heart,food:Utensils,appearance:SlidersHorizontal,units:Ruler,connections:Link2,privacy:Shield,settings:Settings,about:Info};
   const openSection=(id:string)=>{
-    const section=profileSectionForAnchor(id);setFocusedSection(section);
+    const section=profileSectionForAnchor(id);setFocusedSection(section);if(section==='profile-personal')setEditingProfile(id==='nutrition-profile');
     requestAnimationFrame(()=>{
       if(!section){profileHeading.current?.focus({preventScroll:true});window.scrollTo({top:0});return;}
       const target=document.getElementById(id);if(!target)return;
@@ -148,12 +153,16 @@ export default function Profile({
     });
   };
   useEffect(()=>{const openHash=()=>openSection(window.location.hash.slice(1));openHash();window.addEventListener('hashchange',openHash);return()=>window.removeEventListener('hashchange',openHash);},[]);
+  const originalEntryDetails=(<details><summary className="min-h-11 py-2 cursor-pointer focus-visible:outline focus-visible:outline-2">Original entries</summary>
+          {profile.data?.measurementSource?.available?<><p className="panel-note">Original self-reported text and units are retained when entered here. Display conversions do not change them. Historical originals are not reconstructed.</p>
+            <dl>{(["height","weight"]as const).map(key=>{const original=profile.data.measurementSource.fields[key];return <div key={key}><dt>{key==="height"?"Height":"Weight"}</dt><dd>{original?(key==="height"?(original.unit==="ft-in"?`${original.primary} ft ${original.inches.trim()?`${original.inches} in`:"(inches not entered)"}`:`${original.primary} ${original.unit}`):`${original.value} ${original.unit}`):"Original entry not retained"}</dd></div>;})}</dl></>:<p className="panel-note">Original-entry storage is unavailable on this deployment. Profile saves keep canonical measurements; original text and units cannot yet be retained.</p>}
+        </details>);
   return (
     <main className={`science-page profile-workspace space-y-5${focusedSection?' has-focus':''}`}>
       <header className="science-heading profile-heading">
-        {focusedSection&&<a className="profile-back text-link" href="#"><ArrowLeft size={18} aria-hidden="true"/>Your Bloom</a>}
-        <p className="eyebrow">YOUR BLOOM</p><h1 ref={profileHeading} tabIndex={-1}>{selectedSection?.title??'Make Bloom yours.'}</h1>
-        <p>{selectedSection?.description??'Your preferences, information and choices.'}</p>
+        {focusedSection&&<a className="profile-back text-link" href={focusedSection==='profile-personal'&&editingProfile?'#profile-personal':'#'}><ArrowLeft size={18} aria-hidden="true"/>{focusedSection==='profile-personal'&&editingProfile?'Personal profile':'Your Bloom'}</a>}
+        <p className="eyebrow">YOUR BLOOM</p><h1 ref={profileHeading} tabIndex={-1}>{focusedSection==='profile-personal'&&editingProfile?'Edit profile':selectedSection?.title??'Make Bloom yours.'}</h1>
+        {!(focusedSection==='profile-personal'&&editingProfile)&&<p>{focusedSection==='profile-personal'?'Help Bloom tailor your experience.':selectedSection?.description??'Your preferences, information and choices.'}</p>}
       </header>
       <div className="profile-landing" hidden={!!focusedSection}>
         <section hidden={!!focusedSection} className="profile-identity" aria-label="Your account"><div><h2>{user?.username??'Your account'}</h2><p>{settings.mode==='athlete'?'Athlete':'Everyday'} workspace</p></div><a href="#nutrition-profile" className="profile-edit-link">Edit profile</a></section>
@@ -161,8 +170,11 @@ export default function Profile({
       </div>
       <section hidden={!focusedSection} className="bloom-panel profile-settings-list profile-focused" aria-label={selectedSection?.title??'Profile editor'}>
       <details id="profile-personal" hidden={focusedSection!=='profile-personal'} open={focusedSection==='profile-personal'} className="profile-section workspace-disclosure"><summary><strong role="heading" aria-level={2}>Personal profile</strong></summary><div className="space-y-4 pt-4">
+      {!editingProfile&&<>{profile.isError||!revisionValid?<div role="alert" className="bloom-panel"><p>Profile could not load. Saved values are unavailable.</p><Button type="button" onClick={()=>profile.refetch()}>Retry</Button></div>:!currentProfile||loadingUnits?<p role="status">Loading saved profile…</p>:<>{save.isSuccess&&!dirty&&<p role="status">Profile saved.</p>}<ProfileSummary source={profile.data} units={units} dirty={dirty} sourceDetails={originalEntryDetails} onEdit={()=>{setEditingProfile(true);window.location.hash='nutrition-profile';requestAnimationFrame(()=>profileHeading.current?.focus({preventScroll:true}));}}/></>}</>}
+      <div hidden={!editingProfile} className="profile-edit-stage">
       <form
         id="nutrition-profile" className="bloom-panel profile-editor space-y-4"
+        onFocusCapture={event=>{const field=event.target;if(!(field instanceof HTMLElement)||!field.matches('input,select,textarea,summary,button,a')||field.closest('.profile-edit-return'))return;const dock=event.currentTarget.querySelector<HTMLElement>('.profile-edit-return');if(!dock||getComputedStyle(dock).position!=='fixed')return;const box=field.getBoundingClientRect();if(box.bottom>dock.getBoundingClientRect().top-16||box.top<88)field.scrollIntoView({block:'center'});}}
         onSubmit={(e) => {
           e.preventDefault();
           if(!currentProfile||sourceChanged||save.isPending||incomplete||savingUnits||loadingUnits||profile.isLoading||profile.isError)return;
@@ -187,7 +199,11 @@ export default function Profile({
           </p>
         ) : (
           <>
-            <div className="profile-basics-grid"><label className="block">
+            <div className="profile-basics-grid"><label className="block">Birth year
+              <input className="bloom-input w-full" type="number" aria-label="Birth year" min={new Date().getUTCFullYear()-120} max={new Date().getUTCFullYear()} step="1" value={form.birthYear} disabled={!profile.data?.birthYearSupported} onChange={e=>setForm({...form,birthYear:e.target.value})}/>
+              <span className="panel-note">Calendar-year age for historical results; your birthday isn’t collected.</span>
+            </label>
+            <label className="block">
               Sex for reference ranges
               <select
                 className="bloom-input"
@@ -200,11 +216,7 @@ export default function Profile({
                 <option value="female">Female</option>
               </select>
             </label>
-            <label className="block">Birth year
-              <input className="bloom-input w-full" type="number" aria-label="Birth year" min={new Date().getUTCFullYear()-120} max={new Date().getUTCFullYear()} step="1" value={form.birthYear} disabled={!profile.data?.birthYearSupported} onChange={e=>setForm({...form,birthYear:e.target.value})}/>
-              <span className="panel-note">Calendar-year age for historical results; your birthday isn’t collected.</span>
-            </label>
-            <label className="block">Age
+            <label hidden={!!form.birthYear} className="block">Age
               <input className="bloom-input w-full" type="number" aria-label="Age" min="1" max="120" readOnly={!!form.birthYear} value={form.birthYear?(ageInYear(Number(form.birthYear),new Date().getUTCFullYear())??''):form.age} onChange={e=>setForm({...form,age:e.target.value})}/>
             </label>
 
@@ -226,12 +238,15 @@ export default function Profile({
             <label className="block">
               Activity level
               <select
+                aria-label="Activity level"
                 className="bloom-input"
                 value={form.activityLevel}
                 onChange={(e) =>
                   setForm({ ...form, activityLevel: e.target.value })
                 }
               >
+                <option value="" disabled>Not provided</option>
+                {form.activityLevel&&!["sedentary","light","moderate","active","very_active"].includes(form.activityLevel)&&<option value={form.activityLevel}>Unsupported saved value</option>}
                 {[
                   "sedentary",
                   "light",
@@ -246,18 +261,17 @@ export default function Profile({
               </select>
             </label>
             </div><p className="panel-note">These values support reference ranges and estimates, not measured metabolism.</p>
-        <details><summary className="min-h-11 py-2 cursor-pointer focus-visible:outline focus-visible:outline-2">Saved measurement entry details</summary>
-          {profile.data?.measurementSource?.available?<><p className="panel-note">Original self-reported text and units are retained when entered here. Display conversions do not change them. Historical originals are not reconstructed.</p>
-            <dl>{(["height","weight"]as const).map(key=>{const original=profile.data.measurementSource.fields[key];return <div key={key}><dt>{key==="height"?"Height":"Weight"}</dt><dd>{original?(key==="height"?(original.unit==="ft-in"?`${original.primary} ft ${original.inches.trim()?`${original.inches} in`:"(inches not entered)"}`:`${original.primary} ${original.unit}`):`${original.value} ${original.unit}`):"Original entry not retained"}</dd></div>;})}</dl></>:<p className="panel-note">Original-entry storage is unavailable on this deployment. Profile saves keep canonical measurements; original text and units cannot yet be retained.</p>}
-        </details>
+        {originalEntryDetails}
             <details><summary className="min-h-11">How estimates are used</summary><p className="panel-note">Complete adult Profile fields support formula estimates. Otherwise, the journal shows labelled example references. Sex is also used by supported energy equations.</p></details>
-            <Button disabled={!currentProfile||sourceChanged||save.isPending||incomplete||savingUnits||loadingUnits}>Save changes</Button>
           </>
         )}
-        {save.isSuccess && <p role="status">Profile saved.</p>}
+
         {save.isError && <p role="alert">{save.error.message}</p>}
         </fieldset>
+      <div className="profile-edit-return"><Button type="submit" aria-busy={save.isPending} className="min-h-11 h-auto whitespace-normal" disabled={!currentProfile||sourceChanged||save.isPending||incomplete||savingUnits||loadingUnits}>{save.isPending?'Saving…':'Save changes'}</Button><Button type="button" variant="outline" className="min-h-11 h-auto whitespace-normal" disabled={save.isPending} onClick={()=>{window.location.hash='profile-personal';}}>Back to profile</Button></div>{dirty&&<Button type="button" variant="ghost" className="min-h-11" disabled={save.isPending} onClick={()=>setDiscardProfile(true)}>Discard changes</Button>}
       </form>
+      </div>
+      <AlertDialog open={discardProfile} onOpenChange={setDiscardProfile}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Discard profile changes?</AlertDialogTitle><AlertDialogDescription>Return to your latest saved profile. Nothing else will change.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep editing</AlertDialogCancel><AlertDialogAction disabled={save.isPending||!currentProfile} onClick={()=>{lastHydratedProfile.current=null;setDirty(false);setDiscardProfile(false);save.reset();window.location.hash='profile-personal';}}>Discard changes</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
       </div></details>
       <details id="profile-account" hidden={focusedSection!=='profile-account'} open={focusedSection==='profile-account'} className="profile-section workspace-disclosure"><summary>Account</summary><div className="space-y-4 pt-4"><p>Signed in as {user?.username}</p>
 <div className="flex flex-wrap gap-3">
